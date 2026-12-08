@@ -16,3 +16,7 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 
 ### Pașaportul comenzii (as-built, 30.11.2026)
 Admin › Comenzi › o comandă: cronologia completă (aceeași ca la client) și starea Triple QR + Dual Photo, cu excepțiile.
+
+### Ce nu face administratorul obișnuit (08.12.2026, GC-01)
+Nu deschide consola MASTER, nu creează alți administratori și nu gestionează conturile lor, nu pornește DEMO și nu
+șterge datele de test. Acestea sunt ale MASTER (fondatorul sau conturile din `MASTER_USERS`).

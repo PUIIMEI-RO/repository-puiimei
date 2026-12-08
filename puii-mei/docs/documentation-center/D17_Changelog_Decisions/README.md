@@ -101,3 +101,8 @@ celelalte facturi rămân la alte permisiuni. Acte legate de comandă prin câmp
 `invoiceKind` (fără migrare). VAMA client: `clientMayOpen` (pur, testat) + `requireClientResource` (server, audit la refuz).
 Paletele temporare pe roluri: PR separat (MASTER = Amethyst, Admin = Royal Sapphire, decizie fondator).
 
+
+## CP-GC01 — P0 (08.12.2026, Claude)
+- Reconciliere cod ↔ CP-GC01: `architecture/P0-RECONCILIERE-CP-GC01-2026-12-08.md` (as-built / parțial / lipsă; contradicții:
+  GEO-80 rutier și neaplicat în fluxul real, ciclu 60 vs 70, legarea clientului după e-mail).
+- SEC: MASTER ≠ Admin, drept MASTER explicit (`MASTER_USERS`), gărzi pe fiecare pagină și acțiune; ADR-012; teste GC-01.

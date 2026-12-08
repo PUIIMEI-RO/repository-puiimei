@@ -1,6 +1,6 @@
 import "server-only";
 import type { User, UserRole } from "@/lib/domain";
-import { getCurrentUser } from "./session";
+import { getCurrentUser, isMaster } from "./session";
 
 /**
  * Verificări de acces pentru server actions și route handlers (pe lângă proxy,
@@ -15,4 +15,11 @@ export async function requireRole(roles: UserRole[]): Promise<User> {
 /** Doar administratorii. */
 export async function requireAdmin(): Promise<User> {
   return requireRole(["admin"]);
+}
+
+/** Doar MASTER (planul de control, CP-GC01 §2 / GC-01). Un admin obișnuit este refuzat. */
+export async function requireMaster(): Promise<User> {
+  const user = await getCurrentUser();
+  if (!user || !isMaster(user)) throw new Error("Neautorizat: doar MASTER.");
+  return user;
 }

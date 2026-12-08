@@ -8,6 +8,8 @@ const OPEN_PATHS = new Set(["/in-constructie", "/acces", "/robots.txt", "/sitema
 /** Zone protejate și rolurile care au acces (adminul are acces peste tot). */
 const PROTECTED: { prefix: string; roles: UserRole[] }[] = [
   { prefix: "/admin", roles: ["admin"] },
+  // MASTER: aici doar filtrul grosier (sesiune admin); dreptul MASTER explicit se verifică pe server (GC-01).
+  { prefix: "/master", roles: ["admin"] },
   { prefix: "/cont/gospodar", roles: ["gospodar"] },
   { prefix: "/cont/investitor", roles: ["investitor"] },
   { prefix: "/cont/manager", roles: ["manager-local", "manager-zonal"] },

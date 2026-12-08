@@ -115,7 +115,13 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] **Telecomanda Client — rest**: desktop rafinat după primul feedback; legarea contractului semnat (încărcat de
       gospodar cu numărul comenzii) e gata, dar gospodarii trebuie anunțați să atașeze factura de avans la comandă.
 
+- [ ] **Admin › Prețuri (prețul pieței + adaosul)**: rămâne la Admin (tarif de sezon) sau trece la MASTER ca „formulă”?
+      (propus 08.12.2026, ADR-012)
+- [ ] **Ordinea de merge** propusă: #160 (docs CP-GC01) → #158 (palete) → #159 (jurnal pe sezon, după rebase) → P0 (08.12.2026)
+
 ## De configurat (Vercel / servicii)
+
+- [ ] `MASTER_USERS` în Vercel, doar dacă alt administrator în afară de fondator trebuie să intre în MASTER (08.12.2026).
 
 - [ ] **SMS pentru PIN-ul clientului** (Twilio): `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` în Vercel. Până atunci
       PIN-ul pleacă pe email (dacă e configurat Resend) sau apare în Admin → Precomenzi, cu buton „Trimite pe WhatsApp”.

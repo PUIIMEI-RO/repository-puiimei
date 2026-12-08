@@ -10,7 +10,7 @@ import { roleLabels } from "@/lib/roles";
 import { formatDate } from "@/lib/format";
 import { farmRepository } from "@/server/repositories/catalog";
 import { setupLinkValid, userRepository } from "@/server/repositories/users";
-import { getCurrentUser, requireUser } from "@/server/session";
+import { getCurrentUser, isMaster, requireUser } from "@/server/session";
 import { deleteUser, regenerateLink, toggleUserStatus, resetUserMfa } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -50,13 +50,18 @@ export default async function UsersPage() {
       </p>
 
       <div className="mt-6 max-w-3xl">
-        <DemoAccounts />
-        <div className="mt-4"><ResetTestData /></div>
+        {/* DEMO și ștergerea datelor = plan de control: doar MASTER (GC-01); serverul refuză oricum. */}
+        {isMaster(me) && (
+          <>
+            <DemoAccounts />
+            <div className="mt-4"><ResetTestData /></div>
+          </>
+        )}
       </div>
 
       <h2 className="mt-8 text-xl font-semibold">Cont nou</h2>
       <div className="mt-3">
-        <UserForm farms={farms.map((f) => ({ slug: f.slug, name: `${f.name}, ${f.village}` }))} />
+        <UserForm canCreateAdmin={isMaster(me)} farms={farms.map((f) => ({ slug: f.slug, name: `${f.name}, ${f.village}` }))} />
       </div>
 
       <h2 className="mt-10 text-xl font-semibold">Conturi ({users.length})</h2>

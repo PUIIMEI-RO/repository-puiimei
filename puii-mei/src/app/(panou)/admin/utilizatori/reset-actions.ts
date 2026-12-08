@@ -1,14 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/server/auth";
+import { requireMaster } from "@/server/auth";
 import { resetTestData } from "@/server/reset";
 import { auditedAction } from "@/server/audit";
 
 export type ResetState = { status: "idle" } | { status: "error"; error: string } | { status: "done"; total: number; relinked: number };
 
 async function resetTestDataAction__impl(_prev: ResetState, formData: FormData): Promise<ResetState> {
-  const admin = await requireAdmin();
+  // DEMO / ștergerea datelor = plan de control → doar MASTER (GC-01).
+  const admin = await requireMaster();
   if (String(formData.get("confirm") ?? "").trim().toUpperCase() !== "STERG") {
     return { status: "error", error: "Scrie STERG (cu majuscule) ca să confirmi." };
   }

@@ -3,7 +3,7 @@
 import { todayRo } from "@/lib/today-ro";
 import { randomInt } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/server/auth";
+import { requireMaster } from "@/server/auth";
 import { hashPassword } from "@/server/password";
 import { farmRepository } from "@/server/repositories/catalog";
 import { investmentRepository } from "@/server/repositories/documents";
@@ -26,7 +26,8 @@ function readablePassword() {
  * și un investitor cu o investiție demonstrativă. Parolele se afișează o singură dată.
  */
 async function createDemoAccounts__impl(): Promise<DemoAccountsState> {
-  const admin = await requireAdmin();
+  // DEMO / ștergerea datelor = plan de control → doar MASTER (GC-01).
+  const admin = await requireMaster();
   const [farms, users] = await Promise.all([farmRepository.listAll(), userRepository.list()]);
   const accounts: { name: string; email: string; password: string; role: string }[] = [];
   const skipped: string[] = [];

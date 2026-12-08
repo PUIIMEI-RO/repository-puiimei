@@ -48,3 +48,12 @@ județul — fără date personale. Pe hartă apar doar nume publice de gospodă
 - Documente: `documentVisibleTo` — clientul deschide doar `factura` cu `invoiceKind = avans` și `contract`, cu
   `preorderId` al unei comenzi proprii; descărcarea trece prin `/fisiere/<id>` (`canViewDocument`).
 - Fotografiile jurnalului: ca înainte, cu codul comenzii pe lot (`/foto/<id>?o=…`).
+
+## MASTER ≠ Admin (as-built, 08.12.2026, P0 SEC, ADR-012, GC-01)
+- Dreptul MASTER e **explicit**: adminul din mediu (`ADMIN_USER`) sau conturile admin din `MASTER_USERS` (Vercel,
+  e-mail sau nume de utilizator, separate prin virgulă). Rolul `admin` singur nu mai deschide MASTER.
+- Server: `isMaster` / `requireMasterUser` (`src/server/session.ts`), `requireMaster` (`src/server/auth.ts`), regula pură
+  `src/lib/master-access.ts`. Fiecare pagină `/master/**` are garda proprie (test static `src/lib/master-guards.test.ts`).
+- Doar MASTER: consola și acțiunile DEMO, „Șterge datele de test”, conturile DEMO, crearea de administratori și
+  link nou / dezactivare / reset MFA / ștergere pe conturi de administrator (blochează preluarea contului fondatorului).
+- Teste: unit GC-01 (`src/lib/master-access.test.ts`), E2E `e2e/master-admin.spec.ts`.
