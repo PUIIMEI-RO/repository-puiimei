@@ -171,6 +171,8 @@ export interface Preorder {
    * „asteapta” = clientul așteaptă o gospodărie pentru toată comanda; „impartita” = împărțită în părți.
    */
   allocation?: { status: "alocata" | "alegere" | "asteapta" | "impartita"; at: string; parts?: string[] };
+  /** GEO-80 (GC-09): ultima decizie de eligibilitate geodezică, calculată pe server la alocare / realocare. */
+  geo?: { status: "eligibil" | "peste-limita" | "nedeterminat"; distanceKm: number | null; reason: string; policy: string; farmSlug: string; at: string };
   /** Pentru o parte dintr-o comandă împărțită: numărul comenzii inițiale. */
   parentNumber?: string;
   /** Contul de client (opțional) căruia îi aparține comanda. */

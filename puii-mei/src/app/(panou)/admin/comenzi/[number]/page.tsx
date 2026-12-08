@@ -88,6 +88,11 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/comen
           ) : (
             <p className="mt-2 text-slate-600">Încă nealocată pe un lot{order.allocation?.status === "asteapta" ? " (în așteptare)" : order.allocation?.status === "alegere" ? " (clientul alege)" : ""}.</p>
           )}
+          {order.geo && (
+            <p className="mt-2 text-sm text-slate-600" data-geo={order.geo.status}>
+              GEO-80: <strong>{order.geo.status === "eligibil" ? "eligibilă" : order.geo.status === "peste-limita" ? "peste limită" : "nedeterminată"}</strong> — {order.geo.reason} ({order.geo.policy}, gospodăria {order.geo.farmSlug}).
+            </p>
+          )}
         </section>
 
         <section className={box}>

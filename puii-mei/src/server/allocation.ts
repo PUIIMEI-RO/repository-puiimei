@@ -9,6 +9,8 @@ import { deliverySettingsRepository } from "./repositories/settings";
 import { preorderRepository } from "./repositories/preorders";
 import { releaseSeats, reserveSeats } from "./seats";
 import { lotsForPreorder } from "@/lib/sandbox";
+import { geoEligibleLots, geoForLot, geoRecord } from "./geo-eligibility";
+import type { GeoDecision } from "@/lib/geo-eligibility";
 
 /**
  * Alocarea automată a precomenzilor (docs/plan-platforma.md §1b): clientul nu alege lotul;
@@ -16,13 +18,25 @@ import { lotsForPreorder } from "@/lib/sandbox";
  * clientul alege: împărțire în mai multe gospodării sau așteptare.
  */
 
-/** Loturile deschise în care poate intra precomanda `p`: doar din aceeași lume (reală sau simulare, src/lib/sandbox.ts). */
+/**
+ * Loturile deschise în care poate intra precomanda `p`: doar din aceeași lume (reală sau simulare, src/lib/sandbox.ts)
+ * și doar din gospodării eligibile GEO-80 (geodezic ≤ 80 km, fail closed — GC-09).
+ */
 async function openLots(p: Preorder): Promise<Lot[]> {
-  return lotsForPreorder(await lotRepository.openForPreorder(), p).filter((l) => sellableBirds(l) > 0);
+  return (await openLotsWithGeo(p)).lots;
+}
+
+async function openLotsWithGeo(p: Preorder) {
+  const candidates = lotsForPreorder(await lotRepository.openForPreorder(), p).filter((l) => sellableBirds(l) > 0);
+  return { candidates, ...(await geoEligibleLots(p, candidates)) };
 }
 
 async function assign(p: Preorder, lot: Lot) {
+  // Decizia GEO-80 se recalculează și se înregistrează la momentul alocării (versiunea politicii inclusă).
+  const geo = await geoForLot(p, lot);
+  if (geo.status !== "eligibil") return null;
   const updated = await preorderRepository.update(p.id, {
+    geo: geoRecord(geo, lot.farmSlug),
     lotCode: lot.code,
     status: "alocata-lot",
     allocation: { status: "alocata", at: new Date().toISOString() },
@@ -63,6 +77,18 @@ async function assignFirstFit(p: Preorder, lots: Lot[]): Promise<{ lot: Lot | nu
   return { lot: null, raced };
 }
 
+/**
+ * Când nu rămâne niciun lot eligibil, motivul GEO-80 se păstrează pe comandă (cea mai apropiată gospodărie sau
+ * „nedeterminat”), ca Adminul să vadă de ce comanda nu s-a alocat. Fără loturi deschise deloc → nimic de înregistrat.
+ */
+function geoBlock(candidates: Lot[], decisions: Map<string, GeoDecision>): Partial<Preorder> {
+  if (!candidates.length) return {};
+  const best = candidates
+    .map((l) => ({ l, d: decisions.get(l.code)! }))
+    .sort((a, b) => (a.d.distanceKm ?? Infinity) - (b.d.distanceKm ?? Infinity))[0];
+  return { geo: geoRecord(best.d, best.l.farmSlug) };
+}
+
 export type AllocationResult =
   | { kind: "alocata"; lot: Lot }
   | { kind: "alegere"; maxSingle: number; totalFree: number }
@@ -72,12 +98,12 @@ export type AllocationResult =
 export async function allocateNewPreorder(p: Preorder): Promise<AllocationResult> {
   const fit = await assignFirstFit(p, await openLots(p));
   if (fit.lot) return { kind: "alocata", lot: fit.lot };
-  const lots = await openLots(p);
+  const { lots, candidates, decisions } = await openLotsWithGeo(p);
   const totalFree = lots.reduce((s, l) => s + sellableBirds(l), 0);
   // Pierdută cursa pentru ultimele locuri: numărul de locuri afișat e deja depășit, deci comanda intră în așteptare
   // (primește automat locurile eliberate), nu la „alegere”.
   const status = totalFree > 0 && !fit.raced ? "alegere" : "asteapta";
-  await preorderRepository.update(p.id, { allocation: { status, at: new Date().toISOString() } });
+  await preorderRepository.update(p.id, { allocation: { status, at: new Date().toISOString() }, ...(lots.length ? {} : geoBlock(candidates, decisions)) });
   if (status === "alegere") {
     await notifyOrderEvent(p, "alegere");
     return { kind: "alegere", maxSingle: Math.max(0, ...lots.map((l) => sellableBirds(l))), totalFree };

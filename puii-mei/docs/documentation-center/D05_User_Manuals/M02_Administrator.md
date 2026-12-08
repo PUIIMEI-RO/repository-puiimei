@@ -25,3 +25,9 @@ Gestionează întregul business, inclusiv comenzile proprii, dar nu configureaz�
 ### Ce nu face administratorul obișnuit (08.12.2026, GC-01)
 Nu deschide consola MASTER, nu creează alți administratori și nu gestionează conturile lor, nu pornește DEMO și nu
 șterge datele de test. Acestea sunt ale MASTER (fondatorul sau conturile din `MASTER_USERS`).
+
+### Regula de 80 km (GEO-80, 08.12.2026)
+Comenzile cu livrare intră doar în loturile gospodăriilor aflate la cel mult 80 km în linie dreaptă de pinul clientului.
+Dacă o comandă nu se alocă, detaliile ei arată motivul („peste limită” cu distanța sau „nedeterminat”: gospodăria ori
+clientul fără coordonate). Alocarea manuală respectă aceeași regulă. Ridicarea din gospodărie nu e afectată.
+Gospodăriile fără coordonate nu primesc comenzi cu livrare: completează-le înainte de pilot.

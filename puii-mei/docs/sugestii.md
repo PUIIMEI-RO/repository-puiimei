@@ -136,6 +136,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De completat pe site
 
+- [ ] **Coordonatele exacte ale fiecărei gospodării** (GEO-80): fără ele, comenzile cu livrare nu se alocă. Azi vin din
+      localitate; sursa exactă va fi măsurătoarea DXF (P1b). (08.12.2026)
+
 - [ ] **Datele de plată ale fiecărei gospodării** (titular, IBAN, bancă, preț furaj): Contul meu → Vedere gospodar →
       „Contul pentru avansul de hrană”. Fără ele, clienții nu pot plăti avansul.
 - [x] **Prețul pieței editabil din admin** (PR #33): Admin → Prețuri (piață + adaos, cu istoric). Implicit 30 lei/kg + 20%

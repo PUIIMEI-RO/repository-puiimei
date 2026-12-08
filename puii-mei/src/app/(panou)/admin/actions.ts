@@ -11,6 +11,8 @@ import { normalizeLotCode } from "@/lib/lots";
 import { site } from "@/lib/site";
 import { notifyFarm, notifyOrderEvent } from "@/server/notifications";
 import { processWaitingPreorders } from "@/server/allocation";
+import { geoForLot, geoRecord } from "@/server/geo-eligibility";
+import { GEO_POLICY } from "@/lib/geo-eligibility";
 import { releaseSeats, reserveSeats } from "@/server/seats";
 import { confirmIbanByPhone, rejectIban } from "@/server/iban";
 import { auditedAction } from "@/server/audit";
@@ -47,13 +49,18 @@ async function updatePreorderLot__impl(formData: FormData) {
   if (parcel?.loaded) throw new Error("Coletul a fost deja încărcat; lotul nu se mai poate schimba");
   const before = await preorderRepository.byId(id);
   if (!before) throw new Error("Precomandă inexistentă");
+  // GEO-80 (GC-09): nici alocarea manuală nu trece peste limită sau fără coordonate verificate (fail closed).
+  const geo = lot ? await geoForLot(before, lot) : null;
+  if (lot && geo && geo.status !== "eligibil" && before.status !== "anulata") {
+    throw new Error(geo.status === "peste-limita" ? `Gospodăria lotului ${lot.code} e la ${geo.distanceKm} km (limita GEO-80 e ${GEO_POLICY.limitKm} km în linie dreaptă)` : `Eligibilitate GEO-80 nedeterminată: ${geo.reason}`);
+  }
   // Alocarea manuală respectă și ea locurile lotului (CG-04).
   const active = before.status !== "anulata";
   if (lot && active && before.lotCode !== lot.code && !(await reserveSeats(lot.code, before.id, before.birds))) {
     throw new Error(`Lotul ${lot.code} nu mai are ${before.birds} locuri libere`);
   }
   if (before.lotCode && before.lotCode !== lot?.code) await releaseSeats(before.lotCode, before.id);
-  const updated = await preorderRepository.update(id, { lotCode: lot?.code ?? null, ...(lot ? { status: "alocata-lot" as const } : {}) });
+  const updated = await preorderRepository.update(id, { lotCode: lot?.code ?? null, ...(lot ? { status: "alocata-lot" as const } : {}), ...(lot && geo ? { geo: geoRecord(geo, lot.farmSlug) } : {}) });
   if (updated && lot && before?.lotCode !== lot.code) {
     await notifyOrderEvent(updated, "alocata");
     await notifyFarm(lot.farmSlug, `Comandă nouă pe lotul ${lot.code}`, `Precomanda ${updated.number} (${updated.birds} pui, ${updated.customer.name}) a fost alocată lotului ${lot.code}.\n${site.url}/cont/gospodar`);
