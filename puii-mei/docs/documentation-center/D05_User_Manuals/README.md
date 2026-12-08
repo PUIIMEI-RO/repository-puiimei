@@ -33,3 +33,8 @@ gospodarii și managerii comunei, mesajele gospodăriei; clientul cu cont, eveni
 ## Hărți (as-built, 30.11.2026)
 Peste tot unde apare o gospodărie sau un teritoriu, harta e reală (OpenStreetMap), cu comutator Hartă / Satelit și
 previzualizarea zonei localității. Când localitatea nu e găsită, harta arată zona județului și scrie „aproximativ”.
+
+## Actualizare CP-GC01 — 08.12.2026
+Manualele pe rol actualizate cu cerințe țintă; AS-BUILT rămâne generat exclusiv din cod. C01 profil unic, OTP și cheie comandă distinctă.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

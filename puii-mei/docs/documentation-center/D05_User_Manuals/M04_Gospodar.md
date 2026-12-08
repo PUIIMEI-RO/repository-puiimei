@@ -39,3 +39,8 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 ### Triple QR — predarea coletului (as-built, 30.11.2026)
 Eticheta are 3 coduri: GOSPODAR, CURIER, CLIENT. La predare scanezi QR-ul „Gospodar” (deschide `/cont/gospodar/colet/…`,
 cu contul tău), fotografiezi coletul închis și confirmi. Dacă eticheta se regenerează, codul vechi nu mai merge.
+
+## Actualizare CP-GC01 — 08.12.2026
+Vara confirmă mutarea zilnică pe poziția afișată în circuitul de 14, cu fotografie și oră, fără GPS zilnic; iarna așternut zilnic. Raportează pierderi/defecțiuni și cere rectificare fără ștergere. Checklist repopulare.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.

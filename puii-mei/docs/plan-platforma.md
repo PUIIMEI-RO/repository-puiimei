@@ -131,3 +131,6 @@ Document de lucru: tot ce s-a stabilit până acum, ce e implementat și ce urme
   propriu al traseului); **Resend** (emailuri automate); WhatsApp Business API (opțional, mesaje automate).
 - Juridic: rolul de consultant vs. intermediar, vânzarea directă și sacrificarea în gospodărie, confirmarea primirii
   (nu limitează drepturile consumatorului), formularea pentru investitori, GDPR (poziții GPS, fotografii, documente).
+
+## Actualizare CP-GC01 — 08.12.2026
+Înainte de ICA-CARD:C02: implementează și testează CP-GC01 pe faze P0–P7. [Mandat](architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md).
