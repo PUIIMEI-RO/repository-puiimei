@@ -92,7 +92,7 @@ export const farms: Farm[] = [
     capacityPerLot: 200,
     shortDescription: "Gospodărie de munte, liniștită, cu pășune împrejmuită și adăpost nou de lemn.",
     description: "Familia Ungureanu din Breaza are o pășune împrejmuită, ferită de vânt, și un adăpost nou de lemn, construit pentru creșterea în țarcuri mobile. Puii cresc fără grabă, 60 de zile, în aer curat de munte.",
-    practices: ["Pășune împrejmuită, ferită de vânt", "Adăpost nou de lemn", "Creștere lentă, 60 de zile", "Jurnal de creștere și poze săptămânale"],
+    practices: ["Pășune împrejmuită, ferită de vânt", "Adăpost nou de lemn", "Creștere lentă, ~70 de zile", "Jurnal de creștere și poze săptămânale"],
     photos: [
       { src: "/images/gospodarii/ungureanu-1.jpg", alt: "Pui pe pășunea Gospodăriei Ungureanu" },
       { src: "/images/gospodarii/ungureanu-2.jpg", alt: "Adăpostul din Breaza" },

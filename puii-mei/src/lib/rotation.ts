@@ -1,0 +1,59 @@
+/**
+ * G05 (CP-GC01 §4, GC-04): rotația de vară a țarcului mobil pe un circuit închis de 14 amplasamente adiacente.
+ * Poziția planificată = ((zi − 1) mod 14) + 1: ziua 1 = amplasarea inițială, ziua 14 → 14, ziua 15 = revenire pe 1
+ * (inclusiv trecerea 14 → 1); 5 rotații complete în 70 de zile. Pur, fără GPS: gospodarul confirmă mutarea pe poziția
+ * zilei cu fotografie și oră; poziția confirmată e declarativă, nu o măsurătoare.
+ * Parametrii sunt versionați (MASTER îi va gestiona); valorile vin din CP-GC01 și rămân de validat veterinar înainte de pilot.
+ */
+export const CYCLE_POLICY = {
+  id: "G05-CICLU",
+  version: "2026-12-09",
+  /** Durata planificată a creșterii (nu e o autorizație automată de sacrificare). */
+  plannedDays: 70,
+  /** Numărul de amplasamente din circuitul de vară. */
+  positions: 14,
+  /** Ziua lotului de la care se numără rotația (CP-GC01: ziua 1 = amplasarea inițială). */
+  rotationStartDay: 1,
+} as const;
+export type CyclePolicy = { id: string; version: string; plannedDays: number; positions: number; rotationStartDay: number };
+
+/** Ziua de rotație (1-based) pentru ziua lotului; 0 înainte de începerea rotației. */
+export function rotationDay(lotDay: number, policy: CyclePolicy = CYCLE_POLICY): number {
+  if (!Number.isFinite(lotDay)) return 0;
+  const d = Math.floor(lotDay) - policy.rotationStartDay + 1;
+  return d >= 1 ? d : 0;
+}
+
+/** Poziția planificată (1…positions) pentru ziua lotului; null înainte de rotație sau după durata planificată. */
+export function plannedPosition(lotDay: number, policy: CyclePolicy = CYCLE_POLICY): number | null {
+  const d = rotationDay(lotDay, policy);
+  if (d < 1 || lotDay > policy.plannedDays) return null;
+  return ((d - 1) % policy.positions) + 1;
+}
+
+/** Rotațiile complete (circuitul parcurs integral) până la sfârșitul zilei date. */
+export function completedRotations(lotDay: number, policy: CyclePolicy = CYCLE_POLICY): number {
+  return Math.floor(Math.min(rotationDay(lotDay, policy), rotationDay(policy.plannedDays, policy)) / policy.positions);
+}
+
+/** Planul complet al ciclului: zi → poziție (pentru afișare și pentru verificarea circuitului închis). */
+export function rotationPlan(policy: CyclePolicy = CYCLE_POLICY): { day: number; position: number }[] {
+  const out: { day: number; position: number }[] = [];
+  for (let day = 1; day <= policy.plannedDays; day++) {
+    const position = plannedPosition(day, policy);
+    if (position) out.push({ day, position });
+  }
+  return out;
+}
+
+/**
+ * Circuitul definit pe plan (la înrolare, de managerul local): fiecare amplasament are un vecin următor; trebuie să fie
+ * închis (ultimul → primul) și să conțină exact pozițiile 1…N o singură dată. Fără geometrie aici: adiacența fizică se
+ * verifică pe planul măsurat (GIS-01).
+ */
+export function validCircuit(order: number[], positions = CYCLE_POLICY.positions): string | null {
+  if (order.length !== positions) return `Circuitul are ${order.length} amplasamente; trebuie ${positions}.`;
+  const seen = new Set(order);
+  if (seen.size !== positions || order.some((p) => !Number.isInteger(p) || p < 1 || p > positions)) return `Amplasamentele trebuie să fie 1…${positions}, fiecare o singură dată.`;
+  return null;
+}

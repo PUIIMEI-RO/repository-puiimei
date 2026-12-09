@@ -324,7 +324,7 @@ function M12() {
 // ─── M13 Manager regional ────────────────────────────────────────────────────
 function M13() {
   const weeks = Array.from({ length: 12 }, (_, i) => `S${i + 1}`);
-  // Calendar de loturi de pui (corecție README: nu culturi): 60 zile creștere ≈ 8,5 săpt., apoi 2 săpt. refacere.
+  // Calendar de loturi de pui (corecție README: nu culturi): 70 zile creștere = 10 săpt., apoi 2 săpt. refacere.
   const lot = (label: string, start: number, s: "vară" | "iarnă") => ({ label: `${label} · ${s}`, segs: [{ from: start, to: start + 1, label: "Pui", tone: "info" as Tone }, { from: start + 1, to: Math.min(12, start + 8.5), label: "Creștere", tone: "ok" as Tone }, ...(start + 8.5 < 12 ? [{ from: start + 8.5, to: Math.min(12, start + 9), label: "Cântărire", tone: "warn" as Tone }, { from: Math.min(12, start + 9), to: Math.min(12, start + 11), label: "Refacere", tone: "muted" as Tone }] : [])] });
   return (
     <div className="space-y-3">
@@ -337,7 +337,7 @@ function M13() {
           <Panel title="Alerte regionale"><ul className="space-y-1 text-sm"><li className="text-rose-300">● 2 sarcini restante la ML-02</li><li className="text-amber-300">● Risc de întârziere la livrări – 3 loturi (ML-03)</li><li className="text-cyan-300">● Extindere: 5 gospodării în evaluare (ML-01)</li></ul></Panel>
         </div>
       </div>
-      <Gantt title="Calendar regional al loturilor de pui (60 zile creștere + 14 zile refacere)" scale={weeks} rows={[lot("L-101 ML-01", 0, "vară"), lot("L-102 ML-01", 2, "vară"), lot("L-201 ML-02", 1, "vară"), lot("L-202 ML-02", 4, "iarnă"), lot("L-301 ML-03", 3, "iarnă")]} />
+      <Gantt title="Calendar regional al loturilor de pui (70 zile creștere + 14 zile refacere)" scale={weeks} rows={[lot("L-101 ML-01", 0, "vară"), lot("L-102 ML-01", 2, "vară"), lot("L-201 ML-02", 1, "vară"), lot("L-202 ML-02", 4, "iarnă"), lot("L-301 ML-03", 3, "iarnă")]} />
       <Pipeline title="Extinderea gospodăriilor" steps={[{ label: "Identificare", sub: "lead-uri", value: 12 }, { label: "Evaluare", sub: "eligibilitate", value: 5 }, { label: "Pregătire", sub: "integrare", value: 4 }, { label: "Activă", sub: "gospodării", value: 3 }]} note="Țintă extindere în perioada curentă: +12 gospodării (progres 58%)." />
     </div>
   );

@@ -4,7 +4,7 @@ import type { DeliveryZone, PriceEstimate } from "./domain";
  * Parametri comerciali pentru estimarea prețului.
  * Prețul final se confirmă la cântărirea fiecărui pui după sacrificare.
  */
-/** Modelul de creștere: pui pășunați, ~60 de zile (vezi docs/plan-platforma.md §1b). */
+/** Modelul de creștere: pui pășunați, ~70 de zile (ciclu planificat, CP-GC01) (vezi docs/plan-platforma.md §1b). */
 const CARCASS_WEIGHT_KG = 4.8; // greutatea medie a puiului curățat (gata de gătit) (pe care se calculează prețul)
 const CARCASS_YIELD = 0.7; // puiul curățat ≈ 70% din greutatea în viu
 const FEED_CONVERSION = 0.7; // ~70% din hrană se transformă în greutate (asimilare)

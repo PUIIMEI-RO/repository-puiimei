@@ -33,7 +33,7 @@ export async function clientRemote(user: User, wanted?: string | null) {
   ]);
   const pens = lot ? orderPens(order, lot, lotOrders) : [];
   const scope: OrderScope = { order, lot, pens };
-  const cards = lot ? penCards(order, lot, lotOrders, journal, GROWTH.growthDays) : [];
+  const cards = lot ? penCards(order, lot, lotOrders, journal, lot.growthDays ?? GROWTH.growthDays) : [];
   // Actele comenzii: doar factura de avans și contractul client – gospodărie, trecute prin VAMA.
   const orderDocs = docs.filter((d) => clientMayOpen(user.id, scope, { kind: "document", doc: d }));
   return { orders, order, lot, farm, payment, parcel, tour, journal, pens, cards, scope, orderDocs } as const;

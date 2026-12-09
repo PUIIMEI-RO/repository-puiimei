@@ -22,9 +22,10 @@ test("poza la fiecare 7 zile, nu în ziua 0", () => {
 
 test("în afara creșterii: nimic", () => {
   assert.deepEqual(careProgram(-1), []);
-  assert.deepEqual(careProgram(61), []);
+  assert.deepEqual(careProgram(71), []);
   assert.deepEqual(careProgram(1.5), []);
-  assert.equal(careProgram(60).length, 4);
+  assert.equal(careProgram(70).length, 5); // ziua 70: pași + poza săptămânală
+  assert.deepEqual(careProgram(61, { growthDays: 60 }), []);
 });
 
 test("starea: făcut / total / observații", () => {

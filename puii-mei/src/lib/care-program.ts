@@ -1,3 +1,4 @@
+import { CYCLE_POLICY } from "./rotation.ts";
 /**
  * Programul zilnic de îngrijire al unui lot (cerința fondatorului, 28.11.2026; mandat #62 7244222987): fiecare îngrijire
  * e un pas de bifat „Făcut” de gospodar. Textul se scrie doar când e ceva de explicat (observația ajunge la managerul
@@ -34,7 +35,7 @@ const TASKS: Record<CareTaskKey, Omit<CareTask, "key">> = {
  * Pașii zilei `day` a lotului (0 = ziua sosirii puilor). În afara creșterii (înainte de 0, după ultima zi): nimic.
  * Valorile implicite sunt cele din `GROWTH` (src/lib/growth.ts); apelanții din server le trimit explicit.
  */
-export function careProgram(day: number, { growthDays = 60, indoorDays = 21, penWork }: {
+export function careProgram(day: number, { growthDays = CYCLE_POLICY.plannedDays, indoorDays = 21, penWork }: {
   growthDays?: number;
   indoorDays?: number;
   penWork?: { key: "mutare" | "asternut"; pen: number }[];

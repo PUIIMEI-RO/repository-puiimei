@@ -18,7 +18,7 @@ import { zoneRepository } from "@/server/repositories/catalog";
 import { parcelRepository, tourRepository } from "@/server/repositories/delivery";
 import { allocationChoiceAction, cancelOrderAction, declarePaymentAction } from "@/app/(site)/comanda/actions";
 import { lotRepository as lotsRepo } from "@/server/repositories/catalog";
-import { lotPens, sellableBirds } from "@/lib/growth";
+import { GROWTH, lotPens, sellableBirds } from "@/lib/growth";
 import { penAgeDays } from "@/lib/growth-log";
 import { pricing } from "@/lib/pricing";
 import { growthLogRepository } from "@/server/repositories/growth-log";
@@ -379,7 +379,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 ["Preț", `${formatLei(order.estimate.pricePerKg)} / kg`],
                 ["Total estimat", formatLei(order.estimate.total)],
                 ["Furaj pentru puii tăi", `~${formatNumber(Math.round(order.birds * pricing.feedKgPerBird))} kg`],
-                ["Ziua creșterii", myStart ? `${Math.max(0, penAgeDays(myStart.date))} din ${lot?.growthDays ?? 60}` : "țarcul nu a pornit"],
+                ["Ziua creșterii", myStart ? `${Math.max(0, penAgeDays(myStart.date))} din ${lot?.growthDays ?? GROWTH.growthDays}` : "țarcul nu a pornit"],
                 ["Mutări ale țarcului notate", `${journal.filter((e) => e.type === "mutare" && myPens.includes(e.pen ?? 0)).length}`],
                 ["Poze în jurnal", `${journal.filter((e) => e.photoId).length}`],
                 ["Verificări veterinare", `${journal.filter((e) => e.type === "veterinar").length}`],

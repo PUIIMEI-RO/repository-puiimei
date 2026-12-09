@@ -1,5 +1,6 @@
 import type { FarmDocument, Lot, Preorder } from "./domain";
 import type { GrowthEntry } from "./growth-log";
+import { GROWTH } from "./growth.ts";
 
 type GrowthEntryLike = Pick<GrowthEntry, "lotCode" | "pen" | "at" | "date" | "note" | "photoId">;
 import { clientOrderDocument } from "./ica/document-access.ts";
@@ -76,7 +77,7 @@ export function penJournal<E extends GrowthEntryLike>(entries: E[], lotCode: str
 }
 
 /** Cartonașele „Unde cresc puii”: câte unul pe țarcul comenzii. */
-export function penCards(order: Preorder, lot: Lot, lotOrders: Preorder[], journal: GrowthEntryLike[], cycleDays = 60, now = new Date()): PenCard[] {
+export function penCards(order: Preorder, lot: Lot, lotOrders: Preorder[], journal: GrowthEntryLike[], cycleDays: number = GROWTH.growthDays, now = new Date()): PenCard[] {
   const map = penOrders(lot, lotOrders);
   const cards: PenCard[] = [];
   for (const [pen, list] of [...map.entries()].sort((a, b) => a[0] - b[0])) {
