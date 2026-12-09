@@ -44,3 +44,7 @@ Ce poate face azi managerul local (doar în comuna lui, verificat pe server):
 ### Încheiere și suport
 Verifică starea salvării, raportează diferențele cu ID și dată (fără secrete), deconectează la terminare pe dispozitive comune. Capturi as-built, rute și procedură de recuperare: restante.
 
+## Actualizare CP-GC01 — 08.12.2026
+La înrolare măsoară cu Emlid RX, exportă DXF, verifică suprafață/coordonate și generează anexă; planifică 14 poziții în circuit închis, verifică jurnal, incidente, capacitate, GPS curieri atribuiți.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.

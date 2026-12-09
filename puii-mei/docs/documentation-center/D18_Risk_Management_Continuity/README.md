@@ -52,3 +52,8 @@ Ponderi propuse: financiar 25%, operațional 20%, calitate/conformitate 20%, com
 
 ## Acceptanță tehnică
 Reutilizează ICA/VAMA, nu dubla sursele. Riscuri, delegări, aprobări, rezerve și incidente cu scope, versiune, status, dovezi; operațiuni autorizate server-side. Teste sintetice: expirare delegare, refuz drepturi neacordate, plafon rezervă, separare titulari, reconciliere, incident și reluare autorizată, lipsă date, scenarii stress și blocaje critice. Fără acțiuni financiare reale sau decizii veterinare automate. Suprafețe MASTER integrate, nu module software noi obligatorii. Actualizează D02–D04, D06–D14, D17 după implementare verificată.
+
+## Actualizare CP-GC01 — 08.12.2026
+Riscuri: mortalitate peste rezervă și deficit, defecțiune capacitate, lanț frigorific, GPS indisponibil, date geo/CRS eronate, OTP, lipsă validare legală. Hold și escaladare, nu promisiuni sau date inventate.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

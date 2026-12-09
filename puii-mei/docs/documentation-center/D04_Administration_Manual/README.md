@@ -27,3 +27,8 @@ Master este suprafața de control transversală, nu un duplicat al modulului Adm
 
 ## Checkpoint R/C — 30.11.2026
 - Specificație transversală: [D18](../D18_Risk_Management_Continuity/README.md). Integrare conceptuală; implementarea și validarea rămân distincte.
+
+## Actualizare CP-GC01 — 08.12.2026
+Admin gestionează tot businessul existent, inclusiv comenzile proprii; fără control plane, categorii/roluri noi, formule sau VAMA. Master exclusiv structură. G09 strat separat, alerte și interogare GPS autorizată.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

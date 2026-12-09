@@ -48,3 +48,8 @@ județul — fără date personale. Pe hartă apar doar nume publice de gospodă
 - Documente: `documentVisibleTo` — clientul deschide doar `factura` cu `invoiceKind = avans` și `contract`, cu
   `preorderId` al unei comenzi proprii; descărcarea trece prin `/fisiere/<id>` (`canViewDocument`).
 - Fotografiile jurnalului: ca înainte, cu codul comenzii pe lot (`/foto/<id>?o=…`).
+
+## Actualizare CP-GC01 — 08.12.2026
+VAMA server-side, Master control plane, Admin data plane, obiect/câmp/acțiune/tenant; OTP profil vs cheie comandă; coordonate private și GPS curier doar în transport activ; audit și refuz implicit.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

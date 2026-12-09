@@ -29,3 +29,7 @@ Date proprii, preferințe notificări, documente de identificare necesare, detal
 ### Încheiere și suport
 Verifică starea salvării, raportează diferențele cu ID și dată (fără secrete), deconectează la terminare pe dispozitive comune. Capturi as-built, rute și procedură de recuperare: restante.
 
+## Actualizare CP-GC01 — 08.12.2026
+Acces la echipamente/performanță/finanțare proprie pe scope; fără date private clienți și fără GPS curier.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.

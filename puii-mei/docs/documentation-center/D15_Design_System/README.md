@@ -57,3 +57,8 @@ Sistem vizual original PUII MEI, dark blue glass pentru MASTER, design adaptat r
 - 24-project-control.jpg
 
 Machetele sunt orientative; capturile reale și verificarea accesibilității se adaugă după teste. Referințe păstrate în dosarul assets.
+
+## Actualizare CP-GC01 — 08.12.2026
+Cartonașe standardizate G/C cu proiecții reale, timeline distinct, hartă straturi/zoom, status și timestamp, UI client mobilă cu acasă/comenzi/documente/profil, paletar orientativ; fără mock data live.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

@@ -105,3 +105,7 @@ Paletele temporare pe roluri: PR separat (MASTER = Amethyst, Admin = Royal Sapph
 Handoff #62: registru central de teme, tokenuri semantice, tema din layout-ul rolului activ, numele rolului în antet.
 MASTER = Amethyst, Admin = Royal Sapphire (decizia fondatorului, 21:15). Detalii în D15. Grafica finală: la lansare.
 
+## Actualizare CP-GC01 — 08.12.2026
+CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilnic, G09 80 geodezic și GPS la cerere, avans temporar, Admin vs Master, OTP/PJ/adresă. Noile decizii prevalează prospectiv.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

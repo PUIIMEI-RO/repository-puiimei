@@ -24,3 +24,7 @@ Desktop registru financiar, mobil consultare și notificări; mandate distincte 
 ### Încheiere și suport
 Verifică starea salvării, raportează diferențele cu ID și dată (fără secrete), deconectează la terminare pe dispozitive comune. Capturi as-built, rute și procedură de recuperare: restante.
 
+## Actualizare CP-GC01 — 08.12.2026
+Rezervă mortalitate temporară în avans, credit integral, zero sold la decont final; cost real o singură dată. Decont fracționat/refund după politică validată.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
