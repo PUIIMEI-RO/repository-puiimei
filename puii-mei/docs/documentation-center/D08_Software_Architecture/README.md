@@ -420,3 +420,7 @@ Reconciliere cu implementarea existentă și contractele ICA/VAMA; configurații
 Proiecții G/C prin ICA/VAMA; model de date, geometrii versionate, state machine, ledger temporar, GPS request/response, profil client. Mandat Claude și teste GC-01–18 în arhitectură.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+C02–C08 aprobat; contracte/versionare/alocări/ledger, proiecții fără copii, outbox, sesiuni și scopes. G05 rotație numerică, nu cerc geometric.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

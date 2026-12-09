@@ -57,3 +57,7 @@ Profil unic generat la prima precomandă. Cheia comenzii are scope unic; OTP ver
 ### Distanța de livrare (08.12.2026)
 Comanda cu livrare se alocă unei gospodării aflate la cel mult 80 km în linie dreaptă de locul marcat pe hartă. Dacă nu
 există una, comanda rămâne în așteptare până apare un loc potrivit.
+
+## Actualizare CP-GC08 — 09.12.2026
+C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans proporțional, sold la fiecare livrare, QR/foto recepție, AI/om, notificări săptămânale și importante imediate, setări mobil/desktop, autentificare la fiecare sesiune.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

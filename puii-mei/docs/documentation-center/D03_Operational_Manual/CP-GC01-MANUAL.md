@@ -1,4 +1,6 @@
 # Manual de funcționare — checkpoint G01–G09/C01
+
+> Istoric CP-GC01 — înlocuit prospectiv de CP-GC08-20261209. C02–C08 acum aprobate; vezi [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md).
 08.12.2026 | Instrucțiuni țintă aprobate funcțional. Nu se pretinde că butoanele există deja. As-built și manualul live se actualizează după implementare verificată.
 ## 1. Înrolare și activare — manager local / Admin
 1. Deschide cererea, verifică identitatea și dreptul de folosință; creează gospodărie unică. Încarcă acte și mandat. Nu activa o gospodărie neconformă.

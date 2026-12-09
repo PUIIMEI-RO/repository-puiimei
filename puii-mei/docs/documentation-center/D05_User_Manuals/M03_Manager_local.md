@@ -68,3 +68,7 @@ declarativă (nu e măsurătoare GPS); circuitul se stabilește pe planul măsur
 În pagina gospodăriei, „Echipamente și incidente”: adaugi echipamentele în inventar (cele critice sunt marcate),
 raportezi probleme constatate și duci incidentul prin pași (evaluat, soluție temporară, reparație, verificare funcțională,
 cu notă). Închiderea și reactivarea capacității le face adminul.
+
+## Actualizare CP-GC08 — 09.12.2026
+DXF și rotație numerică 14→1 pe teren, fără cerc geometric; manager coordonează sesizări, alocări, compensări și GPS la cerere.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

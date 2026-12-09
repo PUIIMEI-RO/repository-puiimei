@@ -28,3 +28,7 @@ Reconciliere cu implementarea existentă și contractele ICA/VAMA; configurații
 Model logic țintă în mandat: survey/version, pen/occupancy/rotation, maintenance/hold, customer/address/auth scopes, compensation/delivery/payment/reserve, courier position/query. Mapează la turn existent; nu crea duplicate, păstrează FK și tranzacții.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+Mapare tabele existente înainte de DDL: client/contact/adresă/sesiune, contract/allocation/hold, delivery/stop/package/QR/temperature, ledger/reserve, ticket, notification/outbox/consent. Fără migrare producție.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
