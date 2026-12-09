@@ -105,3 +105,5 @@ exacte și fără datele altor clienți. La „Cifrele comenzii” vezi:
 - pierderile notate în lot (număr și procent);
 - efectul estimat pe comanda ta (după puii tăi din fiecare țarc), acoperit de rezerva pentru mortalitate până la 5%;
 - furajul (tipul și câte hrăniri s-au notat), fără costuri.
+La jurnal vezi și schița traseului țarcurilor tale (14 poziții), cu poziția de azi; schița nu e o hartă și nu arată
+locul exact.

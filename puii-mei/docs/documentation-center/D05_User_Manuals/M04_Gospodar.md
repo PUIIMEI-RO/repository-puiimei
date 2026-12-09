@@ -64,3 +64,7 @@ evaluează, iar adminul o închide după verificare.
 ## Actualizare CP-GC08 — 09.12.2026
 Confirmă mutare foto/oră, declarativ fără GNSS zilnic; ridicare foto curier, GPS și temperatură; jurnal G05 unic.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Mutarea țarcului pe traseu (09.12.2026)
+Când notezi „Am mutat țarcul”, țarcul trece pe poziția următoare din traseul de 14 (prima mutare: poziția 2; după 14
+urmează 1). Pe fiecare țarc se notează o singură mutare pe zi. O zi fără mutare nu sare peste nicio poziție.

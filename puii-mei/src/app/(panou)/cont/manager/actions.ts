@@ -15,6 +15,10 @@ import { auditNote, auditedAction } from "@/server/audit";
 import { submitMeasurement } from "@/server/measurements";
 import { addEquipmentFromForm, advanceIncidentFromForm, reportIncidentFromForm } from "@/server/equipment";
 import { severityLabels } from "@/lib/equipment";
+import { lotRepository } from "@/server/repositories/catalog";
+import { growthLogRepository } from "@/server/repositories/growth-log";
+import { routeProgress } from "@/lib/rotation";
+import { todayRo } from "@/lib/today-ro";
 
 /**
  * Validările managerului local, în teren, doar pentru gospodăriile din teritoriul lui (scope verificat pe server).
@@ -132,6 +136,30 @@ async function advanceIncidentManagerAction__impl(formData: FormData) {
 
 export const addEquipmentAction = auditedAction({ action: "manager.echipamente.add", workspace: "manager", resourceType: "echipament", fields: ["category", "name", "pen", "serial", "owner", "financer"] }, addEquipmentAction__impl);
 export const reportIncidentManagerAction = auditedAction({ action: "manager.echipamente.incident", workspace: "manager", resourceType: "incident", fields: ["equipmentId", "severity"] }, reportIncidentManagerAction__impl);
+/**
+ * G05 (fondator, 09.12.2026): managerul confirmă că traseul țarcului din teren corespunde celui proiectat, după ce
+ * circuitul s-a închis (14 mutări confirmate). Rămâne în jurnal, o singură dată pe țarc și lot.
+ */
+async function verifyRouteAction__impl(formData: FormData) {
+  const lot = await lotRepository.byCode(t(formData, "lotCode"), { all: true });
+  if (!lot) throw new Error("Lot inexistent");
+  const user = await inScope(lot.farmSlug);
+  const pen = Number(t(formData, "pen"));
+  if (!lot.penStarts?.some((s) => s.n === pen)) throw new Error("Țarc inexistent");
+  const journal = (await growthLogRepository.byLot(lot.code)).filter((e) => e.pen === pen);
+  const steps = journal.filter((e) => e.type === "mutare").sort((a, b) => a.at.localeCompare(b.at)).map((e) => ({ date: e.date, position: e.position ?? 0 }));
+  if (!routeProgress(steps, 0).closed) redirect(page(lot.farmSlug, `eroare=${encodeURIComponent("Circuitul nu e încă închis (14 mutări confirmate).")}#traseu`));
+  if (journal.some((e) => e.type === "verificare-traseu")) redirect(page(lot.farmSlug, "traseu=deja#traseu"));
+  await growthLogRepository.create({
+    lotCode: lot.code, farmSlug: lot.farmSlug, pen, type: "verificare-traseu", date: todayRo(),
+    note: (t(formData, "note") || "Traseul din teren corespunde celui proiectat; zona e marcată pentru ghidaj.").slice(0, 500),
+    by: `${user.name} (${user.role})`,
+  });
+  revalidatePath(`/cont/manager/gospodarii/${lot.farmSlug}`);
+  redirect(page(lot.farmSlug, "traseu=verificat#traseu"));
+}
+
+export const verifyRouteAction = auditedAction({ action: "manager.teren.traseu-verificat", workspace: "manager", resourceType: "teren", fields: ["lotCode", "pen", "note"] }, verifyRouteAction__impl);
 export const advanceIncidentManagerAction = auditedAction({ action: "manager.echipamente.incident-pas", workspace: "manager", resourceType: "incident", fields: ["incidentId", "to"] }, advanceIncidentManagerAction__impl);
 export const uploadMeasurementAction = auditedAction({ action: "manager.teren.plan-dxf", workspace: "manager", resourceType: "teren", fields: ["crs"] }, uploadMeasurementAction__impl);
 export const reviewApplicationAction = auditedAction({ action: "manager.cereri.review", workspace: "manager", resourceType: "cerere-gospodarie", fields: ["decision"] }, reviewApplicationAction__impl);

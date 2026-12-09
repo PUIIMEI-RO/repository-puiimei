@@ -57,3 +57,25 @@ export function validCircuit(order: number[], positions = CYCLE_POLICY.positions
   if (seen.size !== positions || order.some((p) => !Number.isInteger(p) || p < 1 || p > positions)) return `Amplasamentele trebuie să fie 1…${positions}, fiecare o singură dată.`;
   return null;
 }
+
+/**
+ * G05 (fondator, 09.12.2026): țarcul trece pe URMĂTORUL amplasament simulat la fiecare mutare confirmată în jurnal (nu
+ * după calendar). În ziua pornirii stă pe amplasamentul 1; prima mutare → 2; după 14 → 1 (circuit închis).
+ */
+export function nextPosition(current: number | null | undefined, positions = CYCLE_POLICY.positions): number {
+  const c = current && current >= 1 && current <= positions ? current : 1;
+  return (c % positions) + 1;
+}
+
+export interface RouteStep { date: string; position: number }
+
+/**
+ * Traseul din teren al unui țarc (mutările confirmate, în ordine) comparat cu cel proiectat. `expectedMoves` = câte
+ * zile de mutare au trecut până azi (după perioada de interior). `closed` = cel puțin 14 mutări confirmate (țarcul a
+ * revenit pe amplasamentul 1). `behind` = mutări lipsă față de zilele de mutare.
+ */
+export function routeProgress(steps: RouteStep[], expectedMoves: number, policy: CyclePolicy = CYCLE_POLICY) {
+  const moves = steps.length;
+  const current = moves ? steps[moves - 1].position : 1;
+  return { moves, current, closed: moves >= policy.positions, behind: Math.max(0, expectedMoves - moves) };
+}

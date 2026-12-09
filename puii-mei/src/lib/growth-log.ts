@@ -4,7 +4,7 @@ import { seasonOf } from "./economy-v2.ts";
 import { plannedPosition } from "./rotation.ts";
 
 /** Ce notează gospodarul în jurnalul de creștere (transparență totală). */
-export type GrowthEntryType = "mutare" | "hranire" | "apa" | "tratament" | "curatenie" | "asternut" | "mortalitate" | "poza" | "veterinar" | "altele";
+export type GrowthEntryType = "mutare" | "hranire" | "apa" | "tratament" | "curatenie" | "asternut" | "mortalitate" | "poza" | "veterinar" | "verificare-traseu" | "altele";
 
 export const growthEntryLabels: Record<GrowthEntryType, string> = {
   mutare: "Mutarea țarcului",
@@ -16,6 +16,7 @@ export const growthEntryLabels: Record<GrowthEntryType, string> = {
   mortalitate: "Pierderi (pui morți)",
   poza: "Poza săptămânii",
   veterinar: "Verificare veterinară",
+  "verificare-traseu": "Traseul țarcului verificat în teren (manager)",
   altele: "Altă intervenție",
 };
 
@@ -116,4 +117,14 @@ export function growthAlerts(lots: Lot[], entries: GrowthEntry[], now = new Date
     }
   }
   return alerts;
+}
+
+/** G05: câte zile de mutare a avut țarcul până azi inclusiv (după perioada de interior, doar vara). */
+export function expectedMoves(lot: Lot, startDate: string, now = new Date()): number {
+  const age = penAgeDays(startDate, now);
+  let n = 0;
+  for (let a = 1; a <= Math.min(age, lot.growthDays - 1); a++) {
+    if (dailyPenWork(lot, startDate, new Date(d(startDate) + a * DAY)) === "mutare") n++;
+  }
+  return n;
 }
