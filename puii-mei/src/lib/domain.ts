@@ -1,5 +1,4 @@
 import type { ContractVersion } from "./contract-snapshot";
-
 import type { ParcelIncident, StopEvidence } from "./stop-evidence";
 /**
  * Modelul de domeniu Puii mei.

@@ -8,7 +8,7 @@ _Ultima actualizare: 28 noiembrie 2026_
 ## De construit (etapele următoare)
 
 - [ ] (09.12.2026) C02: coș explicit ales de client cu hold temporar la checkout și expirare (GC08-03); politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).
-- [x] (09.12.2026) Avans la refuz / retragere: restituire doar după aprobare explicită (aprobat de fondator).
+- [x] (09.12.2026) Avans: fără restituiri; avansul (pui + furaj + % mortalitate) se recalculează la final din costurile reale, diferența se scade din restul de plată (fondator).
 
 - [ ] (09.12.2026) C04: procentul pentru mortalitate adăugat la avans (pui + furaj) — de stabilit de fondator; mai multe colete pe aceeași comandă (ADR-020).
 
