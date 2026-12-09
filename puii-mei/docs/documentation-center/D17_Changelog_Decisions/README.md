@@ -142,3 +142,5 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
   loturi la același preț, doar cu informarea acceptată; rata rezervei nedecisă → „indisponibil”. ADR-017.
 - P4b (09.12.2026): acordul opțional pentru completare la precomandă (versionat), clauza de mortalitate în contract,
   propunerea de completare pe comanda din Admin (sezon, 80 km, locuri, același preț; fără acord → indisponibil).
+- C04 (09.12.2026): decont pe livrare – credit proporțional al avansului pe pui livrați, sold per livrare,
+  regularizare finală fără dublare, idempotent. Model pur + teste (GC08-06). ADR-020.
