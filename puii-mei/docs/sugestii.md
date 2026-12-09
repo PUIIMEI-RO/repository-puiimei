@@ -110,12 +110,18 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] (30.11.2026) Investitorul își rezervă singur contribuția din panou (acum adminul confirmă banii primiți în Regim › Finanțare).
 - [ ] (30.11.2026) Canal propriu de cont pentru client la precomandă („vreau cont”), pe lângă invitația din Admin.
 
-- [ ] **Paletele temporare pe roluri** (handoff #62, 01.12.2026): PR separat după telecomanda Client; registru central
+- [x] **Paletele temporare pe roluri** (handoff #62, 01.12.2026; făcut în PR-ul „palete pe roluri”): PR separat după telecomanda Client; registru central
       de teme, tokenuri semantice, numele rolului în antet. MASTER = Amethyst, Admin = Royal Sapphire (decizie fondator).
 - [ ] **Telecomanda Client — rest**: desktop rafinat după primul feedback; legarea contractului semnat (încărcat de
       gospodar cu numărul comenzii) e gata, dar gospodarii trebuie anunțați să atașeze factura de avans la comandă.
 
+- [ ] **Admin › Prețuri (prețul pieței + adaosul)**: rămâne la Admin (tarif de sezon) sau trece la MASTER ca „formulă”?
+      (propus 08.12.2026, ADR-012)
+- [ ] **Ordinea de merge** propusă: #160 (docs CP-GC01) → #158 (palete) → #159 (jurnal pe sezon, după rebase) → P0 (08.12.2026)
+
 ## De configurat (Vercel / servicii)
+
+- [ ] `MASTER_USERS` în Vercel, doar dacă alt administrator în afară de fondator trebuie să intre în MASTER (08.12.2026).
 
 - [ ] **SMS pentru PIN-ul clientului** (Twilio): `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` în Vercel. Până atunci
       PIN-ul pleacă pe email (dacă e configurat Resend) sau apare în Admin → Precomenzi, cu buton „Trimite pe WhatsApp”.
@@ -176,6 +182,8 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 - [ ] **Grafica finală aprobată** (handoff #62): se aplică din aceeași configurație de teme înainte de lansare; până
       atunci paletele temporare rămân în preview.
+- [ ] **Paletele pentru Curier, Reprezentant operațional, Financiar, Suport**: sunt în registru, se aplică când aceste
+      roluri primesc panou propriu.
 
 - [ ] Scoaterea ramei „UNDER CONSTRUCTION” (bandă negru-galben + text transparent): în Vercel `UNDER_CONSTRUCTION=0`,
       apoi Redeploy. Site-ul e live între timp („under construction live”).

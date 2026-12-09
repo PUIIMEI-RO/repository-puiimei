@@ -21,3 +21,7 @@ Admin › Comenzi › o comandă: cronologia completă (aceeași ca la client) �
 Gestionează întregul business, inclusiv comenzile proprii, dar nu configurează reguli, roluri sau componente noi. Acces la harta curierilor activi și audit.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+### Ce nu face administratorul obișnuit (08.12.2026, GC-01)
+Nu deschide consola MASTER, nu creează alți administratori și nu gestionează conturile lor, nu pornește DEMO și nu
+șterge datele de test. Acestea sunt ale MASTER (fondatorul sau conturile din `MASTER_USERS`).

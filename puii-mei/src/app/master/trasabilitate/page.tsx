@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { requireUser } from "@/server/session";
 import { store, type StoredAuditEvent } from "@/server/db/store";
 import { userRepository } from "@/server/repositories/users";
+import { requireMasterUser } from "@/server/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Proveniența înregistrărilor", robots: { index: false, follow: false } };
@@ -16,7 +16,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleString("ro-RO", { timeZone: "
  * creat, de cine (rol și cont), din ce spațiu de lucru, când, și cine a aprobat / validat apoi. Doar citire.
  */
 export default async function ProvenancePage() {
-  await requireUser(["admin"], "/master/trasabilitate");
+  await requireMasterUser("/master/trasabilitate");
   const [events, users] = await Promise.all([store.auditList({ limit: 1000 }), userRepository.list()]);
   const name = new Map(users.map((u) => [u.id, `${u.name}${u.username ? ` (${u.username})` : ""}`]));
   const who = (e: StoredAuditEvent) => (e.actorId ? (name.get(e.actorId) ?? (e.actorRole === "admin" ? "Administrator" : e.actorId.slice(0, 8))) : e.actorType === "client" ? "vizitator (public)" : "sistem");

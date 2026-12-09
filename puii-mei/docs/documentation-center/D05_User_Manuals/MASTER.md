@@ -54,3 +54,7 @@ din stânga, sub numele modulului.
 Autoritate exclusivă control plane; configurează reguli, formule, praguri, roluri, VAMA, categorii şi structuri; harta și auditul integral.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+### Cine intră în MASTER (08.12.2026)
+Doar fondatorul (contul din mediu) și administratorii trecuți explicit în `MASTER_USERS` din Vercel. Un administrator
+obișnuit lucrează în Admin și este trimis înapoi la `/admin` dacă deschide o pagină MASTER.

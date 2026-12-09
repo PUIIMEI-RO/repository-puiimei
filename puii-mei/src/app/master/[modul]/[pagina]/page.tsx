@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { PAGES, type ModuleId } from "@/lib/ica/vama/pages";
 import { ModuleHome } from "@/components/master/ModuleHomes";
 import { SubPage } from "@/components/master/SubPage";
+import { requireMasterUser } from "@/server/session";
 
 const HOME_PAGES = new Set(["ML01", "G01", "C01", "CU01", "I01", "AS01", "AP01", "CT01", "Q01", "AI01", "R01", "CC01", "MK01", "J01"]);
 
@@ -14,6 +15,7 @@ export function generateStaticParams() {
 }
 
 export default async function MasterPage({ params }: { params: Promise<{ modul: string; pagina: string }> }) {
+  await requireMasterUser("/master");
   const { modul, pagina } = await params;
   const page = PAGES.find((p) => p.module.toLowerCase() === modul && p.id.toLowerCase() === pagina);
   if (!page) notFound();
