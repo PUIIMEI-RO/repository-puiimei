@@ -80,6 +80,8 @@ export interface Lot {
   totalBirds: number;
   /** Pui deja rezervați prin precomenzi (actualizat de admin). */
   reservedBirds: number;
+  /** G07: locuri blocate temporar (incident critic la echipament): nu se vând până la reactivare. Calculat, nu stocat. */
+  heldBirds?: number;
   feed: string;
   processor: string;
   notes?: string;

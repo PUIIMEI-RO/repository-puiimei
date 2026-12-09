@@ -136,6 +136,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De completat pe site
 
+- [ ] **Echipamente (G06): praguri de aprobare, SLA, mentenanță preventivă, categoriile critice** — azi politică în cod
+      (`G06-ECHIPAMENTE`), de mutat în MASTER după decizie. (09.12.2026, ADR-016)
+
 - [ ] **Precizie cadastrală a planului DXF**: azi transformarea Stereo70 → WGS84 are ~3 m (EPSG:15995); TransDatRO (grila
       ANCPI) dacă e nevoie de precizie de cadastru. (09.12.2026, ADR-014)
 

@@ -16,6 +16,11 @@ export type SeatLedger = {
   capacity: number;
   allocations: Record<string, number>;
   reservedAt?: Record<string, string>;
+  /**
+   * G07: blocări de capacitate (ex. incident critic la un echipament), separate de comenzi: nu se reconciliază cu
+   * precomenzile și nu se eliberează singure. Iau doar locuri LIBERE (nu dislocă nicio comandă confirmată).
+   */
+  holds?: Record<string, number>;
   updatedAt: string;
 };
 
@@ -23,6 +28,7 @@ export type SeatLedger = {
 export type PreorderSnapshot = { id: string; lotCode: string | null; birds: number; status: string }[];
 
 export const usedSeats = (l: Pick<SeatLedger, "allocations">) => Object.values(l.allocations).reduce((s, n) => s + n, 0);
+export const heldSeats = (l: Pick<SeatLedger, "holds">) => Object.values(l.holds ?? {}).reduce((s, n) => s + n, 0);
 
 export function emptyLedger(code: string, capacity: number, now: Date): SeatLedger {
   return { id: code, capacity, allocations: {}, reservedAt: {}, updatedAt: now.toISOString() };
@@ -55,7 +61,8 @@ export function reserve(ledger: SeatLedger, snapshot: PreorderSnapshot, preorder
   const allocations = { ...l.allocations };
   const reservedAt = { ...l.reservedAt };
   delete allocations[preorderId];
-  if (usedSeats({ allocations }) + birds > l.capacity) return { ok: false as const, ledger: l };
+  // Locurile blocate (G07) nu se vând: comenzi + blocări + cererea ≤ capacitate.
+  if (usedSeats({ allocations }) + heldSeats(l) + birds > l.capacity) return { ok: false as const, ledger: l };
   allocations[preorderId] = birds;
   reservedAt[preorderId] = now.toISOString();
   return { ok: true as const, ledger: { ...l, allocations, reservedAt } };
@@ -76,6 +83,28 @@ export function setCapacity(ledger: SeatLedger, snapshot: PreorderSnapshot, capa
   const used = usedSeats(l);
   if (used > capacity) return { ok: false as const, used, ledger: l };
   return { ok: true as const, used, ledger: { ...l, capacity } };
+}
+
+/**
+ * G07: blochează până la `birds` locuri pentru `holdId`, doar din cele libere; întoarce cât s-a luat și deficitul
+ * (comenzile deja confirmate rămân neatinse — deficitul devine incident / compensare, nu anulare). Idempotent pe id.
+ */
+export function applyHold(ledger: SeatLedger, snapshot: PreorderSnapshot, holdId: string, birds: number, now: Date) {
+  const l = reconcile(ledger, snapshot, now);
+  const holds = { ...(l.holds ?? {}) };
+  delete holds[holdId];
+  const free = Math.max(0, l.capacity - usedSeats(l) - heldSeats({ holds }));
+  const taken = Math.max(0, Math.min(Math.floor(birds), free));
+  if (taken > 0) holds[holdId] = taken;
+  return { taken, deficit: Math.max(0, Math.floor(birds) - taken), ledger: { ...l, holds } };
+}
+
+/** Ridică blocarea (reactivare după verificare). */
+export function releaseHold(ledger: SeatLedger, holdId: string, now: Date): SeatLedger | null {
+  if (!ledger.holds || !(holdId in ledger.holds)) return null;
+  const holds = { ...ledger.holds };
+  delete holds[holdId];
+  return { ...ledger, holds, updatedAt: now.toISOString() };
 }
 
 /** Invariantul `ocupat ≤ capacitate`; null = respectat. */

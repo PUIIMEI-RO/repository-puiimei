@@ -56,6 +56,9 @@ export const TABLES: TableSpec[] = [
   { collection: "lots", table: "productie.lots", cols: [uq(t("code")), FARM(), d("startDate"), n("growthDays"), n("totalBirds"), n("reservedBirds"), n("pens"), t("species"), t("breed"), b("closed"), ts("createdAt"), t("createdBy")] },
   { collection: "lot-seats", table: "productie.seat_ledgers", idRef: "productie.lots", cols: [n("capacity"), ts("updatedAt")] },
   { collection: "growth-log", table: "productie.growth_entries", cols: [LOT(), FARM(), d("date"), ts("at"), t("type"), n("count"), n("pen"), t("by"), t("photoId"), n("lat"), n("lng")] },
+  // G06 (v4): echipamentele și incidentele corective.
+  { collection: "equipment", table: "productie.equipment", cols: [FARM(), t("category"), t("status"), n("pen"), ts("createdAt")] },
+  { collection: "equipment-incidents", table: "productie.equipment_incidents", cols: [FARM(), fk(t("equipmentId"), "productie.equipment"), t("severity"), t("status"), ts("at")] },
   { collection: "care-checks", table: "productie.care_checks", cols: [LOT(), FARM(), d("date"), t("task"), ts("at"), t("by")] },
   { collection: "lot-weighings", table: "productie.weighings", idRef: "productie.lots", cols: [LOT(), FARM(), n("carcassGrams"), ts("at"), t("by")] },
   { collection: "photos", table: "productie.photos", cols: [t("owner"), t("mime"), t("sha256"), n("size"), ts("at"), t("blobKey")] },

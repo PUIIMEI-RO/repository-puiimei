@@ -12,6 +12,7 @@ export default async function FarmerLayout({ children }: LayoutProps<"/cont/gosp
     { href: "/cont/gospodar/jurnal", label: "Jurnal de creștere", short: "Jurnal", icon: "crestere", tab: true },
     { href: "/cont/gospodar/documente", label: "Documente și cheltuieli", short: "Documente", icon: "documente", tab: true },
     { href: "/cont/gospodar/legislatie", label: "Legislație și reguli", short: "Reguli", icon: "legislatie", tab: true },
+    { href: "/cont/gospodar/echipamente", label: "Echipamente și probleme", icon: "diagnostic" },
     { href: "/cont/gospodar/securitate", label: "Securitate", icon: "securitate" },
   ];
   // nav-permis: întoarcerea explicită în Admin (doar pentru administrator).

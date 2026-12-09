@@ -36,3 +36,8 @@ Gospodăriile fără coordonate nu primesc comenzi cu livrare: completează-le �
 În pagina gospodăriei, secțiunea „Planul măsurat”: vezi versiunile încărcate de managerul local (plan + arii). „Aprobă
 versiunea” mută poziția gospodăriei pe centrul parcelei (folosită la regula de 80 km) și reia comenzile în așteptare.
 „Anexa (de tipărit)” dă planul și tabelul ariilor pentru contract, cu amprenta fișierului sursă.
+
+### Echipamente și incidente (09.12.2026)
+În pagina gospodăriei vezi inventarul și incidentele. Un incident critic arată câte locuri sunt blocate pe lot (și un
+eventual deficit: comenzile confirmate nu se anulează). „Închide și reactivează” (doar din „Verificare funcțională”, cu
+notă) ridică blocarea, repune echipamentul în funcțiune și reia comenzile în așteptare.
