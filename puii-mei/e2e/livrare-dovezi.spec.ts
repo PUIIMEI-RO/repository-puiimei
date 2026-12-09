@@ -101,7 +101,7 @@ async function deliver(temp: string, token = courierToken, gpsException?: string
   await courier.mouse.move(box.x + 120, box.y + 60, { steps: 8 });
   await courier.mouse.up();
   if (gpsException) {
-    await courier.getByText("Telefonul nu dă poziția GPS?").click();
+    await courier.getByText("Telefonul nu dă poziția GPS?").first().click();
     await courier.fill("#gpsException", gpsException);
   }
   await courier.getByRole("button", { name: "Predat clientului" }).click();
@@ -198,4 +198,50 @@ test("C05: curierul fără semnal + clientul fără semnal → amândoi justific
   await a.goto(`/admin/livrari/${tourId}`);
   await expect(a.locator("[data-gps-corroboration=confirmata-de-client]")).toBeVisible();
   await a.context().close();
+});
+
+test("GC08-11: client absent → incident cu foto și GPS; adminul decide „reîncearcă”; apoi predarea merge", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const id3 = randomUUID();
+  const kTok = randomBytes(24).toString("base64url");
+  const now = new Date().toISOString();
+  await db.query(`insert into documents (collection, id, data) values ('parcels', $1, $2)`, [id3, JSON.stringify({
+    id: id3, preorderNumber: `PM9912-${id3.slice(0, 5).toUpperCase()}`, farmSlug: "gospodaria-hreniuc", lotCode: null, birds: 3, version: 1,
+    clientToken: randomBytes(24).toString("base64url"), courierToken: kTok, replacedTokens: [], createdAt: now, createdBy: "test", expiresOn: "2099-12-31",
+    weightGrams: 6000, tourId, loaded: { at: now, temp: 3, photoIds: ["a", "b", "c", "d"], lat: 47.64, lng: 26.24, evidence: { gps: "valid", temperature: "conforma" } },
+  })]);
+  await db.query(`update documents set data = jsonb_set(data, '{parcelIds}', (data->'parcelIds') || $2::jsonb) where collection = 'tours' and id = $1`, [tourId, JSON.stringify([id3])]);
+  await courier.context().grantPermissions(["geolocation"]);
+  await courier.context().setGeolocation({ latitude: 47.65, longitude: 26.26, accuracy: 10 });
+
+  await courier.goto(`/livrare/c/${kTok}`);
+  await courier.waitForLoadState("networkidle");
+  await courier.getByText("Nu se poate preda?").click();
+  const form = courier.locator("[data-problem-form]");
+  await form.getByRole("button", { name: "Trimite incidentul" }).click();
+  await expect(form.getByText("Alege ce s-a întâmplat")).toBeVisible({ timeout: 20_000 });
+  await form.locator("#problemKind").selectOption("client-absent");
+  await form.locator("#problemNote").fill("Nu răspunde la ușă și nici la telefon, am sunat de două ori");
+  await form.locator("input[name=problemPhoto]").setInputFiles({ name: "usa.png", mimeType: "image/png", buffer: PNG });
+  await form.getByRole("button", { name: "Trimite incidentul" }).click();
+  await expect(courier.locator("[data-courier-incident]")).toContainText("client absent", { timeout: 20_000 });
+  let row = (await db.query(`select data from documents where collection = 'parcels' and id = $1`, [id3])).rows[0].data;
+  expect(row.delivered).toBeUndefined();
+  expect(row.incidents[0]).toMatchObject({ kind: "client-absent", status: "deschis" });
+  expect(row.incidents[0].lat).toBeCloseTo(47.65, 3);
+  expect(row.incidents[0].photoId).toBeTruthy();
+
+  const a = await admin(browser);
+  await a.goto(`/admin/livrari/${tourId}`);
+  const inc = a.locator("[data-incident=deschis]", { has: a.locator("[data-incident-kind=client-absent]") });
+  await expect(inc).toContainText("nu răspunde la ușă", { ignoreCase: true });
+  await inc.locator("textarea[name=note]").fill("Am vorbit cu clientul: reprogramat în aceeași tură, peste o oră");
+  await inc.getByRole("button", { name: "Reîncearcă predarea" }).click();
+  await expect(a.locator("[data-incident=inchis]", { has: a.locator("[data-incident-kind=client-absent]") })).toContainText("reîncearcă predarea");
+  await a.context().close();
+
+  await deliver("3", kTok);
+  await expect(courier.getByRole("status")).toContainText("Predat", { timeout: 20_000 });
+  row = (await db.query(`select data from documents where collection = 'parcels' and id = $1`, [id3])).rows[0].data;
+  expect(row.delivered.evidence.gps).toBe("valid");
 });

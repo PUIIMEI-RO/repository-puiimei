@@ -18,7 +18,7 @@ import { site } from "@/lib/site";
 import { store } from "./db/store";
 import { safeEqual } from "./session-token";
 import { validFix } from "@/lib/gps-log";
-import { evaluateStop, handoverBlocked, resolveIncident, type GpsCorroboration, type IncidentDecision, type ParcelIncident, type StopDecision, type StopKind } from "@/lib/stop-evidence";
+import { evaluateProblem, evaluateStop, handoverBlocked, incidentKindLabels, resolveIncident, temperatureEvaluatedConform, type GpsCorroboration, type IncidentDecision, type ParcelIncident, type StopDecision, type StopKind } from "@/lib/stop-evidence";
 
 /* ------------------------------------------------------------------ */
 /* Utilitare                                                          */
@@ -457,7 +457,7 @@ export async function deliverParcel(
   const blocked = handoverBlocked(parcel.incidents);
   if (blocked) throw new Error(blocked);
   const d = checkStop("predare", data, [data.tempPhotoId, data.signaturePhotoId].filter(Boolean).length, 2);
-  const evaluatedConform = (parcel.incidents ?? []).some((i) => i.resolution?.decision === "conform-dupa-evaluare");
+  const evaluatedConform = temperatureEvaluatedConform(parcel.incidents);
   if (d.outcome === "incident-temperatura" && !evaluatedConform) {
     await parcelRepository.update(parcel.id, { incidents: [...(parcel.incidents ?? []), newIncident("predare", data.temp)] });
     await escalateStop(tour, parcel, "predare", d, data.temp);
@@ -539,6 +539,35 @@ export async function logClientConfirmation(parcel: Parcel, ok: boolean) {
   if (tour) await log(tour, "confirmare-client", "Client", `Clientul a confirmat primirea coletului ${parcel.preorderNumber}: ${ok ? "în condițiile promise" : "PROBLEMĂ semnalată"}.`, { alert: !ok });
 }
 
+/**
+ * C05 (GC08-11): curierul nu poate preda (client absent, refuz, colet lipsă sau deteriorat). Se deschide un incident cu
+ * descriere, fotografie și poziție (GPS sau excepție cu motiv); predarea normală se blochează până la decizia adminului.
+ * Comanda NU devine „livrată” și nimic nu se închide fals.
+ */
+export async function reportDeliveryProblem(
+  tour: Tour,
+  parcel: Parcel,
+  data: { kind: string; note: string; photoId?: string; lat?: number; lng?: number; accuracy?: number; gpsException?: string },
+) {
+  assertActive(tour);
+  if (tour.status !== "in-curs") throw new Error("Tura nu este în curs");
+  if (parcel.tourId !== tour.id) throw new Error("Coletul nu face parte din această tură");
+  if (parcel.delivered) throw new Error("Coletul a fost deja predat");
+  if ((parcel.incidents ?? []).some((i) => i.status === "deschis")) throw new Error("Coletul are deja un incident deschis. Așteaptă decizia adminului.");
+  const fix = validFix(data) ? { lat: data.lat!, lng: data.lng!, ...(data.accuracy !== undefined ? { accuracy: data.accuracy } : {}) } : null;
+  const d = evaluateProblem({ kind: data.kind, note: data.note, photos: data.photoId ? 1 : 0, fix, gpsException: data.gpsException });
+  if (!d.ok) throw new Error(Object.values(d.errors).join(" "));
+  const incident: ParcelIncident = {
+    id: randomUUID(), kind: d.kind, stage: "predare", note: data.note.trim().slice(0, 1000), photoId: data.photoId,
+    ...(fix ?? {}), ...(d.gpsException ? { gpsException: d.gpsException } : {}), actor: courierActor(tour), at: new Date().toISOString(), status: "deschis",
+  };
+  await parcelRepository.update(parcel.id, { incidents: [...(parcel.incidents ?? []), incident] });
+  const msg = `Incident la predare, colet ${parcel.preorderNumber}: ${incidentKindLabels[d.kind]}. „${incident.note}”${d.gps === "exceptie" ? ` (fără GPS: ${d.gpsException})` : ""}.`;
+  await log(tour, "incident-predare", courierActor(tour), msg, { ...(fix ?? {}), alert: true });
+  await notifyAdmins(`Incident la predare: ${parcel.preorderNumber}`, `${msg}\n${site.url}/admin/livrari/${tour.id}`);
+  return incident;
+}
+
 /** C05: rezultatul coroborării excepției GPS a curierului cu recepția clientului, pe tură; necoroborată → adminii. */
 export async function logReceptionGps(parcel: Parcel, status: GpsCorroboration) {
   if (status === "nu-e-cazul" || status === "in-asteptare" || !parcel.tourId) return;
@@ -563,7 +592,7 @@ export async function resolveParcelIncident(parcelId: string, incidentId: string
   const closed = resolveIncident(cur, decision, note, actorOf(user), new Date().toISOString());
   await parcelRepository.update(parcel.id, { incidents: list.map((i) => (i.id === incidentId ? closed : i)) });
   const tour = parcel.tourId ? await tourRepository.byId(parcel.tourId) : null;
-  const label = decision === "retras" ? "retras (nu se predă)" : "conform după evaluare (predarea poate continua)";
-  if (tour) await log(tour, "incident-inchis", actorOf(user), `Incident colet ${parcel.preorderNumber} închis: ${label}. Notă: ${closed.resolution!.note}`, { alert: decision === "retras" });
+  const label = decision === "retras" ? "retras (nu se predă)" : "predarea poate continua";
+  if (tour) await log(tour, "incident-inchis", actorOf(user), `Incident colet ${parcel.preorderNumber} (${incidentKindLabels[cur.kind].toLowerCase()}) închis: ${label}. Notă: ${closed.resolution!.note}`, { alert: decision === "retras" });
   return closed;
 }

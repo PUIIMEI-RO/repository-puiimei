@@ -7,7 +7,7 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De construit (etapele următoare)
 
-- [ ] (09.12.2026) C05: procedura veterinară aprobată pentru incidentele de temperatură (cine evaluează, în cât timp); refuz / client absent / lipsă-deteriorare ca incidente distincte; ETA și notificare de apropiere (ADR-021).
+- [ ] (09.12.2026) C05: procedura veterinară aprobată pentru incidentele de temperatură (cine evaluează, în cât timp); efectul refuzului / retragerii asupra decontului C04 (restituire autorizată); ETA și notificare de apropiere (ADR-021).
 
 - [ ] (29.11.2026) MASTER: cont demo de **investitor** în simulare (azi simularea are manageri, gospodari, clienți; curierul intră cu PIN pe tură, fără cont).
 - [ ] (29.11.2026) MASTER: A01/A07 pe date reale după aprobarea mufelor VAMA (V01–V06) și a surselor pentru curieri, furnizori, heatmap-uri.

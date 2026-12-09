@@ -37,6 +37,17 @@ blochează predarea normală. Pragurile nu se inventează.
   tură și e-mail la admini.
 - Fără excepție GPS la curier, clientului nu i se cere niciun motiv.
 
+## Incidente raportate la predare (09.12.2026)
+- Tipuri: `client-absent`, `refuz`, `lipsa`, `deteriorat` (pe lângă `temperatura`, deschis automat).
+- `evaluateProblem` (pur) cere tipul, o descriere de minim 10 caractere, o fotografie și GPS sau excepție cu motiv.
+- `reportDeliveryProblem` deschide incidentul: predarea normală se blochează, comanda nu devine „livrată”, se scrie un
+  eveniment de alertă pe tură și se anunță adminii.
+- Adminul decide cu notă:
+  - „Reîncearcă predarea” sau „Coletul a fost găsit” (`conform-dupa-evaluare`) deblochează predarea;
+  - „Retrage coletul” (`retras`) o oprește.
+- `temperatureEvaluatedConform` acceptă doar decizia luată pe un incident de temperatură. Deblocarea unui alt tip de
+  incident nu permite predarea la temperatură neconformă.
+
 ## Maparea C05 existentă (fără schimbări aici)
 - Trei QR-uri distincte pe colet (gospodar / curier / client). Regenerarea etichetei invalidează codurile vechi.
 - Acțiunile sunt idempotente: „deja încărcat”, „deja predat”.
@@ -46,6 +57,6 @@ blochează predarea normală. Pragurile nu se inventează.
 
 ## Rămâne
 - Procedura veterinară aprobată: cine evaluează și în cât timp.
-- Refuzul sau absența clientului și lipsa sau deteriorarea constatată de curier, ca incidente distincte.
+- Efectul refuzului sau retragerii asupra decontului (C04): restituirea avansului printr-un flux autorizat.
 - ETA și notificarea de apropiere.
 - Anti-replay pe QR-ul clientului după confirmare: de verificat în P5b.

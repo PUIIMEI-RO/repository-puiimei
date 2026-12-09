@@ -53,3 +53,9 @@ excepție și adminul e anunțat; fără motiv, oprirea nu se salvează. Dacă t
 coletul NU se predă: se deschide un incident și aștepți decizia adminului (mesajul apare și pe pagina coletului).
 Excepția GPS la predare se verifică la recepție: dacă nici telefonul clientului nu dă locația și clientul explică de ce,
 excepția e confirmată. Dacă telefonul clientului trimite locația, excepția nu e susținută și adminul e anunțat.
+
+### Nu se poate preda (09.12.2026)
+Pe pagina coletului, „Nu se poate preda?” deschide formularul de incident. Alegi ce s-a întâmplat: client absent,
+refuz, colet lipsă sau colet deteriorat. Scrii o descriere, faci o fotografie (ușa, locul sau coletul) și se salvează
+poziția GPS (sau motivul pentru care lipsește). Adminul e anunțat imediat. Coletul nu se predă până la decizia lui:
+„Reîncearcă predarea” sau „Retrage coletul”. Păstrează coletul la rece până atunci.
