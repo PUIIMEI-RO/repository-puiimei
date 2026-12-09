@@ -14,7 +14,15 @@ Data: 09.12.2026 · Stare: acceptat ca model pur (P4a din CP-GC01-20261208) · T
 - **Compensarea** (GC-11): deficitul de pui se acoperă din alte loturi eligibile, în ordinea dată, parțial, la același
   preț / kg, trasabil pe lot; fără acceptarea versiunii curente a informării clientului → „indisponibil”.
 
-## Urmează (P4b)
+## P4b (09.12.2026)
+- Precomanda: căsuța opțională cu informarea `COMPENSATION_DISCLOSURE` → `preorder.compensationDisclosure {version, at}`
+  (copiată și pe bucățile unei comenzi împărțite).
+- Contractul (Art. 2): mortalitatea nu crește prețul; rezerva se închide la decontare; restituire dacă avansul depășește
+  totalul; completarea doar cu acordul (versiunea acceptată).
+- Admin › comanda: propunerea de completare (`src/server/compensation.ts`): loturi deschise, alt lot, același sezon,
+  GEO-80 eligibile, cu locuri; preț = cel din contract; fără acord → „indisponibil”. Nu alocă nimic.
+
+## Urmează
 Legarea de decont (`settlement`), de avansul comenzii și de informarea acceptată la precomandă; alegerea loturilor
 eligibile (GEO-80, sezon, capacitate); ecran pentru Admin. Rata rezervei, politica de restituire și livrările decalate
 rămân decizii ale fondatorului / juridic / financiar.

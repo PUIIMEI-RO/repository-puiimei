@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import type { PreorderStatus } from "@/lib/domain";
 import { formatDate, formatLei } from "@/lib/format";
+import { compensationProposal } from "@/server/compensation";
 import { orderPens } from "@/lib/order-pens";
 import { feedAdvance } from "@/lib/pricing";
 import { store } from "@/server/db/store";
@@ -27,11 +28,15 @@ const status: Record<PreorderStatus, string> = {
  * (client, gospodărie, lot, țarc, plăți, livrare, etichetă, contract, audit) rămân în spațiul Admin. Adresa folosește
  * numărul comenzii, nu codul secret al clientului. „Înapoi” (traseul de sus) revine la pagina de origine, ex. țarcul.
  */
-export default async function AdminOrderPage({ params }: PageProps<"/admin/comenzi/[number]">) {
+export default async function AdminOrderPage({ params, searchParams }: PageProps<"/admin/comenzi/[number]">) {
   const { number } = await params;
   await requireUser(["admin"], `/admin/comenzi/${number}`);
   const order = await preorderRepository.byNumber(decodeURIComponent(number));
   if (!order) notFound();
+  const sp = await searchParams;
+  const deficitRaw = Number(typeof sp.compensare === "string" ? sp.compensare : NaN);
+  const deficit = Number.isInteger(deficitRaw) && deficitRaw > 0 && deficitRaw <= order.birds ? deficitRaw : null;
+  const proposal = deficit ? await compensationProposal(order, deficit) : null;
   const [{ lot, farm, payment }, zone, parcel, family] = await Promise.all([
     orderFarm(order),
     zoneRepository.byId(order.zoneId, { includeInactive: true }),
@@ -93,6 +98,29 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/comen
               GEO-80: <strong>{order.geo.status === "eligibil" ? "eligibilă" : order.geo.status === "peste-limita" ? "peste limită" : "nedeterminată"}</strong> — {order.geo.reason} ({order.geo.policy}, gospodăria {order.geo.farmSlug}).
             </p>
           )}
+          <div className="mt-3 rounded-xl bg-slate-50 p-3 text-sm" data-compensation>
+            <p>
+              Completare din alte loturi (mortalitate):{" "}
+              <strong>{order.compensationDisclosure ? `acceptată de client (v${order.compensationDisclosure.version})` : "neacceptată de client"}</strong>. Fără supliment de preț.
+            </p>
+            <form className="mt-2 flex flex-wrap items-end gap-2">
+              <label className="text-xs font-semibold">Pui de completat<input name="compensare" type="number" min={1} max={order.birds} defaultValue={deficit ?? ""} className="mt-1 block w-24 rounded-lg border border-slate-300 px-2 py-1" /></label>
+              <button className="rounded-lg px-3 py-1.5 text-xs font-semibold ring-1 ring-slate-300">Vezi propunerea</button>
+            </form>
+            {proposal && (
+              proposal.state === "indisponibil" ? (
+                <p className="mt-2 text-amber-800" data-compensation-state="indisponibil">{proposal.reason}</p>
+              ) : (
+                <div className="mt-2" data-compensation-state="alocat">
+                  {proposal.parts.length === 0 ? <p>Niciun lot eligibil (sezon, 80 km, locuri libere).</p> : (
+                    <ul className="list-disc pl-5">{proposal.parts.map((p) => <li key={p.lotCode}>{p.birds} pui din lotul {p.lotCode}, la {formatLei(p.priceBaniPerKg / 100)} / kg</li>)}</ul>
+                  )}
+                  {proposal.remainingDeficit > 0 && <p className="mt-1 text-amber-800">Rămân neacoperiți: {proposal.remainingDeficit} pui (restituire pentru partea nelivrată).</p>}
+                  <p className="mt-1 text-xs text-slate-500">Doar propunere: alocarea efectivă se face separat, cu acordul clientului.</p>
+                </div>
+              )
+            )}
+          </div>
         </section>
 
         <section className={box}>

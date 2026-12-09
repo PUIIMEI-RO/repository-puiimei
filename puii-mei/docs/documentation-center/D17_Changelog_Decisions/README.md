@@ -140,6 +140,8 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 - ECO-MORT ca model pur: avans = necesar + rezervă temporară; rezerva nu e taxă și se închide la 0; rest de plată
   independent de folosirea rezervei (1200 / 550 / 650); restituire dacă avansul depășește totalul; compensare din alte
   loturi la același preț, doar cu informarea acceptată; rata rezervei nedecisă → „indisponibil”. ADR-017.
+- P4b (09.12.2026): acordul opțional pentru completare la precomandă (versionat), clauza de mortalitate în contract,
+  propunerea de completare pe comanda din Admin (sezon, 80 km, locuri, același preț; fără acord → indisponibil).
 
 ## Actualizare CP-GC08 — 09.12.2026
 CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 geometrie clarificată; C01 31, G01–G09 menținute.

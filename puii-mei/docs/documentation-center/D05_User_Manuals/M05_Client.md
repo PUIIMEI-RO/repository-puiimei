@@ -58,6 +58,11 @@ Profil unic generat la prima precomandă. Cheia comenzii are scope unic; OTP ver
 Comanda cu livrare se alocă unei gospodării aflate la cel mult 80 km în linie dreaptă de locul marcat pe hartă. Dacă nu
 există una, comanda rămâne în așteptare până apare un loc potrivit.
 
+### Dacă se pierd pui în creștere (09.12.2026)
+Prețul pe kg nu crește. La precomandă poți bifa acordul ca, dacă e nevoie, comanda să fie completată din alt lot
+apropiat, la același preț (eventual în livrări separate). Fără acord nu se completează nimic automat; ce nu se livrează
+nu se plătește, iar dacă avansul depășește totalul, diferența ți se restituie.
+
 ## Actualizare CP-GC08 — 09.12.2026
 C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans proporțional, sold la fiecare livrare, QR/foto recepție, AI/om, notificări săptămânale și importante imediate, setări mobil/desktop, autentificare la fiecare sesiune.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
