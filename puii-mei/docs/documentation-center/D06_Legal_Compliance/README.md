@@ -27,3 +27,7 @@ Desktop registru juridic; mobil consultare/alerte; VAMA pe mandat și entitate.
 De validat profesional: 100 km și regimul direct, PF/PJ, mandat și anexa teren, mortalitate/decalare/refund, repaus/rotație, frig și GPS/GDPR. 80 km geodezic este limită internă, nu certificat de conformitate.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+Porți profesionale: 100 km legal, mandat și beneficiari, procesare plăți/fiscalitate, drepturi client/compensare, GPS și retenție, consimțăminte, praguri veterinare. Nicio concluzie de conformitate din validare funcțională.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

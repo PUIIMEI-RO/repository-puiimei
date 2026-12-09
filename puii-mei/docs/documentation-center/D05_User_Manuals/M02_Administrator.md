@@ -41,3 +41,7 @@ versiunea” mută poziția gospodăriei pe centrul parcelei (folosită la regul
 În pagina gospodăriei vezi inventarul și incidentele. Un incident critic arată câte locuri sunt blocate pe lot (și un
 eventual deficit: comenzile confirmate nu se anulează). „Închide și reactivează” (doar din „Verificare funcțională”, cu
 notă) ridică blocarea, repune echipamentul în funcțiune și reia comenzile în așteptare.
+
+## Actualizare CP-GC08 — 09.12.2026
+Admin integral operațional, inclusiv comenzi proprii, fără configurare structurală; gestionează excepții C02–C08.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

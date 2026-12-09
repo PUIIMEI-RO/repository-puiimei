@@ -62,3 +62,7 @@ Machetele sunt orientative; capturile reale și verificarea accesibilității se
 Cartonașe standardizate G/C cu proiecții reale, timeline distinct, hartă straturi/zoom, status și timestamp, UI client mobilă cu acasă/comenzi/documente/profil, paletar orientativ; fără mock data live.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+C01–C08 mobil/desktop RO/EN; accesibilitate, proiecții identice, stări distincte, surse; machete nu dovezi de implementare.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

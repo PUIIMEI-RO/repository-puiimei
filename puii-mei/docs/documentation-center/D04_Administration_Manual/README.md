@@ -32,3 +32,7 @@ Master este suprafața de control transversală, nu un duplicat al modulului Adm
 Admin gestionează tot businessul existent, inclusiv comenzile proprii; fără control plane, categorii/roluri noi, formule sau VAMA. Master exclusiv structură. G09 strat separat, alerte și interogare GPS autorizată.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+Admin gestionează toate operațiunile, inclusiv proprii; Master exclusiv structură, reguli, categorii și VAMA. C06 routing automat și escaladare.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
