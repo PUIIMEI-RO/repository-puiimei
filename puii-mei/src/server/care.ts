@@ -3,7 +3,8 @@ import { todayRo } from "@/lib/today-ro";
 import type { LotDay } from "@/lib/ica/signals";
 import { careProgram, careStatus, careTaskId } from "@/lib/care-program";
 import { GROWTH } from "@/lib/growth";
-import { dailyPenWork, penPlannedPosition } from "@/lib/growth-log";
+import { dailyPenWork, type GrowthEntry } from "@/lib/growth-log";
+import { nextPosition } from "@/lib/rotation";
 import { isApproved, lotDay, lotStatus } from "@/lib/lots";
 import type { Lot } from "@/lib/domain";
 import { lotRepository } from "./repositories/catalog";
@@ -16,14 +17,29 @@ export { todayRo };
 export type CareLotToday = { lot: Lot; day: number } & ReturnType<typeof careStatus>;
 
 /** Pașii programului pentru ziua `day` a lotului, cu parametrii modelului de creștere. */
-export const careTasksFor = (lot: Lot, day: number, now = new Date()) => careProgram(day, {
+export const careTasksFor = (lot: Lot, day: number, now = new Date(), targets?: Map<number, number>) => careProgram(day, {
   growthDays: lot.growthDays,
   indoorDays: GROWTH.indoorDays,
   penWork: (lot.penStarts ?? []).flatMap((start) => {
     const key = dailyPenWork(lot, start.date, now);
-    return key ? [{ key, pen: start.n, position: key === "mutare" ? penPlannedPosition(start.date, now) : null }] : [];
+    // G05: amplasamentul de azi = următorul după ultima mutare confirmată (sau cel confirmat azi), nu calendarul.
+    return key ? [{ key, pen: start.n, position: key === "mutare" ? targets?.get(start.n) ?? null : null }] : [];
   }),
 });
+
+/** G05: amplasamentul-țintă de azi pe țarc, din mutările confirmate (o citire pentru toate loturile). */
+function todayTargets(moves: GrowthEntry[], lotCode: string, date: string): Map<number, number> {
+  const byPen = new Map<number, GrowthEntry[]>();
+  for (const e of moves) if (e.lotCode === lotCode && e.type === "mutare" && e.pen) byPen.set(e.pen, [...(byPen.get(e.pen) ?? []), e]);
+  const out = new Map<number, number>();
+  for (const [pen, list] of byPen) {
+    const sorted = list.sort((a, b) => a.at.localeCompare(b.at));
+    const today = sorted.find((e) => e.date === date);
+    const before = sorted.filter((e) => e.date < date).at(-1);
+    out.set(pen, today?.position ?? nextPosition(before?.position ?? null));
+  }
+  return out;
+}
 
 /**
  * Îngrijirea de azi pentru gospodăriile date: loturile aprobate în creștere, pașii zilei și ce s-a confirmat.
@@ -42,11 +58,13 @@ export async function careToday(
   const lots = all.filter((l) => farms.has(l.farmSlug) && isApproved(l) && lotStatus(l, now) === "in-crestere");
   if (!lots.length) return result;
   // Doar ziua de azi, prin indexuri pe zi (nu istoricul jurnalului).
-  const [checks, journal] = await Promise.all([careCheckRepository.forDay(farmSlugs, date), growthLogRepository.onDay(date)]);
+  const [checks, journal, history] = await Promise.all([careCheckRepository.forDay(farmSlugs, date), growthLogRepository.onDay(date), growthLogRepository.byLot(lots.map((l) => l.code))]);
   for (const lot of lots) {
     const day = Math.max(0, lotDay(lot, now));
+    const targets = todayTargets(history, lot.code, date);
+    for (const s0 of lot.penStarts ?? []) if (!targets.has(s0.n)) targets.set(s0.n, nextPosition(null));
     const status = careStatus(
-      careTasksFor(lot, day, now),
+      careTasksFor(lot, day, now, targets),
       checks.filter((c) => c.lotCode === lot.code),
       journal.filter((e) => e.lotCode === lot.code),
     );

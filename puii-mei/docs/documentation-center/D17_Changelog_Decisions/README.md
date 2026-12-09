@@ -182,3 +182,8 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 - Jurnalul ajunge la client fără coordonate și fără autori interni; harta traseului țarcurilor a fost scoasă din pagina
   clientului. Clientul vede mortalitatea reală a lotului și efectul estimat pe comanda proprie, plus furajul fără costuri.
   ADR-023; E2E `productie-client`.
+
+## G05 — traseu simulat (09.12.2026, fondator + Claude)
+- Cele 14 amplasamente se simulează în conturul măsurat (bloc 2 × 7 în inel, 14 lipit de 1). Mutarea confirmată duce
+  țarcul pe poziția următoare (nu după calendar). Managerul compară traseul cu cel proiectat și confirmă verificarea în
+  teren după închiderea circuitului. Clientul vede o schiță fără coordonate. ADR-024; E2E `traseu-tarc`.

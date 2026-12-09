@@ -14,10 +14,13 @@ import { ManagerFarmDetail } from "@/components/panel/ManagerFarm";
 import { landRepository } from "@/server/repositories/land";
 import { governanceRepository } from "@/server/repositories/governance";
 import { fundingLabels } from "@/lib/funding";
-import { addEquipmentAction, advanceFundingAction, advanceIncidentManagerAction, measureLandAction, reportIncidentManagerAction, uploadMeasurementAction } from "../../actions";
+import { addEquipmentAction, advanceFundingAction, advanceIncidentManagerAction, measureLandAction, reportIncidentManagerAction, uploadMeasurementAction, verifyRouteAction } from "../../actions";
 import { EquipmentPanel } from "@/components/equipment/EquipmentPanel";
 import { equipmentRepository, incidentRepository } from "@/server/repositories/equipment";
-import { MeasurementPlan, measurementStatus } from "@/components/gis/MeasurementPlan";
+import { MeasurementPlan, circuitIssues, measurementStatus } from "@/components/gis/MeasurementPlan";
+import { growthLogRepository } from "@/server/repositories/growth-log";
+import { expectedMoves } from "@/lib/growth-log";
+import { routeProgress } from "@/lib/rotation";
 import { SUPPORTED_CRS } from "@/lib/gis/measurement";
 
 export const dynamic = "force-dynamic";
@@ -54,6 +57,15 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
     care: care.get(slug) ?? [],
     notes: checks.filter((c) => c.note),
   };
+  // G05: traseul țarcurilor lotului în creștere — mutările confirmate față de cel proiectat, până la închiderea circuitului.
+  const journal = row.lot ? await growthLogRepository.byLot(row.lot.code) : [];
+  const routes = (row.lot?.penStarts ?? []).map((st) => {
+    const mine = journal.filter((e) => e.pen === st.n);
+    const steps = mine.filter((e) => e.type === "mutare").sort((a, b) => a.at.localeCompare(b.at)).map((e) => ({ date: e.date, position: e.position ?? 0 }));
+    return { pen: st.n, steps, progress: routeProgress(steps, expectedMoves(row.lot!, st.date)), verified: mine.find((e) => e.type === "verificare-traseu") ?? null };
+  });
+  const current = Object.fromEntries(routes.map((r) => [r.pen, r.progress.current]));
+  const approved = [...(land?.measurements ?? [])].reverse().find((m) => m.status === "aprobata") ?? null;
   return (
     <div className="mx-auto max-w-3xl px-4 pt-4 sm:px-6 sm:pt-6">
       <Link href="/cont/manager" className="text-sm text-slate-600 hover:underline">← Înapoi la Astăzi în teritoriu</Link>
@@ -85,6 +97,45 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
       <section id="echipamente" data-manager-echipamente className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
         <h2 className="text-lg font-semibold">Echipamente și incidente</h2>
         <div className="mt-3"><EquipmentPanel farmSlug={slug} equipment={equipment} incidents={incidents} actor="manager" addAction={addEquipmentAction} reportAction={reportIncidentManagerAction} advanceAction={advanceIncidentManagerAction} /></div>
+      </section>
+      <section id="traseu" data-manager-route className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
+        <h2 className="text-lg font-semibold">Traseul țarcurilor (14 amplasamente)</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Pozițiile sunt simulate în conturul măsurat al fiecărui țarc. Țarcul trece pe următoarea poziție la fiecare mutare confirmată în
+          jurnal. Verifică în teren traseul față de cel proiectat, din ziua 1 până se închide circuitul; zona se marchează pentru ghidaj.
+        </p>
+        {approved ? (
+          <>
+            <div className="mt-3"><MeasurementPlan m={approved} circuit current={current} width={520} /></div>
+            {circuitIssues(approved).length > 0 && <p className="mt-2 text-xs text-amber-800" data-circuit-issues>{circuitIssues(approved).join(" ")}</p>}
+          </>
+        ) : (
+          <p className="mt-2 text-sm text-slate-500">Traseul se simulează după aprobarea planului măsurat (DXF).</p>
+        )}
+        {routes.length > 0 && (
+          <ul className="mt-3 space-y-2 text-sm">
+            {routes.map((r) => (
+              <li key={r.pen} data-route-pen={r.pen} data-route-closed={r.progress.closed ? "da" : "nu"} className="rounded-xl bg-white/70 p-3 ring-1 ring-slate-200">
+                <p>
+                  <strong>Țarcul {r.pen}</strong> · {Math.min(r.progress.moves, 14)}/14 mutări · acum pe poziția {r.progress.current}
+                  {r.progress.closed ? " · circuit închis" : ""}
+                  {r.progress.behind > 0 ? <span className="text-amber-800"> · {r.progress.behind} mutări neconfirmate față de calendar</span> : null}
+                </p>
+                {r.steps.length > 0 && <p className="mt-1 text-xs text-slate-500">Traseu confirmat: {r.steps.map((x) => x.position).join(" → ")}</p>}
+                {r.verified ? (
+                  <p className="mt-1 text-xs font-semibold text-green-700">Verificat în teren: {r.verified.note} ({r.verified.by}, {r.verified.date})</p>
+                ) : r.progress.closed && row.lot ? (
+                  <form action={verifyRouteAction} className="mt-2 flex flex-wrap gap-2">
+                    <input type="hidden" name="lotCode" value={row.lot.code} />
+                    <input type="hidden" name="pen" value={r.pen} />
+                    <input name="note" placeholder="Observații din teren (opțional)" className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                    <button className="rounded-lg bg-forest-700 px-3 py-2 text-sm font-semibold text-white">Traseu verificat în teren</button>
+                  </form>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
       <section id="plan" data-manager-plan className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
         <h2 className="text-lg font-semibold">Planul măsurat (DXF)</h2>

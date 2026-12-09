@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { clientJournal, feedView, mortalityView, orderSeatRange } from "@/lib/production-view";
+import { normalizeCells, simulateCircuit } from "@/lib/gis/pen-circuit";
+import { CircuitSketch } from "@/components/gis/CircuitSketch";
+import { landRepository } from "@/server/repositories/land";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -75,6 +78,17 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
   const mortality = lot ? mortalityView(rawJournal, orderSeatRange(order, lot, lotOrders)) : null;
   const feedInfo = lot ? feedView(lot, rawJournal) : null;
   const myPens = lot ? orderPens(order, lot, lotOrders) : [];
+  // G05: schița traseului simulat al țarcurilor tale (normalizată, fără hartă și fără coordonate) cu poziția de azi.
+  const approvedPlan = lot ? [...((await landRepository.bySlug(lot.farmSlug))?.measurements ?? [])].reverse().find((m) => m.status === "aprobata") ?? null : null;
+  const sketches = approvedPlan
+    ? myPens.flatMap((pen) => {
+        const zone = approvedPlan.pens.find((z) => z.index === pen);
+        const sim = zone ? simulateCircuit(zone.points) : null;
+        if (!sim?.ok) return [];
+        const last = rawJournal.filter((e) => e.type === "mutare" && e.pen === pen).sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+        return [{ pen, cells: normalizeCells(sim.cells), current: last?.position ?? 1 }];
+      })
+    : [];
   const myStart = lot?.penStarts?.find((s) => s.n === myPens[0]);
   const feedStatus = feedStatusOf(order);
   const passport = await passportFrom(order, lot, parcel);
@@ -427,6 +441,17 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
             <p className="mt-1 text-sm text-muted">
               Ce notează gospodarul: mutările zilnice ale țarcurilor pe pășune, poza săptămânii, hrănirea, verificările veterinare.
             </p>
+            {sketches.length > 0 && (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2" data-client-route>
+                {sketches.map((x) => (
+                  <div key={x.pen} className="rounded-2xl bg-cream-100 p-4">
+                    <p className="text-sm font-semibold">Țarcul {x.pen}: azi pe poziția {x.current} din 14</p>
+                    <div className="mt-2"><CircuitSketch cells={x.cells} current={x.current} pen={x.pen} /></div>
+                  </div>
+                ))}
+                <p className="text-xs text-muted sm:col-span-2">Traseul de 14 amplasamente din zona țarcului; la fiecare mutare notată, țarcul trece pe poziția următoare.</p>
+              </div>
+            )}
             <div className="mt-4"><GrowthTimeline entries={journal} photoQuery={`?o=${token}`} limit={30} /></div>
           </section>
         )}
