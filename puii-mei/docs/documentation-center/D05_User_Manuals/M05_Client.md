@@ -53,3 +53,7 @@ ridicarea, predarea, confirmarea ta și decontul, cu numărul de fotografii-dova
 Profil unic generat la prima precomandă. Cheia comenzii are scope unic; OTP verificat la profil complet. Adrese multiple, modificabile până la stabilirea traseului, cu reverificare 80 km; PJ doar după aviz juridic. Avansul include rezervă temporară, integral creditat, fără supliment mortalitate. Comenzi multiple, documente, istoric, notificări și sesizări.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+### Distanța de livrare (08.12.2026)
+Comanda cu livrare se alocă unei gospodării aflate la cel mult 80 km în linie dreaptă de locul marcat pe hartă. Dacă nu
+există una, comanda rămâne în așteptare până apare un loc potrivit.

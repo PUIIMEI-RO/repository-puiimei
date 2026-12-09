@@ -1,4 +1,7 @@
 /**
+ * ATENȚIE (ADR-013, 08.12.2026): folosit DOAR de simulare. Eligibilitatea reală = GEO-80 geodezic, în
+ * `src/lib/geo-eligibility.ts` / `src/server/geo-eligibility.ts`. Textul de mai jos descrie modelul vechi.
+ *
  * Limita comercială (B11.7, decizie fondator): precomenzile se acceptă doar în zona limitrofă creșterii, implicit
  * 80 km RUTIERI gospodărie–destinație (nu linie dreaptă), configurabil în MASTER. Dacă distanța rutieră lipsește,
  * eligibilitatea NU se confirmă automat. Funcție pură; verificarea pe server o folosește la ofertare / confirmare / realocare.

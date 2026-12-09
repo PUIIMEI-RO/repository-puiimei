@@ -45,6 +45,7 @@ test("GC-01: adminul obișnuit nu intră în MASTER (pagini directe refuzate pe 
     await page.goto(path);
     expect(new URL(page.url()).pathname, path).toBe("/admin");
   }
+  await page.context().close();
 });
 
 test("GC-01: adminul obișnuit nu poate crea administratori și nu are DEMO / ștergerea datelor", async ({ browser }) => {
@@ -53,6 +54,7 @@ test("GC-01: adminul obișnuit nu poate crea administratori și nu are DEMO / ș
   await expect(page.locator("select#role option[value=admin]")).toHaveCount(0);
   await expect(page.locator("select#role option[value=gospodar]")).toHaveCount(1);
   await expect(page.getByText("Scrie STERG")).toHaveCount(0);
+  await page.context().close();
 });
 
 test("GC-01: adminul din mediu (fondatorul) rămâne MASTER", async ({ browser }) => {
@@ -63,4 +65,5 @@ test("GC-01: adminul din mediu (fondatorul) rămâne MASTER", async ({ browser }
   expect(new URL(page.url()).pathname).toBe("/master/vama");
   await page.goto("/admin/utilizatori");
   await expect(page.locator("select#role option[value=admin]")).toHaveCount(1);
+  await page.context().close();
 });

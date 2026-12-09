@@ -120,3 +120,5 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 - Reconciliere cod ↔ CP-GC01: `architecture/P0-RECONCILIERE-CP-GC01-2026-12-08.md` (as-built / parțial / lipsă; contradicții:
   GEO-80 rutier și neaplicat în fluxul real, ciclu 60 vs 70, legarea clientului după e-mail).
 - SEC: MASTER ≠ Admin, drept MASTER explicit (`MASTER_USERS`), gărzi pe fiecare pagină și acțiune; ADR-012; teste GC-01.
+- P1a GEO-80 (08.12.2026): eligibilitate geodezică WGS84 ≤ 80 km (limita inclusă), pe server, fail closed, la alocarea
+  automată, împărțire, așteptare și alocarea manuală; decizia versionată rămâne pe comandă; ADR-013; teste GC-09.
