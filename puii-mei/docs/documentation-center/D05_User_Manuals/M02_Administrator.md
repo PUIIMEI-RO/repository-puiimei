@@ -41,3 +41,7 @@ versiunea” mută poziția gospodăriei pe centrul parcelei (folosită la regul
 În pagina gospodăriei vezi inventarul și incidentele. Un incident critic arată câte locuri sunt blocate pe lot (și un
 eventual deficit: comenzile confirmate nu se anulează). „Închide și reactivează” (doar din „Verificare funcțională”, cu
 notă) ridică blocarea, repune echipamentul în funcțiune și reia comenzile în așteptare.
+
+### Completarea comenzii după mortalitate (09.12.2026)
+În pagina comenzii, „Completare din alte loturi”: vezi dacă clientul a acceptat informarea și, introducând numărul de pui
+lipsă, propunerea din loturile eligibile (același sezon, 80 km, locuri libere, același preț). E doar propunere.

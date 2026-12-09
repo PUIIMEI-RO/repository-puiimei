@@ -23,6 +23,8 @@ export const preorderSchema = z
       message: "Este necesar acordul pentru prelucrarea datelor.",
     }),
     marketingConsent: checkbox,
+    /** ECO-MORT (GC-11): acord opțional pentru completarea din alte loturi, la același preț. */
+    compensationConsent: checkbox,
     // câmp capcană anti-spam (trebuie să rămână gol)
     website: z.string().max(0).optional().or(z.literal("")),
   })
