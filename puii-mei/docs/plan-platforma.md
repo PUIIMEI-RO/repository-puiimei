@@ -134,3 +134,7 @@ Document de lucru: tot ce s-a stabilit până acum, ce e implementat și ce urme
 
 ## Actualizare CP-GC01 — 08.12.2026
 Înainte de ICA-CARD:C02: implementează și testează CP-GC01 pe faze P0–P7. [Mandat](architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md).
+
+## Actualizare CP-GC08 — 09.12.2026
+G01–G09 și C01–C08 validate; baseline-ul nou prevalează prospectiv. G05 rotație numerică 14→1, C04 avans proporțional și sold per livrare; C05 GPS/temperatură fiecare stop, C06–C08 conform baseline.
+[Baseline integral](architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](documentation-center/D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

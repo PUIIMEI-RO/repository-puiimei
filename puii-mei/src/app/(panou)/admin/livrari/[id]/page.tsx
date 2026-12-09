@@ -8,6 +8,9 @@ import { ratingTargets } from "@/lib/delivery";
 import { tourRepository } from "@/server/repositories/delivery";
 import { loadTourView } from "@/server/tour-view";
 import { requireUser } from "@/server/session";
+import { eventRepository } from "@/server/repositories/delivery";
+import { fixSourceLabels, fixState, lastFix, requestState } from "@/lib/gps-log";
+import { requestPositionAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Tură", robots: { index: false, follow: false } };
@@ -18,11 +21,34 @@ export default async function AdminTourPage({ params }: PageProps<"/admin/livrar
   const tour = await tourRepository.byId(id);
   if (!tour) notFound();
   const { stops } = await loadTourView(tour);
+  const now = new Date();
+  const position = fixState(lastFix(await eventRepository.forTour(tour.id)), now);
+  const req = tour.positionRequest ? requestState(tour.positionRequest, now) : null;
   return (
     <Container className="py-8">
       <div className="mt-4">
         <TourDetail tour={tour} user={user} space="admin" />
       </div>
+      <section className="mt-8 rounded-3xl bg-white p-5 ring-1 ring-forest-900/10" data-courier-position={position.state}>
+        <h2 className="text-lg font-semibold">Poziția curierului</h2>
+        {position.state === "indisponibil" ? (
+          <p className="mt-1 text-sm text-muted">Indisponibilă: nicio poziție reală înregistrată încă (se salvează la ridicare, la fiecare predare sau la cerere).</p>
+        ) : (
+          <p className="mt-1 text-sm">
+            <strong>{position.state === "proaspat" ? "Proaspătă" : `Ultima cunoscută, acum ${position.ageMinutes} min`}</strong>{" "}
+            ({new Date(position.fix.at).toLocaleTimeString("ro-RO", { timeZone: "Europe/Bucharest", hour: "2-digit", minute: "2-digit" })}, la {fixSourceLabels[position.fix.source]}
+            {position.fix.accuracy ? `, ±${Math.round(position.fix.accuracy)} m` : ""}) ·{" "}
+            <a className="text-forest-700 underline" href={`https://www.google.com/maps?q=${position.fix.lat},${position.fix.lng}`} target="_blank" rel="noopener noreferrer">vezi pe hartă</a>
+          </p>
+        )}
+        {req && <p className="mt-1 text-xs text-muted" data-position-request-state={req}>Ultima cerere: {req === "asteapta" ? "așteaptă răspunsul curierului" : req === "raspuns" ? "a primit răspuns" : req === "refuzat" ? "curierul nu a putut trimite" : "expirată (fără răspuns în 10 min)"}.</p>}
+        {tour.status === "in-curs" && req !== "asteapta" && (
+          <form action={requestPositionAction.bind(null, tour.id)} className="mt-2">
+            <button className="rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-forest-900/20">Cere poziția acum</button>
+          </form>
+        )}
+      </section>
+
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Colete: ridicare ↔ primire</h2>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">

@@ -24,6 +24,5 @@ as-built / parțial / lipsă / de blocat. Nu e inventar exhaustiv; se completeaz
 1. **GEO-80 rutier vs geodezic**: `distance-rule.ts` spune „RUTIERI (nu linie dreaptă)”; CP-GC01 cere geodezic, rutier
    separat pentru logistică. Prevalează CP-GC01 → P1 (cu păstrarea deciziilor contractuale anterioare).
 2. **Ciclu 60 vs 70**: codul și textele au 60 zile; CP-GC01 = 70 planificate, fără hardcodare → P2.
-3. **Legarea clientului după e-mail** (Admin › Utilizatori, #145) contrazice C01 (asociere numai după verificarea
-   identității) → P6.
+3. **Legarea clientului după e-mail** (Admin › Utilizatori, #145) contrazice C01 → **rezolvat în P6a** (ADR-019).
 4. **MASTER = orice admin**: rezolvat în P0 (ADR-012).

@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { declareFeedPayment } from "@/server/orders";
-import { requestOrderPin, requireOrderAccess, verifyOrderPin } from "@/server/order-access";
+import { claimOrder, requestOrderPin, requireOrderAccess, verifyOrderPin } from "@/server/order-access";
 import { preorderRepository } from "@/server/repositories/preorders";
 import { notifyOrderEvent } from "@/server/notifications";
 import { chooseWait, processWaitingPreorders, splitPreorder } from "@/server/allocation";
@@ -82,3 +82,14 @@ export const verifyPinAction = auditedAction({ action: "customer.comanda.verifyP
 export const declarePaymentAction = auditedAction({ action: "customer.comanda.declarePayment", workspace: "customer", resourceType: "comanda", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, declarePaymentAction__impl);
 export const cancelOrderAction = auditedAction({ action: "customer.comanda.cancelOrder", workspace: "customer", resourceType: "comanda", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, cancelOrderAction__impl);
 export const allocationChoiceAction = auditedAction({ action: "customer.comanda.allocationChoice", workspace: "customer", resourceType: "comanda", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, allocationChoiceAction__impl);
+
+/** C01: clientul autentificat leagă de contul lui comanda deschisă cu PIN (verificare), nu după e-mail neconfirmat. */
+async function claimOrderAction__impl(token: string) {
+  const p = await requireOrderAccess(token);
+  const r = await claimOrder(p);
+  revalidatePath(`/comanda/${token}`);
+  revalidatePath("/cont/client");
+  redirect(`/comanda/${token}?${r.ok ? "legata=1" : `eroare=${encodeURIComponent(r.error)}`}`);
+}
+
+export const claimOrderAction = auditedAction({ action: "customer.comanda.leaga-cont", workspace: "customer", resourceType: "comanda", fields: [] }, claimOrderAction__impl);

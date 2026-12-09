@@ -28,6 +28,7 @@ export interface PreorderRepository {
   family(rootNumber: string): Promise<Preorder[]>;
   /** Leagă de contul de client comenzile fără cont făcute cu același e-mail; întoarce câte. */
   linkToCustomer(userId: string, email: string): Promise<number>;
+  claimForCustomer(id: string, userId: string): Promise<"legata" | "deja-a-ta" | "a-altcuiva" | "lipsa">;
 }
 
 function generateNumber(now: Date) {
@@ -59,6 +60,18 @@ export const preorderRepository: PreorderRepository = {
   },
   async update(id, patch) {
     return store.update<Preorder>(COLLECTION, id, patch);
+  },
+  /**
+   * C01: leagă ATOMIC o comandă de un cont de client, doar dacă nu e legată deja (două conturi simultane → câștigă
+   * primul, celălalt primește „deja legată”). Idempotent pentru același cont.
+   */
+  async claimForCustomer(id, userId) {
+    return store.transact<Preorder, "legata" | "deja-a-ta" | "a-altcuiva" | "lipsa">(COLLECTION, id, (cur) => {
+      if (!cur) return { result: "lipsa" };
+      if (cur.customerUserId === userId) return { result: "deja-a-ta" };
+      if (cur.customerUserId) return { result: "a-altcuiva" };
+      return { patch: { customerUserId: userId }, result: "legata" };
+    });
   },
   async linkToCustomer(userId, email) {
     const e = email.trim().toLowerCase();

@@ -36,3 +36,12 @@ ridicarea merge mai departe, dar rămâne o excepție în jurnalul turei, verifi
 GPS la preluare și fiecare predare, plus interogare autorizată la cerere numai în traseu activ; status actual/vechi/indisponibil. Web suspendat poate eșua; nu marca poziții vechi live.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+### Cererea de poziție (09.12.2026)
+Poziția telefonului se salvează la ridicarea coletelor și la fiecare predare. Dacă administratorul o cere în timpul turei,
+pagina turei arată „Administratorul cere poziția ta acum”: apeși „Trimite poziția acum” (o singură dată, doar pentru
+tura aceasta) sau „Nu pot trimite poziția”. Telefonul nu e urmărit în fundal.
+
+## Actualizare CP-GC08 — 09.12.2026
+Curier browser/PIN, trei QR scoped, foto obligatorie ridicare și client recepție; GPS/temperatură la ridicare și fiecare stop; GPS punctual la cerere pe cursă activă.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

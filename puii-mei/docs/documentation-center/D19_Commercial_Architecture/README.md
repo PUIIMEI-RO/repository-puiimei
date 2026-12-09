@@ -28,3 +28,7 @@ M01, M03, M05, M07, M13–M15, MASTER, Economic Balance/Growth Engine. Reutilize
 Cartonașul ICA-CARD:C01 Profil client este alt namespace față de C01 Poziționare aici. Profil unic și comenzi multiple, 80 km geodezic, persoană juridică blocată comercial până la validare, preț contractual fără supliment mortalitate. C02 cartonaș încă neaprobat.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+C07 rezumat săptămânal + importante imediat, platformă/push/e-mail/SMS importante; opt-in preanunț/anunț deschidere, fără rezervare; C06 rating comandă/caz.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

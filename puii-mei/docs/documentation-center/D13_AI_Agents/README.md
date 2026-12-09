@@ -24,3 +24,7 @@ Fiecare agent are scop, responsabil uman, versiune, buget și acces minim. Recom
 Claude primește mandat P0–P7, verifică codul și PR-urile, actualizează PR62 cu dovezi, menține matrice cerință→implementare→test→deploy; fără auto-aprobare.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+C06 asistent AI pe date autorizate, escaladare om; fără aprobări financiare/decizii veterinare; C07 comunicări opt-in.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

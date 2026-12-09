@@ -15,7 +15,7 @@ import pg from "pg";
  *  manager → pornește implementarea G1–G6; lucrări gata G1–G5 ─ admin: activează G1–G5
  *  gospodar→ propune lotul (G1–G5) ─ admin: aprobă; G6 e refuzat (modernizare neactivată)
  *  public  → 1200 de pui comandați (/precomanda); peste capacitatea activă ⇒ listă de așteptare
- *  admin   → conturi de client (comenzile cu același e-mail se leagă) ─ clientul se activează și își vede comanda
+ *  admin   → conturi de client ─ clientul se activează; comenzile NU se leagă după e-mail (C01: doar după PIN)
  *  MASTER  → proveniența fiecărei înregistrări (canal, cine, de unde, cine a aprobat)
  *
  * Parolele se generează aleator, doar în memorie. Cu CIRCUIT_WIPE=1 (și DEMO activ), baza se golește întâi din MASTER.
@@ -273,11 +273,11 @@ test("circuitul-pilot complet, fiecare pas din contul responsabil", async ({ bro
     });
   }
 
-  await test.step("admin invită clienții; comenzile se leagă de cont; clientul își vede comanda", async () => {
+  await test.step("admin invită clienții; comenzile NU se leagă după e-mail (C01: clientul le leagă după PIN)", async () => {
     for (const c of clients) {
       const page = await invite(browser, { name: c.name, email: c.email, role: "client", password: c.password });
       await page.goto("/cont/client");
-      await expect(page.locator("[data-comanda]")).toHaveCount(1);
+      await expect(page.locator("[data-comanda]")).toHaveCount(0);
     }
   });
 
