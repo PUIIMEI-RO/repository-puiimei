@@ -386,6 +386,8 @@ export interface Tour {
   };
   failedPins: number;
   locked: boolean;
+  /** GPS-LOG: ultima cerere autorizată de poziție (admin), în timpul turei active. */
+  positionRequest?: { id: string; at: string; by: string; answeredAt?: string; declinedAt?: string };
   start?: {
     at: string;
     odometer: number;
@@ -411,6 +413,8 @@ export interface TourEvent {
   message: string;
   lat?: number;
   lng?: number;
+  /** Precizia raportată de telefon (m), când există (GPS-LOG). */
+  accuracy?: number;
   alert?: boolean;
 }
 
