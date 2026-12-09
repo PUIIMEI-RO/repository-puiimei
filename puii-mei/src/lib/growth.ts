@@ -56,7 +56,7 @@ export function penWindowOpen(lot: Lot, now = new Date()) {
 
 /** Locurile care mai pot primi precomenzi: doar în țarcurile care încă pot porni. */
 export function sellableBirds(lot: Lot, now = new Date()) {
-  const free = Math.max(0, lot.totalBirds - lot.reservedBirds);
+  const free = Math.max(0, lot.totalBirds - lot.reservedBirds - (lot.heldBirds ?? 0));
   return penWindowOpen(lot, now) ? free : 0;
 }
 

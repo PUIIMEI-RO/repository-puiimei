@@ -83,16 +83,20 @@ type StoredLot = Lot & { id: string };
  * Locurile rezervate = rezervările inițiale ale lotului + puii din precomenzile active alocate pe el.
  */
 async function allLots(): Promise<Lot[]> {
-  const [stored, perLot] = await Promise.all([
+  const [stored, perLot, ledgers] = await Promise.all([
     store.list<StoredLot>(LOTS),
     // Puii comandați pe fiecare lot, adunați în baza de date (fără citirea tuturor comenzilor).
     store.aggregate("preorders", { sum: ["birds"], groupBy: "lotCode", exclude: { field: "status", values: ["anulata"] } }),
+    // G07: blocările de capacitate (incidente) din registrul de locuri.
+    store.list<{ id: string; holds?: Record<string, number> }>("lot-seats"),
   ]);
+  const held = new Map(ledgers.map((l) => [l.id, Object.values(l.holds ?? {}).reduce((s, n) => s + n, 0)]));
   const booked = new Map<string, number>();
   for (const g of perLot) if (g.key) booked.set(g.key, g.sums.birds);
   return stored.map((l) => ({
     ...l,
     reservedBirds: Math.min(l.totalBirds, l.reservedBirds + (booked.get(l.code) ?? 0)),
+    ...(held.get(l.code) ? { heldBirds: held.get(l.code) } : {}),
   }));
 }
 

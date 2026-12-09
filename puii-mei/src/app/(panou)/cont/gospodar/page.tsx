@@ -298,6 +298,14 @@ export default async function FarmerDashboard({ searchParams }: PageProps<"/cont
         </div>
       </section>
 
+      <Glass className="mt-4" delay={460}>
+        <GlassTitle
+          title="Echipamente"
+          hint="un echipament nu mai merge? raportează aici; managerul local îl evaluează"
+          right={<Link href="/cont/gospodar/echipamente" className="text-xs text-[var(--pd-green)]" data-link-echipamente>raportează ↗</Link>}
+        />
+      </Glass>
+
       <Glass className="mt-4" delay={480}>
         <GlassTitle
           title="Legislație și reguli"

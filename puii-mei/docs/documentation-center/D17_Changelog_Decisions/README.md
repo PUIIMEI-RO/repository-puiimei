@@ -130,3 +130,8 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
   amplasamente (poziția zilei, 5 rotații / 70 zile, 14 → 1); ADR-015; teste GC-04 (planul).
 - P2b: mutarea zilnică pe țarc arată amplasamentul zilei, se confirmă cu fotografie, fără GPS; poziția e calculată pe
   server și păstrată în jurnal (`position`); E2E `ingrijire` actualizat.
+
+## CP-GC01 — P3a (09.12.2026, Claude)
+- Echipamente și incidente corective (G06): inventar, raport (gospodar / manager), evaluare → verificare (manager),
+  închidere doar de admin; incidentul critic blochează locurile libere (G07), fără anularea comenzilor; închiderea le
+  reactivează. Capacitate teoretică / operațională / comercială (pur). Turn v4: `equipment`, `equipment_incidents`. ADR-016.

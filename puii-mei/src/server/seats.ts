@@ -1,7 +1,7 @@
 import "server-only";
 import { store } from "./db/store";
 import { lotSeatCapacities, lotSeatCapacity } from "./repositories/catalog";
-import { emptyLedger, reconcile, release, reserve, seatViolation, setCapacity, type PreorderSnapshot, type SeatLedger } from "./seats-core";
+import { applyHold, emptyLedger, reconcile, release, releaseHold, reserve, seatViolation, setCapacity, type PreorderSnapshot, type SeatLedger } from "./seats-core";
 
 /**
  * Registrul de locuri al fiecărui lot (CG-04), colecția `lot-seats`. Fiecare operație citește, verifică și scrie
@@ -43,6 +43,30 @@ export async function reserveSeats(code: string, preorderId: string, birds: numb
     },
     emptyLedger(code, cap.capacity, now),
   );
+}
+
+/** G07: blochează locuri libere pe lot (incident critic); aceeași tranzacție cu blocare pe rând ca rezervările. */
+export async function holdSeats(code: string, holdId: string, birds: number): Promise<{ taken: number; deficit: number }> {
+  const [cap, snap] = await Promise.all([lotSeatCapacity(code), lotSnapshot(code)]);
+  if (!cap) return { taken: 0, deficit: birds };
+  const now = new Date();
+  return store.transact<SeatLedger, { taken: number; deficit: number }>(
+    SEATS,
+    code,
+    (cur) => {
+      const r = applyHold(cur ?? emptyLedger(code, cap.capacity, now), snap, holdId, birds, now);
+      return { patch: r.ledger, result: { taken: r.taken, deficit: r.deficit } };
+    },
+    emptyLedger(code, cap.capacity, now),
+  );
+}
+
+/** G07: ridică blocarea (reactivare după verificare). */
+export async function releaseSeatHold(code: string, holdId: string): Promise<void> {
+  await store.transact<SeatLedger, void>(SEATS, code, (cur) => {
+    const next = cur ? releaseHold(cur, holdId, new Date()) : null;
+    return { patch: next ?? undefined, result: undefined };
+  });
 }
 
 /** Eliberează locurile precomenzii (anulare, mutare pe alt lot). */

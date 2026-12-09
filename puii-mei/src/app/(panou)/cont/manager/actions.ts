@@ -13,6 +13,8 @@ import { communesFor } from "@/server/territory";
 import { applicationRepository } from "@/server/repositories/applications";
 import { auditNote, auditedAction } from "@/server/audit";
 import { submitMeasurement } from "@/server/measurements";
+import { addEquipmentFromForm, advanceIncidentFromForm, reportIncidentFromForm } from "@/server/equipment";
+import { severityLabels } from "@/lib/equipment";
 
 /**
  * Validările managerului local, în teren, doar pentru gospodăriile din teritoriul lui (scope verificat pe server).
@@ -97,6 +99,40 @@ async function uploadMeasurementAction__impl(formData: FormData) {
   redirect(page(slug, `salvat=plan#plan`));
 }
 
+/** G06: inventarul echipamentelor gospodăriei (manager local, în teritoriu). */
+async function addEquipmentAction__impl(formData: FormData) {
+  const slug = t(formData, "farmSlug");
+  const user = await inScope(slug);
+  const err = await addEquipmentFromForm(formData, slug, `${user.name} (${user.role})`);
+  revalidatePath("/cont/manager", "layout");
+  redirect(page(slug, `${err ? `eroare=${encodeURIComponent(err)}` : "salvat=echipament"}#echipamente`));
+}
+
+/** G06: incident raportat de manager (ex. constatat la vizită). */
+async function reportIncidentManagerAction__impl(formData: FormData) {
+  const slug = t(formData, "farmSlug");
+  const user = await inScope(slug);
+  const r = await reportIncidentFromForm(formData, slug, `${user.name} (${user.role})`);
+  if (!r.ok) redirect(page(slug, `eroare=${encodeURIComponent(r.error)}#echipamente`));
+  await notifyAdmins(`Incident ${severityLabels[r.incident.severity].toLowerCase()}: ${slug}`, `${user.name}: ${r.incident.description}\n${site.url}/admin/gospodarii/${slug}#echipamente`);
+  revalidatePath("/cont/manager", "layout");
+  revalidatePath("/admin", "layout");
+  redirect(page(slug, "salvat=incident#echipamente"));
+}
+
+/** G06: pașii incidentului permiși managerului (evaluare, soluție, reparație, verificare). Închiderea e a adminului. */
+async function advanceIncidentManagerAction__impl(formData: FormData) {
+  const slug = t(formData, "farmSlug");
+  const user = await inScope(slug);
+  const r = await advanceIncidentFromForm(formData, slug, "manager", `${user.name} (${user.role})`);
+  revalidatePath("/cont/manager", "layout");
+  revalidatePath("/admin", "layout");
+  redirect(page(slug, `${r.ok ? "salvat=incident" : `eroare=${encodeURIComponent(r.error)}`}#echipamente`));
+}
+
+export const addEquipmentAction = auditedAction({ action: "manager.echipamente.add", workspace: "manager", resourceType: "echipament", fields: ["category", "name", "pen", "serial", "owner", "financer"] }, addEquipmentAction__impl);
+export const reportIncidentManagerAction = auditedAction({ action: "manager.echipamente.incident", workspace: "manager", resourceType: "incident", fields: ["equipmentId", "severity"] }, reportIncidentManagerAction__impl);
+export const advanceIncidentManagerAction = auditedAction({ action: "manager.echipamente.incident-pas", workspace: "manager", resourceType: "incident", fields: ["incidentId", "to"] }, advanceIncidentManagerAction__impl);
 export const uploadMeasurementAction = auditedAction({ action: "manager.teren.plan-dxf", workspace: "manager", resourceType: "teren", fields: ["crs"] }, uploadMeasurementAction__impl);
 export const reviewApplicationAction = auditedAction({ action: "manager.cereri.review", workspace: "manager", resourceType: "cerere-gospodarie", fields: ["decision"] }, reviewApplicationAction__impl);
 export const measureLandAction = auditedAction({ action: "manager.teren.measure", workspace: "manager", resourceType: "teren", fields: ["fieldM2"] }, measureLandAction__impl);

@@ -63,3 +63,8 @@ un țarc în afara parcelei). Versiunea validă rămâne „propusă” până o
 ### Rotația pe 14 amplasamente (09.12.2026)
 La gospodăriile din teritoriu vezi, pe țarc, dacă mutarea zilei a fost confirmată (cu poză). Poziția confirmată e
 declarativă (nu e măsurătoare GPS); circuitul se stabilește pe planul măsurat la înrolare.
+
+### Echipamente și incidente (09.12.2026)
+În pagina gospodăriei, „Echipamente și incidente”: adaugi echipamentele în inventar (cele critice sunt marcate),
+raportezi probleme constatate și duci incidentul prin pași (evaluat, soluție temporară, reparație, verificare funcțională,
+cu notă). Închiderea și reactivarea capacității le face adminul.

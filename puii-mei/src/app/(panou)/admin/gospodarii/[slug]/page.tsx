@@ -9,6 +9,9 @@ import { farmRepository } from "@/server/repositories/catalog";
 import { saveFarm, toggleFarmActive } from "../../partner-actions";
 import { saveCompanyAccountAction } from "./cont-actions";
 import { decideMeasurementAction } from "./plan-actions";
+import { addEquipmentAdminAction, advanceIncidentAdminAction } from "./equipment-actions";
+import { EquipmentPanel } from "@/components/equipment/EquipmentPanel";
+import { equipmentRepository, incidentRepository } from "@/server/repositories/equipment";
 import { landRepository } from "@/server/repositories/land";
 import { MeasurementPlan, MeasurementTable, measurementStatus } from "@/components/gis/MeasurementPlan";
 import { farmPaymentRepository } from "@/server/repositories/farm-payments";
@@ -24,7 +27,7 @@ export default async function EditFarmPage({ params, searchParams }: PageProps<"
   const sp = await searchParams;
   const farm = await farmRepository.bySlug(slug, { includeInactive: true });
   if (!farm) notFound();
-  const [payment, land] = await Promise.all([farmPaymentRepository.bySlug(slug), landRepository.bySlug(slug)]);
+  const [payment, land, equipment, incidents] = await Promise.all([farmPaymentRepository.bySlug(slug), landRepository.bySlug(slug), equipmentRepository.byFarm(slug), incidentRepository.byFarm(slug)]);
   const plans = [...(land?.measurements ?? [])].reverse();
 
   return (
@@ -66,6 +69,11 @@ export default async function EditFarmPage({ params, searchParams }: PageProps<"
             : farm.coordinates ? "din localitate (aproximativă până la aprobarea planului măsurat)" : "lipsă: comenzile cu livrare nu se alocă"}
           .
         </p>
+      </section>
+
+      <section id="echipamente" className="mt-6 scroll-mt-6 rounded-3xl bg-white p-6 ring-1 ring-forest-900/10 sm:p-8">
+        <h2 className="text-xl font-semibold">Echipamente și incidente</h2>
+        <div className="mt-3"><EquipmentPanel farmSlug={farm.slug} equipment={equipment} incidents={incidents} actor="admin" addAction={addEquipmentAdminAction} advanceAction={advanceIncidentAdminAction} /></div>
       </section>
 
       <section id="plan" className="mt-6 scroll-mt-6 rounded-3xl bg-white p-6 ring-1 ring-forest-900/10 sm:p-8">

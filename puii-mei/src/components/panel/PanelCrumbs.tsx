@@ -29,6 +29,7 @@ const LABELS: Record<string, string> = {
   "/cont/gospodar/documente": "Documente și cheltuieli",
   "/cont/gospodar/etichete": "Etichete",
   "/cont/gospodar/legislatie": "Legislație",
+  "/cont/gospodar/echipamente": "Echipamente",
   "/cont/investitor": "Investițiile mele",
 };
 const LAST: Record<string, string> = { regim: "Regim și suprafață", jurnal: "Jurnal de creștere", contract: "Contract", etichete: "Etichete", documente: "Documente și cheltuieli" };

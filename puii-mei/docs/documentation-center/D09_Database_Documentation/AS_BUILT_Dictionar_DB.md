@@ -127,6 +127,28 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | lat | lat | num |  |
 | lng | lng | num |  |
 
+## productie.equipment — colecția `equipment`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| farmSlug | farm_slug | text | identitate.entities |
+| category | category | text |  |
+| status | status | text |  |
+| pen | pen | num |  |
+| createdAt | created_at | ts |  |
+
+## productie.equipment_incidents — colecția `equipment-incidents`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| farmSlug | farm_slug | text | identitate.entities |
+| equipmentId | equipment_id | text | productie.equipment |
+| severity | severity | text |  |
+| status | status | text |  |
+| at | at | ts |  |
+
 ## productie.care_checks — colecția `care-checks`
 
 | Cheie JSON | Coloană | Tip | Legătură |

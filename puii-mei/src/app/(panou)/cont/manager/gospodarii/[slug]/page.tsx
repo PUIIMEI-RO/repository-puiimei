@@ -14,7 +14,9 @@ import { ManagerFarmDetail } from "@/components/panel/ManagerFarm";
 import { landRepository } from "@/server/repositories/land";
 import { governanceRepository } from "@/server/repositories/governance";
 import { fundingLabels } from "@/lib/funding";
-import { advanceFundingAction, measureLandAction, uploadMeasurementAction } from "../../actions";
+import { addEquipmentAction, advanceFundingAction, advanceIncidentManagerAction, measureLandAction, reportIncidentManagerAction, uploadMeasurementAction } from "../../actions";
+import { EquipmentPanel } from "@/components/equipment/EquipmentPanel";
+import { equipmentRepository, incidentRepository } from "@/server/repositories/equipment";
 import { MeasurementPlan, measurementStatus } from "@/components/gis/MeasurementPlan";
 import { SUPPORTED_CRS } from "@/lib/gis/measurement";
 
@@ -31,7 +33,7 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
   const user = await requireUser(["manager-local", "manager-zonal"], `/cont/manager/gospodarii/${slug}`);
   const farm = (await farmsInScope(user)).find((f) => f.slug === slug);
   if (!farm) notFound();
-  const [lots, items, people, care, checks, land, gov] = await Promise.all([
+  const [lots, items, people, care, checks, land, gov, equipment, incidents] = await Promise.all([
     lotRepository.byFarms([slug], { all: true }),
     farmerDayBatch([slug]),
     userRepository.byFarm(slug),
@@ -39,6 +41,8 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
     careCheckRepository.forDay(slug, todayRo()),
     landRepository.bySlug(slug),
     governanceRepository.bySlug(slug),
+    equipmentRepository.byFarm(slug),
+    incidentRepository.byFarm(slug),
   ]);
   const funding = gov?.funding;
   const lei = (b: number) => `${(b / 100).toLocaleString("ro-RO")} lei`;
@@ -77,6 +81,10 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
           <label className="text-sm font-semibold">Observații<input name="note" defaultValue={land?.fieldNote} placeholder="Ex. pășune îngrădită, acces auto" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" /></label>
           <div className="self-end"><button className="w-full rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white">Trimite măsurătoarea</button></div>
         </form>
+      </section>
+      <section id="echipamente" data-manager-echipamente className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
+        <h2 className="text-lg font-semibold">Echipamente și incidente</h2>
+        <div className="mt-3"><EquipmentPanel farmSlug={slug} equipment={equipment} incidents={incidents} actor="manager" addAction={addEquipmentAction} reportAction={reportIncidentManagerAction} advanceAction={advanceIncidentManagerAction} /></div>
       </section>
       <section id="plan" data-manager-plan className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
         <h2 className="text-lg font-semibold">Planul măsurat (DXF)</h2>

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { emptyLedger, GRACE_MS, reconcile, release, reserve, seatViolation, setCapacity, usedSeats, type PreorderSnapshot } from "./seats-core.ts";
+import { applyHold, emptyLedger, GRACE_MS, heldSeats, reconcile, release, releaseHold, reserve, seatViolation, setCapacity, usedSeats, type PreorderSnapshot } from "./seats-core.ts";
 
 const now = new Date("2026-11-23T12:00:00Z");
 const later = (ms: number) => new Date(now.getTime() + ms);
@@ -68,4 +68,32 @@ test("capacitatea nu poate scădea sub locurile ocupate", () => {
   assert.equal(ok.ok, true);
   assert.equal(ok.ledger.capacity, 60);
   assert.equal(seatViolation(ok.ledger), null);
+});
+
+test("GC-07: blocarea ia doar locuri libere; comenzile confirmate rămân; deficitul se raportează", () => {
+  let l = lot(80);
+  for (const id of ["a", "b", "c"]) l = reserve(l, [], id, 20, now).ledger; // 60 ocupate
+  const h = applyHold(l, [], "inc:1", 40, now);
+  assert.equal(h.taken, 20);
+  assert.equal(h.deficit, 20);
+  assert.equal(usedSeats(h.ledger), 60); // nicio comandă dislocată
+  assert.equal(seatViolation(h.ledger), null);
+  // Idempotentă pe id: re-aplicarea nu dublează.
+  assert.equal(heldSeats(applyHold(h.ledger, [], "inc:1", 40, now).ledger), 20);
+});
+
+test("GC-08: după blocare nu se mai vinde peste capacitate; ridicarea blocării eliberează locurile", () => {
+  let l: ReturnType<typeof lot> = applyHold(lot(80), [], "inc:2", 40, now).ledger;
+  l = reserve(l, [], "a", 40, now).ledger;
+  assert.equal(reserve(l, [], "b", 1, now).ok, false); // 40 comenzi + 40 blocate = 80
+  const released = releaseHold(l, "inc:2", now)!;
+  assert.equal(heldSeats(released), 0);
+  assert.equal(reserve(released, [], "b", 40, now).ok, true);
+  assert.equal(releaseHold(released, "inc:2", now), null);
+});
+
+test("GC-08: blocarea supraviețuiește reconcilierii cu precomenzile (nu e o rezervare de comandă)", () => {
+  const l = applyHold(lot(40), [], "inc:3", 40, now).ledger;
+  const r = reconcile(l, [], later(GRACE_MS * 10));
+  assert.equal(heldSeats(r), 40);
 });

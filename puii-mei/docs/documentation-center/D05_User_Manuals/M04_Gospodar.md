@@ -55,3 +55,8 @@ Vara confirmă mutarea zilnică pe poziția afișată în circuitul de 14, cu fo
 Vara, jurnalul arată pentru fiecare țarc **amplasamentul zilei** din circuitul de 14 (ziua 1 → 1, … ziua 14 → 14, ziua 15
 → din nou 1). Muți țarcul acolo, faci o poză și apeși **Am mutat țarcul pe poziția N**. Nu se cere GPS: poziția notată e
 cea planificată, iar poza și ora sunt dovada.
+
+### Echipamente și probleme (09.12.2026)
+Din pagina principală, cartonașul „Echipamente” → „raportează”: alegi echipamentul, gravitatea și descrii ce s-a întâmplat. O problemă critică
+oprește temporar vânzarea locurilor libere ale lotului deschis (comenzile deja confirmate rămân); managerul local o
+evaluează, iar adminul o închide după verificare.
