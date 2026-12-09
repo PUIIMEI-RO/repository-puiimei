@@ -21,6 +21,12 @@ export type SeatLedger = {
    * precomenzile și nu se eliberează singure. Iau doar locuri LIBERE (nu dislocă nicio comandă confirmată).
    */
   holds?: Record<string, number>;
+  /**
+   * C02 (GC08-03): locuri ținute temporar la checkout (coșul clientului), cu expirare. Se numără la capacitate cât sunt
+   * active; expiră singure (reconcilierea le scoate) și NU ating comenzile confirmate. La confirmare se transformă în
+   * rezervare (`reserve(..., { fromHold })`).
+   */
+  checkoutHolds?: Record<string, { birds: number; expiresAt: string }>;
   updatedAt: string;
 };
 
@@ -29,6 +35,10 @@ export type PreorderSnapshot = { id: string; lotCode: string | null; birds: numb
 
 export const usedSeats = (l: Pick<SeatLedger, "allocations">) => Object.values(l.allocations).reduce((s, n) => s + n, 0);
 export const heldSeats = (l: Pick<SeatLedger, "holds">) => Object.values(l.holds ?? {}).reduce((s, n) => s + n, 0);
+/** Locurile ținute ACUM la checkout (doar cele neexpirate), opțional fără un anumit hold. */
+export const checkoutSeats = (l: Pick<SeatLedger, "checkoutHolds">, now: Date, except?: string) =>
+  Object.entries(l.checkoutHolds ?? {}).reduce((s, [id, h]) => (id !== except && Date.parse(h.expiresAt) > now.getTime() ? s + h.birds : s), 0);
+export const CHECKOUT_HOLD_MS = 15 * 60_000;
 
 export function emptyLedger(code: string, capacity: number, now: Date): SeatLedger {
   return { id: code, capacity, allocations: {}, reservedAt: {}, updatedAt: now.toISOString() };
@@ -52,20 +62,46 @@ export function reconcile(ledger: SeatLedger, snapshot: PreorderSnapshot, now: D
   for (const p of snapshot) {
     if (p.lotCode === code && p.status !== "anulata" && !(p.id in allocations)) allocations[p.id] = p.birds; // adoptată
   }
-  return { ...ledger, allocations, reservedAt, updatedAt: now.toISOString() };
+  // Hold-urile de checkout expirate dispar (nu eliberează nicio comandă confirmată: acelea sunt în `allocations`).
+  const checkoutHolds = Object.fromEntries(Object.entries(ledger.checkoutHolds ?? {}).filter(([, h]) => Date.parse(h.expiresAt) > now.getTime()));
+  return { ...ledger, allocations, reservedAt, checkoutHolds, updatedAt: now.toISOString() };
 }
 
 /** Ocupă locuri pentru precomandă. Idempotent: aceeași precomandă se numără o singură dată. */
-export function reserve(ledger: SeatLedger, snapshot: PreorderSnapshot, preorderId: string, birds: number, now: Date) {
+export function reserve(ledger: SeatLedger, snapshot: PreorderSnapshot, preorderId: string, birds: number, now: Date, opts: { fromHold?: string } = {}) {
   const l = reconcile(ledger, snapshot, now);
   const allocations = { ...l.allocations };
   const reservedAt = { ...l.reservedAt };
+  const checkoutHolds = { ...(l.checkoutHolds ?? {}) };
   delete allocations[preorderId];
-  // Locurile blocate (G07) nu se vând: comenzi + blocări + cererea ≤ capacitate.
-  if (usedSeats({ allocations }) + heldSeats(l) + birds > l.capacity) return { ok: false as const, ledger: l };
+  // C02: confirmarea unui checkout folosește locurile ținute de propriul hold (dacă n-a expirat), apoi îl consumă.
+  const own = opts.fromHold ? opts.fromHold : undefined;
+  if (own) delete checkoutHolds[own];
+  // Locurile blocate (G07) și cele ținute de ALTE checkout-uri active nu se vând: comenzi + blocări + cererea ≤ capacitate.
+  if (usedSeats({ allocations }) + heldSeats(l) + checkoutSeats({ checkoutHolds }, now) + birds > l.capacity) return { ok: false as const, ledger: l };
   allocations[preorderId] = birds;
   reservedAt[preorderId] = now.toISOString();
-  return { ok: true as const, ledger: { ...l, allocations, reservedAt } };
+  return { ok: true as const, ledger: { ...l, allocations, reservedAt, checkoutHolds } };
+}
+
+/**
+ * C02 (GC08-03): ține `birds` locuri pentru un checkout, până la `now + ttlMs`. Tot sau nimic pe lot; idempotent pe id
+ * (reînnoiește expirarea). Nu ia niciodată din locurile comenzilor confirmate sau ale altor checkout-uri active.
+ */
+export function placeCheckoutHold(ledger: SeatLedger, snapshot: PreorderSnapshot, holdId: string, birds: number, now: Date, ttlMs = CHECKOUT_HOLD_MS) {
+  const l = reconcile(ledger, snapshot, now);
+  const n = Math.floor(birds);
+  const free = l.capacity - usedSeats(l) - heldSeats(l) - checkoutSeats(l, now, holdId);
+  if (n <= 0 || n > free) return { ok: false as const, free: Math.max(0, free), ledger: l };
+  const checkoutHolds = { ...(l.checkoutHolds ?? {}), [holdId]: { birds: n, expiresAt: new Date(now.getTime() + ttlMs).toISOString() } };
+  return { ok: true as const, free: free - n, ledger: { ...l, checkoutHolds } };
+}
+
+export function releaseCheckoutHold(ledger: SeatLedger, holdId: string, now: Date): SeatLedger | null {
+  if (!ledger.checkoutHolds || !(holdId in ledger.checkoutHolds)) return null;
+  const checkoutHolds = { ...ledger.checkoutHolds };
+  delete checkoutHolds[holdId];
+  return { ...ledger, checkoutHolds, updatedAt: now.toISOString() };
 }
 
 export function release(ledger: SeatLedger, preorderId: string, now: Date): SeatLedger | null {
@@ -93,7 +129,7 @@ export function applyHold(ledger: SeatLedger, snapshot: PreorderSnapshot, holdId
   const l = reconcile(ledger, snapshot, now);
   const holds = { ...(l.holds ?? {}) };
   delete holds[holdId];
-  const free = Math.max(0, l.capacity - usedSeats(l) - heldSeats({ holds }));
+  const free = Math.max(0, l.capacity - usedSeats(l) - heldSeats({ holds }) - checkoutSeats(l, now));
   const taken = Math.max(0, Math.min(Math.floor(birds), free));
   if (taken > 0) holds[holdId] = taken;
   return { taken, deficit: Math.max(0, Math.floor(birds) - taken), ledger: { ...l, holds } };

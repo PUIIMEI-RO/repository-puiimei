@@ -99,6 +99,12 @@ cere să scrii pe scurt de ce. Așa confirmi situația cu cuvintele tale (nu vez
 Rezerva pentru mortalitate e de 5%: avansul conține puii de o zi, furajul și o rezervă (aproximativ 5,26% din ele) care
 acoperă pierderea a până la 5% din pui. Apare pe rând separat în precomandă și pe pagina comenzii.
 
+### Împărțirea comenzii: propunere, apoi confirmare (09.12.2026)
+Dacă nu există o gospodărie cu loc pentru toți puii, apasă „Vezi propunerea”. Vezi în câte gospodării se împarte
+comanda, iar locurile sunt ținute pentru tine 15 minute. „Confirmă împărțirea” creează părțile, fiecare cu contractul,
+avansul și livrarea ei. „Renunță” eliberează locurile. Dacă trec cele 15 minute, propunerea expiră și o poți cere din
+nou.
+
 ### Ce vezi din creștere (09.12.2026)
 Pe pagina comenzii vezi jurnalul lotului (mutări cu poziția din 14, hrăniri, verificări, fotografii), fără coordonate
 exacte și fără datele altor clienți. La „Cifrele comenzii” vezi:

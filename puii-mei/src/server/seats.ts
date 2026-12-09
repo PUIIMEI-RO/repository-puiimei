@@ -1,7 +1,7 @@
 import "server-only";
 import { store } from "./db/store";
 import { lotSeatCapacities, lotSeatCapacity } from "./repositories/catalog";
-import { applyHold, emptyLedger, reconcile, release, releaseHold, reserve, seatViolation, setCapacity, type PreorderSnapshot, type SeatLedger } from "./seats-core";
+import { applyHold, CHECKOUT_HOLD_MS, emptyLedger, placeCheckoutHold, reconcile, release, releaseCheckoutHold, releaseHold, reserve, seatViolation, setCapacity, type PreorderSnapshot, type SeatLedger } from "./seats-core";
 
 /**
  * Registrul de locuri al fiecărui lot (CG-04), colecția `lot-seats`. Fiecare operație citește, verifică și scrie
@@ -30,7 +30,7 @@ async function lotSnapshot(code: string, ledger?: SeatLedger | null): Promise<Pr
 }
 
 /** Ocupă `birds` locuri pe lot pentru precomandă. `false` = nu mai e loc (registrul nu primește precomanda). */
-export async function reserveSeats(code: string, preorderId: string, birds: number): Promise<boolean> {
+export async function reserveSeats(code: string, preorderId: string, birds: number, opts: { fromHold?: string } = {}): Promise<boolean> {
   const [cap, snap] = await Promise.all([lotSeatCapacity(code), lotSnapshot(code)]);
   if (!cap) return false;
   const now = new Date();
@@ -38,11 +38,55 @@ export async function reserveSeats(code: string, preorderId: string, birds: numb
     SEATS,
     code,
     (cur) => {
-      const r = reserve(cur ?? emptyLedger(code, cap.capacity, now), snap, preorderId, birds, now);
+      const r = reserve(cur ?? emptyLedger(code, cap.capacity, now), snap, preorderId, birds, now, opts);
       return { patch: r.ledger, result: r.ok };
     },
     emptyLedger(code, cap.capacity, now),
   );
+}
+
+/**
+ * C02 (GC08-03): ține locurile unui coș pe TOATE loturile lui, tot sau nimic. Capacitatea și imaginea comenzilor se citesc
+ * înainte; apoi, într-o singură tranzacție, registrele se blochează în ordinea codurilor (fără interblocări) și se pune
+ * hold-ul pe fiecare. Dacă un lot nu mai are loc, tranzacția se anulează și niciun hold nu rămâne.
+ */
+export async function holdCart(cartId: string, parts: { lotCode: string; birds: number }[], ttlMs = CHECKOUT_HOLD_MS): Promise<{ ok: true; expiresAt: string } | { ok: false; lotCode: string; free: number }> {
+  const sorted = [...parts].sort((a, b) => a.lotCode.localeCompare(b.lotCode));
+  const pre = await Promise.all(sorted.map(async (p) => ({ ...p, cap: await lotSeatCapacity(p.lotCode), snap: await lotSnapshot(p.lotCode) })));
+  const now = new Date();
+  const missing = pre.find((p) => !p.cap);
+  if (missing) return { ok: false, lotCode: missing.lotCode, free: 0 };
+  class Full extends Error { constructor(public lotCode: string, public free: number) { super("fără loc"); } }
+  try {
+    await store.atomic(async () => {
+      for (const p of pre) {
+        const r = await store.transact<SeatLedger, { ok: boolean; free: number }>(
+          SEATS,
+          p.lotCode,
+          (cur) => {
+            const h = placeCheckoutHold(cur ?? emptyLedger(p.lotCode, p.cap!.capacity, now), p.snap, cartId, p.birds, now, ttlMs);
+            return { patch: h.ok ? h.ledger : undefined, result: { ok: h.ok, free: h.free } };
+          },
+          emptyLedger(p.lotCode, p.cap!.capacity, now),
+        );
+        if (!r.ok) throw new Full(p.lotCode, r.free);
+      }
+    });
+  } catch (e) {
+    if (e instanceof Full) return { ok: false, lotCode: e.lotCode, free: e.free };
+    throw e;
+  }
+  return { ok: true, expiresAt: new Date(now.getTime() + ttlMs).toISOString() };
+}
+
+/** C02: renunțarea la coș eliberează locurile ținute (expirarea le-ar elibera oricum). */
+export async function releaseCart(cartId: string, lotCodes: string[]): Promise<void> {
+  for (const code of [...lotCodes].sort()) {
+    await store.transact<SeatLedger, void>(SEATS, code, (cur) => {
+      const next = cur ? releaseCheckoutHold(cur, cartId, new Date()) : null;
+      return { patch: next ?? undefined, result: undefined };
+    });
+  }
 }
 
 /** G07: blochează locuri libere pe lot (incident critic); aceeași tranzacție cu blocare pe rând ca rezervările. */

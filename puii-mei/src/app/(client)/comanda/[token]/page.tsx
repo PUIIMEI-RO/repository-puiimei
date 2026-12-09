@@ -18,7 +18,8 @@ import { site } from "@/lib/site";
 import { tourStatusLabels } from "@/lib/delivery";
 import { feedFor, feedStatusOf, orderFarm } from "@/server/orders";
 import { preorderRepository } from "@/server/repositories/preorders";
-import { zoneRepository } from "@/server/repositories/catalog";
+import { farmRepository, zoneRepository } from "@/server/repositories/catalog";
+import { activeCart } from "@/lib/cart";
 import { parcelRepository, tourRepository } from "@/server/repositories/delivery";
 import { allocationChoiceAction, cancelOrderAction, claimOrderAction, declarePaymentAction } from "@/app/(site)/comanda/actions";
 import { getCurrentUser } from "@/server/session";
@@ -70,6 +71,10 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
   const roomLots = (await lotsRepo.openForPreorder()).filter((l) => sellableBirds(l) > 0);
   const maxSingle = Math.max(0, ...roomLots.map((l) => sellableBirds(l)));
   const totalFree = roomLots.reduce((s, l) => s + sellableBirds(l), 0);
+  // C02 (GC08-03): coșul activ (propunerea cu locuri ținute); unul expirat nu se mai arată.
+  const cart = activeCart(order);
+  const cartUntil = cart ? new Date(cart.expiresAt).toLocaleTimeString("ro-RO", { timeZone: "Europe/Bucharest", hour: "2-digit", minute: "2-digit" }) : "";
+  const farmNames = new Map(cart ? (await Promise.all(cart.parts.map((x) => farmRepository.bySlug(x.farmSlug, { includeInactive: true })))).filter((f) => f !== null).map((f) => [f!.slug, f!.name] as [string, string]) : []);
   const rootNumber = order.parentNumber ?? order.number;
   const [siblings, lotOrders] = await Promise.all([preorderRepository.family(rootNumber), lot ? preorderRepository.byLots([lot.code]) : []]);
   // C03 (GC08-05): clientul vede jurnalul lotului fără coordonate (nici cele vechi, cu GPS) și fără autori interni.
@@ -225,14 +230,38 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 </p>
               </>
             )}
+            {cart ? (
+              <div className="mt-5 rounded-2xl bg-white p-4" data-cart>
+                <p className="font-semibold">Propunerea de împărțire (locurile sunt ținute pentru tine până la {cartUntil})</p>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {cart.parts.map((x) => (
+                    <li key={x.lotCode}>{x.birds} pui · {farmNames.get(x.farmSlug) ?? x.farmSlug} · lot <span className="font-mono">{x.lotCode}</span></li>
+                  ))}
+                  {cart.waitingBirds > 0 && <li className="text-muted">{cart.waitingBirds} pui rămân în așteptare, până apare loc.</li>}
+                </ul>
+                <p className="mt-2 text-xs text-muted">Coșul nu e încă un contract. La confirmare, fiecare gospodărie are contractul, avansul și livrarea ei.</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <form action={allocationChoiceAction}>
+                    <input type="hidden" name="token" value={token} />
+                    <input type="hidden" name="choice" value="confirma" />
+                    <button className={buttonClasses("primary", "md")}>Confirmă împărțirea</button>
+                  </form>
+                  <form action={allocationChoiceAction}>
+                    <input type="hidden" name="token" value={token} />
+                    <input type="hidden" name="choice" value="renunta" />
+                    <button className={buttonClasses("ghost", "md")}>Renunță</button>
+                  </form>
+                </div>
+              </div>
+            ) : (
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {totalFree > 0 && (
                 <form action={allocationChoiceAction} className="rounded-2xl bg-white p-4">
                   <input type="hidden" name="token" value={token} />
                   <input type="hidden" name="choice" value="imparte" />
                   <p className="font-semibold">Împarte comanda</p>
-                  <p className="mt-1 text-sm text-muted">În mai multe gospodării: fiecare parte are livrarea, avansul și pagina ei.</p>
-                  <button className={buttonClasses("primary", "md", "mt-3")}>Împarte</button>
+                  <p className="mt-1 text-sm text-muted">În mai multe gospodării: vezi propunerea, cu locurile ținute 15 minute, apoi confirmi. Fiecare parte are livrarea, avansul și contractul ei.</p>
+                  <button className={buttonClasses("primary", "md", "mt-3")}>Vezi propunerea</button>
                 </form>
               )}
               {order.allocation.status === "alegere" && (
@@ -245,6 +274,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 </form>
               )}
             </div>
+            )}
           </section>
         )}
 

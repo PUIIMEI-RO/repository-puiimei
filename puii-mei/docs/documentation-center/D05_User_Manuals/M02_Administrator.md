@@ -96,3 +96,7 @@ curierului, fotografia și locul (GPS sau motivul lipsei). Decizia se ia cu not�
 - „Retrage coletul” o oprește.
 Deblocarea unui incident care nu e de temperatură nu permite predarea la temperatură neconformă: aceea cere decizie
 separată.
+
+### Locuri ținute la checkout (09.12.2026)
+Locurile ținute de clienți în propunerea de împărțire (15 minute) se scad din locurile libere ale loturilor. După
+expirare se eliberează singure, iar comenzile confirmate nu sunt niciodată afectate.

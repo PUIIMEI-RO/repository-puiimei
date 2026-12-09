@@ -187,6 +187,11 @@ export interface Preorder {
   parentNumber?: string;
   /** Contul de client (opțional) căruia îi aparține comanda. */
   customerUserId?: string;
+  /**
+   * C02 (GC08-03): coșul în checkout — propunerea de împărțire pe gospodării, cu locurile ținute până la `expiresAt`.
+   * Coșul NU e contract: abia confirmarea creează părțile (fiecare cu contractul, avansul și livrarea ei).
+   */
+  cart?: { id: string; parts: { lotCode: string; farmSlug: string; birds: number }[]; waitingBirds: number; expiresAt: string; at: string };
   /** C02: versiunile contractului (fotografii ale convenției, doar cu adăugare). Vezi src/lib/contract-snapshot.ts. */
   contractVersions?: ContractVersion[];
 }

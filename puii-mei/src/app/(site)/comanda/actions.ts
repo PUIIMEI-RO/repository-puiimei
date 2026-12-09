@@ -6,7 +6,7 @@ import { declareFeedPayment } from "@/server/orders";
 import { claimOrder, requestOrderPin, requireOrderAccess, verifyOrderPin } from "@/server/order-access";
 import { preorderRepository } from "@/server/repositories/preorders";
 import { notifyOrderEvent } from "@/server/notifications";
-import { chooseWait, processWaitingPreorders, splitPreorder } from "@/server/allocation";
+import { cancelCart, chooseWait, processWaitingPreorders, proposeSplit, splitPreorder } from "@/server/allocation";
 import { releaseSeats } from "@/server/seats";
 import { auditedAction } from "@/server/audit";
 
@@ -69,8 +69,15 @@ async function allocationChoiceAction__impl(formData: FormData) {
   const p = await requireOrderAccess(token);
   if (!p) redirect("/comanda");
   if (!p.lotCode && p.status !== "anulata") {
-    if (formData.get("choice") === "imparte") await splitPreorder(p);
-    else await chooseWait(p);
+    // C02 (GC08-03): „imparte” = propunerea (coș cu locuri ținute), „confirma” = împărțirea, „renunta” = eliberează.
+    const choice = formData.get("choice");
+    if (choice === "imparte") await proposeSplit(p);
+    else if (choice === "confirma") await splitPreorder(p);
+    else if (choice === "renunta") await cancelCart(p);
+    else {
+      await cancelCart(p);
+      await chooseWait(p);
+    }
   }
   revalidatePath("/", "layout");
   redirect(`/comanda/${token}#alocare`);
