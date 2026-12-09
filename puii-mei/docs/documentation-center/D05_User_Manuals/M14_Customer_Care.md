@@ -25,3 +25,7 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 Comunică compensările și termenele, fără supliment mortalitate; modificare adresă după traseu doar solicitare, refund în flux autorizat.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+## Actualizare CP-GC08 — 09.12.2026
+AI+operator, auto-routing gospodărie/categorie, SLA/escaladare; client vede conversație, nu note interne; evaluare după comandă/caz.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

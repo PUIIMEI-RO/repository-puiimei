@@ -62,3 +62,7 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 - Doar MASTER: consola și acțiunile DEMO, „Șterge datele de test”, conturile DEMO, crearea de administratori și
   link nou / dezactivare / reset MFA / ștergere pe conturi de administrator (blochează preluarea contului fondatorului).
 - Teste: unit GC-01 (`src/lib/master-access.test.ts`), E2E `e2e/master-admin.spec.ts`.
+
+## Actualizare CP-GC08 — 09.12.2026
+C08 autentificare la fiecare sesiune, nu la fiecare pagină; fără remember-me bypass; revocare server, OTP profil vs cheie singură comandă; VAMA per obiect/câmp/acțiune/fișier.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

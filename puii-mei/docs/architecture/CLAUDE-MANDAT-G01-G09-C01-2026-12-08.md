@@ -1,4 +1,6 @@
 # Mandat Claude Code — implementare CP-GC01-20261208
+
+> Istoric CP-GC01 — înlocuit prospectiv de CP-GC08-20261209. C02–C08 acum aprobate; vezi [Baseline integral](CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../documentation-center/D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md).
 Fondatorul a validat G01–G09 și C01 și a cerut punerea tehnică în executare înainte de C02. Sursa normativă: CHECKPOINT-G01-G09-C01-2026-12-08.md; manual D03 CP-GC01-MANUAL.md. Nu începe C02, nu rescrie sistemul, nu promova nevalidările legale în reguli definitive. Nu merge/deploy/migrare producție/plăți/reset fără aprobare separată.
 
 ## 0. Reconciliere obligatorie

@@ -60,3 +60,7 @@ cea planificată, iar poza și ora sunt dovada.
 Din pagina principală, cartonașul „Echipamente” → „raportează”: alegi echipamentul, gravitatea și descrii ce s-a întâmplat. O problemă critică
 oprește temporar vânzarea locurilor libere ale lotului deschis (comenzile deja confirmate rămân); managerul local o
 evaluează, iar adminul o închide după verificare.
+
+## Actualizare CP-GC08 — 09.12.2026
+Confirmă mutare foto/oră, declarativ fără GNSS zilnic; ridicare foto curier, GPS și temperatură; jurnal G05 unic.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

@@ -29,3 +29,7 @@
 
 ## Actualizare CP-GC01 — 08.12.2026
 Mandat activ înainte de C02: citește [baseline](puii-mei/docs/architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md) și [mandat de execuție](puii-mei/docs/architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md); actualizează documentele și PR62 cu dovezi.
+
+## Actualizare CP-GC08 — 09.12.2026
+Mandatul CP-GC08 extinde CP-GC01: C02–C08 sunt acum autorizate funcțional. Folosește P0–P8 și GC08-01..20; fără merge/deploy/migrare producție, plăți reale sau reset.
+[Baseline integral](puii-mei/docs/architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](puii-mei/docs/documentation-center/D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](puii-mei/docs/architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

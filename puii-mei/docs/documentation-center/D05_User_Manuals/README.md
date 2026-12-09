@@ -38,3 +38,7 @@ previzualizarea zonei localității. Când localitatea nu e găsită, harta arat
 Manualele pe rol actualizate cu cerințe țintă; AS-BUILT rămâne generat exclusiv din cod. C01 profil unic, OTP și cheie comandă distinctă.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+Manual client C01–C08 complet; acces la fiecare sesiune, mobil/desktop. Rolele operează aceleași cartonașe, nu copii.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
