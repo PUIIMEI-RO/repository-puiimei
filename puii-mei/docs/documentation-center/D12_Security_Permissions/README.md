@@ -49,6 +49,11 @@ județul — fără date personale. Pe hartă apar doar nume publice de gospodă
   `preorderId` al unei comenzi proprii; descărcarea trece prin `/fisiere/<id>` (`canViewDocument`).
 - Fotografiile jurnalului: ca înainte, cu codul comenzii pe lot (`/foto/<id>?o=…`).
 
+## Actualizare CP-GC01 — 08.12.2026
+VAMA server-side, Master control plane, Admin data plane, obiect/câmp/acțiune/tenant; OTP profil vs cheie comandă; coordonate private și GPS curier doar în transport activ; audit și refuz implicit.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
 ## MASTER ≠ Admin (as-built, 08.12.2026, P0 SEC, ADR-012, GC-01)
 - Dreptul MASTER e **explicit**: adminul din mediu (`ADMIN_USER`) sau conturile admin din `MASTER_USERS` (Vercel,
   e-mail sau nume de utilizator, separate prin virgulă). Rolul `admin` singur nu mai deschide MASTER.

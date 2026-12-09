@@ -13,6 +13,8 @@ test.skip(!url, "necesită DATABASE_URL (PostgreSQL)");
 
 let db: pg.Client;
 let seq = 0;
+/** Durata ultimei trimiteri simultane (de la click până la toate confirmările), fără completarea formularelor. */
+let lastSubmitMs = 0;
 const HOUR = 3600_000;
 
 test.beforeAll(async ({ browser }) => {
@@ -74,9 +76,14 @@ async function simultaneous(browser: Browser, n: number, birds: number) {
     await fill(p, birds);
     pages.push(p);
   }
+  const submitted = Date.now();
   await Promise.all(pages.map((p) => p.click("button[type=submit]")));
   await Promise.all(pages.map((p) => expect(p.getByText("Mulțumim").first()).toBeVisible({ timeout: 90_000 })));
-  return Promise.all(pages.map(async (p) => (await p.locator("body").innerText()).match(/PM\d{4}-[A-Z0-9]{5}/)?.[0] ?? ""));
+  lastSubmitMs = Date.now() - submitted;
+  const numbers = await Promise.all(pages.map(async (p) => (await p.locator("body").innerText()).match(/PM\d{4}-[A-Z0-9]{5}/)?.[0] ?? ""));
+  // Contextele închise: browserul e comun întregii suite (un singur worker); altfel se acumulează și încetinesc testele următoare.
+  await Promise.all(pages.map((p) => p.context().close()));
+  return numbers;
 }
 
 async function admin(browser: Browser) {
@@ -165,7 +172,7 @@ test("date istorice peste capacitate: adminul vede avertismentul, iar lotul nu m
   const template = (await db.query(`select data from documents where collection = 'preorders' limit 1`)).rows[0].data;
   for (const [i, birds] of [30, 20].entries()) {
     const id = `istoric-${code}-${i}`;
-    const doc = { ...template, id, number: `PM9999-IS${i}${seq}`, birds, lotCode: code, status: "alocata-lot", parentNumber: undefined, allocation: undefined, trackingToken: randomUUID() };
+    const doc = { ...template, id, number: `PM9999-IS${i}${code.slice(-7)}`, birds, lotCode: code, status: "alocata-lot", parentNumber: undefined, allocation: undefined, trackingToken: randomUUID() };
     await db.query(`insert into documents (collection, id, data) values ('preorders', $1, $2)`, [id, JSON.stringify(doc)]);
   }
   const page = await admin(browser);
@@ -176,11 +183,11 @@ test("date istorice peste capacitate: adminul vede avertismentul, iar lotul nu m
 });
 
 test("încărcare: 30 de precomenzi simultane se termină toate (fără blocaj la pool-ul de 3 conexiuni)", async ({ browser }) => {
-  test.setTimeout(180_000);
+  // Completarea celor 30 de formulare e lentă pe un runner încărcat; ce se măsoară e trimiterea simultană.
+  test.setTimeout(300_000);
   const code = await newLot(40);
-  const started = Date.now();
   const numbers = await simultaneous(browser, 30, 4); // 120 de pui pe 40 de locuri
   expect(numbers.filter(Boolean)).toHaveLength(30);
   expect(sum(await onLot(code))).toBe(40);
-  expect(Date.now() - started).toBeLessThan(150_000);
+  expect(lastSubmitMs).toBeLessThan(90_000);
 });

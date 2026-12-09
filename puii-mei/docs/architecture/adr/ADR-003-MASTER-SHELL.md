@@ -133,3 +133,6 @@
   - T012 (fiscal) rămâne blocat până la reguli validate profesional;
   - simularea rulează în browser, izolată, fără bază de date, plăți sau notificări.
 - **Project Control:** L02 și F03 trec la „testare”; restul porților rămân „nedefinit” fără dovadă.
+
+## Actualizare CP-GC01 — 08.12.2026
+Nota de supersedare: descrierea regulii rutiere din ADR este istorică; GEO-80 geodezic este decizia curentă. Master control plane / Admin data plane, a se vedea [baseline](../CHECKPOINT-G01-G09-C01-2026-12-08.md).

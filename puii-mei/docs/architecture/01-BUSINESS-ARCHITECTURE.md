@@ -212,3 +212,6 @@ Formula procentuală anterioară (procent din profitul operațional eligibil, PO
   ca linii noi, nu prin rescriere.
 
 **[VALIDARE]** Tratamentul fiscal și juridic (facturare, TVA, rotunjire) rămâne de validat cu contabilul și juristul.
+
+## Actualizare CP-GC01 — 08.12.2026
+Baseline aprobat funcțional: [CHECKPOINT-G01-G09-C01-2026-12-08.md](CHECKPOINT-G01-G09-C01-2026-12-08.md). CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilnic, G09 80 geodezic și GPS la cerere, avans temporar, Admin vs Master, OTP/PJ/adresă. Noile decizii prevalează prospectiv. Rezerva mortalitate = componentă temporară avans; integral creditată la final, fără spor de preț, fără reportare. Numai costul efectiv intră o dată în costuri. Politica procentului, decont fracționat și refund necesită validare. VAMA server-side, Master control plane, Admin data plane, obiect/câmp/acțiune/tenant; OTP profil vs cheie comandă; coordonate private și GPS curier doar în transport activ; audit și refuz implicit. [Mandat tehnic](CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md).

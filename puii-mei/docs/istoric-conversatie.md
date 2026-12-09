@@ -116,3 +116,6 @@ Rezumatul primei conversații de lucru (noiembrie 2026). Citește împreună cu 
 Vezi `docs/sugestii.md`. Pe scurt: reluarea designului; zone și prețuri editabile din admin; editarea
 gospodăriilor demonstrative; mesaj pe precomandă în perioada „under construction”; IBAN-urile gospodăriilor;
 conturile reale; setările Vercel; verificări juridice; la lansare `UNDER_CONSTRUCTION=0`.
+
+## Actualizare CP-GC01 — 08.12.2026
+CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilnic, G09 80 geodezic și GPS la cerere, avans temporar, Admin vs Master, OTP/PJ/adresă. Noile decizii prevalează prospectiv. Vezi [baseline](architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md) și [mandat](architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md).

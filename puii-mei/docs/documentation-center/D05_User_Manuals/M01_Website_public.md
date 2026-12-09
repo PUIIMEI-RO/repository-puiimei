@@ -30,3 +30,8 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 statului, capital investit, profit net contabil (după validare), kg comercializate; evoluția gospodăriilor, sumele pe luni
 și distribuția pe regiuni de dezvoltare. Doar fapte înregistrate; o sumă care ar
 descrie mai puțin de 3 gospodării nu se publică; cu DEMO pornit, pagina spune că cifrele nu sunt rezultate.
+
+## Actualizare CP-GC01 — 08.12.2026
+Precomandă fără cont obligatoriu; 80 km geodezic, eligibilitate și capacitate server-side, informare mortalitate/avans înainte de plată, fără supliment final.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
