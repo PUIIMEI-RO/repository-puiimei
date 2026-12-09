@@ -14,7 +14,9 @@ import { ManagerFarmDetail } from "@/components/panel/ManagerFarm";
 import { landRepository } from "@/server/repositories/land";
 import { governanceRepository } from "@/server/repositories/governance";
 import { fundingLabels } from "@/lib/funding";
-import { advanceFundingAction, measureLandAction } from "../../actions";
+import { advanceFundingAction, measureLandAction, uploadMeasurementAction } from "../../actions";
+import { MeasurementPlan, measurementStatus } from "@/components/gis/MeasurementPlan";
+import { SUPPORTED_CRS } from "@/lib/gis/measurement";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Gospodăria", robots: { index: false, follow: false } };
@@ -74,6 +76,34 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
           <label className="text-sm font-semibold">Suprafață măsurată (m²)<input name="fieldM2" type="number" min={50} required defaultValue={land?.fieldM2 ?? land?.declaredM2} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" /></label>
           <label className="text-sm font-semibold">Observații<input name="note" defaultValue={land?.fieldNote} placeholder="Ex. pășune îngrădită, acces auto" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" /></label>
           <div className="self-end"><button className="w-full rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white">Trimite măsurătoarea</button></div>
+        </form>
+      </section>
+      <section id="plan" data-manager-plan className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
+        <h2 className="text-lg font-semibold">Planul măsurat (DXF)</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Exportul din programul de măsurare, în Stereo70: parcela pe stratul <code>PARCELA</code>, țarcurile pe <code>TARC</code>, doar segmente drepte.
+          Adminul aprobă versiunea; centrul parcelei devine poziția exactă a gospodăriei (regula de 80 km).
+        </p>
+        {(land?.measurements ?? []).length > 0 && (
+          <ul className="mt-3 space-y-3">
+            {[...(land?.measurements ?? [])].reverse().map((m) => (
+              <li key={m.version} data-plan-version={m.version} className="rounded-xl bg-white/70 p-3 ring-1 ring-slate-200">
+                <p className="text-sm"><strong>v{m.version}</strong> · {measurementStatus[m.status]} · parcela {m.parcelAreaM2.toLocaleString("ro-RO")} m² · {m.pens.length} țarcuri · {m.submittedBy}</p>
+                {m.warnings.length > 0 && <p className="mt-1 text-xs text-amber-800">{m.warnings.join(" ")}</p>}
+                <div className="mt-2"><MeasurementPlan m={m} /></div>
+              </li>
+            ))}
+          </ul>
+        )}
+        <form action={uploadMeasurementAction} className="mt-3 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[180px_1fr_auto]">
+          <input type="hidden" name="farmSlug" value={slug} />
+          <label className="text-sm font-semibold">Sistem de coordonate
+            <select name="crs" defaultValue="EPSG:3844" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+              {Object.entries(SUPPORTED_CRS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+            </select>
+          </label>
+          <label className="text-sm font-semibold">Fișier .dxf<input name="file" type="file" accept=".dxf" required className="mt-1 w-full text-sm" /></label>
+          <div className="self-end"><button className="w-full rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white">Încarcă planul</button></div>
         </form>
       </section>
       <section id="finantare" data-manager-finantare className="dash-glass mt-4 p-4 sm:p-5">

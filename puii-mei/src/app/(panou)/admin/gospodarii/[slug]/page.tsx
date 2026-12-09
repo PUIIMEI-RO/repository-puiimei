@@ -8,6 +8,9 @@ import { inputClasses } from "@/components/forms/Field";
 import { farmRepository } from "@/server/repositories/catalog";
 import { saveFarm, toggleFarmActive } from "../../partner-actions";
 import { saveCompanyAccountAction } from "./cont-actions";
+import { decideMeasurementAction } from "./plan-actions";
+import { landRepository } from "@/server/repositories/land";
+import { MeasurementPlan, MeasurementTable, measurementStatus } from "@/components/gis/MeasurementPlan";
 import { farmPaymentRepository } from "@/server/repositories/farm-payments";
 import { maskIban } from "@/server/iban-core";
 
@@ -21,7 +24,8 @@ export default async function EditFarmPage({ params, searchParams }: PageProps<"
   const sp = await searchParams;
   const farm = await farmRepository.bySlug(slug, { includeInactive: true });
   if (!farm) notFound();
-  const payment = await farmPaymentRepository.bySlug(slug);
+  const [payment, land] = await Promise.all([farmPaymentRepository.bySlug(slug), landRepository.bySlug(slug)]);
+  const plans = [...(land?.measurements ?? [])].reverse();
 
   return (
     <Container className="max-w-3xl py-8">
@@ -55,6 +59,40 @@ export default async function EditFarmPage({ params, searchParams }: PageProps<"
       <section aria-label="Zona gospodăriei" className="mt-6 rounded-3xl bg-white p-6 ring-1 ring-forest-900/10 sm:p-8">
         <h2 className="text-xl">Zona gospodăriei</h2>
         <div className="mt-3"><LocalityPreview village={farm.village} commune={farm.commune} county={farm.county} coordinates={farm.coordinates} label={farm.name} layer="satelit" /></div>
+        <p className="mt-2 text-sm text-muted" data-coordinates-source={farm.coordinatesSource?.kind ?? (farm.coordinates ? "localitate" : "lipsa")}>
+          Poziția pentru regula de 80 km:{" "}
+          {farm.coordinatesSource?.kind === "dxf"
+            ? `exactă, din planul măsurat v${farm.coordinatesSource.version}`
+            : farm.coordinates ? "din localitate (aproximativă până la aprobarea planului măsurat)" : "lipsă: comenzile cu livrare nu se alocă"}
+          .
+        </p>
+      </section>
+
+      <section id="plan" className="mt-6 scroll-mt-6 rounded-3xl bg-white p-6 ring-1 ring-forest-900/10 sm:p-8">
+        <h2 className="text-xl font-semibold">Planul măsurat (DXF)</h2>
+        {plans.length === 0 && <p className="mt-2 text-sm text-muted">Încă nu există. Îl încarcă managerul local din pagina gospodăriei.</p>}
+        <ul className="mt-3 space-y-4">
+          {plans.map((m) => (
+            <li key={m.version} data-plan-version={m.version} data-plan-status={m.status} className="rounded-2xl p-4 ring-1 ring-forest-900/10">
+              <p className="text-sm"><strong>v{m.version}</strong> · {measurementStatus[m.status]} · încărcat de {m.submittedBy}{m.decidedBy ? ` · decis de ${m.decidedBy}` : ""} ·{" "}
+                <Link href={`/admin/gospodarii/${farm.slug}/plan/${m.version}`} className="text-forest-700 underline">Anexa (de tipărit)</Link></p>
+              {m.warnings.length > 0 && <p className="mt-1 text-xs text-amber-800">{m.warnings.join(" ")}</p>}
+              <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                <MeasurementPlan m={m} />
+                <MeasurementTable m={m} />
+              </div>
+              {m.status === "propusa" && (
+                <form action={decideMeasurementAction} className="mt-3 flex flex-wrap items-end gap-2">
+                  <input type="hidden" name="farmSlug" value={farm.slug} />
+                  <input type="hidden" name="version" value={m.version} />
+                  <label className="min-w-0 flex-1 text-sm">Observație<input name="note" className={inputClasses} /></label>
+                  <button name="decision" value="aproba" className="rounded-full bg-forest-700 px-4 py-2 text-sm font-semibold text-white">Aprobă versiunea</button>
+                  <button name="decision" value="respinge" className="rounded-full px-4 py-2 text-sm font-semibold text-red-800 ring-1 ring-red-200">Respinge</button>
+                </form>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="cont" className="mt-6 scroll-mt-6 rounded-3xl bg-white p-6 ring-1 ring-forest-900/10 sm:p-8">

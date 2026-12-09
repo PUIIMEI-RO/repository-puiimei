@@ -122,3 +122,5 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 - SEC: MASTER ≠ Admin, drept MASTER explicit (`MASTER_USERS`), gărzi pe fiecare pagină și acțiune; ADR-012; teste GC-01.
 - P1a GEO-80 (08.12.2026): eligibilitate geodezică WGS84 ≤ 80 km (limita inclusă), pe server, fail closed, la alocarea
   automată, împărțire, așteptare și alocarea manuală; decizia versionată rămâne pe comandă; ADR-013; teste GC-09.
+- P1b GIS-01 (09.12.2026): plan măsurat DXF (Stereo70 → WGS84 identic cu PROJ), versiuni imutabile, încărcare de managerul
+  local, aprobare admin → poziția exactă a gospodăriei pentru GEO-80; anexă de tipărit pe versiune; ADR-014; teste GC-03.

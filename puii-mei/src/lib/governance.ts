@@ -1,6 +1,7 @@
 import type { Lot } from "./domain";
 import { GROWTH, overlapError, pensForArea } from "./growth";
 import type { Funding } from "./funding";
+import type { MeasurementVersion } from "./gis/measurement";
 
 /** Limitele implicite (vânzare directă, sacrificare în gospodărie). Adminul le poate schimba pe gospodărie. */
 export const DEFAULT_LIMITS = {
@@ -69,6 +70,20 @@ export interface FarmLand {
   fieldAt?: string;
   fieldBy?: string;
   fieldNote?: string;
+  /** GIS-01: versiunile planului măsurat (DXF). Geometria unei versiuni nu se mai schimbă; doar starea ei. */
+  measurements?: LandMeasurement[];
+}
+
+export interface LandMeasurement extends MeasurementVersion {
+  version: number;
+  fileId: string;
+  fileName: string;
+  submittedBy: string;
+  submittedAt: string;
+  status: "propusa" | "aprobata" | "respinsa" | "inlocuita";
+  decidedBy?: string;
+  decidedAt?: string;
+  decisionNote?: string;
 }
 
 /** Limitele efective: țarcurile permise de suprafața confirmată, plafoanele admin și cel legal. */
