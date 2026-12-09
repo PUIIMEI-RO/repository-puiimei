@@ -10,6 +10,10 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] (09.12.2026) C02: coș explicit ales de client cu hold temporar la checkout și expirare (GC08-03); politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).
 - [x] (09.12.2026) Avans la refuz / retragere: restituire doar după aprobare explicită (aprobat de fondator).
 
+- [ ] (09.12.2026) C04: procentul pentru mortalitate adăugat la avans (pui + furaj) — de stabilit de fondator; mai multe colete pe aceeași comandă (ADR-020).
+
+- [ ] (09.12.2026) C05: procedura veterinară aprobată pentru incidentele de temperatură (cine evaluează, în cât timp); la refuz / retragere nu există restituiri: decontul compensează în restul de plată (regula fondatorului, ADR-020); ETA și notificare de apropiere (ADR-021).
+
 - [ ] (29.11.2026) MASTER: cont demo de **investitor** în simulare (azi simularea are manageri, gospodari, clienți; curierul intră cu PIN pe tură, fără cont).
 - [ ] (29.11.2026) MASTER: A01/A07 pe date reale după aprobarea mufelor VAMA (V01–V06) și a surselor pentru curieri, furnizori, heatmap-uri.
 - [ ] (29.11.2026) MASTER/A19: publicarea versionată a configurației VAMA (aprobare, rollback) — cere decizia fondatorului.

@@ -3,6 +3,7 @@
 import { useActionState, useState, useTransition } from "react";
 import { submitConfirmation, type ConfirmationFormState } from "@/app/(client)/confirmare/[token]/actions";
 import { PHOTO_SIDES } from "@/lib/delivery";
+import { currentPosition } from "@/lib/client-media";
 import { buttonClasses } from "@/components/ui/Button";
 import { Field, fieldA11y, inputClasses } from "./Field";
 
@@ -24,7 +25,7 @@ async function compress(file: File): Promise<Blob> {
   }
 }
 
-export function ConfirmationForm({ token, birdsOrdered }: { token: string; birdsOrdered: number }) {
+export function ConfirmationForm({ token, birdsOrdered, courierNoGps = false }: { token: string; birdsOrdered: number; courierNoGps?: boolean }) {
   const [state, formAction] = useActionState(submitConfirmation.bind(null, token), initial);
   const [pending, startTransition] = useTransition();
   const errors = state.status === "error" ? state.errors : {};
@@ -44,6 +45,13 @@ export function ConfirmationForm({ token, birdsOrdered }: { token: string; birds
     for (let i = 1; i <= PHOTO_SIDES.length; i++) {
       const f = fd.get(`photo${i}`);
       if (f instanceof File && f.size > 0) fd.set(`photo${i}`, await compress(f), `latura-${i}.jpg`);
+    }
+    // C05: locația telefonului la fotografiile de recepție, ca dovadă de rezervă (opțională; clientul poate refuza).
+    const pos = await currentPosition();
+    if (pos) {
+      fd.set("lat", String(pos.lat));
+      fd.set("lng", String(pos.lng));
+      fd.set("accuracy", String(Math.round(pos.accuracy)));
     }
     startTransition(() => formAction(fd));
   }
@@ -135,6 +143,18 @@ export function ConfirmationForm({ token, birdsOrdered }: { token: string; birds
 
       <div className="space-y-3">
         <p className="text-sm text-muted">După trimitere, confirmarea nu mai poate fi modificată.</p>
+        {courierNoGps && (
+          <div className="rounded-2xl bg-cream-100 p-4 text-sm" data-no-signal>
+            <label htmlFor="noSignalReason" className="block font-semibold text-forest-900">Locația nu merge nici la tine?</label>
+            <p className="mt-1 text-muted">Livratorul a declarat că nu avea semnal GPS la predare. Dacă nici telefonul tău nu dă locația, scrie pe scurt de ce (ex. fără semnal în casă, locație oprită).</p>
+            <textarea id="noSignalReason" name="noSignalReason" rows={2} defaultValue={v.noSignalReason ?? ""} className={`${inputClasses} mt-2`} />
+            {errors.noSignalReason && <p className="mt-1 text-xs font-medium text-red-700">{errors.noSignalReason}</p>}
+          </div>
+        )}
+        <p className="text-xs text-muted" data-reception-location-note>
+          La trimitere, telefonul îți poate cere locația: o salvăm o singură dată, lângă fotografii, ca dovadă de rezervă a
+          recepției. Poți refuza; confirmarea merge și fără.
+        </p>
         <button type="submit" disabled={pending} className={buttonClasses("primary", "lg", "w-full sm:w-auto")}>
           {pending ? "Se trimite…" : allOk ? "Confirm primirea în condițiile promise" : "Trimite confirmarea cu problema semnalată"}
         </button>

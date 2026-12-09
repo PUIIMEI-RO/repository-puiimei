@@ -45,3 +45,17 @@ tura aceasta) sau „Nu pot trimite poziția”. Telefonul nu e urmărit în fun
 ## Actualizare CP-GC08 — 09.12.2026
 Curier browser/PIN, trei QR scoped, foto obligatorie ridicare și client recepție; GPS/temperatură la ridicare și fiecare stop; GPS punctual la cerere pe cursă activă.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Dovezi la fiecare oprire (09.12.2026)
+La ridicare și la fiecare predare: fotografiile, temperatura și poziția GPS sunt obligatorii; ora se salvează automat.
+Dacă telefonul nu dă poziția, deschide „Telefonul nu dă poziția GPS?” și scrie de ce. Oprirea se înregistrează ca
+excepție și adminul e anunțat; fără motiv, oprirea nu se salvează. Dacă temperatura la predare e în afara 0–4 °C,
+coletul NU se predă: se deschide un incident și aștepți decizia adminului (mesajul apare și pe pagina coletului).
+Excepția GPS la predare se verifică la recepție: dacă nici telefonul clientului nu dă locația și clientul explică de ce,
+excepția e confirmată. Dacă telefonul clientului trimite locația, excepția nu e susținută și adminul e anunțat.
+
+### Nu se poate preda (09.12.2026)
+Pe pagina coletului, „Nu se poate preda?” deschide formularul de incident. Alegi ce s-a întâmplat: client absent,
+refuz, colet lipsă sau colet deteriorat. Scrii o descriere, faci o fotografie (ușa, locul sau coletul) și se salvează
+poziția GPS (sau motivul pentru care lipsește). Adminul e anunțat imediat. Coletul nu se predă până la decizia lui:
+„Reîncearcă predarea” sau „Retrage coletul”. Păstrează coletul la rece până atunci.

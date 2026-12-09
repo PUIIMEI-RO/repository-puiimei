@@ -140,6 +140,11 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 - ECO-MORT ca model pur: avans = necesar + rezervă temporară; rezerva nu e taxă și se închide la 0; rest de plată
   independent de folosirea rezervei (1200 / 550 / 650); restituire dacă avansul depășește totalul; compensare din alte
   loturi la același preț, doar cu informarea acceptată; rata rezervei nedecisă → „indisponibil”. ADR-017.
+- P4b (09.12.2026): acordul opțional pentru completare la precomandă (versionat), clauza de mortalitate în contract,
+  propunerea de completare pe comanda din Admin (sezon, 80 km, locuri, același preț; fără acord → indisponibil).
+- C04 (09.12.2026): decont pe livrare – credit proporțional al avansului pe pui livrați, sold per livrare,
+  regularizare finală fără dublare, idempotent. Model pur + teste (GC08-06). Afișat pe pagina comenzii (client) și
+  în Admin la „Plăți”, după cântărire și predare; E2E `decont-livrare`. ADR-020.
 
 ## CP-GC01 — P6a (09.12.2026, Claude)
 - C01: comenzile nu se mai leagă de contul clientului după e-mail la crearea contului; clientul le leagă din pagina
@@ -160,3 +165,13 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 - Contractul e o fotografie versionată, cu amprentă SHA-256, înghețată la alocare. Fiecare parte a unei comenzi
   împărțite are contractul ei (GC08-02). Substituirea gospodăriei cere motiv și anunțarea clientului, iar istoricul nu
   se suprascrie (GC08-04). ADR-022; E2E `contract-versiuni`.
+
+## CP-GC08 — C05 (09.12.2026, Claude)
+- Dovezi obligatorii la fiecare oprire: fotografii, temperatură, GPS real sau excepție GPS cu motiv (auditată, escaladată,
+  fără coordonate inventate). Temperatura în afara 0–4 °C deschide un incident: la predare coletul nu se predă până la
+  decizia autorizată a adminului („conform după evaluare” sau „retras”), luată cu notă. Fotografiile de recepție ale
+  clientului au și locația telefonului, opțional, ca dovadă de rezervă; adminul vede distanța față de locul predării.
+  Excepția GPS a curierului e coroborată de client (fără semnal la amândoi, fiecare cu motivul lui) sau marcată
+  nesusținută și escaladată, dacă telefonul clientului a dat locația. ADR-021; E2E `livrare-dovezi`.
+- C05 (09.12.2026): incidentele de predare raportate de curier (client absent, refuz, lipsă, deteriorare) au descriere,
+  fotografie și GPS (sau excepție). Blochează predarea până la decizia cu notă a adminului: „reîncearcă” sau „retras”.

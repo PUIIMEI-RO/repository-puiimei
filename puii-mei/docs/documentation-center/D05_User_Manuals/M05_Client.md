@@ -58,6 +58,8 @@ Profil unic generat la prima precomandă. Cheia comenzii are scope unic; OTP ver
 Comanda cu livrare se alocă unei gospodării aflate la cel mult 80 km în linie dreaptă de locul marcat pe hartă. Dacă nu
 există una, comanda rămâne în așteptare până apare un loc potrivit.
 
+
+
 ### Comenzile în contul tău (09.12.2026)
 Dacă ai cont de client, comenzile nu apar singure în el. Deschide comanda cu numărul și PIN-ul primit, apoi apasă
 „Leagă comanda de contul meu” (merge doar dacă e-mailul comenzii e al contului tău). De atunci o vezi în cont.
@@ -65,7 +67,8 @@ Dacă ai cont de client, comenzile nu apar singure în el. Deschide comanda cu n
 ### Dacă se pierd pui în creștere (09.12.2026)
 Prețul pe kg nu crește. La precomandă poți bifa acordul ca, dacă e nevoie, comanda să fie completată din alt lot
 apropiat, la același preț (eventual în livrări separate). Fără acord nu se completează nimic automat; ce nu se livrează
-nu se plătește, iar dacă avansul depășește totalul, diferența ți se restituie.
+nu se plătește; diferențele de avans se compensează în restul de plată.
+
 
 ## Actualizare CP-GC08 — 09.12.2026
 C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans proporțional, sold la fiecare livrare, QR/foto recepție, AI/om, notificări săptămânale și importante imediate, setări mobil/desktop, autentificare la fiecare sesiune.
@@ -75,3 +78,21 @@ C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans propor�
 Contractul se fixează („îngheață”) când comanda e alocată unei gospodării. Pagina contractului arată versiunea și
 amprenta ei. Dacă comanda e împărțită în mai multe gospodării, fiecare parte are contractul, avansul și livrarea ei.
 Dacă se schimbă ceva important (de exemplu gospodăria), primești un mesaj, iar versiunea veche rămâne în istoric.
+
+### Decontul livrării (09.12.2026)
+După ce coletul e cântărit și predat, pagina comenzii arată decontul livrării. Vezi ce s-a livrat (pui și kg) și valoarea
+livrării (kg × preț). Avansul se scade din valoarea livrării; la livrarea care încheie comanda se scade integral, o
+singură dată. Dedesubt apare suma de plată. Nu există sume de restituit.
+
+### Avansul recalculat la final (09.12.2026)
+La început plătești puii de o zi și furajul estimat, cu un procent în plus pentru mortalitate. La final, avansul se
+recalculează din costurile reale ale lotului pentru puii tăi: prețul puilor, furajul consumat la prețul de achiziție și
+transportul. Diferența se scade automat din restul de plată. Decontul arată recalcularea și toate sumele. Nu există
+sume de restituit și nu ți se cere nimic peste avans din cauza mortalității.
+
+### Locația la fotografiile de recepție (09.12.2026)
+Când trimiți confirmarea primirii, telefonul îți poate cere locația. O salvăm o singură dată, lângă cele 4 fotografii,
+ca dovadă de rezervă a recepției, de exemplu dacă poziția curierului lipsește. Poți refuza; confirmarea merge și fără.
+Nu te urmărim în afara acestui moment.
+Dacă livratorul a declarat că nu avea semnal GPS la predare și nici telefonul tău nu trimite locația, formularul îți
+cere să scrii pe scurt de ce. Așa confirmi situația cu cuvintele tale (nu vezi ce a scris livratorul).
