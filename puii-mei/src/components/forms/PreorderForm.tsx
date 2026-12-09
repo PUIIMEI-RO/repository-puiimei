@@ -7,6 +7,7 @@ import { initialPreorderState } from "@/app/(site)/precomanda/form-state";
 import type { DeliveryZone, GeoPoint } from "@/lib/domain";
 import { MapPicker } from "@/components/maps/MapPicker";
 import { estimatePrice, feedAdvance, paymentSplit, pricing } from "@/lib/pricing";
+import { COMPENSATION_DISCLOSURE } from "@/lib/mortality-reserve";
 import { formatDate, formatLei, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
@@ -302,6 +303,9 @@ export function PreorderForm({
                   politicii de confidențialitate
                 </Link>
                 . <span className="text-grain-600">*</span>
+              </Checkbox>
+              <Checkbox id="compensationConsent" defaultChecked={values.compensationConsent === "on"}>
+                {COMPENSATION_DISCLOSURE.text} Sunt de acord să fiu contactat pentru o astfel de completare.
               </Checkbox>
               <Checkbox id="marketingConsent" defaultChecked={values.marketingConsent === "on"}>
                 Vreau să primesc noutăți despre loturile noi și gospodăriile partenere.

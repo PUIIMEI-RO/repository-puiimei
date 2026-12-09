@@ -128,3 +128,7 @@ Reconciliere cu implementarea existentă și contractele ICA/VAMA; configurații
 G01–G09 și C01 validate. Compania administrează în mandat, nu revinde; 80 km geodezic, 70 zile planificate, 22 kg viu/mp, rotație 14 în circuit închis. Admin operează; Master configurează.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+G01–G09/C01–C08 aprobate; coș comun, contract separat pe gospodărie, capacitate și hold atomic, preț contractual fix, compensare fără supliment.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

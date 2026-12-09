@@ -28,3 +28,7 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 Rezervă mortalitate temporară în avans, credit integral, zero sold la decont final; cost real o singură dată. Decont fracționat/refund după politică validată.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+## Actualizare CP-GC08 — 09.12.2026
+C04: sold la fiecare livrare, avans proporțional după număr pui, regularizare finală, transfer/online fără numerar. Rezervă temporară zero la închidere, fără dublarea costului. Încasări confirmate doar prin reconciliere; diferență refund autorizat.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

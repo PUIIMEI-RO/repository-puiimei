@@ -166,6 +166,7 @@ export async function splitPreorder(p: Preorder) {
         notes: p.notes,
         estimate: base.estimate,
         marketingConsent: p.marketingConsent,
+        compensationDisclosure: p.compensationDisclosure,
       });
       piece = await preorderRepository.update(created.id, { parentNumber: p.number });
     }

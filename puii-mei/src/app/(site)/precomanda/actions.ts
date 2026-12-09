@@ -17,6 +17,7 @@ import type { PreorderFormState } from "./form-state";
 import { auditNote, auditedAction } from "@/server/audit";
 import { getCurrentUser } from "@/server/session";
 import { tempMarkFor } from "@/lib/sandbox";
+import { COMPENSATION_DISCLOSURE } from "@/lib/mortality-reserve";
 
 async function submitPreorder__impl(
   _prev: PreorderFormState,
@@ -62,6 +63,7 @@ async function submitPreorder__impl(
       notes: data.notes,
       estimate: estimatePrice(data.birds, zone, params.pricePerKg, params.freeDeliveryFrom),
       marketingConsent: data.marketingConsent,
+      ...(data.compensationConsent ? { compensationDisclosure: { version: COMPENSATION_DISCLOSURE.version, at: new Date().toISOString() } } : {}),
     });
     auditNote({ resourceId: preorder.id, changes: { canal: "formular public /precomanda", numar: preorder.number, pui: preorder.birds } });
     await notifyNewPreorder(preorder);

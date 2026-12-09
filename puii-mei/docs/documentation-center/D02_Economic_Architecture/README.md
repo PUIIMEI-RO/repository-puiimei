@@ -194,3 +194,7 @@ Curs 5 lei/EUR strict ipotetic. Verificați TVA, kilometri, garanții, sarcină 
 Rezerva mortalitate = componentă temporară avans; integral creditată la final, fără spor de preț, fără reportare. Numai costul efectiv intră o dată în costuri. Politica procentului, decont fracționat și refund necesită validare.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+C04: sold la fiecare livrare, avans proporțional după număr pui, regularizare finală, transfer/online fără numerar. Rezervă temporară zero la închidere, fără dublarea costului.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

@@ -146,6 +146,8 @@ export interface Preorder {
   notes: string;
   estimate: PriceEstimate;
   marketingConsent: boolean;
+  /** ECO-MORT (GC-11): versiunea informării despre compensare acceptate de client (fără ea, nicio compensare automată). */
+  compensationDisclosure?: { version: string; at: string };
   /** Pinul pus de client pe hartă (livrare la adresă). */
   location?: GeoPoint;
   /** Repere pentru curier (ex. „poarta verde, după pod”). */

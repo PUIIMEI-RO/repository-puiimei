@@ -136,6 +136,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De completat pe site
 
+- [ ] **Aplicarea efectivă a completării după mortalitate** (alocare pe loturile propuse, livrări separate, restituire):
+      azi doar propunere în Admin. (09.12.2026, ADR-017)
+
 - [ ] **Echipamente (G06): praguri de aprobare, SLA, mentenanță preventivă, categoriile critice** — azi politică în cod
       (`G06-ECHIPAMENTE`), de mutat în MASTER după decizie. (09.12.2026, ADR-016)
 

@@ -27,3 +27,7 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 Cont și flux de documente încă de definit; repaus, rotație, densitate și condiții de sacrificare verificate profesional.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+## Actualizare CP-GC08 — 09.12.2026
+Temperatură la ridicare și fiecare livrare, praguri de validat; incidente P1 și identificare comenzi afectate.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
