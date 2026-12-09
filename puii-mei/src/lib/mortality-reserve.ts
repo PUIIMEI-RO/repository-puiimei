@@ -1,0 +1,118 @@
+/**
+ * ECO-MORT (CP-GC01 §8, GC-10 / GC-11), pur, în bani (întregi). Mortalitatea estimată intră în calculul AVANSULUI ca
+ * rezervă temporară; nu majorează prețul / kg și nici suma finală pentru aceeași cantitate. Rezerva nu e taxă, nu e
+ * venit al companiei, nu se reportează: la decontarea finală se închide la 0. Totalul final = kg livrate × preț
+ * contractual (+ doar componente aprobate contractual). Avansul se creditează O SINGURĂ dată; dacă depășește totalul,
+ * diferența intră într-un flux de restituire autorizată, nu în sold negativ. Costul efectiv al mortalității afectează
+ * economia gospodăriei, înregistrat o singură dată.
+ *
+ * Rata / formula rezervei NU e aprobată: politica e „nedecisă”, iar calculul automat al rezervei întoarce explicit
+ * „indisponibil” — nicio valoare implicită de producție nu e inventată (mandat P4).
+ */
+export const MORTALITY_POLICY = { id: "ECO-MORT", version: "2026-12-09", status: "nedecisa" as "nedecisa" | "aprobata", rateBps: null as number | null };
+export type MortalityPolicy = { id: string; version: string; status: "nedecisa" | "aprobata"; rateBps: number | null };
+
+export type Unavailable = { state: "indisponibil"; reason: string };
+const unavailable = (reason: string): Unavailable => ({ state: "indisponibil", reason });
+
+/** Rezerva calculată din politică (doar dacă e aprobată și are rată). Altfel: decizie explicită „indisponibil”. */
+export function reserveFromPolicy(productionNeedBani: number, policy: MortalityPolicy = MORTALITY_POLICY): { state: "calculat"; reserveBani: number; policy: string } | Unavailable {
+  if (policy.status !== "aprobata" || policy.rateBps === null) return unavailable("Rata rezervei pentru mortalitate nu e aprobată (ECO-MORT).");
+  if (!Number.isInteger(productionNeedBani) || productionNeedBani < 0) return unavailable("Necesarul de producție lipsește.");
+  return { state: "calculat", reserveBani: Math.round((productionNeedBani * policy.rateBps) / 10_000), policy: `${policy.id}@${policy.version}` };
+}
+
+/** Avansul = necesar de producție + rezerva temporară (stabilită explicit sau din politica aprobată). */
+export function advanceTotal(productionNeedBani: number, reserveBani: number): number {
+  if (![productionNeedBani, reserveBani].every((n) => Number.isInteger(n) && n >= 0)) throw new Error("Sume invalide.");
+  return productionNeedBani + reserveBani;
+}
+
+/** Evenimentele rezervei unei comenzi (registru doar cu adăugare). */
+export type ReserveEvent =
+  | { kind: "constituita"; bani: number; at: string }
+  | { kind: "utilizata"; costId: string; bani: number; at: string; note?: string }
+  | { kind: "inchisa"; at: string };
+
+export interface ReserveState {
+  constituted: number;
+  used: number;
+  /** Costul efectiv peste rezervă: rămâne în economia gospodăriei, nu se cere clientului. */
+  uncovered: number;
+  available: number;
+  closed: boolean;
+}
+
+/** Starea rezervei. Același cost (costId) nu se numără de două ori; rezerva nu devine negativă. */
+export function reserveState(events: ReserveEvent[]): ReserveState {
+  let constituted = 0, used = 0, uncovered = 0, closed = false;
+  const seen = new Set<string>();
+  for (const e of events) {
+    if (e.kind === "constituita") constituted += e.bani;
+    else if (e.kind === "utilizata") {
+      if (seen.has(e.costId)) continue; // fără dublare: costul se înregistrează o singură dată
+      seen.add(e.costId);
+      const room = Math.max(0, constituted - used);
+      used += Math.min(room, e.bani);
+      uncovered += Math.max(0, e.bani - room);
+    } else closed = true;
+  }
+  return { constituted, used, uncovered, available: closed ? 0 : Math.max(0, constituted - used), closed };
+}
+
+export interface FinalSettlement {
+  /** kg livrate × preț contractual (+ componente aprobate). Fără supliment de mortalitate. */
+  totalBani: number;
+  advanceCreditedBani: number;
+  /** De plătit de client după avans (≥ 0). */
+  toPayBani: number;
+  /** De restituit clientului printr-un flux autorizat (≥ 0), dacă avansul depășește totalul. */
+  refundBani: number;
+  /** Rezerva după decontare: întotdeauna 0, fără reportare. */
+  reserveClosingBani: 0;
+  reserve: ReserveState;
+}
+
+/**
+ * Decontarea finală a unei comenzi. Suma de plată NU depinde de cât s-a folosit din rezervă (GC-10): rezerva e parte
+ * din avans, iar avansul se creditează o singură dată.
+ */
+export function finalSettlement(input: { deliveredGrams: number; priceBaniPerKg: number; approvedExtrasBani?: number; advanceBani: number; reserveEvents: ReserveEvent[] }): FinalSettlement {
+  const { deliveredGrams, priceBaniPerKg, advanceBani } = input;
+  if (![deliveredGrams, priceBaniPerKg, advanceBani].every((n) => Number.isInteger(n) && n >= 0)) throw new Error("Sume invalide.");
+  const totalBani = Math.round((deliveredGrams * priceBaniPerKg) / 1000) + (input.approvedExtrasBani ?? 0);
+  const reserve = reserveState([...input.reserveEvents, { kind: "inchisa", at: "decontare" }]);
+  return {
+    totalBani,
+    advanceCreditedBani: advanceBani,
+    toPayBani: Math.max(0, totalBani - advanceBani),
+    refundBani: Math.max(0, advanceBani - totalBani),
+    reserveClosingBani: 0,
+    reserve,
+  };
+}
+
+/**
+ * GC-11: compensarea unui deficit de pui (mortalitate) din alte loturi eligibile, în ordinea dată (ex. cele mai
+ * apropiate / mai devreme), parțial dacă e nevoie. Prețul rămâne cel contractat; clientul trebuie să fi acceptat
+ * versiunea curentă a informării, altfel nimic nu se alocă (decizie explicită). Fiecare parte rămâne trasabilă pe lot.
+ */
+export const COMPENSATION_DISCLOSURE = { version: "2026-12-09", text: "Dacă puii comandați se pierd în creștere, compania poate completa comanda din alte loturi eligibile, la același preț / kg, eventual în livrări separate. Nu se percepe niciun supliment pentru mortalitate." } as const;
+
+export function compensate(input: { deficitBirds: number; contractPriceBaniPerKg: number; lots: { lotCode: string; free: number }[]; acceptedDisclosureVersion?: string | null }):
+  | { state: "alocat"; parts: { lotCode: string; birds: number; priceBaniPerKg: number }[]; remainingDeficit: number; disclosure: string }
+  | Unavailable {
+  if (input.acceptedDisclosureVersion !== COMPENSATION_DISCLOSURE.version) return unavailable("Clientul nu a acceptat informarea curentă despre compensare.");
+  if (!Number.isInteger(input.deficitBirds) || input.deficitBirds < 0) return unavailable("Deficit invalid.");
+  let left = input.deficitBirds;
+  const parts: { lotCode: string; birds: number; priceBaniPerKg: number }[] = [];
+  for (const l of input.lots) {
+    if (left <= 0) break;
+    const take = Math.max(0, Math.min(left, Math.floor(l.free)));
+    if (take > 0) {
+      parts.push({ lotCode: l.lotCode, birds: take, priceBaniPerKg: input.contractPriceBaniPerKg });
+      left -= take;
+    }
+  }
+  return { state: "alocat", parts, remainingDeficit: left, disclosure: COMPENSATION_DISCLOSURE.version };
+}

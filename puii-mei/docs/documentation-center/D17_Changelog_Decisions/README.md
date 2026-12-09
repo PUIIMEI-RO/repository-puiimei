@@ -135,3 +135,8 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 - Echipamente și incidente corective (G06): inventar, raport (gospodar / manager), evaluare → verificare (manager),
   închidere doar de admin; incidentul critic blochează locurile libere (G07), fără anularea comenzilor; închiderea le
   reactivează. Capacitate teoretică / operațională / comercială (pur). Turn v4: `equipment`, `equipment_incidents`. ADR-016.
+
+## CP-GC01 — P4a (09.12.2026, Claude)
+- ECO-MORT ca model pur: avans = necesar + rezervă temporară; rezerva nu e taxă și se închide la 0; rest de plată
+  independent de folosirea rezervei (1200 / 550 / 650); restituire dacă avansul depășește totalul; compensare din alte
+  loturi la același preț, doar cu informarea acceptată; rata rezervei nedecisă → „indisponibil”. ADR-017.

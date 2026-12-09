@@ -139,6 +139,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] **Echipamente (G06): praguri de aprobare, SLA, mentenanță preventivă, categoriile critice** — azi politică în cod
       (`G06-ECHIPAMENTE`), de mutat în MASTER după decizie. (09.12.2026, ADR-016)
 
+- [ ] **Rata / formula rezervei pentru mortalitate (ECO-MORT)**, politica de restituire și livrările decalate: azi
+      modelul întoarce „indisponibil” până la decizie. (09.12.2026, ADR-017)
+
 - [ ] **Precizie cadastrală a planului DXF**: azi transformarea Stereo70 → WGS84 are ~3 m (EPSG:15995); TransDatRO (grila
       ANCPI) dacă e nevoie de precizie de cadastru. (09.12.2026, ADR-014)
 
