@@ -7,7 +7,8 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De construit (etapele următoare)
 
-- [ ] (09.12.2026) C02: coș explicit ales de client cu hold temporar la checkout și expirare (GC08-03); politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).
+- [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).
+- [ ] (09.12.2026) C02: alegerea explicită a gospodăriilor de către client (azi propunerea e automată); politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).
 - [x] (09.12.2026) Avans: fără restituiri; avansul (pui + furaj + % mortalitate) se recalculează la final din costurile reale, diferența se scade din restul de plată (fondator).
 
 - [x] (09.12.2026) C04: rezerva pentru mortalitate în avans = cât să acopere 5% (fondator) → (pui + furaj) × 5/95.

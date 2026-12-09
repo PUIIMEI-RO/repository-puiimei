@@ -97,3 +97,48 @@ test("GC-08: blocarea supraviețuiește reconcilierii cu precomenzile (nu e o re
   const r = reconcile(l, [], later(GRACE_MS * 10));
   assert.equal(heldSeats(r), 40);
 });
+
+import { CHECKOUT_HOLD_MS, checkoutSeats, placeCheckoutHold, releaseCheckoutHold } from "./seats-core.ts";
+
+const t0 = new Date("2026-12-09T20:00:00Z");
+const plus = (ms: number) => new Date(t0.getTime() + ms);
+
+test("GC08-03: două checkout-uri concurente nu depășesc capacitatea (al doilea e refuzat, nu supra-rezervat)", () => {
+  let l = emptyLedger("L", 30, t0);
+  const a = placeCheckoutHold(l, [], "cos-A", 20, t0);
+  assert.ok(a.ok);
+  l = a.ledger;
+  const b = placeCheckoutHold(l, [], "cos-B", 20, t0);
+  assert.ok(!b.ok);
+  assert.equal(b.free, 10);
+  // Nici o precomandă fără checkout nu poate lua locurile ținute.
+  assert.equal(reserve(l, [], "p-x", 11, t0).ok, false);
+  assert.equal(reserve(l, [], "p-x", 10, t0).ok, true);
+});
+
+test("GC08-03: confirmarea transformă hold-ul în rezervare; hold expirat dispare fără să elibereze comenzi confirmate", () => {
+  let l = emptyLedger("L", 30, t0);
+  l = placeCheckoutHold(l, [], "cos-A", 20, t0).ledger;
+  const conf = reserve(l, [], "p-A", 20, plus(60_000), { fromHold: "cos-A" });
+  assert.ok(conf.ok);
+  l = conf.ledger;
+  assert.equal(usedSeats(l), 20);
+  assert.equal(checkoutSeats(l, plus(60_000)), 0);
+  // Alt checkout ține restul, apoi expiră: locurile lui se eliberează, comanda confirmată rămâne.
+  l = placeCheckoutHold(l, [], "cos-B", 10, plus(60_000)).ledger;
+  assert.equal(reserve(l, [], "p-y", 1, plus(120_000)).ok, false);
+  const after = reconcile(l, [{ id: "p-A", lotCode: "L", birds: 20, status: "confirmata" }], plus(60_000 + CHECKOUT_HOLD_MS + 1));
+  assert.equal(checkoutSeats(after, plus(60_000 + CHECKOUT_HOLD_MS + 1)), 0);
+  assert.equal(after.allocations["p-A"], 20);
+  assert.equal(reserve(after, [{ id: "p-A", lotCode: "L", birds: 20, status: "confirmata" }], "p-y", 10, plus(60_000 + CHECKOUT_HOLD_MS + 1)).ok, true);
+});
+
+test("hold idempotent (reînnoiește) și eliberabil", () => {
+  let l = emptyLedger("L", 10, t0);
+  l = placeCheckoutHold(l, [], "cos", 8, t0).ledger;
+  const again = placeCheckoutHold(l, [], "cos", 8, plus(5000));
+  assert.ok(again.ok);
+  assert.equal(checkoutSeats(again.ledger, plus(5000)), 8);
+  const freed = releaseCheckoutHold(again.ledger, "cos", plus(6000))!;
+  assert.equal(checkoutSeats(freed, plus(6000)), 0);
+});
