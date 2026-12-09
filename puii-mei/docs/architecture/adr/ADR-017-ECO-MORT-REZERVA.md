@@ -26,3 +26,10 @@ Data: 09.12.2026 · Stare: acceptat ca model pur (P4a din CP-GC01-20261208) · T
 Legarea de decont (`settlement`), de avansul comenzii și de informarea acceptată la precomandă; alegerea loturilor
 eligibile (GEO-80, sezon, capacitate); ecran pentru Admin. Rata rezervei, politica de restituire și livrările decalate
 rămân decizii ale fondatorului / juridic / financiar.
+
+## Actualizare 09.12.2026 (fondator): rezerva acoperă 5% mortalitate
+- `MORTALITY_POLICY` e acum aprobată: `coveredMortalityPct: 5`.
+- Rezerva = (pui + furaj) × 5 / 95 ≈ 5,26%, ca după 5% pierderi să rămână costul puilor comandați.
+- Se adaugă la avans (`feedAdvance`: `reserveAmount`) și apare separat în precomandă și pe pagina comenzii.
+- La final avansul se recalculează din costurile reale, iar diferența se scade din restul de plată (ADR-020). Nu
+  există restituiri.

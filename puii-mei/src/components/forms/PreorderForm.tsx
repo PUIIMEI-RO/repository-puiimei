@@ -342,6 +342,7 @@ export function PreorderForm({
               <dl className="mt-2 space-y-1.5 text-sm">
                 <Row label={`Pui de o zi (${feed.birds} × ${formatLei(feed.chickPrice)})`} value={formatLei(feed.chickAmount)} />
                 <Row label={`Furaj (~${formatNumber(feed.kg)} kg × ${formatLei(feed.pricePerKg)})`} value={formatLei(feed.feedAmount)} />
+                {feed.reserveAmount > 0 && <Row label={`Rezervă pentru ${feed.reservePct}% mortalitate`} value={formatLei(feed.reserveAmount)} />}
               </dl>
               <div className="mt-2 flex items-baseline justify-between gap-3 border-t border-white/15 pt-2">
                 <span className="text-sm font-semibold text-cream-50">Avans</span>

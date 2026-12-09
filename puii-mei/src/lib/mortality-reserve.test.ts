@@ -36,11 +36,12 @@ test("GC-10: avans peste total → restituire autorizată, nu sold negativ; făr
   assert.equal(s.refundBani, 100 * LEI);
 });
 
-test("ECO-MORT: rata rezervei nedecisă → calculul automat e „indisponibil”, nu o valoare inventată", () => {
-  assert.equal(MORTALITY_POLICY.status, "nedecisa");
-  assert.equal(reserveFromPolicy(500 * LEI).state, "indisponibil");
-  const r = reserveFromPolicy(500 * LEI, { ...MORTALITY_POLICY, status: "aprobata", rateBps: 1000 });
-  assert.deepEqual(r.state === "calculat" ? r.reserveBani : null, 50 * LEI);
+test("ECO-MORT: rezerva acoperă 5% mortalitate (fondator): necesar × 5/95; politică nedecisă → „indisponibil”", () => {
+  assert.equal(MORTALITY_POLICY.status, "aprobata");
+  assert.equal(MORTALITY_POLICY.coveredMortalityPct, 5);
+  const r = reserveFromPolicy(950 * LEI);
+  assert.deepEqual(r.state === "calculat" ? r.reserveBani : null, 50 * LEI); // 950 + 50 = 1000 → după 5% pierderi rămân 950
+  assert.equal(reserveFromPolicy(500 * LEI, { ...MORTALITY_POLICY, status: "nedecisa" }).state, "indisponibil");
 });
 
 test("GC-11: deficitul se compensează din alte loturi, parțial, la același preț, doar cu informarea acceptată", () => {

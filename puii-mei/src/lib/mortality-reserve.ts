@@ -6,20 +6,29 @@
  * diferența intră într-un flux de restituire autorizată, nu în sold negativ. Costul efectiv al mortalității afectează
  * economia gospodăriei, înregistrat o singură dată.
  *
- * Rata / formula rezervei NU e aprobată: politica e „nedecisă”, iar calculul automat al rezervei întoarce explicit
- * „indisponibil” — nicio valoare implicită de producție nu e inventată (mandat P4).
+ * Rata rezervei (fondator, 09.12.2026): cât să acopere o mortalitate de 5%. Ca să rămână puii comandați după o
+ * pierdere de p%, se cumpără și se hrănesc N / (1 − p) pui, deci rezerva = necesar × p / (100 − p) = 5/95 ≈ 5,26%. Se
+ * aplică la prețul puilor de o zi și al furajului (avansul). Politica e versionată; o politică „nedecisă” întoarce
+ * explicit „indisponibil”.
  */
-export const MORTALITY_POLICY = { id: "ECO-MORT", version: "2026-12-09", status: "nedecisa" as "nedecisa" | "aprobata", rateBps: null as number | null };
-export type MortalityPolicy = { id: string; version: string; status: "nedecisa" | "aprobata"; rateBps: number | null };
+export const MORTALITY_POLICY: MortalityPolicy = { id: "ECO-MORT", version: "2026-12-09", status: "aprobata", coveredMortalityPct: 5 };
+export type MortalityPolicy = { id: string; version: string; status: "nedecisa" | "aprobata"; coveredMortalityPct: number | null };
 
 export type Unavailable = { state: "indisponibil"; reason: string };
 const unavailable = (reason: string): Unavailable => ({ state: "indisponibil", reason });
 
-/** Rezerva calculată din politică (doar dacă e aprobată și are rată). Altfel: decizie explicită „indisponibil”. */
+/** Rezerva pentru o sumă (în bani sau lei), ca să acopere mortalitatea politicii: suma × p / (100 − p). */
+export function reserveFor(amount: number, policy: MortalityPolicy = MORTALITY_POLICY): number {
+  const p = policy.status === "aprobata" ? policy.coveredMortalityPct ?? 0 : 0;
+  if (p <= 0 || p >= 100) return 0;
+  return (amount * p) / (100 - p);
+}
+
+/** Rezerva calculată din politică (doar dacă e aprobată și are procent). Altfel: decizie explicită „indisponibil”. */
 export function reserveFromPolicy(productionNeedBani: number, policy: MortalityPolicy = MORTALITY_POLICY): { state: "calculat"; reserveBani: number; policy: string } | Unavailable {
-  if (policy.status !== "aprobata" || policy.rateBps === null) return unavailable("Rata rezervei pentru mortalitate nu e aprobată (ECO-MORT).");
+  if (policy.status !== "aprobata" || !policy.coveredMortalityPct) return unavailable("Procentul rezervei pentru mortalitate nu e aprobat (ECO-MORT).");
   if (!Number.isInteger(productionNeedBani) || productionNeedBani < 0) return unavailable("Necesarul de producție lipsește.");
-  return { state: "calculat", reserveBani: Math.round((productionNeedBani * policy.rateBps) / 10_000), policy: `${policy.id}@${policy.version}` };
+  return { state: "calculat", reserveBani: Math.round(reserveFor(productionNeedBani, policy)), policy: `${policy.id}@${policy.version}` };
 }
 
 /** Avansul = necesar de producție + rezerva temporară (stabilită explicit sau din politica aprobată). */

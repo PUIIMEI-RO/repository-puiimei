@@ -96,3 +96,5 @@ ca dovadă de rezervă a recepției, de exemplu dacă poziția curierului lipse�
 Nu te urmărim în afara acestui moment.
 Dacă livratorul a declarat că nu avea semnal GPS la predare și nici telefonul tău nu trimite locația, formularul îți
 cere să scrii pe scurt de ce. Așa confirmi situația cu cuvintele tale (nu vezi ce a scris livratorul).
+Rezerva pentru mortalitate e de 5%: avansul conține puii de o zi, furajul și o rezervă (aproximativ 5,26% din ele) care
+acoperă pierderea a până la 5% din pui. Apare pe rând separat în precomandă și pe pagina comenzii.
