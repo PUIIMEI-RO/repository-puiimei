@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { UserRole } from "@/lib/domain";
 import { emailSchema, nameSchema } from "@/lib/validation/common";
 import { requireAdmin } from "@/server/auth";
+import { getCurrentUser, isMaster } from "@/server/session";
 import { farmRepository } from "@/server/repositories/catalog";
 import { preorderRepository } from "@/server/repositories/preorders";
 import { newSetupLink, userRepository } from "@/server/repositories/users";
@@ -33,6 +34,12 @@ const createSchema = z
     if (d.role === "manager-zonal" && n < 1) ctx.addIssue({ code: "custom", path: ["communes"], message: "Scrie comunele zonei, separate prin virgulă." });
   });
 
+/** GC-01: conturile de administrator (link nou, dezactivare, MFA, ștergere) le gestionează doar MASTER — altfel un admin
+ *  ar putea prelua contul altui admin (inclusiv MASTER) prin linkul de resetare. */
+async function assertMayManage(target: { role: UserRole }) {
+  if (target.role === "admin" && !isMaster(await getCurrentUser())) throw new Error("Neautorizat: doar MASTER gestionează conturile de administrator.");
+}
+
 async function createUser__impl(_prev: UserFormState, formData: FormData): Promise<UserFormState> {
   await requireAdmin();
   const raw = Object.fromEntries(
@@ -45,6 +52,10 @@ async function createUser__impl(_prev: UserFormState, formData: FormData): Promi
     return { status: "error", errors, values: raw };
   }
   const d = parsed.data;
+  // GC-01: un cont nou de administrator e o decizie de structură (roluri) → doar MASTER, nu orice admin.
+  if (d.role === "admin" && !isMaster(await getCurrentUser())) {
+    return { status: "error", errors: { role: "Doar MASTER poate crea conturi de administrator." }, values: raw };
+  }
   if (await userRepository.byEmail(d.email)) {
     return { status: "error", errors: { email: "Există deja un cont cu acest email." }, values: raw };
   }
@@ -65,6 +76,7 @@ async function regenerateLink__impl(formData: FormData) {
   await requireAdmin();
   const user = await userRepository.byId(String(formData.get("id") ?? ""));
   if (!user) throw new Error("Contul nu există");
+  await assertMayManage(user);
   await userRepository.update(user.id, newSetupLink());
   revalidatePath("/admin/utilizatori");
 }
@@ -74,6 +86,7 @@ async function toggleUserStatus__impl(formData: FormData) {
   const me = await requireAdmin();
   const user = await userRepository.byId(String(formData.get("id") ?? ""));
   if (!user) throw new Error("Contul nu există");
+  await assertMayManage(user);
   if (user.id === me.id) throw new Error("Nu îți poți dezactiva propriul cont");
   const disable = user.status !== "dezactivat";
   await userRepository.update(user.id, {
@@ -91,6 +104,7 @@ async function resetUserMfa__impl(formData: FormData) {
   await requireAdmin();
   const user = await userRepository.byId(String(formData.get("id") ?? ""));
   if (!user) throw new Error("Contul nu există");
+  await assertMayManage(user);
   await userRepository.update(user.id, { mfa: undefined, sessionVersion: user.sessionVersion + 1 });
   revalidatePath("/admin/utilizatori");
 }
@@ -102,6 +116,7 @@ async function deleteUser__impl(formData: FormData) {
   if (id === admin.id) throw new Error("Nu îți poți șterge propriul cont.");
   const user = await userRepository.byId(id);
   if (!user) return;
+  await assertMayManage(user);
   await userRepository.remove(id);
   console.info(`[puii-mei] Cont șters de ${admin.name}: ${user.email}`);
   revalidatePath("/admin/utilizatori");

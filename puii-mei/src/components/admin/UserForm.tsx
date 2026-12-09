@@ -8,7 +8,7 @@ import { SubmitButton } from "@/components/forms/SubmitButton";
 
 const initial: UserFormState = { status: "idle" };
 
-export function UserForm({ farms }: { farms: { slug: string; name: string }[] }) {
+export function UserForm({ farms, canCreateAdmin = false }: { farms: { slug: string; name: string }[]; canCreateAdmin?: boolean }) {
   const [state, formAction] = useActionState(createUser, initial);
   const errors = state.status === "error" ? state.errors : {};
   const v = state.status === "error" ? state.values : {};
@@ -32,7 +32,7 @@ export function UserForm({ farms }: { farms: { slug: string; name: string }[] })
       </Field>
       <Field id="role" label="Rol" required error={errors.role}>
         <select {...fieldA11y("role", errors.role)} value={role} onChange={(e) => setRole(e.target.value)} className={inputClasses}>
-          {Object.entries(roleLabels).map(([k, label]) => (
+          {Object.entries(roleLabels).filter(([k]) => canCreateAdmin || k !== "admin").map(([k, label]) => (
             <option key={k} value={k}>{label}</option>
           ))}
         </select>

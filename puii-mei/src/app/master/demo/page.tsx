@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { DEMO_ACCOUNTS, demoDbCheck, demoFlag, demoMode, demoUsers } from "@/server/demo-env";
 import { disableDemo, enableDemo, initDemo, resetDemoAction, switchPerspective, wipeAction } from "./actions";
 import { ActivationButton } from "./ActivationButton";
+import { requireMasterUser } from "@/server/session";
 
 export const metadata = { title: "Conturi DEMO" };
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ const ROLE_LABEL: Record<string, string> = { admin: "Administrator", "manager-zo
 const NO_ROLE = ["Asistent operațional (M08)", "Financiar / contabil (M10)", "Inspector intern (M11)", "Medic veterinar (M11)", "Operator AI (M12)", "Customer care (M14)", "Marketing (M15)", "Juridic (M16)"];
 
 export default async function DemoPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  await requireMasterUser("/master/demo");
   const sp = await searchParams;
   const on = await demoMode();
   const flag = await demoFlag();

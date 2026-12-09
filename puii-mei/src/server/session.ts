@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import type { User, UserRole } from "@/lib/domain";
 import { SESSION_COOKIE, SESSION_DAYS, decodeSession, encodeSession } from "./session-token";
 import { userRepository } from "./repositories/users";
+import { isMasterUser, parseMasterUsers } from "@/lib/master-access";
 
 /** Administratorul definit prin variabilele de mediu (ADMIN_USER / ADMIN_PASSWORD). */
 export const ENV_ADMIN_ID = "env-admin";
@@ -58,5 +59,18 @@ export async function requireUser(roles: UserRole[], returnTo?: string): Promise
   const user = await getCurrentUser();
   if (!user) redirect(`/cont/autentificare${returnTo ? `?inapoi=${encodeURIComponent(returnTo)}` : ""}`);
   if (user.role !== "admin" && !roles.includes(user.role)) redirect("/cont");
+  return user;
+}
+
+/** Dreptul MASTER: explicit (adminul din mediu sau MASTER_USERS), niciodată implicit din rolul „admin”. */
+export function isMaster(user: User | null | undefined): boolean {
+  return isMasterUser(user, { envAdminId: ENV_ADMIN_ID, masterUsers: parseMasterUsers(process.env.MASTER_USERS) });
+}
+
+/** Pagini MASTER: fără sesiune → autentificare; admin fără drept MASTER → panoul Admin; restul → /cont. */
+export async function requireMasterUser(returnTo?: string): Promise<User> {
+  const user = await getCurrentUser();
+  if (!user) redirect(`/cont/autentificare${returnTo ? `?inapoi=${encodeURIComponent(returnTo)}` : ""}`);
+  if (!isMaster(user)) redirect(user.role === "admin" ? "/admin?master=refuzat" : "/cont");
   return user;
 }

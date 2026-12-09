@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { auditNote, auditedAction } from "@/server/audit";
 import { demoDbCheck, demoMode, homeOf, newActivation, resetDemo, seedDemo, setDemoFlag } from "@/server/demo-env";
-import { getCurrentUser, startSession, ENV_ADMIN_ID, envAdmin } from "@/server/session";
+import { getCurrentUser, startSession, ENV_ADMIN_ID, envAdmin, isMaster } from "@/server/session";
 import { decodeSession, encodeSession } from "@/server/session-token";
 import { userRepository } from "@/server/repositories/users";
 import { wipeDatabase } from "@/server/wipe";
@@ -19,7 +19,7 @@ const ACTOR_COOKIE = "puii_demo_actor";
 async function requireDemoAdmin() {
   if (!(await demoMode())) throw new Error("Neautorizat: mediul DEMO e oprit.");
   const u = await getCurrentUser();
-  if (!u || u.role !== "admin") throw new Error("Neautorizat: doar administratorul DEMO.");
+  if (!u || !isMaster(u)) throw new Error("Neautorizat: doar MASTER.");
   return u;
 }
 
@@ -59,7 +59,7 @@ async function backToMaster__impl() {
   const p = decodeSession(jar.get(ACTOR_COOKIE)?.value);
   if (!p || p.role !== "admin") throw new Error("Neautorizat: nu există o sesiune de administrator de restaurat.");
   const admin = p.uid === ENV_ADMIN_ID ? envAdmin() : await userRepository.byId(p.uid);
-  if (!admin || admin.role !== "admin" || admin.status !== "activ" || admin.sessionVersion !== p.v) throw new Error("Neautorizat: sesiunea administratorului a expirat.");
+  if (!admin || !isMaster(admin) || admin.sessionVersion !== p.v) throw new Error("Neautorizat: sesiunea administratorului a expirat.");
   await startSession(admin);
   jar.delete(ACTOR_COOKIE);
   auditNote({ changes: { revenire: "MASTER" } });
@@ -80,7 +80,7 @@ async function activationLink__impl(_prev: ActivationState, formData: FormData):
 /** Pornește DEMO pe baza actuală (decizia fondatorului: datele de azi sunt fictive). Doar admin, cu confirmare scrisă. */
 async function enableDemo__impl(formData: FormData) {
   const u = await getCurrentUser();
-  if (!u || u.role !== "admin") throw new Error("Neautorizat: doar administratorul.");
+  if (!u || !isMaster(u)) throw new Error("Neautorizat: doar MASTER.");
   if (formData.get("confirm") !== "ACTIVEZ DEMO") redirect("/master/demo?eroare=activare");
   await setDemoFlag(true, u.id);
   auditNote({ changes: { demo: "activat pe baza actuală", atestare: "datele actuale sunt fictive" } });
@@ -90,7 +90,7 @@ async function enableDemo__impl(formData: FormData) {
 /** Oprește DEMO (de ex. la lansare, după ștergerea datelor). Conturile DEMO nu mai pot fi folosite. */
 async function disableDemo__impl(formData: FormData) {
   const u = await getCurrentUser();
-  if (!u || u.role !== "admin") throw new Error("Neautorizat: doar administratorul.");
+  if (!u || !isMaster(u)) throw new Error("Neautorizat: doar MASTER.");
   if (formData.get("confirm") !== "OPRESC DEMO") redirect("/master/demo?eroare=oprire");
   await setDemoFlag(false, u.id);
   auditNote({ changes: { demo: "oprit" } });

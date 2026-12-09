@@ -109,3 +109,8 @@ MASTER = Amethyst, Admin = Royal Sapphire (decizia fondatorului, 21:15). Detalii
 CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilnic, G09 80 geodezic și GPS la cerere, avans temporar, Admin vs Master, OTP/PJ/adresă. Noile decizii prevalează prospectiv.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## CP-GC01 — P0 (08.12.2026, Claude)
+- Reconciliere cod ↔ CP-GC01: `architecture/P0-RECONCILIERE-CP-GC01-2026-12-08.md` (as-built / parțial / lipsă; contradicții:
+  GEO-80 rutier și neaplicat în fluxul real, ciclu 60 vs 70, legarea clientului după e-mail).
+- SEC: MASTER ≠ Admin, drept MASTER explicit (`MASTER_USERS`), gărzi pe fiecare pagină și acțiune; ADR-012; teste GC-01.

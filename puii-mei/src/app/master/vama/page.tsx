@@ -1,10 +1,12 @@
 import { MODULES, PAGES, type ModuleId } from "@/lib/ica/vama/pages";
 import { SOCKETS } from "@/lib/ica/vama/sockets";
+import { requireMasterUser } from "@/server/session";
 
 export const metadata = { title: "VAMA" };
 
 /** VAMA: matricea pagini × mufe (read-only). Mufele sunt șabloane de rol, nu permisiuni; serverul refuză implicit. */
-export default function VamaPage() {
+export default async function VamaPage() {
+  await requireMasterUser("/master/vama");
   const by = (s: string) => PAGES.filter((p) => p.status === s).length;
   const noSource = SOCKETS.filter((s) => !s.source).length;
   return (

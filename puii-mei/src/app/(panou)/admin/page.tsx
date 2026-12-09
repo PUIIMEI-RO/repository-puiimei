@@ -1,4 +1,4 @@
-import { requireUser } from "@/server/session";
+import { isMaster, requireUser } from "@/server/session";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
@@ -36,7 +36,7 @@ const statusLabels: Record<PreorderStatus, string> = {
 
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  await requireUser(["admin"], "/admin");
+  const adminUser = await requireUser(["admin"], "/admin");
   const sp = await searchParams;
   const after = typeof sp.dupa === "string" ? sp.dupa : null;
   const query = typeof sp.cauta === "string" ? sp.cauta.trim().slice(0, 80) : "";
@@ -79,7 +79,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--pd-muted,#64748b)] uppercase">PUII MEI · Administrator de gospodării · Administrator</p>
           <h1 className="text-3xl font-semibold">Precomenzi și mesaje</h1>
         </div>
-        <Link href="/master" className="dash-glass px-4 py-2 text-sm font-semibold" data-master-link>Consola MASTER →</Link>
+        {isMaster(adminUser) && <Link href="/master" className="dash-glass px-4 py-2 text-sm font-semibold" data-master-link>Consola MASTER →</Link>}
       </div>
       {storageKind === "temporar" && (
         <p role="alert" className="mt-6 rounded-2xl bg-grain-300/40 p-4 text-sm text-forest-900">

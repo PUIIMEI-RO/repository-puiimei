@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocView } from "@/components/docs/DocView";
 import { docTree, readDoc } from "@/server/docs/center";
+import { requireMasterUser } from "@/server/session";
 
 export const metadata = { title: "Documentation Center" };
 export const dynamic = "force-dynamic";
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
  * în Git). Regula fondatorului: nicio modificare funcțională fără actualizarea documentației aferente.
  */
 export default async function DocsPage({ params }: { params: Promise<{ path?: string[] }> }) {
+  await requireMasterUser("/master/docs");
   const { path = [] } = await params;
   const rel = path.length ? path.map(decodeURIComponent).join("/") : "README.md";
   const md = await readDoc(rel);
