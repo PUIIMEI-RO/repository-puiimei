@@ -63,7 +63,9 @@ test("GC-07: managerul adaugă echipamentul; gospodarul raportează o problemă 
   await m.context().close();
 
   const g = await login(browser, `geq${S}`);
-  await g.goto("/cont/gospodar/echipamente");
+  await g.goto("/cont/gospodar");
+  await g.locator("[data-link-echipamente]").click();
+  await g.waitForURL((u) => u.pathname === "/cont/gospodar/echipamente");
   const form = g.locator("[data-incident-report]");
   await form.locator("select[name=severity]").selectOption("critica");
   await form.locator("textarea[name=description]").fill("Roata țarcului s-a rupt, nu se mai poate muta.");

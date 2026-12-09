@@ -57,6 +57,6 @@ Vara, jurnalul arată pentru fiecare țarc **amplasamentul zilei** din circuitul
 cea planificată, iar poza și ora sunt dovada.
 
 ### Echipamente și probleme (09.12.2026)
-Din meniu, „Echipamente și probleme”: alegi echipamentul, gravitatea și descrii ce s-a întâmplat. O problemă critică
+Din pagina principală, cartonașul „Echipamente” → „raportează”: alegi echipamentul, gravitatea și descrii ce s-a întâmplat. O problemă critică
 oprește temporar vânzarea locurilor libere ale lotului deschis (comenzile deja confirmate rămân); managerul local o
 evaluează, iar adminul o închide după verificare.
