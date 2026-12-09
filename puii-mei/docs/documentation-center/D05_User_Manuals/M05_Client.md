@@ -84,3 +84,10 @@ La început plătești puii de o zi și furajul estimat, cu un procent în plus 
 recalculează din costurile reale ale lotului pentru puii tăi: prețul puilor, furajul consumat la prețul de achiziție și
 transportul. Diferența se scade automat din restul de plată. Decontul arată recalcularea și toate sumele. Nu există
 sume de restituit și nu ți se cere nimic peste avans din cauza mortalității.
+
+### Locația la fotografiile de recepție (09.12.2026)
+Când trimiți confirmarea primirii, telefonul îți poate cere locația. O salvăm o singură dată, lângă cele 4 fotografii,
+ca dovadă de rezervă a recepției, de exemplu dacă poziția curierului lipsește. Poți refuza; confirmarea merge și fără.
+Nu te urmărim în afara acestui moment.
+Dacă livratorul a declarat că nu avea semnal GPS la predare și nici telefonul tău nu trimite locația, formularul îți
+cere să scrii pe scurt de ce. Așa confirmi situația cu cuvintele tale (nu vezi ce a scris livratorul).

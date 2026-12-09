@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { handoverBlocked } from "@/lib/stop-evidence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
-import { DeliverForm, LoadForm } from "@/components/delivery/CourierForms";
+import { DeliverForm, LoadForm, ProblemForm } from "@/components/delivery/CourierForms";
 import { courierAuthorized } from "@/server/courier-session";
 import { parcelRepository, tourRepository } from "@/server/repositories/delivery";
 import { preorderRepository } from "@/server/repositories/preorders";
-import { deliverAction, loadAction } from "../../actions";
+import { deliverAction, loadAction, problemAction } from "../../actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Colet", robots: { index: false, follow: false } };
@@ -82,6 +83,11 @@ export default async function CourierParcelPage({ params }: PageProps<"/livrare/
             <p className="mb-4 flex items-center gap-2 text-sm text-forest-800">
               <Icon name="check" className="h-4 w-4" /> Încărcat la {time.format(new Date(parcel.loaded.at))}, {parcel.loaded.temp} °C
             </p>
+            {handoverBlocked(parcel.incidents) && (
+              <p role="alert" className="mb-4 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-800" data-courier-incident>
+                {handoverBlocked(parcel.incidents)} Așteaptă decizia adminului.
+              </p>
+            )}
             <h2 className="text-2xl font-semibold">Predare la client</h2>
             {preorder?.customer.phone && (
               <a href={`tel:${preorder.customer.phone}`} className="mt-2 inline-block text-sm font-semibold text-forest-700 underline">
@@ -91,6 +97,12 @@ export default async function CourierParcelPage({ params }: PageProps<"/livrare/
             <div className="mt-4">
               <DeliverForm action={deliverAction.bind(null, token)} />
             </div>
+            {!handoverBlocked(parcel.incidents) && (
+              <details className="mt-8 rounded-3xl bg-white p-5 ring-1 ring-forest-900/10">
+                <summary className="cursor-pointer font-semibold text-forest-900">Nu se poate preda? (client absent, refuz, lipsă, deteriorare)</summary>
+                <div className="mt-4"><ProblemForm action={problemAction.bind(null, token)} /></div>
+              </details>
+            )}
           </>
         ) : (
           <div role="status" className="rounded-3xl bg-forest-50 p-6">

@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { PHOTO_SIDES, extensionReasons, vehicleTypes } from "@/lib/delivery";
 import type { Tour } from "@/lib/domain";
+import { validFix } from "@/lib/gps-log";
+import { STOP_POLICY } from "@/lib/stop-evidence";
 import { courierAuthorized, grantCourier, pendingRequestId, rememberPinRequest } from "@/server/courier-session";
 import {
   answerPosition,
@@ -10,6 +12,7 @@ import {
   deliverParcel,
   finishTour,
   loadParcel,
+  reportDeliveryProblem,
   loginWithPersonalPin,
   pairByApprovedRequest,
   pairWithPickupPin,
@@ -53,6 +56,14 @@ function gps(fd: FormData) {
   return str(fd, "lat") && Number.isFinite(lat) && Number.isFinite(lng)
     ? { lat, lng, ...(Number.isFinite(accuracy) ? { accuracy } : {}) }
     : {};
+}
+
+/** C05: fără poziție GPS reală, oprirea se acceptă doar cu motiv scris (excepție auditată), nu în tăcere. */
+function gpsCheck(fd: FormData, errors: Record<string, string>) {
+  if (validFix(gps(fd))) return;
+  if (str(fd, "gpsException").length < STOP_POLICY.minExceptionChars) {
+    errors.gpsException = "Poziția GPS lipsește. Permite localizarea sau explică de ce nu e disponibilă (minim 10 caractere).";
+  }
 }
 
 function driver(fd: FormData, errors: Record<string, string>): DriverData {
@@ -195,17 +206,19 @@ async function loadAction__impl(courierToken: string, _p: CourierState, fd: Form
   const errors: Record<string, string> = {};
   const temp = num(fd, "temp", errors, "temperatura mărfii", -30, 40);
   const files = PHOTO_SIDES.map((side, i) => photo(fd, `photo${i + 1}`, errors, `fotografia (${side.toLowerCase()})`));
+  gpsCheck(fd, errors);
   if (Object.keys(errors).length) return fail(errors);
   const owner = `parcel:${ctx.parcel.id}`;
   const photoIds: string[] = [];
   for (const f of files) photoIds.push(await photoRepository.save(f!, owner));
   try {
-    await loadParcel(ctx.tour, ctx.parcel, { temp, photoIds, ...gps(fd) });
+    const outcome = await loadParcel(ctx.tour, ctx.parcel, { temp, photoIds, ...gps(fd), gpsException: str(fd, "gpsException") });
+    refresh(ctx.tour);
+    revalidatePath(`/livrare/c/${courierToken}`);
+    if (outcome === "incident-temperatura") return fail({}, "Coletul a fost încărcat, dar temperatura e în afara lanțului de frig: s-a deschis un incident și adminul a fost anunțat. Nu îl preda până la evaluare.");
   } catch (e) {
     return fail({}, (e as Error).message);
   }
-  refresh(ctx.tour);
-  revalidatePath(`/livrare/c/${courierToken}`);
   return { status: "ok" };
 }
 
@@ -216,14 +229,43 @@ async function deliverAction__impl(courierToken: string, _p: CourierState, fd: F
   const temp = num(fd, "temp", errors, "temperatura", -30, 40);
   const tempFile = photo(fd, "tempPhoto", errors, "fotografia termometrului");
   const sig = photo(fd, "signature", errors, "semnătura clientului");
+  gpsCheck(fd, errors);
   if (Object.keys(errors).length) return fail(errors);
   const owner = `parcel:${ctx.parcel.id}`;
   try {
-    await deliverParcel(ctx.tour, ctx.parcel, {
+    const outcome = await deliverParcel(ctx.tour, ctx.parcel, {
       temp,
       tempPhotoId: await photoRepository.save(tempFile!, owner),
       signaturePhotoId: await photoRepository.save(sig!, owner),
       ...gps(fd),
+      gpsException: str(fd, "gpsException"),
+    });
+    refresh(ctx.tour);
+    revalidatePath(`/livrare/c/${courierToken}`);
+    if (outcome === "incident") return fail({}, "Temperatura e în afara lanțului de frig (0–4 °C). NU preda coletul: s-a deschis un incident, iar adminul a fost anunțat pentru evaluare.");
+  } catch (e) {
+    return fail({}, (e as Error).message);
+  }
+  return { status: "ok" };
+}
+
+/** C05 (GC08-11): nu se poate preda — client absent, refuz, colet lipsă sau deteriorat → incident pentru admin. */
+async function problemAction__impl(courierToken: string, _p: CourierState, fd: FormData): Promise<CourierState> {
+  const ctx = await parcelForCourier(courierToken);
+  if (!ctx) return fail({}, "Sesiunea a expirat. Deschide din nou linkul turei.");
+  const errors: Record<string, string> = {};
+  const file = photo(fd, "problemPhoto", errors, "fotografia");
+  if (!str(fd, "kind")) errors.kind = "Alege ce s-a întâmplat.";
+  if (str(fd, "note").length < STOP_POLICY.minExceptionChars) errors.note = "Descrie pe scurt situația (minim 10 caractere).";
+  gpsCheck(fd, errors);
+  if (Object.keys(errors).length) return fail(errors);
+  try {
+    await reportDeliveryProblem(ctx.tour, ctx.parcel, {
+      kind: str(fd, "kind"),
+      note: str(fd, "note"),
+      photoId: await photoRepository.save(file!, `parcel:${ctx.parcel.id}`),
+      ...gps(fd),
+      gpsException: str(fd, "gpsException"),
     });
   } catch (e) {
     return fail({}, (e as Error).message);
@@ -300,5 +342,6 @@ export const pinLoginAction = auditedAction({ action: "courier.livrare.pinLogin"
 export const startAction = auditedAction({ action: "courier.livrare.start", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, startAction__impl);
 export const loadAction = auditedAction({ action: "courier.livrare.load", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, loadAction__impl);
 export const deliverAction = auditedAction({ action: "courier.livrare.deliver", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, deliverAction__impl);
+export const problemAction = auditedAction({ action: "courier.livrare.problem", workspace: "courier", resourceType: "livrare", fields: ["kind"] }, problemAction__impl);
 export const finishAction = auditedAction({ action: "courier.livrare.finish", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, finishAction__impl);
 export const extensionAction = auditedAction({ action: "courier.livrare.extension", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, extensionAction__impl);

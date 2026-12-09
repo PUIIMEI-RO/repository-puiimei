@@ -160,3 +160,13 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## Actualizare CP-GC08 — 09.12.2026
 CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 geometrie clarificată; C01 31, G01–G09 menținute.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## CP-GC08 — C05 (09.12.2026, Claude)
+- Dovezi obligatorii la fiecare oprire: fotografii, temperatură, GPS real sau excepție GPS cu motiv (auditată, escaladată,
+  fără coordonate inventate). Temperatura în afara 0–4 °C deschide un incident: la predare coletul nu se predă până la
+  decizia autorizată a adminului („conform după evaluare” sau „retras”), luată cu notă. Fotografiile de recepție ale
+  clientului au și locația telefonului, opțional, ca dovadă de rezervă; adminul vede distanța față de locul predării.
+  Excepția GPS a curierului e coroborată de client (fără semnal la amândoi, fiecare cu motivul lui) sau marcată
+  nesusținută și escaladată, dacă telefonul clientului a dat locația. ADR-021; E2E `livrare-dovezi`.
+- C05 (09.12.2026): incidentele de predare raportate de curier (client absent, refuz, lipsă, deteriorare) au descriere,
+  fotografie și GPS (sau excepție). Blochează predarea până la decizia cu notă a adminului: „reîncearcă” sau „retras”.

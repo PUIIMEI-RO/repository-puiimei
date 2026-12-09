@@ -69,3 +69,25 @@ creditat proporțional cu puii livrați (doar dacă avansul e confirmat „primi
 „Decont final” arată regularizarea: restul de avans creditat și suma de plată. Nu există restituiri: o „Anomalie: avans peste
 valoarea livrată” înseamnă date greșite, de verificat. „Avansul recalculat la final” arată costurile confirmate ale lotului
 (pui, furaj, transport) pe puii comenzii și diferența scăzută din rest. Ce trece peste avans rămâne la gospodărie.
+
+### Incidente la livrare (09.12.2026)
+În pagina turei, fiecare colet arată excepțiile GPS (cu motivul scris de curier) și incidentele de temperatură. Un
+incident deschis blochează predarea. Îl închizi cu o notă de evaluare (cine a evaluat și ce a constatat) și alegi o
+decizie. „Conform după evaluare” permite predarea, iar temperatura reală rămâne în dovezi. „Retrage coletul” îl
+scoate din predare. Decizia intră în jurnalul turei și în auditul tău.
+
+### Locația recepției (09.12.2026)
+În pagina turei, după confirmarea clientului, linkul „Locul recepției” arată unde au fost trimise fotografiile clientului
+și la câți metri e de locul predării înregistrat de curier. Este dovadă de rezervă: dacă clientul a refuzat locația,
+apare „indisponibilă”.
+La un colet predat cu excepție GPS, pagina turei arată una din trei stări: „confirmată de client” (cu motivul
+clientului), „NU e susținută” (telefonul clientului a trimis locația; primești și e-mail) sau „așteaptă confirmarea
+clientului”.
+
+### Incidente raportate de curier (09.12.2026)
+Pe pagina turei apar și incidentele de predare: client absent, refuz, colet lipsă sau deteriorat. Fiecare are descrierea
+curierului, fotografia și locul (GPS sau motivul lipsei). Decizia se ia cu notă și are două variante:
+- „Reîncearcă predarea” (pentru lipsă: „Coletul a fost găsit”) deblochează predarea;
+- „Retrage coletul” o oprește.
+Deblocarea unui incident care nu e de temperatură nu permite predarea la temperatură neconformă: aceea cere decizie
+separată.
