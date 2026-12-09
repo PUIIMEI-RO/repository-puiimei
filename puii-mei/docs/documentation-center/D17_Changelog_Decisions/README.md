@@ -105,6 +105,12 @@ Paletele temporare pe roluri: PR separat (MASTER = Amethyst, Admin = Royal Sapph
 Handoff #62: registru central de teme, tokenuri semantice, tema din layout-ul rolului activ, numele rolului în antet.
 MASTER = Amethyst, Admin = Royal Sapphire (decizia fondatorului, 21:15). Detalii în D15. Grafica finală: la lansare.
 
+## Jurnalul Gospodarului pe sezon și pe țarc (04.12.2026)
+Mutarea în sezonul de vară și așternutul în sezonul de iarnă folosesc sezonul lotului și ziua fiecărui țarc pornit.
+Azi și detaliul Managerului citesc aceleași notări pe țarc; iarna nu apar alerte de mutare. Confirmarea schimbării
+așternutului nu colectează poziția. Nu se modifică notările existente, durata implicită sau rutele. Probe mobile:
+`e2e/ingrijire.spec.ts`. Schema de stocare rămâne aceeași (un tip nou în jurnalul existent).
+
 ## Actualizare CP-GC01 — 08.12.2026
 CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilnic, G09 80 geodezic și GPS la cerere, avans temporar, Admin vs Master, OTP/PJ/adresă. Noile decizii prevalează prospectiv.
 

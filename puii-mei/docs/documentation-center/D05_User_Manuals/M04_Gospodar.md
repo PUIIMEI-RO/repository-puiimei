@@ -40,6 +40,12 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 Eticheta are 3 coduri: GOSPODAR, CURIER, CLIENT. La predare scanezi QR-ul „Gospodar” (deschide `/cont/gospodar/colet/…`,
 cu contul tău), fotografiezi coletul închis și confirmi. Dacă eticheta se regenerează, codul vechi nu mai merge.
 
+### Îngrijirea pe sezon și pe țarc
+În **Azi → Îngrijirea de azi**, deschide jurnalul din dreptul țarcului. Vara, butonul **Am mutat țarcul** apare după
+ce acel țarc ajunge la ziua 21. Iarna, din ziua pornirii țarcului, folosește **Am schimbat așternutul**; nu se
+cere GPS pentru această operațiune. Jurnalul afișează confirmarea și ora notării. Fiecare țarc se confirmă separat.
+Confirmarea unei lucrări nu trimite un raport zilnic complet.
+
 ## Actualizare CP-GC01 — 08.12.2026
 Vara confirmă mutarea zilnică pe poziția afișată în circuitul de 14, cu fotografie și oră, fără GPS zilnic; iarna așternut zilnic. Raportează pierderi/defecțiuni și cere rectificare fără ștergere. Checklist repopulare.
 
