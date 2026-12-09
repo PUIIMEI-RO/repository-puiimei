@@ -43,8 +43,17 @@ async function assign(p: Preorder, lot: Lot) {
     allocation: { status: "alocata", at: new Date().toISOString() },
   });
   if (updated) {
-    // C02: contractul se îngheață la alocare (gospodăria, lotul, prețul, avansul, adresa).
-    await freezeContract(updated.id, { by: "sistem (alocare automată)", reason: "alocare" });
+    // C02: contractul se îngheață la alocare (gospodăria, lotul, prețul, avansul, adresa). O comandă care avea deja
+    // contract cu ALTĂ gospodărie (lot eliberat, apoi alocare automată) primește o versiune nouă „realocare”, cu motivul
+    // scris de sistem, iar clientul e anunțat explicit — nicio substituire silențioasă și nicio alocare blocată.
+    const prevFarm = p.contractVersions?.at(-1)?.inputs.farm?.slug;
+    const substitution = Boolean(prevFarm && prevFarm !== lot.farmSlug);
+    const frozen = await freezeContract(updated.id, {
+      by: "sistem (alocare automată)",
+      reason: substitution ? "realocare" : "alocare",
+      ...(substitution ? { note: "Alocare automată pe altă gospodărie: comanda era în așteptare după eliberarea lotului anterior." } : {}),
+    });
+    if (frozen && substitution) await notifyOrderEvent(updated, "contract-modificat", frozen.changes.join(", "));
     await notifyOrderEvent(updated, "alocata");
     await notifyFarm(lot.farmSlug, `Comandă nouă pe lotul ${lot.code}`, `Precomanda ${updated.number} (${updated.birds} pui) a fost alocată automat lotului ${lot.code}.\n${site.url}/cont/gospodar`);
   }
