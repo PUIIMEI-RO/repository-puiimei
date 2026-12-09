@@ -5,9 +5,11 @@ import { revalidatePath } from "next/cache";
 import { PHOTO_SIDES, confirmationOpen } from "@/lib/delivery";
 import { flattenErrors } from "@/lib/validation/common";
 import { confirmationSchema } from "@/lib/validation/confirmation";
-import { logClientConfirmation, openRating } from "@/server/delivery";
+import { logClientConfirmation, logReceptionGps, openRating } from "@/server/delivery";
 import { parcelRepository, photoRepository } from "@/server/repositories/delivery";
 import { auditedAction } from "@/server/audit";
+import { validFix } from "@/lib/gps-log";
+import { STOP_POLICY, corroborateGps } from "@/lib/stop-evidence";
 
 export type ConfirmationFormState =
   | { status: "idle" }
@@ -53,6 +55,16 @@ async function submitConfirmation__impl(
       errors.problem = "Ceva nu a fost în regulă: descrie pe scurt problema (cel puțin 10 caractere).";
     }
   }
+  const lat = Number(raw.lat), lng = Number(raw.lng), accuracy = Number(raw.accuracy);
+  const location = raw.lat && raw.lng && validFix({ lat, lng })
+    ? { lat, lng, ...(Number.isFinite(accuracy) ? { accuracy } : {}), at: new Date().toISOString() }
+    : ("indisponibila" as const);
+  // C05: curierul a declarat că nu avea semnal GPS la predare și nici telefonul clientului nu dă locația → clientul
+  // confirmă situația cu propriul motiv (fără să vadă motivul curierului), ca excepția să fie coroborată.
+  const noSignalReason = (raw.noSignalReason ?? "").trim();
+  if (parcel.delivered.evidence?.gps === "exceptie" && location === "indisponibila" && noSignalReason.length < STOP_POLICY.minExceptionChars) {
+    errors.noSignalReason = "Telefonul tău nu a trimis locația. Livratorul a declarat că nici el nu avea semnal aici: scrie pe scurt de ce nu merge locația (minim 10 caractere).";
+  }
   if (Object.keys(errors).length > 0 || !parsed.success) return { status: "error", errors, values: raw };
 
   const d = parsed.data;
@@ -68,9 +80,12 @@ async function submitConfirmation__impl(
       conditionOk,
       problem: d.problem,
       photoIds,
+      location,
+      ...(location === "indisponibila" && noSignalReason ? { noSignalReason: noSignalReason.slice(0, 500) } : {}),
     },
   });
   await logClientConfirmation(parcel, conditionOk);
+  await logReceptionGps(parcel, corroborateGps(parcel.delivered.evidence, location, noSignalReason));
   // Confirmarea deschide lista de satisfacție.
   const rated = await openRating(updated ?? parcel);
   revalidatePath("/admin", "layout");

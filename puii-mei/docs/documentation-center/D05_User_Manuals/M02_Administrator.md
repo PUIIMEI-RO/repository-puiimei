@@ -58,3 +58,17 @@ lipsă, propunerea din loturile eligibile (același sezon, 80 km, locuri libere,
 ## Actualizare CP-GC08 — 09.12.2026
 Admin integral operațional, inclusiv comenzi proprii, fără configurare structurală; gestionează excepții C02–C08.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Incidente la livrare (09.12.2026)
+În pagina turei, fiecare colet arată excepțiile GPS (cu motivul scris de curier) și incidentele de temperatură. Un
+incident deschis blochează predarea. Îl închizi cu o notă de evaluare (cine a evaluat și ce a constatat) și alegi o
+decizie. „Conform după evaluare” permite predarea, iar temperatura reală rămâne în dovezi. „Retrage coletul” îl
+scoate din predare. Decizia intră în jurnalul turei și în auditul tău.
+
+### Locația recepției (09.12.2026)
+În pagina turei, după confirmarea clientului, linkul „Locul recepției” arată unde au fost trimise fotografiile clientului
+și la câți metri e de locul predării înregistrat de curier. Este dovadă de rezervă: dacă clientul a refuzat locația,
+apare „indisponibilă”.
+La un colet predat cu excepție GPS, pagina turei arată una din trei stări: „confirmată de client” (cu motivul
+clientului), „NU e susținută” (telefonul clientului a trimis locația; primești și e-mail) sau „așteaptă confirmarea
+clientului”.
