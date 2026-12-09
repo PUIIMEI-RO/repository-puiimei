@@ -1,4 +1,5 @@
 import "server-only";
+import { clientJournal } from "@/lib/production-view";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import type { User } from "@/lib/domain";
@@ -36,7 +37,8 @@ export async function clientRemote(user: User, wanted?: string | null) {
   const cards = lot ? penCards(order, lot, lotOrders, journal, lot.growthDays ?? GROWTH.growthDays) : [];
   // Actele comenzii: doar factura de avans și contractul client – gospodărie, trecute prin VAMA.
   const orderDocs = docs.filter((d) => clientMayOpen(user.id, scope, { kind: "document", doc: d }));
-  return { orders, order, lot, farm, payment, parcel, tour, journal, pens, cards, scope, orderDocs } as const;
+  // C03 (GC08-05): jurnalul ajunge la client fără coordonate și fără autori interni.
+  return { orders, order, lot, farm, payment, parcel, tour, journal: clientJournal(journal), pens, cards, scope, orderDocs } as const;
 }
 
 /**

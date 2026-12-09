@@ -177,3 +177,8 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   fotografie și GPS (sau excepție). Blochează predarea până la decizia cu notă a adminului: „reîncearcă” sau „retras”.
 - ECO-MORT (09.12.2026, fondator): rezerva din avans acoperă 5% mortalitate: (pui + furaj) × 5/95. Apare separat în
   precomandă și pe pagina comenzii; contractul, Art. 2, o menționează. ADR-017.
+
+## CP-GC08 — C03 (09.12.2026, Claude)
+- Jurnalul ajunge la client fără coordonate și fără autori interni; harta traseului țarcurilor a fost scoasă din pagina
+  clientului. Clientul vede mortalitatea reală a lotului și efectul estimat pe comanda proprie, plus furajul fără costuri.
+  ADR-023; E2E `productie-client`.
