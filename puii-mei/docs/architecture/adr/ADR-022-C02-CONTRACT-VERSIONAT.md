@@ -33,9 +33,22 @@ Până acum pagina contractului se genera din datele curente.
   comun, cu contracte separate (GC08-02).
 - Rezervarea locurilor în registrul lotului e atomică (CG-04). GEO-80 se verifică la fiecare alocare.
 
+## Coșul în checkout cu locuri ținute (GC08-03, 09.12.2026)
+- Când comanda nu încape într-o singură gospodărie, „Vezi propunerea” creează **coșul** (`preorder.cart`): propunerea pe
+  gospodării (loturi eligibile GEO-80). Pe fiecare lot, locurile se țin 15 minute (`checkoutHolds` în registrul lotului).
+- Hold-ul se pune pe TOATE loturile coșului într-o singură tranzacție. Registrele se blochează în ordinea codurilor,
+  deci fără interblocări. Dacă un lot nu mai are loc, nu rămâne niciun hold, iar planul se recalculează (de cel mult 3
+  ori).
+- Locurile ținute se scad din locurile libere pentru toți ceilalți (precomenzi noi, alte coșuri, blocări G07). Două
+  checkout-uri simultane nu pot depăși capacitatea.
+- „Confirmă împărțirea” transformă fiecare hold în rezervare (`reserve(..., { fromHold })`) și creează părțile, fiecare
+  cu contractul, avansul și livrarea ei. „Renunță” eliberează imediat locurile.
+- Un hold expirat dispare la reconciliere: eliberează doar locurile ținute, niciodată o comandă confirmată. Dacă clientul
+  confirmă după expirare, planul se recalculează pe locurile libere de atunci, iar ce nu încape așteaptă.
+- Coșul nu e contract: nu creează părți, nu cere avans și nu îngheață contractul până la confirmare.
+
 ## Rămâne
-- Coșul explicit ales de client (mai multe gospodării selectate) cu hold temporar la checkout și expirare (GC08-03).
-  Azi alocarea e automată, la primul loc.
+- Clientul nu alege gospodăria (decizia fondatorului, 09.12.2026): propunerea e calculată automat.
 - Politica versionată pentru modificările automate pe etape și excepția Admin (GC08-04, partea de policy).
 - Schimbarea adresei înainte de stabilirea traseului, cu reverificare GEO-80 (P6b), produce o versiune nouă.
 - Blocare pe rând (SELECT … FOR UPDATE) la adăugarea concurentă de versiuni. Azi rulează într-o tranzacție, fără lock.

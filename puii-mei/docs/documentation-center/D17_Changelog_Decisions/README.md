@@ -177,6 +177,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   fotografie și GPS (sau excepție). Blochează predarea până la decizia cu notă a adminului: „reîncearcă” sau „retras”.
 - ECO-MORT (09.12.2026, fondator): rezerva din avans acoperă 5% mortalitate: (pui + furaj) × 5/95. Apare separat în
   precomandă și pe pagina comenzii; contractul, Art. 2, o menționează. ADR-017.
+- C02 / GC08-03 (09.12.2026): coșul în checkout. Propunerea de împărțire ține locurile pe toate loturile, tot sau nimic,
+  timp de 15 minute. Checkout-urile simultane nu depășesc capacitatea. Expirarea eliberează doar locurile ținute, iar
+  confirmarea transformă hold-ul în rezervare. ADR-022; E2E `cos-checkout`.
 
 ## CP-GC08 — C03 (09.12.2026, Claude)
 - Jurnalul ajunge la client fără coordonate și fără autori interni; harta traseului țarcurilor a fost scoasă din pagina

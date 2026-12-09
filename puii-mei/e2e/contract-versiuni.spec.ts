@@ -56,8 +56,10 @@ test("GC08-02: comanda de 30 pui împărțită pe 2 gospodării → 2 contracte 
   await expect(page.getByText("Mulțumim").first()).toBeVisible({ timeout: 60_000 });
   const root = (await db.query(`select data from documents where collection = 'preorders' and data->'customer'->>'email' = $1`, [`contract${S}@test.ro`])).rows[0].data;
   await page.goto(`/comanda/${root.trackingToken}`);
-  await page.getByRole("button", { name: "Împarte" }).click();
-  await page.waitForURL(/#alocare/);
+  await page.getByRole("button", { name: "Vezi propunerea" }).click();
+  await expect(page.locator("[data-cart]")).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: "Confirmă împărțirea" }).click();
+  await expect(page.locator("[data-cart]")).toHaveCount(0, { timeout: 20_000 });
 
   parts = (await db.query(`select data from documents where collection = 'preorders' and (data->>'number' = $1 or data->>'parentNumber' = $1) order by data->>'createdAt'`, [root.number])).rows.map((r) => r.data);
   expect(parts).toHaveLength(2);

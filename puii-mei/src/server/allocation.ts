@@ -7,7 +7,8 @@ import { notifyFarm, notifyOrderEvent } from "./notifications";
 import { lotRepository, zoneRepository } from "./repositories/catalog";
 import { deliverySettingsRepository } from "./repositories/settings";
 import { preorderRepository } from "./repositories/preorders";
-import { releaseSeats, reserveSeats } from "./seats";
+import { activeCart } from "@/lib/cart";
+import { holdCart, releaseCart, releaseSeats, reserveSeats } from "./seats";
 import { lotsForPreorder } from "@/lib/sandbox";
 import { geoEligibleLots, geoForLot, geoRecord } from "./geo-eligibility";
 import { freezeContract } from "./contract";
@@ -64,8 +65,8 @@ async function assign(p: Preorder, lot: Lot) {
  * Alocare cu rezervare atomică (CG-04): întâi se ocupă locurile în registrul lotului, apoi se scrie lotul pe
  * precomandă. Dacă între timp locurile au fost luate de altă cerere, întoarce null.
  */
-async function tryAssign(p: Preorder, lot: Lot): Promise<Preorder | null> {
-  if (!(await reserveSeats(lot.code, p.id, p.birds))) return null;
+async function tryAssign(p: Preorder, lot: Lot, opts: { fromHold?: string } = {}): Promise<Preorder | null> {
+  if (!(await reserveSeats(lot.code, p.id, p.birds, opts))) return null;
   try {
     const updated = await assign(p, lot);
     if (!updated) await releaseSeats(lot.code, p.id);
@@ -129,14 +130,9 @@ export async function chooseWait(p: Preorder) {
   return preorderRepository.update(p.id, { allocation: { status: "asteapta", at: new Date().toISOString() } });
 }
 
-/**
- * Clientul alege împărțirea: comanda se împarte pe loturile disponibile, în ordine. Fiecare parte
- * e o precomandă separată (gospodăria ei, plata ei, livrarea ei, linkul ei). Ce nu încape rămâne în așteptare.
- */
-export async function splitPreorder(p: Preorder) {
-  if (p.lotCode || p.status === "anulata" || p.allocation?.status === "impartita") return [];
+/** Planul de împărțire pe loturile eligibile (GEO-80), în ordine; ce nu încape rămâne în așteptare. */
+async function splitPlan(p: Preorder): Promise<{ lot: Lot | null; birds: number }[]> {
   const lots = await openLots(p);
-  const zone = await zoneRepository.byId(p.zoneId, { includeInactive: true });
   let left = p.birds;
   const plan: { lot: Lot | null; birds: number }[] = [];
   for (const l of lots) {
@@ -148,8 +144,64 @@ export async function splitPreorder(p: Preorder) {
     }
   }
   if (left > 0) plan.push({ lot: null, birds: left });
+  return plan;
+}
+
+export const cartIdOf = (p: Preorder) => `cos:${p.id}`;
+const cartActive = (p: Preorder) => Boolean(activeCart(p));
+
+/**
+ * C02 (GC08-03): clientul cere împărțirea → coșul: propunerea pe gospodării, cu locurile ȚINUTE pe toate loturile (tot
+ * sau nimic) cât timp confirmă. Două checkout-uri simultane nu pot depăși capacitatea; un coș expirat eliberează doar
+ * locurile ținute, niciodată o comandă confirmată.
+ */
+export async function proposeSplit(p: Preorder): Promise<Preorder | null> {
+  if (p.lotCode || p.status === "anulata" || p.allocation?.status === "impartita") return null;
+  if (cartActive(p)) return p;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const plan = await splitPlan(p);
+    const parts = plan.filter((x): x is { lot: Lot; birds: number } => x.lot !== null).map((x) => ({ lotCode: x.lot.code, farmSlug: x.lot.farmSlug, birds: x.birds }));
+    if (!parts.length) return null;
+    const held = await holdCart(cartIdOf(p), parts.map(({ lotCode, birds }) => ({ lotCode, birds })));
+    if (!held.ok) continue; // alt checkout a luat locurile între timp: se recalculează planul
+    const waitingBirds = plan.filter((x) => !x.lot).reduce((s2, x) => s2 + x.birds, 0);
+    return preorderRepository.update(p.id, { cart: { id: cartIdOf(p), parts, waitingBirds, expiresAt: held.expiresAt, at: new Date().toISOString() } });
+  }
+  return null;
+}
+
+/** C02: clientul renunță la coș; locurile ținute se eliberează imediat. */
+export async function cancelCart(p: Preorder) {
+  if (!p.cart) return p;
+  await releaseCart(p.cart.id, p.cart.parts.map((x) => x.lotCode));
+  return preorderRepository.update(p.id, { cart: undefined });
+}
+
+/**
+ * Clientul confirmă împărțirea: comanda se împarte pe loturi, în ordine. Fiecare parte e o precomandă separată
+ * (gospodăria ei, plata ei, livrarea ei, contractul ei, linkul ei). Cu un coș activ, părțile folosesc exact locurile
+ * ținute (GC08-03); cu coșul expirat, se încearcă din nou locurile libere, iar ce nu încape așteaptă.
+ */
+export async function splitPreorder(p: Preorder) {
+  if (p.lotCode || p.status === "anulata" || p.allocation?.status === "impartita") return [];
+  const cart = cartActive(p) ? p.cart! : null;
+  const zone = await zoneRepository.byId(p.zoneId, { includeInactive: true });
+  let plan: { lot: Lot | null; birds: number }[];
+  if (cart) {
+    const lots = await Promise.all(cart.parts.map((x) => lotRepository.byCode(x.lotCode)));
+    plan = cart.parts.map((x, i) => ({ lot: lots[i], birds: x.birds }));
+    if (cart.waitingBirds > 0) plan.push({ lot: null, birds: cart.waitingBirds });
+  } else {
+    if (p.cart) await cancelCart(p); // coș expirat: curățenie
+    plan = await splitPlan(p);
+  }
+  const fromHold = cart ? { fromHold: cart.id } : {};
   if (plan.length < 2 && plan[0]?.lot) {
-    if (await tryAssign(p, plan[0].lot)) return [p.number];
+    const one = await tryAssign(p, plan[0].lot, fromHold);
+    if (one) {
+      await preorderRepository.update(p.id, { cart: undefined });
+      return [p.number];
+    }
     // Locurile au fost luate între timp de altă comandă: comanda așteaptă.
     await chooseWait(p);
     return [];
@@ -165,7 +217,7 @@ export async function splitPreorder(p: Preorder) {
     };
     let piece: Preorder | null;
     if (i === 0) {
-      piece = await preorderRepository.update(p.id, base);
+      piece = await preorderRepository.update(p.id, { ...base, cart: undefined });
     } else {
       const created = await preorderRepository.create({
         customer: p.customer,
@@ -183,7 +235,8 @@ export async function splitPreorder(p: Preorder) {
       piece = await preorderRepository.update(created.id, { parentNumber: p.number });
     }
     if (!piece) continue;
-    const placed = part.lot ? await tryAssign(piece, part.lot) : null;
+    // Hold-ul coșului e pe id-ul coșului, pe fiecare lot: partea îl consumă la rezervare.
+    const placed = part.lot ? await tryAssign(piece, part.lot, fromHold) : null;
     if (placed) piece = placed;
     else piece = (await preorderRepository.update(piece.id, { allocation: { status: "asteapta", at: new Date().toISOString() } })) ?? piece;
     parts.push(piece);

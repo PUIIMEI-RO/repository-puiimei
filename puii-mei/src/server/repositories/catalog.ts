@@ -1,4 +1,5 @@
 import type { DeliveryZone, Farm, FarmRecord, Lot } from "@/lib/domain";
+import { checkoutSeats, heldSeats, type SeatLedger } from "../seats-core";
 import { farms as demoFarms } from "@/data/farms";
 import { deliveryZones } from "@/data/zones";
 import { isApproved, isOpenForPreorder, lotCodeFor, normalizeLotCode } from "@/lib/lots";
@@ -88,9 +89,11 @@ async function allLots(): Promise<Lot[]> {
     // Puii comandați pe fiecare lot, adunați în baza de date (fără citirea tuturor comenzilor).
     store.aggregate("preorders", { sum: ["birds"], groupBy: "lotCode", exclude: { field: "status", values: ["anulata"] } }),
     // G07: blocările de capacitate (incidente) din registrul de locuri.
-    store.list<{ id: string; holds?: Record<string, number> }>("lot-seats"),
+    store.list<{ id: string; holds?: Record<string, number>; checkoutHolds?: SeatLedger["checkoutHolds"] }>("lot-seats"),
   ]);
-  const held = new Map(ledgers.map((l) => [l.id, Object.values(l.holds ?? {}).reduce((s, n) => s + n, 0)]));
+  // Locuri indisponibile: blocările G07 + locurile ținute acum de coșuri în checkout (C02), cele expirate nu contează.
+  const now = new Date();
+  const held = new Map(ledgers.map((l) => [l.id, heldSeats(l) + checkoutSeats(l, now)]));
   const booked = new Map<string, number>();
   for (const g of perLot) if (g.key) booked.set(g.key, g.sums.birds);
   return stored.map((l) => ({

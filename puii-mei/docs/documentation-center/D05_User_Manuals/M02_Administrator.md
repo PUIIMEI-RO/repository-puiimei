@@ -105,3 +105,7 @@ separată.
 
 Pentru P1 (siguranță alimentară), coletele nepredate din același lot sunt blocate automat. Decizia o iei pe pagina
 livrării, la incident. Coletele deja predate apar în caz, ca să contactezi clienții. Rambursările nu se aprobă aici.
+
+### Locuri ținute la checkout (09.12.2026)
+Locurile ținute de clienți în propunerea de împărțire (15 minute) se scad din locurile libere ale loturilor. După
+expirare se eliberează singure, iar comenzile confirmate nu sunt niciodată afectate.
