@@ -96,3 +96,12 @@ curierului, fotografia și locul (GPS sau motivul lipsei). Decizia se ia cu not�
 - „Retrage coletul” o oprește.
 Deblocarea unui incident care nu e de temperatură nu permite predarea la temperatură neconformă: aceea cere decizie
 separată.
+
+### Sesizări (09.12.2026)
+„Sesizări” arată coada cazurilor deschise, după prioritate, cu termenul și marcajul de escaladare. Pe un caz:
+- răspunzi clientului (public) sau scrii o notă internă, pe care clientul nu o vede;
+- treci pașii: în analiză → soluție propusă. Clientul acceptă sau contestă. După execuție, închizi;
+- poți schimba prioritatea, cu motiv.
+
+Pentru P1 (siguranță alimentară), coletele nepredate din același lot sunt blocate automat. Decizia o iei pe pagina
+livrării, la incident. Coletele deja predate apar în caz, ca să contactezi clienții. Rambursările nu se aprobă aici.

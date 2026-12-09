@@ -187,3 +187,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 - Cele 14 amplasamente se simulează în conturul măsurat (bloc 2 × 7 în inel, 14 lipit de 1). Mutarea confirmată duce
   țarcul pe poziția următoare (nu după calendar). Managerul compară traseul cu cel proiectat și confirmă verificarea în
   teren după închiderea circuitului. Clientul vede o schiță fără coordonate. ADR-024; E2E `traseu-tarc`.
+
+## CP-GC08 — C06 (09.12.2026, Claude)
+- Sesizări structurate: categorie, prioritate automată, responsabil automat, termen cu escaladare (politică propusă),
+  conversație publică și note interne invizibile clientului, flux cu acceptarea sau contestarea soluției, evaluare.
+  O problemă semnalată la primire devine automat sesizare; P1 (siguranță) blochează coletele nepredate din lot. Turnul
+  ICA v5. ADR-025; E2E `sesizari`.
