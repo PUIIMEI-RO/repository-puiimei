@@ -22,6 +22,13 @@ blochează predarea normală. Pragurile nu se inventează.
   - „retras”: coletul nu se mai predă.
 - Ora și actorul le pune serverul. Dovezile (`evidence`) se salvează pe `loaded` și `delivered`.
 
+## Locația recepției la client (cerința fondatorului, 09.12.2026)
+- La trimiterea confirmării cu cele 4 fotografii, browserul cere o dată locația (opțional, cu permisiunea clientului).
+  Locația se salvează în `answers.location` (coordonate, precizie, oră); dacă lipsește, valoarea e `"indisponibila"`.
+- E o dovadă de rezervă pentru recepție, utilă când GPS-ul curierului lipsește (excepție GPS). Adminul vede distanța
+  geodezică față de locul predării.
+- Fără urmărire în afara acestui moment. Locația nu se arată altor clienți.
+
 ## Maparea C05 existentă (fără schimbări aici)
 - Trei QR-uri distincte pe colet (gospodar / curier / client). Regenerarea etichetei invalidează codurile vechi.
 - Acțiunile sunt idempotente: „deja încărcat”, „deja predat”.

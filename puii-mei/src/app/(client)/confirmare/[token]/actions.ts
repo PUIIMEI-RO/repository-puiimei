@@ -8,6 +8,7 @@ import { confirmationSchema } from "@/lib/validation/confirmation";
 import { logClientConfirmation, openRating } from "@/server/delivery";
 import { parcelRepository, photoRepository } from "@/server/repositories/delivery";
 import { auditedAction } from "@/server/audit";
+import { validFix } from "@/lib/gps-log";
 
 export type ConfirmationFormState =
   | { status: "idle" }
@@ -56,6 +57,10 @@ async function submitConfirmation__impl(
   if (Object.keys(errors).length > 0 || !parsed.success) return { status: "error", errors, values: raw };
 
   const d = parsed.data;
+  const lat = Number(raw.lat), lng = Number(raw.lng), accuracy = Number(raw.accuracy);
+  const location = raw.lat && raw.lng && validFix({ lat, lng })
+    ? { lat, lng, ...(Number.isFinite(accuracy) ? { accuracy } : {}), at: new Date().toISOString() }
+    : ("indisponibila" as const);
   const photoIds: string[] = [];
   for (const f of photos) photoIds.push(await photoRepository.save(f!, `parcel:${parcel.id}`));
   const updated = await parcelRepository.update(parcel.id, {
@@ -68,6 +73,7 @@ async function submitConfirmation__impl(
       conditionOk,
       problem: d.problem,
       photoIds,
+      location,
     },
   });
   await logClientConfirmation(parcel, conditionOk);

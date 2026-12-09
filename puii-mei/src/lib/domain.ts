@@ -231,6 +231,11 @@ export interface CheckAnswers {
   problem: string;
   /** id-urile celor 4 fotografii ale coletului. */
   photoIds: string[];
+  /**
+   * C05: locația telefonului clientului la trimiterea fotografiilor de recepție (dovadă de rezervă, opțională, cu
+   * permisiunea browserului). „indisponibila” = clientul a refuzat sau telefonul nu a dat poziția; nimic inventat.
+   */
+  location?: { lat: number; lng: number; accuracy?: number; at: string } | "indisponibila";
 }
 
 /**

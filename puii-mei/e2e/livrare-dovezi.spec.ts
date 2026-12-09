@@ -20,6 +20,7 @@ const tourId = randomUUID();
 const parcelId = randomUUID();
 const tourToken = randomBytes(24).toString("base64url");
 const courierToken = randomBytes(24).toString("base64url");
+const clientToken = randomBytes(24).toString("base64url");
 let courier: Page;
 
 const parcelRow = async () => (await db.query(`select data from documents where collection = 'parcels' and id = $1`, [parcelId])).rows[0].data;
@@ -45,7 +46,7 @@ test.beforeAll(async ({ browser }) => {
   })]);
   await db.query(`insert into documents (collection, id, data) values ('parcels', $1, $2)`, [parcelId, JSON.stringify({
     id: parcelId, preorderNumber: `PM9912-${parcelId.slice(0, 5).toUpperCase()}`, farmSlug: "gospodaria-hreniuc", lotCode: null, birds: 4, version: 1,
-    clientToken: randomBytes(24).toString("base64url"), courierToken, replacedTokens: [], createdAt: now, createdBy: "test", expiresOn: "2099-12-31",
+    clientToken, courierToken, replacedTokens: [], createdAt: now, createdBy: "test", expiresOn: "2099-12-31",
     weightGrams: 9000, tourId,
   })]);
 
@@ -132,4 +133,25 @@ test("GC08-11: adminul evaluează „conform” → predarea continuă, temperat
   const p = await parcelRow();
   expect(p.delivered.evidence).toMatchObject({ gps: "valid", temperature: "neconforma" });
   expect(p.delivered.lat).toBeCloseTo(47.6412, 3);
+});
+
+test("C05: fotografiile de recepție ale clientului au locația telefonului (dovadă de rezervă)", async ({ browser }) => {
+  test.setTimeout(90_000);
+  const ctx = await browser.newContext({ permissions: ["geolocation"], geolocation: { latitude: 47.6415, longitude: 26.2470, accuracy: 20 } });
+  const c = await ctx.newPage();
+  await c.goto(`/confirmare/${clientToken}`);
+  await c.waitForLoadState("networkidle");
+  await expect(c.locator("[data-reception-location-note]")).toBeVisible();
+  for (const id of ["packagingOk", "coldOk", "appearanceOk"]) await c.check(`#${id}`);
+  for (let i = 1; i <= 4; i++) await c.locator(`input[name=photo${i}]`).setInputFiles({ name: `c${i}.png`, mimeType: "image/png", buffer: PNG });
+  await c.getByRole("button", { name: /Confirm primirea/ }).click();
+  await c.waitForURL(/\/evaluare\//, { timeout: 30_000 });
+  const p = await parcelRow();
+  expect(p.answers.location.lat).toBeCloseTo(47.6415, 3);
+  await ctx.close();
+
+  const a = await admin(browser);
+  await a.goto(`/admin/livrari/${tourId}`);
+  await expect(a.locator("[data-reception-location]")).toContainText("m de locul predării");
+  await a.context().close();
 });

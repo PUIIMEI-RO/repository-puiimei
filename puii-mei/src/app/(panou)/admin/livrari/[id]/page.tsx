@@ -11,6 +11,7 @@ import { requireUser } from "@/server/session";
 import { eventRepository } from "@/server/repositories/delivery";
 import { fixSourceLabels, fixState, lastFix, requestState } from "@/lib/gps-log";
 import { requestPositionAction, resolveIncidentAction } from "./actions";
+import { geodesicKm } from "@/lib/geo-eligibility";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Tură", robots: { index: false, follow: false } };
@@ -108,6 +109,15 @@ export default async function AdminTourPage({ params }: PageProps<"/admin/livrar
                   {parcel.delivered.lat && (
                     <a href={`https://www.google.com/maps?q=${parcel.delivered.lat},${parcel.delivered.lng}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest-700 underline">Locul predării (GPS)</a>
                   )}
+                  {parcel.answers?.location && parcel.answers.location !== "indisponibila" && (
+                    <a data-reception-location href={`https://www.google.com/maps?q=${parcel.answers.location.lat},${parcel.answers.location.lng}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-forest-700 underline">
+                      Locul recepției (fotografiile clientului)
+                      {parcel.delivered.lat && parcel.delivered.lng
+                        ? ` · la ${Math.round(geodesicKm({ lat: parcel.delivered.lat, lng: parcel.delivered.lng }, parcel.answers.location) * 1000)} m de locul predării`
+                        : ""}
+                    </a>
+                  )}
+                  {parcel.answers?.location === "indisponibila" && <span className="text-muted">Locația recepției: indisponibilă (refuzată sau fără semnal)</span>}
                 </div>
               )}
             </div>

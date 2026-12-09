@@ -159,4 +159,6 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 ## CP-GC08 — C05 (09.12.2026, Claude)
 - Dovezi obligatorii la fiecare oprire: fotografii, temperatură, GPS real sau excepție GPS cu motiv (auditată, escaladată,
   fără coordonate inventate). Temperatura în afara 0–4 °C deschide un incident: la predare coletul nu se predă până la
-  decizia autorizată a adminului („conform după evaluare” sau „retras”), luată cu notă. ADR-021; E2E `livrare-dovezi`.
+  decizia autorizată a adminului („conform după evaluare” sau „retras”), luată cu notă. Fotografiile de recepție ale
+  clientului au și locația telefonului, opțional, ca dovadă de rezervă; adminul vede distanța față de locul predării.
+  ADR-021; E2E `livrare-dovezi`.

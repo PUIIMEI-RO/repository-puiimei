@@ -64,3 +64,8 @@ Admin integral operațional, inclusiv comenzi proprii, fără configurare struct
 incident deschis blochează predarea. Îl închizi cu o notă de evaluare (cine a evaluat și ce a constatat) și alegi o
 decizie. „Conform după evaluare” permite predarea, iar temperatura reală rămâne în dovezi. „Retrage coletul” îl
 scoate din predare. Decizia intră în jurnalul turei și în auditul tău.
+
+### Locația recepției (09.12.2026)
+În pagina turei, după confirmarea clientului, linkul „Locul recepției” arată unde au fost trimise fotografiile clientului
+și la câți metri e de locul predării înregistrat de curier. Este dovadă de rezervă: dacă clientul a refuzat locația,
+apare „indisponibilă”.
