@@ -4,6 +4,10 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import type { PreorderStatus } from "@/lib/domain";
 import { formatDate, formatLei } from "@/lib/format";
+import { DeliverySettlement } from "@/components/orders/DeliverySettlement";
+import { orderRealAdvance } from "@/server/real-advance";
+import { orderSettlementView } from "@/lib/delivery-settlement";
+import { toBani } from "@/lib/economy-v2";
 import { compensationProposal } from "@/server/compensation";
 import { orderPens } from "@/lib/order-pens";
 import { feedAdvance } from "@/lib/pricing";
@@ -49,6 +53,15 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
   const pens = lot ? orderPens(order, lot, lotOrders) : [];
   const advance = order.feedPayment?.amount ?? feedAdvance(order.birds, payment?.feedPricePerKg, payment?.chickPricePerBird).amount;
   const parts = family.filter((p) => p.id !== order.id);
+  const settlement = orderSettlementView({
+    orderedBirds: order.birds,
+    priceBaniPerKg: toBani(order.estimate.pricePerKg),
+    advanceBani: toBani(advance),
+    advanceConfirmed: order.feedPayment?.status === "primita",
+    parcel: parcel ? { id: parcel.id, birds: parcel.birds, weightGrams: parcel.weightGrams, delivered: Boolean(parcel.delivered) } : null,
+    closed: order.status === "livrata" && Boolean(parcel?.submittedAt),
+  });
+  const realAdv = settlement.state !== "estimat" ? await orderRealAdvance(order, advance) : undefined;
   const [audit, passport] = await Promise.all([store.auditList({ resourceId: order.id, limit: 50 }), passportFrom(order, lot, parcel)]);
   const self = `/admin/comenzi/${encodeURIComponent(order.number)}`;
   const back = (to: string) => `${to}${to.includes("?") ? "&" : "?"}inapoi=${encodeURIComponent(self)}`;
@@ -134,6 +147,12 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
             </div>
             <div className={row}><dt className="text-slate-500">Cont gospodărie</dt><dd>{payment?.iban ? `${payment.iban.slice(0, 4)} •••• ${payment.iban.slice(-4)}` : "neconfigurat"}</dd></div>
           </dl>
+          {settlement.state !== "estimat" && (
+            <div className="mt-3 border-t border-slate-100 pt-2">
+              <p className="font-semibold">{settlement.state === "final" ? "Decont final (C04)" : "Decont pe livrare (C04)"}</p>
+              <DeliverySettlement view={settlement} real={realAdv} internal rowClass={row} mutedClass="text-slate-500" />
+            </div>
+          )}
         </section>
 
         <section className={box}>
