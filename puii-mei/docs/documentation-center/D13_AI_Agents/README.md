@@ -19,3 +19,8 @@ Fiecare agent are scop, responsabil uman, versiune, buget și acces minim. Recom
 
 ## Checkpoint R/C — 30.11.2026
 - Specificație transversală: [D18](../D18_Risk_Management_Continuity/README.md). Integrare conceptuală; implementarea și validarea rămân distincte.
+
+## Actualizare CP-GC01 — 08.12.2026
+Claude primește mandat P0–P7, verifică codul și PR-urile, actualizează PR62 cu dovezi, menține matrice cerință→implementare→test→deploy; fără auto-aprobare.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

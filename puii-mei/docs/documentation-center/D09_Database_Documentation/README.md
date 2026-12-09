@@ -24,3 +24,7 @@ Companie: F/(tarif net per kg minus cost variabil propriu/kg), dacă marja pozit
 ### Acceptanță Claude
 Reconciliere cu implementarea existentă și contractele ICA/VAMA; configurații versionate, numerar în bani/decimal exact, stări și evenimente de audit; teste sintetice pentru alocări parțiale, total 100%, încercare suprafinanțare, anulare, duplicat, contribuții concurente, plafon rambursare, kg zero, cost necunoscut, lipsă autorizare, activare numai după verificare, separare profit/cash/GMV, acces autorizat și izolare DEMO. Nu introduce centre de procesare; nu activa colectare fonduri, plăți, migrare/deploy sau lansare neaprobată. Actualizează aceleași module, fără pagini noi obligatorii. Stadiu: specificație/analiză, nu teste executate.
 
+## Actualizare CP-GC01 — 08.12.2026
+Model logic țintă în mandat: survey/version, pen/occupancy/rotation, maintenance/hold, customer/address/auth scopes, compensation/delivery/payment/reserve, courier position/query. Mapează la turn existent; nu crea duplicate, păstrează FK și tranzacții.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

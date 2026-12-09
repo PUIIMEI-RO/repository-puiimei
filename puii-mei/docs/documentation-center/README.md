@@ -32,3 +32,6 @@ Regula fondatorului (30.11.2026): **nicio modificare funcțională fără actual
 
 - [D18 Risk Management & Business Continuity](D18_Risk_Management_Continuity/README.md)
 - [D19 Commercial Architecture & Marketing Strategy](D19_Commercial_Architecture/README.md)
+
+## Actualizare CP-GC01 — 08.12.2026
+Checkpoint G01–G09/C01: [Baseline](../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md), [Manual](D03_Operational_Manual/CP-GC01-MANUAL.md), [Mandat Claude](../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). D01–D19 și manualele afectate actualizate, fără a altera AS-BUILT.

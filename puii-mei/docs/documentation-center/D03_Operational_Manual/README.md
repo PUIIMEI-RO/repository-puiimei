@@ -102,3 +102,8 @@ Desktop centru achiziții, mobil pentru recepții și sarcini; VAMA pe zonă, fu
 
 ## Checkpoint R/C — 30.11.2026
 - Specificație transversală: [D18](../D18_Risk_Management_Continuity/README.md). Integrare conceptuală; implementarea și validarea rămân distincte.
+
+## Actualizare CP-GC01 — 08.12.2026
+Manual operațional țintă: [CP-GC01-MANUAL.md](CP-GC01-MANUAL.md). Măsurătoare o dată, anexă teren, rotație, mentenanță, jurnal, compensare, GPS curier, decont și repopulare.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

@@ -101,3 +101,7 @@ celelalte facturi rămân la alte permisiuni. Acte legate de comandă prin câmp
 `invoiceKind` (fără migrare). VAMA client: `clientMayOpen` (pur, testat) + `requireClientResource` (server, audit la refuz).
 Paletele temporare pe roluri: PR separat (MASTER = Amethyst, Admin = Royal Sapphire, decizie fondator).
 
+## Actualizare CP-GC01 — 08.12.2026
+CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilnic, G09 80 geodezic și GPS la cerere, avans temporar, Admin vs Master, OTP/PJ/adresă. Noile decizii prevalează prospectiv.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.

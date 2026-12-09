@@ -21,3 +21,7 @@ Desktop CRM cu inbox, mobil pentru notificări; acces la cazurile atribuite și 
 ### Încheiere și suport
 Verifică starea salvării, raportează diferențele cu ID și dată (fără secrete), deconectează la terminare pe dispozitive comune. Capturi as-built, rute și procedură de recuperare: restante.
 
+## Actualizare CP-GC01 — 08.12.2026
+Comunică compensările și termenele, fără supliment mortalitate; modificare adresă după traseu doar solicitare, refund în flux autorizat.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.

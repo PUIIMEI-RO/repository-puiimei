@@ -18,8 +18,13 @@ Campanii geografice în jurul gospodăriilor active, social media, conținut aut
 ## C08 Fidelizare
 Rezervare următor ciclu, preferințe gospodărie, istoric, notificări disponibilitate cu consimțământ, recomandări/fidelitate, feedback după livrare. Rezervare în limita capacității; drepturi client și termeni validați.
 ## C09 Cerere/ofertă
-Hartă regională a cererii și capacității, distanță orientativă 80 km rutieri configurabilă; liste așteptare și identificare zone noi. Extindere bazată pe cerere verificată, eligibilitate, finanțare și logistică. Fără suprarezervare; verificare la ofertare, confirmare și realocare.
+Hartă regională a cererii și capacității, distanță orientativă 80 km în linie dreaptă configurabilă; liste așteptare și identificare zone noi. Extindere bazată pe cerere verificată, eligibilitate, finanțare și logistică. Fără suprarezervare; verificare la ofertare, confirmare și realocare.
 ## C10 Lansare și performanță
 Clienți activi, recurență, kg precomandate/livrate, capacitate comercializată, CAC, cost marketing/kg, venit propriu platformă, anulări, satisfacție, cerere neacoperită. Definiții, perioade, surse și date lipsă explicite. Pilot etapizat și porți L01–L08; lansare numai după validări.
 ## Integrare și acceptanță
 M01, M03, M05, M07, M13–M15, MASTER, Economic Balance/Growth Engine. Reutilizează proiecțiile ICA/VAMA, date agregate publice autorizate, audit. Teste DEMO: capacitate și distanță, onboarding neactivat, finanțare completă fără activare automată, price lock, campanie ciornă/aprobare, consimțământ, indicatori real vs estimare. Nu efectua campanii sau plăți reale fără aprobare.
+
+## Actualizare CP-GC01 — 08.12.2026
+Cartonașul ICA-CARD:C01 Profil client este alt namespace față de C01 Poziționare aici. Profil unic și comenzi multiple, 80 km geodezic, persoană juridică blocată comercial până la validare, preț contractual fără supliment mortalitate. C02 cartonaș încă neaprobat.
+
+Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
