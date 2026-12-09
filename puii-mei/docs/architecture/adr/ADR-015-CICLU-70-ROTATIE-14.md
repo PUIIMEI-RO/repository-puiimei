@@ -14,6 +14,10 @@ As-built: `GROWTH.growthDays = 60` și mai multe valori 60 scrise direct (client
 - `GROWTH.growthDays` vine din politică (70); fiecare lot își păstrează `growthDays` (loturile existente rămân cum au fost
   create). Valorile 60 scrise direct au fost înlocuite cu durata lotului sau cu politica. Textele publice: „~70 de zile”.
 
+- P2b: jurnalul arată pe țarc amplasamentul zilei (`penPlannedPosition`, ziua lotului = vârsta + 1); „Am mutat țarcul”
+  cere fotografie, nu mai cere GPS; serverul calculează și păstrează `position` (clientul nu o poate alege). Momentul de
+  început al mutărilor rămâne cel decis pe 04.12 (#159: vara de la ziua 21), poziția urmează formula CP-GC01.
+
 ## Contradicție înregistrată (de decis de fondator / veterinar)
 CP-GC01 numără rotația de la ziua 1 a lotului, dar modelul publicat spune „primele 21 de zile la interior”. Politica are
 `rotationStartDay` (implicit 1, ca în CP); dacă rotația începe la ieșirea pe pășune, devine 22 fără alt cod.

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { Lot } from "./domain";
-import { dailyPenWork, growthAlerts } from "./growth-log.ts";
+import { dailyPenWork, growthAlerts, penPlannedPosition } from "./growth-log.ts";
 
 const lot = { code: "TEST", farmSlug: "TEST", season: "vara", startDate: "2026-11-01", growthDays: 70, penStarts: [{ n: 1, date: "2026-11-01", by: "test", at: "" }] } as const;
 const fixture = { ...lot, penStarts: [...lot.penStarts] } as Lot;
@@ -17,4 +17,14 @@ test("sezonul ales prevalează, țarcurile tinere nu se mută înainte de termen
 test("iarna nu generează alerte false de mutare", () => {
   assert.ok(growthAlerts([fixture], [], now).some((a) => a.kind === "mutare"));
   assert.ok(!growthAlerts([{ ...fixture, season: "iarna" }], [], now).some((a) => a.kind === "mutare"));
+});
+
+test("G05: amplasamentul zilei pentru un țarc pornit (ziua 1 → 1, ziua 15 → 1, ziua 22 → 8)", () => {
+  const now = new Date("2026-12-09T10:00:00Z");
+  const started = (daysAgo: number) => new Date(now.getTime() - daysAgo * 86_400_000).toISOString().slice(0, 10);
+  assert.equal(penPlannedPosition(started(0), now), 1);
+  assert.equal(penPlannedPosition(started(14), now), 1);
+  assert.equal(penPlannedPosition(started(21), now), 8);
+  assert.equal(penPlannedPosition(started(69), now), 14);
+  assert.equal(penPlannedPosition(started(70), now), null);
 });

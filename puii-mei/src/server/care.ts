@@ -3,7 +3,7 @@ import { todayRo } from "@/lib/today-ro";
 import type { LotDay } from "@/lib/ica/signals";
 import { careProgram, careStatus, careTaskId } from "@/lib/care-program";
 import { GROWTH } from "@/lib/growth";
-import { dailyPenWork } from "@/lib/growth-log";
+import { dailyPenWork, penPlannedPosition } from "@/lib/growth-log";
 import { isApproved, lotDay, lotStatus } from "@/lib/lots";
 import type { Lot } from "@/lib/domain";
 import { lotRepository } from "./repositories/catalog";
@@ -21,7 +21,7 @@ export const careTasksFor = (lot: Lot, day: number, now = new Date()) => carePro
   indoorDays: GROWTH.indoorDays,
   penWork: (lot.penStarts ?? []).flatMap((start) => {
     const key = dailyPenWork(lot, start.date, now);
-    return key ? [{ key, pen: start.n }] : [];
+    return key ? [{ key, pen: start.n, position: key === "mutare" ? penPlannedPosition(start.date, now) : null }] : [];
   }),
 });
 

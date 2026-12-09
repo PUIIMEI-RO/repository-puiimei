@@ -50,3 +50,8 @@ Confirmarea unei lucrări nu trimite un raport zilnic complet.
 Vara confirmă mutarea zilnică pe poziția afișată în circuitul de 14, cu fotografie și oră, fără GPS zilnic; iarna așternut zilnic. Raportează pierderi/defecțiuni și cere rectificare fără ștergere. Checklist repopulare.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+### Mutarea țarcului pe circuitul de 14 (09.12.2026, CP-GC01 G05)
+Vara, jurnalul arată pentru fiecare țarc **amplasamentul zilei** din circuitul de 14 (ziua 1 → 1, … ziua 14 → 14, ziua 15
+→ din nou 1). Muți țarcul acolo, faci o poză și apeși **Am mutat țarcul pe poziția N**. Nu se cere GPS: poziția notată e
+cea planificată, iar poza și ora sunt dovada.

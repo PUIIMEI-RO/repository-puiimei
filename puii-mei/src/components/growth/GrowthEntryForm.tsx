@@ -9,20 +9,22 @@ import { prepareForm } from "@/lib/client-media";
 const input = "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-normal";
 
 /**
- * Formularul jurnalului: la „Mutarea țarcului” se ia automat poziția GPS a telefonului
- * (locul nou de pe pășune); poza se micșorează înainte de trimitere.
+ * Formularul jurnalului. Mutarea țarcului (G05): pe amplasamentul zilei din circuitul de 14, confirmată cu fotografie,
+ * dată / oră și autor — fără GPS (poziția e declarativă). Poza se micșorează înainte de trimitere.
  */
 export function GrowthEntryForm({
   lotCode,
   pens,
   type: fixedType,
   pen: fixedPen,
+  position,
   compact = false,
 }: {
   lotCode: string;
   pens: number;
   type?: GrowthEntryType;
   pen?: number;
+  position?: number;
   compact?: boolean;
 }) {
   const [state, action] = useActionState<GrowthFormState, FormData>(addGrowthEntryAction, { status: "idle" });
@@ -42,7 +44,7 @@ export function GrowthEntryForm({
         e.preventDefault();
         const form = e.currentTarget;
         start(async () => {
-          const data = await prepareForm(form, undefined, { location: fixedType !== "asternut" });
+          const data = await prepareForm(form, undefined, { location: false });
           start(() => action(data));
         });
       }}
@@ -58,6 +60,11 @@ export function GrowthEntryForm({
               <option key={k} value={k}>{growthEntryLabels[k]}</option>
             ))}
           </select>
+        </label>
+      )}
+      {fixedType === "mutare" && (
+        <label className="text-sm font-semibold">Poza țarcului mutat
+          <input name="photo" type="file" accept="image/*" capture="environment" required className={input} />
         </label>
       )}
       {fixedPen ? (
@@ -83,7 +90,7 @@ export function GrowthEntryForm({
       )}
       <div className={compact ? "" : "sm:col-span-2 lg:col-span-3"}>
         <button disabled={pending} className="rounded-lg bg-forest-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
-          {pending ? "Se salvează…" : fixedType === "mutare" ? "Am mutat țarcul" : fixedType === "asternut" ? "Am schimbat așternutul" : fixedType === "poza" ? "Trimite poza" : "Notează"}
+          {pending ? "Se salvează…" : fixedType === "mutare" ? `Am mutat țarcul${position ? ` pe poziția ${position}` : ""}` : fixedType === "asternut" ? "Am schimbat așternutul" : fixedType === "poza" ? "Trimite poza" : "Notează"}
         </button>
         {state.status === "ok" && <span className="ml-2 text-sm text-green-700">✓ {state.message}</span>}
         {state.status === "error" && <span role="alert" className="ml-2 text-sm text-red-700">{state.error}</span>}

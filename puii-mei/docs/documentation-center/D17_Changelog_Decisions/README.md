@@ -128,3 +128,5 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## CP-GC01 — P2a (09.12.2026, Claude)
 - Ciclul planificat de 70 de zile din politica versionată `G05-CICLU` (nu mai e 60 scris direct); rotația de vară în 14
   amplasamente (poziția zilei, 5 rotații / 70 zile, 14 → 1); ADR-015; teste GC-04 (planul).
+- P2b: mutarea zilnică pe țarc arată amplasamentul zilei, se confirmă cu fotografie, fără GPS; poziția e calculată pe
+  server și păstrată în jurnal (`position`); E2E `ingrijire` actualizat.

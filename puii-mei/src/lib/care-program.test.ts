@@ -75,3 +75,10 @@ test("notarea mutării nu ține loc de schimbarea așternutului", () => {
 test("fără țarcuri eligibile nu se cere mutarea în programul zilei", () => {
   assert.ok(!careProgram(26, { penWork: [] }).some((t) => t.key === "mutare"));
 });
+
+test("G05: pasul de mutare arată amplasamentul zilei din circuitul de 14", () => {
+  const rows = careProgram(30, { penWork: [{ key: "mutare", pen: 2, position: 3 }] });
+  const move = rows.find((r) => r.key === "mutare");
+  assert.match(move!.title, /poziția 3 din 14 · Țarcul 2/);
+  assert.match(move!.hint, /fără GPS/);
+});
