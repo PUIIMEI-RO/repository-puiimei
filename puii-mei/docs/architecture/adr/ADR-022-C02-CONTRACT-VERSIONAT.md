@@ -48,8 +48,7 @@ Până acum pagina contractului se genera din datele curente.
 - Coșul nu e contract: nu creează părți, nu cere avans și nu îngheață contractul până la confirmare.
 
 ## Rămâne
-- Alegerea explicită a gospodăriilor de către client: azi propunerea e calculată automat, după regula „clientul nu alege
-  lotul”.
+- Clientul nu alege gospodăria (decizia fondatorului, 09.12.2026): propunerea e calculată automat.
 - Politica versionată pentru modificările automate pe etape și excepția Admin (GC08-04, partea de policy).
 - Schimbarea adresei înainte de stabilirea traseului, cu reverificare GEO-80 (P6b), produce o versiune nouă.
 - Blocare pe rând (SELECT … FOR UPDATE) la adăugarea concurentă de versiuni. Azi rulează într-o tranzacție, fără lock.

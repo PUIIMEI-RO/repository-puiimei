@@ -72,3 +72,14 @@ cu notă). Închiderea și reactivarea capacității le face adminul.
 ## Actualizare CP-GC08 — 09.12.2026
 DXF și rotație numerică 14→1 pe teren, fără cerc geometric; manager coordonează sesizări, alocări, compensări și GPS la cerere.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Traseul țarcurilor (09.12.2026)
+Pe pagina gospodăriei, „Traseul țarcurilor” arată:
+- planul aprobat, cu cele 14 poziții simulate în zona fiecărui țarc și poziția de azi;
+- câte mutări s-au confirmat din 14;
+- traseul confirmat;
+- câte mutări lipsesc față de calendar.
+
+Țarcul trece pe poziția următoare la fiecare mutare confirmată de gospodar. Verifică în teren că traseul corespunde
+celui proiectat, din ziua 1 până se închide circuitul (14 mutări), apoi apasă „Traseu verificat în teren”. Zona se
+marchează în teren, pentru ghidaj.

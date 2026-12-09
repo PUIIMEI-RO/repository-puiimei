@@ -40,3 +40,22 @@ test("circuitul de pe plan: exact 1…14, fiecare o dată", () => {
   assert.match(validCircuit([1, 2, 3])!, /14/);
   assert.match(validCircuit([1, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])!, /o singură dată/);
 });
+
+import { nextPosition, routeProgress } from "./rotation.ts";
+
+test("G05: mutarea confirmată duce pe amplasamentul următor; 14 → 1", () => {
+  assert.equal(nextPosition(null), 2);
+  assert.equal(nextPosition(1), 2);
+  assert.equal(nextPosition(13), 14);
+  assert.equal(nextPosition(14), 1);
+});
+
+test("G05: progresul traseului — circuit închis după 14 mutări, mutări lipsă față de calendar", () => {
+  const steps = Array.from({ length: 14 }, (_, i) => ({ date: `d${i}`, position: nextPosition(i === 0 ? 1 : ((i) % 14) + 1) }));
+  const p = routeProgress(steps, 16);
+  assert.equal(p.moves, 14);
+  assert.equal(p.closed, true);
+  assert.equal(p.current, 1);
+  assert.equal(p.behind, 2);
+  assert.deepEqual(routeProgress([], 0), { moves: 0, current: 1, closed: false, behind: 0 });
+});

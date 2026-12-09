@@ -104,3 +104,12 @@ Dacă nu există o gospodărie cu loc pentru toți puii, apasă „Vezi propuner
 comanda, iar locurile sunt ținute pentru tine 15 minute. „Confirmă împărțirea” creează părțile, fiecare cu contractul,
 avansul și livrarea ei. „Renunță” eliberează locurile. Dacă trec cele 15 minute, propunerea expiră și o poți cere din
 nou.
+
+### Ce vezi din creștere (09.12.2026)
+Pe pagina comenzii vezi jurnalul lotului (mutări cu poziția din 14, hrăniri, verificări, fotografii), fără coordonate
+exacte și fără datele altor clienți. La „Cifrele comenzii” vezi:
+- pierderile notate în lot (număr și procent);
+- efectul estimat pe comanda ta (după puii tăi din fiecare țarc), acoperit de rezerva pentru mortalitate până la 5%;
+- furajul (tipul și câte hrăniri s-au notat), fără costuri.
+La jurnal vezi și schița traseului țarcurilor tale (14 poziții), cu poziția de azi; schița nu e o hartă și nu arată
+locul exact.

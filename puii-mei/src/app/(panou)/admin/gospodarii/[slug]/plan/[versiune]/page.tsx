@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/server/session";
 import { farmRepository } from "@/server/repositories/catalog";
 import { landRepository } from "@/server/repositories/land";
-import { MeasurementPlan, MeasurementTable, measurementStatus } from "@/components/gis/MeasurementPlan";
+import { MeasurementPlan, MeasurementTable, circuitIssues, measurementStatus } from "@/components/gis/MeasurementPlan";
 
 export const metadata: Metadata = { title: "Anexă – plan măsurat", robots: { index: false } };
 
@@ -22,7 +22,8 @@ export default async function MeasurementAnnexPage({ params }: PageProps<"/admin
       <h1 className="text-xl font-semibold">Anexă – planul măsurat al gospodăriei</h1>
       <p className="mt-1 text-sm">{farm.name} · {farm.village}, {farm.county}</p>
       <p className="mt-1 text-sm">Versiunea {m.version} ({measurementStatus[m.status]}), încărcată de {m.submittedBy} la {new Date(m.submittedAt).toLocaleDateString("ro-RO")}{m.decidedBy ? `, decisă de ${m.decidedBy}` : ""}.</p>
-      <div className="mt-4"><MeasurementPlan m={m} width={520} /></div>
+      <div className="mt-4"><MeasurementPlan m={m} width={520} circuit /></div>
+      {circuitIssues(m).length > 0 && <p className="mt-2 text-xs text-amber-800">{circuitIssues(m).join(" ")}</p>}
       <MeasurementTable m={m} />
       <p className="mt-4 text-xs text-slate-500">
         Sistem de coordonate {m.crs}; transformare în WGS84: {m.transform}. Centrul parcelei: {m.centroid.lat}, {m.centroid.lng}.

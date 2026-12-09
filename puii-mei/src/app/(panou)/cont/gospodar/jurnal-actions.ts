@@ -2,7 +2,8 @@
 
 import { todayRo } from "@/lib/today-ro";
 import { revalidatePath } from "next/cache";
-import { dailyPenWork, growthEntryLabels, penPlannedPosition, type GrowthEntryType } from "@/lib/growth-log";
+import { dailyPenWork, growthEntryLabels, type GrowthEntryType } from "@/lib/growth-log";
+import { nextPosition } from "@/lib/rotation";
 import { lotPens } from "@/lib/growth";
 import { requireRole } from "@/server/auth";
 import { canManageFarm } from "@/server/delivery";
@@ -41,8 +42,13 @@ async function addGrowthEntryAction__impl(_p: GrowthFormState, formData: FormDat
     if (!Number.isFinite(when.getTime()) || when.toISOString().slice(0, 10) !== date || date > todayRo() || dailyPenWork(lot, start.date, when) !== type) {
       return { status: "error", error: "Lucrarea nu se aplică acestui țarc la data aleasă." };
     }
-    // Amplasamentul se calculează pe server (nu se ia din formular): ((ziua − 1) mod 14) + 1.
-    if (type === "mutare") position = penPlannedPosition(start.date, when) ?? undefined;
+    // G05 (fondator, 09.12.2026): amplasamentul se calculează pe server (nu din formular) — URMĂTORUL amplasament
+    // simulat după ultima mutare confirmată a țarcului; o singură mutare pe țarc și zi.
+    if (type === "mutare") {
+      const moves = (await growthLogRepository.byLot(lot.code)).filter((e) => e.type === "mutare" && e.pen === pen).sort((a, b) => a.at.localeCompare(b.at));
+      if (moves.some((e) => e.date === date)) return { status: "error", error: "Mutarea acestui țarc e deja notată pentru ziua aleasă." };
+      position = nextPosition(moves.at(-1)?.position ?? null);
+    }
   }
   const photo = formData.get("photo") as File | null;
   if (type === "poza" && !(photo && photo.size > 0)) return { status: "error", error: "Fă poza (puii și țarcul)." };

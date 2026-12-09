@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { clientJournal, feedView, mortalityView, orderSeatRange } from "@/lib/production-view";
+import { normalizeCells, simulateCircuit } from "@/lib/gis/pen-circuit";
+import { CircuitSketch } from "@/components/gis/CircuitSketch";
+import { landRepository } from "@/server/repositories/land";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -20,12 +24,11 @@ import { parcelRepository, tourRepository } from "@/server/repositories/delivery
 import { allocationChoiceAction, cancelOrderAction, claimOrderAction, declarePaymentAction } from "@/app/(site)/comanda/actions";
 import { getCurrentUser } from "@/server/session";
 import { lotRepository as lotsRepo } from "@/server/repositories/catalog";
-import { GROWTH, lotPens, sellableBirds } from "@/lib/growth";
+import { GROWTH, sellableBirds } from "@/lib/growth";
 import { penAgeDays } from "@/lib/growth-log";
 import { pricing } from "@/lib/pricing";
 import { growthLogRepository } from "@/server/repositories/growth-log";
 import { GrowthTimeline } from "@/components/growth/GrowthTimeline";
-import { PenTrackMap } from "@/components/maps/PenTrackMap";
 import { OrderDashboard } from "@/components/orders/OrderDashboard";
 import { ClientShell } from "@/components/orders/ClientShell";
 import { canViewOrder, orderAccessUntil } from "@/server/order-access";
@@ -74,17 +77,23 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
   const farmNames = new Map(cart ? (await Promise.all(cart.parts.map((x) => farmRepository.bySlug(x.farmSlug, { includeInactive: true })))).filter((f) => f !== null).map((f) => [f!.slug, f!.name] as [string, string]) : []);
   const rootNumber = order.parentNumber ?? order.number;
   const [siblings, lotOrders] = await Promise.all([preorderRepository.family(rootNumber), lot ? preorderRepository.byLots([lot.code]) : []]);
-  const journal = lot ? await growthLogRepository.byLot(lot.code) : [];
-  const tracks = lot
-    ? Array.from({ length: lotPens(lot) }, (_, i) => ({
-        pen: i + 1,
-        points: journal
-          .filter((e) => e.type === "mutare" && e.pen === i + 1 && e.lat && e.lng)
-          .sort((a, b) => a.at.localeCompare(b.at))
-          .map((e) => ({ lat: e.lat!, lng: e.lng!, date: e.date })),
-      }))
-    : [];
+  // C03 (GC08-05): clientul vede jurnalul lotului fără coordonate (nici cele vechi, cu GPS) și fără autori interni.
+  const rawJournal = lot ? await growthLogRepository.byLot(lot.code) : [];
+  const journal = clientJournal(rawJournal);
+  const mortality = lot ? mortalityView(rawJournal, orderSeatRange(order, lot, lotOrders)) : null;
+  const feedInfo = lot ? feedView(lot, rawJournal) : null;
   const myPens = lot ? orderPens(order, lot, lotOrders) : [];
+  // G05: schița traseului simulat al țarcurilor tale (normalizată, fără hartă și fără coordonate) cu poziția de azi.
+  const approvedPlan = lot ? [...((await landRepository.bySlug(lot.farmSlug))?.measurements ?? [])].reverse().find((m) => m.status === "aprobata") ?? null : null;
+  const sketches = approvedPlan
+    ? myPens.flatMap((pen) => {
+        const zone = approvedPlan.pens.find((z) => z.index === pen);
+        const sim = zone ? simulateCircuit(zone.points) : null;
+        if (!sim?.ok) return [];
+        const last = rawJournal.filter((e) => e.type === "mutare" && e.pen === pen).sort((a, b) => a.at.localeCompare(b.at)).at(-1);
+        return [{ pen, cells: normalizeCells(sim.cells), current: last?.position ?? 1 }];
+      })
+    : [];
   const myStart = lot?.penStarts?.find((s) => s.n === myPens[0]);
   const feedStatus = feedStatusOf(order);
   const passport = await passportFrom(order, lot, parcel);
@@ -439,6 +448,13 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 ["Mutări ale țarcului notate", `${journal.filter((e) => e.type === "mutare" && myPens.includes(e.pen ?? 0)).length}`],
                 ["Poze în jurnal", `${journal.filter((e) => e.photoId).length}`],
                 ["Verificări veterinare", `${journal.filter((e) => e.type === "veterinar").length}`],
+                ...(mortality
+                  ? ([
+                      ["Pierderi în lot (notate)", `${mortality.lotDeaths} pui (${formatNumber(mortality.lotPct)}%)`],
+                      ["Efectul estimat pe comanda ta", mortality.orderEffect ? `~${formatNumber(mortality.orderEffect)} pui din ${mortality.orderBirds}, acoperit de rezerva pentru mortalitate până la 5%` : "niciun pui pierdut din țarcurile tale"],
+                    ] as [string, string][])
+                  : []),
+                ...(feedInfo ? ([["Furajul", `${feedInfo.type} · ${feedInfo.feedings} ${feedInfo.feedings === 1 ? "hrănire notată" : "hrăniri notate"}`]] as [string, string][]) : []),
               ].map(([k, v]) => (
                 <div key={k} className="rounded-2xl bg-cream-100 p-4">
                   <dt className="text-muted">{k}</dt>
@@ -455,8 +471,16 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
             <p className="mt-1 text-sm text-muted">
               Ce notează gospodarul: mutările zilnice ale țarcurilor pe pășune, poza săptămânii, hrănirea, verificările veterinare.
             </p>
-            {tracks.some((t) => t.points.length) && (
-              <div className="mt-4"><PenTrackMap tracks={tracks} height="h-64" /></div>
+            {sketches.length > 0 && (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2" data-client-route>
+                {sketches.map((x) => (
+                  <div key={x.pen} className="rounded-2xl bg-cream-100 p-4">
+                    <p className="text-sm font-semibold">Țarcul {x.pen}: azi pe poziția {x.current} din 14</p>
+                    <div className="mt-2"><CircuitSketch cells={x.cells} current={x.current} pen={x.pen} /></div>
+                  </div>
+                ))}
+                <p className="text-xs text-muted sm:col-span-2">Traseul de 14 amplasamente din zona țarcului; la fiecare mutare notată, țarcul trece pe poziția următoare.</p>
+              </div>
             )}
             <div className="mt-4"><GrowthTimeline entries={journal} photoQuery={`?o=${token}`} limit={30} /></div>
           </section>
