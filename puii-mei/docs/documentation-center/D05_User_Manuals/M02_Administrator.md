@@ -42,6 +42,10 @@ versiunea” mută poziția gospodăriei pe centrul parcelei (folosită la regul
 eventual deficit: comenzile confirmate nu se anulează). „Închide și reactivează” (doar din „Verificare funcțională”, cu
 notă) ridică blocarea, repune echipamentul în funcțiune și reia comenzile în așteptare.
 
+### Conturi de client (09.12.2026)
+Crearea unui cont de client nu mai leagă automat comenzile cu același e-mail (e-mailul nu e confirmat). Clientul le
+leagă singur, după PIN. Dacă PIN-ul e pe canalul „manual”, îl dai doar după ce ai verificat persoana.
+
 ### Poziția curierului (09.12.2026)
 În pagina turei, „Poziția curierului”: proaspătă (≤ 5 min), ultima cunoscută (cu ora și sursa: ridicare, predare,
 cerere) sau indisponibilă. „Cere poziția acum” (doar cu tura în curs) îi cere curierului să trimită o singură dată

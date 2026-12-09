@@ -141,6 +141,10 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
   independent de folosirea rezervei (1200 / 550 / 650); restituire dacă avansul depășește totalul; compensare din alte
   loturi la același preț, doar cu informarea acceptată; rata rezervei nedecisă → „indisponibil”. ADR-017.
 
+## CP-GC01 — P6a (09.12.2026, Claude)
+- C01: comenzile nu se mai leagă de contul clientului după e-mail la crearea contului; clientul le leagă din pagina
+  comenzii după PIN (verificare), cu e-mailul comenzii = al contului, atomic. ADR-019.
+
 ## CP-GC01 — P5a (09.12.2026, Claude)
 - GPS-LOG: poziția curierului la ridicare, la fiecare predare și la cerere autorizată (admin, tura activă); precizie,
   oră, sursă; proaspăt / ultim cunoscut / indisponibil, fără poziții inventate. ADR-018; teste GC-12.

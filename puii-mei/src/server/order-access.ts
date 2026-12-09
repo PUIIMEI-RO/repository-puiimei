@@ -183,6 +183,25 @@ export async function requireOrderAccess(token: string) {
   return p;
 }
 
+/**
+ * C01: legarea unei comenzi de contul clientului se face DOAR după verificare: clientul e autentificat în contul lui ȘI
+ * a deschis comanda cu PIN-ul trimis pe contactul comenzii (acces valabil acum), iar e-mailul comenzii e al contului.
+ * Nu se leagă după nume / telefon / e-mail neconfirmat. Se leagă toată familia (părțile unei comenzi împărțite).
+ */
+export async function claimOrder(p: Preorder): Promise<{ ok: true; linked: number } | { ok: false; error: string }> {
+  const user = await getCurrentUser();
+  if (!user || user.role !== "client" || user.status !== "activ") return { ok: false, error: "Intră în contul tău de client." };
+  if (!(await orderAccessUntil(p))) return { ok: false, error: "Deschide întâi comanda cu PIN-ul primit." };
+  if ((p.customer.email ?? "").trim().toLowerCase() !== user.email.trim().toLowerCase()) return { ok: false, error: "E-mailul comenzii nu e cel al contului tău. Cere ajutor administratorului." };
+  let linked = 0;
+  for (const part of await preorderRepository.family(p.parentNumber ?? p.number)) {
+    const r = await preorderRepository.claimForCustomer(part.id, user.id);
+    if (r === "a-altcuiva") return { ok: false, error: "Comanda e deja legată de alt cont." };
+    if (r === "legata") linked++;
+  }
+  return { ok: true, linked };
+}
+
 export async function clearOrderAccess() {
   (await cookies()).delete(COOKIE);
 }

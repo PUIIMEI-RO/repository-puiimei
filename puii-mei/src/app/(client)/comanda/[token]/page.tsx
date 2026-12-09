@@ -16,7 +16,8 @@ import { feedFor, feedStatusOf, orderFarm } from "@/server/orders";
 import { preorderRepository } from "@/server/repositories/preorders";
 import { zoneRepository } from "@/server/repositories/catalog";
 import { parcelRepository, tourRepository } from "@/server/repositories/delivery";
-import { allocationChoiceAction, cancelOrderAction, declarePaymentAction } from "@/app/(site)/comanda/actions";
+import { allocationChoiceAction, cancelOrderAction, claimOrderAction, declarePaymentAction } from "@/app/(site)/comanda/actions";
+import { getCurrentUser } from "@/server/session";
 import { lotRepository as lotsRepo } from "@/server/repositories/catalog";
 import { GROWTH, lotPens, sellableBirds } from "@/lib/growth";
 import { penAgeDays } from "@/lib/growth-log";
@@ -48,6 +49,9 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
   if (!order) notFound();
   if (!(await canViewOrder(order))) redirect(`/comanda?nr=${encodeURIComponent(order.number)}`);
   const accessUntil = await orderAccessUntil(order);
+  // C01: un client autentificat, cu comanda deschisă prin PIN, o poate lega de contul lui (dacă nu e legată).
+  const viewer = await getCurrentUser();
+  const canClaim = Boolean(viewer?.role === "client" && accessUntil && !order.customerUserId);
 
   const [{ lot, farm, payment }, zone, parcel] = await Promise.all([
     orderFarm(order),
@@ -157,6 +161,14 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
           </span>
           <CopyButton value={`${site.url}/comanda/${token}`} label="Copiază linkul" />
         </div>
+        {sp.legata && <p role="status" className="mt-3 rounded-lg bg-forest-50 p-3 text-sm text-forest-900" data-order-claimed>Comanda e acum legată de contul tău.</p>}
+        {typeof sp.eroare === "string" && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{sp.eroare}</p>}
+        {canClaim && (
+          <form action={claimOrderAction.bind(null, token)} className="mt-3" data-order-claim>
+            <button className={buttonClasses("secondary", "md")}>Leagă comanda de contul meu</button>
+            <span className="ml-2 text-xs text-muted">Doar dacă e-mailul comenzii e al contului tău.</span>
+          </form>
+        )}
         <div className="mt-4 flex flex-wrap gap-2 text-sm">
           <Link href={`/comanda/${token}/contract`} className={buttonClasses("secondary", "md")}>Contractul de creștere</Link>
           {lot && <a href="#trasabilitate" className={buttonClasses("ghost", "md")}>Trasabilitatea lotului</a>}

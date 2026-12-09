@@ -7,7 +7,6 @@ import { emailSchema, nameSchema } from "@/lib/validation/common";
 import { requireAdmin } from "@/server/auth";
 import { getCurrentUser, isMaster } from "@/server/session";
 import { farmRepository } from "@/server/repositories/catalog";
-import { preorderRepository } from "@/server/repositories/preorders";
 import { newSetupLink, userRepository } from "@/server/repositories/users";
 import { auditNote, auditedAction } from "@/server/audit";
 
@@ -64,9 +63,9 @@ async function createUser__impl(_prev: UserFormState, formData: FormData): Promi
   }
   const communes = d.role.startsWith("manager-") ? d.communes.split(",").map((c) => c.trim()).filter(Boolean) : undefined;
   const created = await userRepository.create({ ...d, role: d.role as UserRole, communes });
-  // Clientul: comenzile făcute deja cu același email (canalul public /precomanda) se leagă de cont.
-  const linked = d.role === "client" ? await preorderRepository.linkToCustomer(created.id, d.email) : 0;
-  auditNote({ resourceId: created.id, changes: { canal: "Admin › Utilizatori (invitație)", rol: d.role, gospodarie: d.farmSlug || null, comune: communes?.join(", ") ?? null, comenziLegate: d.role === "client" ? linked : null } });
+  // C01: comenzile NU se mai leagă după e-mail la crearea contului (e-mail neconfirmat). Clientul le leagă singur,
+  // după ce deschide comanda cu PIN-ul primit pe contactul comenzii (verificare), din pagina comenzii.
+  auditNote({ resourceId: created.id, changes: { canal: "Admin › Utilizatori (invitație)", rol: d.role, gospodarie: d.farmSlug || null, comune: communes?.join(", ") ?? null } });
   revalidatePath("/admin/utilizatori");
   return { status: "success", name: d.name };
 }

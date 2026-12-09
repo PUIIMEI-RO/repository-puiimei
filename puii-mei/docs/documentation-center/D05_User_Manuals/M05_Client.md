@@ -58,6 +58,10 @@ Profil unic generat la prima precomandă. Cheia comenzii are scope unic; OTP ver
 Comanda cu livrare se alocă unei gospodării aflate la cel mult 80 km în linie dreaptă de locul marcat pe hartă. Dacă nu
 există una, comanda rămâne în așteptare până apare un loc potrivit.
 
+### Comenzile în contul tău (09.12.2026)
+Dacă ai cont de client, comenzile nu apar singure în el. Deschide comanda cu numărul și PIN-ul primit, apoi apasă
+„Leagă comanda de contul meu” (merge doar dacă e-mailul comenzii e al contului tău). De atunci o vezi în cont.
+
 ### Dacă se pierd pui în creștere (09.12.2026)
 Prețul pe kg nu crește. La precomandă poți bifa acordul ca, dacă e nevoie, comanda să fie completată din alt lot
 apropiat, la același preț (eventual în livrări separate). Fără acord nu se completează nimic automat; ce nu se livrează
