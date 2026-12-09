@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { handoverBlocked } from "@/lib/stop-evidence";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -82,6 +83,11 @@ export default async function CourierParcelPage({ params }: PageProps<"/livrare/
             <p className="mb-4 flex items-center gap-2 text-sm text-forest-800">
               <Icon name="check" className="h-4 w-4" /> Încărcat la {time.format(new Date(parcel.loaded.at))}, {parcel.loaded.temp} °C
             </p>
+            {handoverBlocked(parcel.incidents) && (
+              <p role="alert" className="mb-4 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-800" data-courier-incident>
+                {handoverBlocked(parcel.incidents)} Așteaptă decizia adminului.
+              </p>
+            )}
             <h2 className="text-2xl font-semibold">Predare la client</h2>
             {preorder?.customer.phone && (
               <a href={`tel:${preorder.customer.phone}`} className="mt-2 inline-block text-sm font-semibold text-forest-700 underline">

@@ -1,3 +1,4 @@
+import type { ParcelIncident, StopEvidence } from "./stop-evidence";
 /**
  * Modelul de domeniu Puii mei.
  *
@@ -262,7 +263,7 @@ export interface Parcel {
   weighedBy?: string;
   tourId?: string;
   /** Încărcarea la ridicare (curierul scanează QR-ul „Curier”). */
-  loaded?: { at: string; temp: number; photoIds: string[]; lat?: number; lng?: number };
+  loaded?: { at: string; temp: number; photoIds: string[]; lat?: number; lng?: number; accuracy?: number; evidence?: StopEvidence };
   /** Predarea la client. */
   delivered?: {
     at: string;
@@ -272,7 +273,11 @@ export interface Parcel {
     lat?: number;
     lng?: number;
     accuracy?: number;
+    /** C05: dovezile opririi (GPS valid sau excepție explicită, temperatură conformă). */
+    evidence?: StopEvidence;
   };
+  /** C05 (GC08-11): incidente (ex. temperatură neconformă). Un incident deschis blochează predarea normală. */
+  incidents?: ParcelIncident[];
   /** Confirmarea primirii de către client. */
   confirmationDeadline?: string;
   submittedAt?: string;

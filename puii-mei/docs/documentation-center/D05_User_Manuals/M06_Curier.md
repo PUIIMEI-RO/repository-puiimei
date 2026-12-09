@@ -45,3 +45,9 @@ tura aceasta) sau „Nu pot trimite poziția”. Telefonul nu e urmărit în fun
 ## Actualizare CP-GC08 — 09.12.2026
 Curier browser/PIN, trei QR scoped, foto obligatorie ridicare și client recepție; GPS/temperatură la ridicare și fiecare stop; GPS punctual la cerere pe cursă activă.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Dovezi la fiecare oprire (09.12.2026)
+La ridicare și la fiecare predare: fotografiile, temperatura și poziția GPS sunt obligatorii; ora se salvează automat.
+Dacă telefonul nu dă poziția, deschide „Telefonul nu dă poziția GPS?” și scrie de ce. Oprirea se înregistrează ca
+excepție și adminul e anunțat; fără motiv, oprirea nu se salvează. Dacă temperatura la predare e în afara 0–4 °C,
+coletul NU se predă: se deschide un incident și aștepți decizia adminului (mesajul apare și pe pagina coletului).

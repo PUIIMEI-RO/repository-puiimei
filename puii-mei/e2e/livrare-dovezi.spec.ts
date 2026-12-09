@@ -1,0 +1,135 @@
+import { expect, test, type Browser, type Page } from "@playwright/test";
+import { randomBytes, randomUUID } from "node:crypto";
+import pg from "pg";
+
+/**
+ * GC08-09 / GC08-11 (CP-GC08 C05): dovezi obligatorii la fiecare oprire.
+ * - Fără GPS și fără motiv → ridicarea e refuzată; cu motiv → excepție auditată (nu ridicare „normală”).
+ * - Temperatură în afara 0–4 °C la predare → incident; coletul NU se predă până la evaluarea adminului.
+ * - Adminul închide incidentul „conform după evaluare” (cu notă) → predarea continuă, temperatura reală rămâne în dovezi.
+ * Date sintetice.
+ */
+const url = process.env.DATABASE_URL;
+test.describe.configure({ mode: "serial" });
+test.skip(!url, "necesită DATABASE_URL (PostgreSQL)");
+
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
+const PICKUP = "6481";
+let db: pg.Client;
+const tourId = randomUUID();
+const parcelId = randomUUID();
+const tourToken = randomBytes(24).toString("base64url");
+const courierToken = randomBytes(24).toString("base64url");
+let courier: Page;
+
+const parcelRow = async () => (await db.query(`select data from documents where collection = 'parcels' and id = $1`, [parcelId])).rows[0].data;
+
+async function admin(browser: Browser) {
+  const page = await (await browser.newContext()).newPage();
+  await page.goto("/cont/autentificare?inapoi=/admin");
+  await page.fill("input[name=email]", process.env.ADMIN_USER ?? "admin@test.ro");
+  await page.fill("input[name=password]", process.env.ADMIN_PASSWORD ?? "Parola12345");
+  await page.click("button[type=submit]");
+  await page.waitForURL((u) => u.pathname === "/admin");
+  return page;
+}
+
+test.beforeAll(async ({ browser }) => {
+  await (await (await browser.newContext()).newPage()).goto("/precomanda");
+  db = new pg.Client({ connectionString: url });
+  await db.connect();
+  const now = new Date().toISOString();
+  await db.query(`insert into documents (collection, id, data) values ('tours', $1, $2)`, [tourId, JSON.stringify({
+    id: tourId, code: `T-${tourId.slice(0, 6)}`, farmSlug: "gospodaria-hreniuc", date: now.slice(0, 10), createdBy: "test", createdAt: now,
+    status: "planificata", parcelIds: [parcelId], durationHours: 8, token: tourToken, pickupPin: PICKUP, failedPins: 0, locked: false, extensions: [],
+  })]);
+  await db.query(`insert into documents (collection, id, data) values ('parcels', $1, $2)`, [parcelId, JSON.stringify({
+    id: parcelId, preorderNumber: `PM9912-${parcelId.slice(0, 5).toUpperCase()}`, farmSlug: "gospodaria-hreniuc", lotCode: null, birds: 4, version: 1,
+    clientToken: randomBytes(24).toString("base64url"), courierToken, replacedTokens: [], createdAt: now, createdBy: "test", expiresOn: "2099-12-31",
+    weightGrams: 9000, tourId,
+  })]);
+
+  // Curierul: telefon FĂRĂ permisiunea de localizare (la început).
+  courier = await (await browser.newContext()).newPage();
+  await courier.goto(`/livrare/${tourToken}`);
+  await courier.waitForLoadState("networkidle");
+  await courier.fill("input[name=name]", "Sofer Dovezi");
+  await courier.fill("input[name=phone]", "0722000666");
+  await courier.fill("input[name=plate]", "SV 66 DOV");
+  await courier.selectOption("#vehicleType", "Frigorifică");
+  await courier.fill("input[name=atp]", "ATP-666");
+  await courier.fill("input[name=pin]", PICKUP);
+  await courier.click("button:has-text('Confirm ridicarea')");
+  await expect(courier.getByText("Alege PIN-ul tău")).toBeVisible({ timeout: 15_000 });
+  await db.query(
+    `update documents set data = jsonb_set(jsonb_set(data, '{courier,personalPinHash}', '"x"'), '{status}', '"in-curs"') || $2::jsonb where collection = 'tours' and id = $1`,
+    [tourId, JSON.stringify({ startedAt: now, deadlineAt: new Date(Date.now() + 8 * 3600_000).toISOString() })],
+  );
+});
+test.afterAll(async () => db?.end());
+
+test("GC08-09: fără GPS și fără motiv → refuz; cu motiv → excepție GPS auditată", async () => {
+  test.setTimeout(90_000);
+  await courier.goto(`/livrare/c/${courierToken}`);
+  for (let i = 1; i <= 4; i++) await courier.locator(`input[name=photo${i}]`).setInputFiles({ name: `p${i}.png`, mimeType: "image/png", buffer: PNG });
+  await courier.fill("input[name=temp]", "3");
+  await courier.getByRole("button", { name: "Încărcat" }).click();
+  await expect(courier.getByText("Poziția GPS lipsește")).toBeVisible({ timeout: 20_000 });
+  expect((await parcelRow()).loaded).toBeUndefined();
+
+  await courier.fill("#gpsException", "Telefonul nu primește semnal GPS în curte");
+  await courier.getByRole("button", { name: "Încărcat" }).click();
+  await expect(courier.getByRole("heading", { name: "Predare la client" })).toBeVisible({ timeout: 20_000 });
+  const p = await parcelRow();
+  expect(p.loaded.evidence).toMatchObject({ gps: "exceptie", temperature: "conforma" });
+  expect(p.loaded.lat).toBeUndefined();
+  const ev = await db.query(`select data from documents where collection = 'tour-events' and data->>'tourId' = $1 and data->>'type' = 'exceptie-gps'`, [tourId]);
+  expect(ev.rowCount).toBe(1);
+});
+
+async function deliver(temp: string) {
+  await courier.goto(`/livrare/c/${courierToken}`);
+  await courier.waitForLoadState("networkidle");
+  await courier.locator("input[name=tempPhoto]").setInputFiles({ name: "t.png", mimeType: "image/png", buffer: PNG });
+  await courier.fill("input[name=temp]", temp);
+  const pad = courier.getByLabel("Semnătura clientului", { exact: true });
+  await pad.scrollIntoViewIfNeeded();
+  const box = (await pad.boundingBox())!;
+  await courier.mouse.move(box.x + 20, box.y + 20);
+  await courier.mouse.down();
+  await courier.mouse.move(box.x + 120, box.y + 60, { steps: 8 });
+  await courier.mouse.up();
+  await courier.getByRole("button", { name: "Predat clientului" }).click();
+}
+
+test("GC08-11: temperatură neconformă la predare → incident, coletul nu se predă", async () => {
+  test.setTimeout(90_000);
+  await courier.context().grantPermissions(["geolocation"]);
+  await courier.context().setGeolocation({ latitude: 47.6412, longitude: 26.2468, accuracy: 12 });
+  await deliver("9");
+  await expect(courier.getByText("NU preda coletul")).toBeVisible({ timeout: 20_000 });
+  const p = await parcelRow();
+  expect(p.delivered).toBeUndefined();
+  expect(p.incidents).toHaveLength(1);
+  expect(p.incidents[0]).toMatchObject({ status: "deschis", stage: "predare", temp: 9 });
+  await courier.goto(`/livrare/c/${courierToken}`);
+  await expect(courier.locator("[data-courier-incident]")).toBeVisible();
+});
+
+test("GC08-11: adminul evaluează „conform” → predarea continuă, temperatura reală rămâne", async ({ browser }) => {
+  test.setTimeout(90_000);
+  const a = await admin(browser);
+  await a.goto(`/admin/livrari/${tourId}`);
+  const inc = a.locator("[data-incident=deschis]");
+  await expect(inc).toContainText("9 °C");
+  await inc.locator("textarea[name=note]").fill("Evaluare veterinară telefonică: produs conform, termometru defect");
+  await inc.getByRole("button", { name: "Conform după evaluare" }).click();
+  await expect(a.locator("[data-incident=inchis]")).toContainText("conform după evaluare");
+  await a.context().close();
+
+  await deliver("9");
+  await expect(courier.getByRole("status")).toContainText("Predat", { timeout: 20_000 });
+  const p = await parcelRow();
+  expect(p.delivered.evidence).toMatchObject({ gps: "valid", temperature: "neconforma" });
+  expect(p.delivered.lat).toBeCloseTo(47.6412, 3);
+});

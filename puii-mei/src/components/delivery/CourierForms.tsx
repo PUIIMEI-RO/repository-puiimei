@@ -185,6 +185,18 @@ export function StartForm({ action }: { action: Action }) {
   );
 }
 
+function GpsException({ error }: { error?: string }) {
+  // C05: fără GPS, oprirea se acceptă doar ca excepție explicită (auditată, anunțată adminului).
+  return (
+    <details open={Boolean(error)} className="rounded-2xl bg-cream-100 p-4 text-sm">
+      <summary className="cursor-pointer font-semibold text-forest-900">Telefonul nu dă poziția GPS?</summary>
+      <label htmlFor="gpsException" className="mt-3 mb-1.5 block text-muted">Explică de ce (se înregistrează ca excepție și se anunță adminul)</label>
+      <textarea id="gpsException" name="gpsException" rows={2} className={inputClasses} />
+      {error && <p className="mt-1 text-xs font-medium text-red-700">{error}</p>}
+    </details>
+  );
+}
+
 export function LoadForm({ action }: { action: Action }) {
   const f = useCourierForm(action);
   return (
@@ -197,6 +209,8 @@ export function LoadForm({ action }: { action: Action }) {
         ))}
       </div>
       <Input name="temp" label="Temperatura mărfii la încărcare (°C)" inputMode="decimal" error={f.errors.temp} />
+      <p className="text-xs text-muted">La trimitere se salvează automat ora și poziția GPS.</p>
+      <GpsException error={f.errors.gpsException} />
       <Submit busy={f.busy}>Încărcat</Submit>
     </form>
   );
@@ -226,6 +240,7 @@ export function DeliverForm({ action }: { action: Action }) {
         <SignaturePad ref={sig} error={f.errors.signature} />
       </div>
       <p className="text-xs text-muted">La trimitere se salvează automat ora și poziția GPS.</p>
+      <GpsException error={f.errors.gpsException} />
       <Submit busy={f.busy}>Predat clientului</Submit>
     </form>
   );

@@ -4,7 +4,7 @@ import { todayRo } from "@/lib/today-ro";
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import type { GeoPoint, Parcel, Tour, User } from "@/lib/domain";
-import { DELIVERY, tempOk } from "@/lib/delivery";
+import { DELIVERY, PHOTO_SIDES, tempOk } from "@/lib/delivery";
 import { availabilityDate } from "@/lib/lots";
 import { toGrams } from "@/lib/economy-v2";
 import { optimizeOrder } from "@/lib/route";
@@ -18,6 +18,7 @@ import { site } from "@/lib/site";
 import { store } from "./db/store";
 import { safeEqual } from "./session-token";
 import { validFix } from "@/lib/gps-log";
+import { evaluateStop, handoverBlocked, resolveIncident, type IncidentDecision, type ParcelIncident, type StopDecision, type StopKind } from "@/lib/stop-evidence";
 
 /* ------------------------------------------------------------------ */
 /* Utilitare                                                          */
@@ -371,19 +372,54 @@ export async function startTour(
   await log(tour, "pornire", courierActor(tour), `Tura a pornit. Km ${data.odometer}, compartiment ${data.compartmentTemp} °C, igienă ${data.hygieneOk ? "ok" : "neconformă"}. Termen: ${tour.durationHours} ore.`, { lat: data.lat, lng: data.lng, alert: !tempOk(data.compartmentTemp) || !data.hygieneOk });
 }
 
-export async function loadParcel(tour: Tour, parcel: Parcel, data: { temp: number; photoIds: string[]; lat?: number; lng?: number; accuracy?: number }) {
+type StopData = { temp: number; lat?: number; lng?: number; accuracy?: number; gpsException?: string };
+
+/** C05: verifică dovezile opririi; respinge (eroare) dacă lipsesc fotografia, temperatura sau GPS-ul fără motiv. */
+function checkStop(kind: StopKind, data: StopData, photos: number, requiredPhotos: number): Extract<StopDecision, { ok: true }> {
+  const fix = validFix(data) ? { lat: data.lat, lng: data.lng } : null;
+  const d = evaluateStop({ kind, temp: data.temp, photos, requiredPhotos, fix, gpsException: data.gpsException });
+  if (!d.ok) throw new Error(Object.values(d.errors).join(" "));
+  return d;
+}
+
+/** C05: excepția GPS și incidentul de temperatură se auditează pe tură și se escaladează la admini. */
+async function escalateStop(tour: Tour, parcel: Parcel, kind: StopKind, d: Extract<StopDecision, { ok: true }>, temp: number) {
+  const where = kind === "ridicare" ? "la ridicare" : "la predare";
+  if (d.evidence.gps === "exceptie") {
+    const msg = `Excepție GPS ${where}, colet ${parcel.preorderNumber}: „${d.evidence.gpsException}”. Nicio poziție nu a fost înregistrată.`;
+    await log(tour, "exceptie-gps", courierActor(tour), msg, { alert: true });
+    await notifyAdmins(`Excepție GPS: ${parcel.preorderNumber}`, `${msg}\n${site.url}/admin/livrari/${tour.id}`);
+  }
+  if (d.outcome === "incident-temperatura") {
+    const msg = `Incident: temperatură neconformă ${where} (${temp} °C), colet ${parcel.preorderNumber}. Predarea normală e blocată până la evaluarea autorizată.`;
+    await log(tour, "incident-temperatura", courierActor(tour), msg, { alert: true });
+    await notifyAdmins(`Incident temperatură: ${parcel.preorderNumber}`, `${msg}\n${site.url}/admin/livrari/${tour.id}`);
+  }
+}
+
+const newIncident = (kind: StopKind, temp: number): ParcelIncident => ({ id: randomUUID(), kind: "temperatura", stage: kind, temp, at: new Date().toISOString(), status: "deschis" });
+
+export async function loadParcel(tour: Tour, parcel: Parcel, data: StopData & { photoIds: string[] }) {
   assertActive(tour);
   if (tour.status !== "in-curs") throw new Error("Pornește întâi tura");
   if (parcel.tourId !== tour.id) throw new Error("Coletul nu face parte din această tură");
   if (parcel.loaded) throw new Error("Coletul a fost deja încărcat");
-  await parcelRepository.update(parcel.id, { loaded: { at: new Date().toISOString(), ...data } });
-  await log(tour, "incarcare", courierActor(tour), `Colet ${parcel.preorderNumber} încărcat, ${data.temp} °C, ${data.photoIds.length} fotografii.`, { lat: data.lat, lng: data.lng, accuracy: data.accuracy, alert: !tempOk(data.temp) });
+  const d = checkStop("ridicare", data, data.photoIds.length, PHOTO_SIDES.length);
+  const fix = d.evidence.gps === "valid" ? { lat: data.lat, lng: data.lng, accuracy: data.accuracy } : {};
+  await parcelRepository.update(parcel.id, {
+    // Ridicarea e un fapt fizic: se înregistrează; un incident de temperatură blochează însă predarea normală.
+    loaded: { at: new Date().toISOString(), temp: data.temp, photoIds: data.photoIds, ...fix, evidence: d.evidence },
+    ...(d.outcome === "incident-temperatura" ? { incidents: [...(parcel.incidents ?? []), newIncident("ridicare", data.temp)] } : {}),
+  });
+  await log(tour, "incarcare", courierActor(tour), `Colet ${parcel.preorderNumber} încărcat, ${data.temp} °C, ${data.photoIds.length} fotografii.`, { ...fix, alert: d.outcome !== "normal" });
+  await escalateStop(tour, parcel, "ridicare", d, data.temp);
   // Triple QR: ridicarea fără predarea confirmată de gospodar nu se blochează (livrarea continuă), dar rămâne excepție auditată.
   if (parcel.farmToken && !parcel.handover) {
     const msg = `Excepție: coletul ${parcel.preorderNumber} a fost ridicat fără confirmarea gospodarului (QR „Gospodar”).`;
     await log(tour, "exceptie-qr", courierActor(tour), msg, { alert: true });
     await notifyAdmins(`Excepție Triple QR: ${parcel.preorderNumber}`, `${msg}\n${site.url}/admin/livrari/${tour.id}`);
   }
+  return d.outcome;
 }
 
 /**
@@ -404,18 +440,33 @@ export async function handoverParcel(parcel: Parcel, token: string, user: User, 
   return updated ?? { ...parcel, handover };
 }
 
+/**
+ * C05: predarea la client. Dovezi obligatorii (fotografia termometrului, semnătura, temperatura, GPS sau excepție
+ * explicită). Temperatură neconformă → incident deschis și NU se predă (coletul rămâne neîncheiat); după o evaluare
+ * autorizată „conform”, predarea poate continua, cu temperatura reală păstrată în dovezi.
+ */
 export async function deliverParcel(
   tour: Tour,
   parcel: Parcel,
-  data: { temp: number; tempPhotoId: string; signaturePhotoId: string; lat?: number; lng?: number; accuracy?: number },
-) {
+  data: StopData & { tempPhotoId: string; signaturePhotoId: string },
+): Promise<"predat" | "incident"> {
   assertActive(tour);
   if (parcel.tourId !== tour.id) throw new Error("Coletul nu face parte din această tură");
   if (!parcel.loaded) throw new Error("Coletul nu a fost încărcat la ridicare");
   if (parcel.delivered) throw new Error("Coletul a fost deja predat");
+  const blocked = handoverBlocked(parcel.incidents);
+  if (blocked) throw new Error(blocked);
+  const d = checkStop("predare", data, [data.tempPhotoId, data.signaturePhotoId].filter(Boolean).length, 2);
+  const evaluatedConform = (parcel.incidents ?? []).some((i) => i.resolution?.decision === "conform-dupa-evaluare");
+  if (d.outcome === "incident-temperatura" && !evaluatedConform) {
+    await parcelRepository.update(parcel.id, { incidents: [...(parcel.incidents ?? []), newIncident("predare", data.temp)] });
+    await escalateStop(tour, parcel, "predare", d, data.temp);
+    return "incident";
+  }
+  const fix = d.evidence.gps === "valid" ? { lat: data.lat, lng: data.lng, accuracy: data.accuracy } : {};
   const now = new Date();
   await parcelRepository.update(parcel.id, {
-    delivered: { at: now.toISOString(), ...data },
+    delivered: { at: now.toISOString(), temp: data.temp, tempPhotoId: data.tempPhotoId, signaturePhotoId: data.signaturePhotoId, ...fix, evidence: d.evidence },
     confirmationDeadline: new Date(now.getTime() + DELIVERY.confirmationHours * 3600_000).toISOString(),
   });
   const preorder = await preorderRepository.byId(parcel.id);
@@ -423,9 +474,11 @@ export async function deliverParcel(
     status: "livrata",
     deliveredAt: now.toISOString(),
     // Prima livrare reală fixează locația exactă a clientului, dacă lipsea.
-    ...(!preorder?.location && data.lat && data.lng ? { location: { lat: data.lat, lng: data.lng } } : {}),
+    ...(!preorder?.location && fix.lat && fix.lng ? { location: { lat: fix.lat, lng: fix.lng } } : {}),
   });
-  await log(tour, "predare", courierActor(tour), `Colet ${parcel.preorderNumber} predat, ${data.temp} °C, semnătură client.`, { lat: data.lat, lng: data.lng, accuracy: data.accuracy, alert: !tempOk(data.temp) });
+  const note = d.evidence.temperature === "neconforma" ? " (temperatură acceptată după evaluarea autorizată)" : "";
+  await log(tour, "predare", courierActor(tour), `Colet ${parcel.preorderNumber} predat, ${data.temp} °C${note}, semnătură client.`, { ...fix, alert: d.outcome !== "normal" });
+  if (d.evidence.gps === "exceptie") await escalateStop(tour, parcel, "predare", { ...d, outcome: "exceptie-gps" }, data.temp);
 
   if (preorder) {
     const link = clientParcelUrl(await requestOrigin(), parcel);
@@ -436,6 +489,7 @@ export async function deliverParcel(
       html: `<p>Comanda ta <strong>${preorder.number}</strong> a fost predată.</p><p>Scanează codul QR „Client” de pe colet sau <a href="${link}">deschide confirmarea</a>, verifică pachetul și confirmă primirea în ${DELIVERY.confirmationHours} ore.</p>`,
     });
   }
+  return "predat";
 }
 
 export async function finishTour(tour: Tour, data: { odometer: number; odometerPhotoId: string; note: string; lat?: number; lng?: number }) {
@@ -483,4 +537,19 @@ export async function logClientConfirmation(parcel: Parcel, ok: boolean) {
   if (!parcel.tourId) return;
   const tour = await tourRepository.byId(parcel.tourId);
   if (tour) await log(tour, "confirmare-client", "Client", `Clientul a confirmat primirea coletului ${parcel.preorderNumber}: ${ok ? "în condițiile promise" : "PROBLEMĂ semnalată"}.`, { alert: !ok });
+}
+
+/** C05 (GC08-11): închiderea unui incident de colet, doar prin decizie autorizată (admin), cu notă; auditată pe tură. */
+export async function resolveParcelIncident(parcelId: string, incidentId: string, decision: IncidentDecision, note: string, user: User) {
+  const parcel = await parcelRepository.byId(parcelId);
+  if (!parcel) throw new Error("Coletul nu există");
+  const list = parcel.incidents ?? [];
+  const cur = list.find((i) => i.id === incidentId);
+  if (!cur) throw new Error("Incidentul nu există");
+  const closed = resolveIncident(cur, decision, note, actorOf(user), new Date().toISOString());
+  await parcelRepository.update(parcel.id, { incidents: list.map((i) => (i.id === incidentId ? closed : i)) });
+  const tour = parcel.tourId ? await tourRepository.byId(parcel.tourId) : null;
+  const label = decision === "retras" ? "retras (nu se predă)" : "conform după evaluare (predarea poate continua)";
+  if (tour) await log(tour, "incident-inchis", actorOf(user), `Incident colet ${parcel.preorderNumber} închis: ${label}. Notă: ${closed.resolution!.note}`, { alert: decision === "retras" });
+  return closed;
 }
