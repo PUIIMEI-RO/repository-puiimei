@@ -16,8 +16,12 @@ export interface Farm {
   owner: string;
   village: string;
   county: string;
-  /** Coordonate aproximative, pentru hartă (viitor). */
+  /**
+   * Coordonatele gospodăriei (hartă + GEO-80). Sursa: localitatea (la aprobarea partenerului) sau, exact, centrul
+   * parcelei din măsurătoarea DXF aprobată (GIS-01, `coordinatesSource`).
+   */
   coordinates?: { lat: number; lng: number };
+  coordinatesSource?: { kind: "dxf"; version: number; at: string; by: string };
   since: number;
   /** Capacitate maximă pe lot (număr de pui). */
   capacityPerLot: number;

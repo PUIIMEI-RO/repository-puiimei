@@ -54,3 +54,8 @@ Gospodarului; nu confirmă automat celelalte țarcuri.
 La înrolare măsoară cu Emlid RX, exportă DXF, verifică suprafață/coordonate și generează anexă; planifică 14 poziții în circuit închis, verifică jurnal, incidente, capacitate, GPS curieri atribuiți.
 
 [Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
+
+### Planul măsurat (DXF), 09.12.2026
+În pagina gospodăriei, „Planul măsurat (DXF)”: încarci exportul din programul de măsurare, în Stereo70, cu parcela pe
+stratul PARCELA și țarcurile pe TARC (doar segmente drepte). Dacă fișierul are o problemă, primești motivul (de exemplu,
+un țarc în afara parcelei). Versiunea validă rămâne „propusă” până o aprobă adminul.

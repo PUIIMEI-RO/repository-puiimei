@@ -12,6 +12,7 @@ import { site } from "@/lib/site";
 import { communesFor } from "@/server/territory";
 import { applicationRepository } from "@/server/repositories/applications";
 import { auditNote, auditedAction } from "@/server/audit";
+import { submitMeasurement } from "@/server/measurements";
 
 /**
  * Validările managerului local, în teren, doar pentru gospodăriile din teritoriul lui (scope verificat pe server).
@@ -82,6 +83,21 @@ async function reviewApplicationAction__impl(formData: FormData) {
   redirect("/cont/manager/cereri?salvat=1");
 }
 
+/** GIS-01: planul DXF măsurat în teren → versiune propusă; adminul o aprobă (devine sursa coordonatelor exacte). */
+async function uploadMeasurementAction__impl(formData: FormData) {
+  const slug = t(formData, "farmSlug");
+  const user = await inScope(slug);
+  const file = formData.get("file");
+  const res = await submitMeasurement({ farmSlug: slug, file: file instanceof File ? file : (null as unknown as File), crs: t(formData, "crs"), by: `${user.name} (${user.role})` });
+  if (!res.ok) redirect(page(slug, `eroare=${encodeURIComponent(res.errors.slice(0, 4).join(" "))}#plan`));
+  auditNote({ resourceId: slug, changes: { canal: "panoul managerului local (plan DXF)", versiune: res.version } });
+  await notifyAdmins(`Plan măsurat nou: ${slug} (v${res.version})`, `${user.name} a încărcat planul DXF. De aprobat: ${site.url}/admin/gospodarii/${slug}#plan`);
+  revalidatePath("/cont/manager", "layout");
+  revalidatePath("/admin", "layout");
+  redirect(page(slug, `salvat=plan#plan`));
+}
+
+export const uploadMeasurementAction = auditedAction({ action: "manager.teren.plan-dxf", workspace: "manager", resourceType: "teren", fields: ["crs"] }, uploadMeasurementAction__impl);
 export const reviewApplicationAction = auditedAction({ action: "manager.cereri.review", workspace: "manager", resourceType: "cerere-gospodarie", fields: ["decision"] }, reviewApplicationAction__impl);
 export const measureLandAction = auditedAction({ action: "manager.teren.measure", workspace: "manager", resourceType: "teren", fields: ["fieldM2"] }, measureLandAction__impl);
 export const advanceFundingAction = auditedAction({ action: "manager.finantare.advance", workspace: "manager", resourceType: "finantare", fields: [] }, advanceFundingAction__impl);

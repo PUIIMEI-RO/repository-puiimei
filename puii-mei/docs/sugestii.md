@@ -136,6 +136,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De completat pe site
 
+- [ ] **Precizie cadastrală a planului DXF**: azi transformarea Stereo70 → WGS84 are ~3 m (EPSG:15995); TransDatRO (grila
+      ANCPI) dacă e nevoie de precizie de cadastru. (09.12.2026, ADR-014)
+
 - [ ] **Coordonatele exacte ale fiecărei gospodării** (GEO-80): fără ele, comenzile cu livrare nu se alocă. Azi vin din
       localitate; sursa exactă va fi măsurătoarea DXF (P1b). (08.12.2026)
 

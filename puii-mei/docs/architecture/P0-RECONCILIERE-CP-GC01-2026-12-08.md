@@ -10,7 +10,7 @@ as-built / parțial / lipsă / de blocat. Nu e inventar exhaustiv; se completeaz
 | G01 | Profil public gospodărie, proiecție unică | `(site)/gospodarii/[slug]`, hărți Leaflet (#155) | as-built (de verificat lista câmpurilor publice) | P7 |
 | G02 | Dosar administrativ, IBAN prin flux autorizat | `admin/gospodarii`, `server/iban.ts` (ADR-009) | parțial (fără mandat / versiuni de document unitare) | P1/P7 |
 | G03 | Înrolare: măsurare manager → deviz → finanțare → verificare → activare | `cont/manager/cereri`, `funding-state.ts` (#145) | parțial (măsurarea e declarativă, fără DXF) | P1 |
-| G04 / GIS-01 | Plan măsurat DXF, CRS, versiuni, anexă contract | — | **lipsă** (zero cod DXF) | P1 |
+| G04 / GIS-01 | Plan măsurat DXF, CRS, versiuni, anexă contract | `src/lib/gis/*`, `server/measurements.ts`, manager / admin / anexă | **spike P1b** (ADR-014, GC-03 unit + E2E); deschise: TransDatRO, contract semnat | P1 |
 | GEO-80 | 80 km **geodezic**, fail closed fără coordonate, pe toate punctele de decizie | `lib/distance-rule.ts` = km **rutieri**; folosit **doar în simulare** (`simulation/engine.ts`) | **de blocat** la a71b3b2 → **implementat în P1a** (ADR-013, `geo80.spec.ts`); rămân sursa exactă DXF și schimbarea adresei | P1 |
 | G05 | Țarc permanent, ocupare, 3 timeline-uri, ciclu 70, rotație 14 | `order-pens.ts`, `growth-log.ts`, `client-remote.ts` (`cycleDays = 60` implicit), #159 (draft: sezon + confirmare pe țarc) | parțial (țarcuri derivate din comenzi, fără ID permanent; fără rotație 14; 60 hardcodat) | P2 |
 | G06 | Echipamente, mentenanță preventivă / corectivă | doar mențiuni în texte / demo (`master/demo-data.ts`) | **lipsă** | P3 |

@@ -31,3 +31,8 @@ Comenzile cu livrare intră doar în loturile gospodăriilor aflate la cel mult 
 Dacă o comandă nu se alocă, detaliile ei arată motivul („peste limită” cu distanța sau „nedeterminat”: gospodăria ori
 clientul fără coordonate). Alocarea manuală respectă aceeași regulă. Ridicarea din gospodărie nu e afectată.
 Gospodăriile fără coordonate nu primesc comenzi cu livrare: completează-le înainte de pilot.
+
+### Planul măsurat (DXF), 09.12.2026
+În pagina gospodăriei, secțiunea „Planul măsurat”: vezi versiunile încărcate de managerul local (plan + arii). „Aprobă
+versiunea” mută poziția gospodăriei pe centrul parcelei (folosită la regula de 80 km) și reia comenzile în așteptare.
+„Anexa (de tipărit)” dă planul și tabelul ariilor pentru contract, cu amprenta fișierului sursă.
