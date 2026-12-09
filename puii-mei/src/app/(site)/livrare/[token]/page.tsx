@@ -12,6 +12,8 @@ import {
   WaitForApproval,
 } from "@/components/delivery/CourierForms";
 import { TourTimeline } from "@/components/delivery/TourTimeline";
+import { PositionReply } from "@/components/delivery/PositionReply";
+import { requestState } from "@/lib/gps-log";
 import { KpiTiles } from "@/components/panel/Remote";
 import { DELIVERY, tourDeadline, tourStatusLabels } from "@/lib/delivery";
 import { googleMapsRoute } from "@/lib/route";
@@ -21,6 +23,7 @@ import { tourRepository } from "@/server/repositories/delivery";
 import { userRepository } from "@/server/repositories/users";
 import { loadTourView } from "@/server/tour-view";
 import {
+  answerPositionAction,
   extensionAction,
   finishAction,
   pairAction,
@@ -195,6 +198,13 @@ export default async function CourierTourPage({ params }: PageProps<"/livrare/[t
             { label: "Kg", value: (view.stops.reduce((s, x) => s + (x.parcel.weightGrams ?? 0), 0) / 1000).toLocaleString("ro-RO", { maximumFractionDigits: 1 }) },
           ]}
         />
+        {tour.status === "in-curs" && tour.positionRequest && requestState(tour.positionRequest, new Date()) === "asteapta" && (
+          <section className="dash-glass border-2 border-sky-400 p-4" aria-label="Cerere de poziție" data-position-request>
+            <p className="font-semibold">Administratorul cere poziția ta acum.</p>
+            <p className="mt-1 text-sm text-muted">Se trimite o singură dată, doar pentru această tură. Nu urmărim telefonul în fundal.</p>
+            <div className="mt-3"><PositionReply action={answerPositionAction.bind(null, token)} /></div>
+          </section>
+        )}
         {nextStop && tour.status === "in-curs" && (
           <section className="dash-glass border-2 border-amber-400 p-4" aria-label="Următoarea oprire" data-next-stop-real>
             <p className="text-xs font-semibold tracking-[0.14em] text-grain-600 uppercase">Următoarea oprire</p>

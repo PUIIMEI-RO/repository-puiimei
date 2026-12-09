@@ -57,3 +57,7 @@ Reutilizează ICA/VAMA, nu dubla sursele. Riscuri, delegări, aprobări, rezerve
 Riscuri: mortalitate peste rezervă și deficit, defecțiune capacitate, lanț frigorific, GPS indisponibil, date geo/CRS eronate, OTP, lipsă validare legală. Hold și escaladare, nu promisiuni sau date inventate.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+Risc: mortalitate fără suprataxă, regularizare avans, incident P1 / frig, suspendare capacitate, GPS indisponibil explicit, notificări critice escaladate, revocare sesiuni.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

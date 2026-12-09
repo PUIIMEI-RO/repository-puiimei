@@ -61,3 +61,12 @@ există una, comanda rămâne în așteptare până apare un loc potrivit.
 ### Comenzile în contul tău (09.12.2026)
 Dacă ai cont de client, comenzile nu apar singure în el. Deschide comanda cu numărul și PIN-ul primit, apoi apasă
 „Leagă comanda de contul meu” (merge doar dacă e-mailul comenzii e al contului tău). De atunci o vezi în cont.
+
+### Dacă se pierd pui în creștere (09.12.2026)
+Prețul pe kg nu crește. La precomandă poți bifa acordul ca, dacă e nevoie, comanda să fie completată din alt lot
+apropiat, la același preț (eventual în livrări separate). Fără acord nu se completează nimic automat; ce nu se livrează
+nu se plătește, iar dacă avansul depășește totalul, diferența ți se restituie.
+
+## Actualizare CP-GC08 — 09.12.2026
+C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans proporțional, sold la fiecare livrare, QR/foto recepție, AI/om, notificări săptămânale și importante imediate, setări mobil/desktop, autentificare la fiecare sesiune.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

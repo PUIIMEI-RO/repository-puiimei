@@ -17,6 +17,7 @@ import { notifyAdmins, notifyFarm, notifyOrderEvent } from "./notifications";
 import { site } from "@/lib/site";
 import { store } from "./db/store";
 import { safeEqual } from "./session-token";
+import { validFix } from "@/lib/gps-log";
 
 /* ------------------------------------------------------------------ */
 /* Utilitare                                                          */
@@ -42,8 +43,36 @@ export function canManageFarm(user: User, farmSlug: string) {
 const actorOf = (user: User) => `${user.name} (${user.role})`;
 const courierActor = (t: Tour) => `${t.courier?.name ?? "Curier"} (curier)`;
 
-function log(tour: Tour, type: string, actor: string, message: string, extra: { lat?: number; lng?: number; alert?: boolean } = {}) {
-  return eventRepository.add({ tourId: tour.id, type, actor, message, ...extra });
+function log(tour: Tour, type: string, actor: string, message: string, extra: { lat?: number; lng?: number; accuracy?: number; alert?: boolean } = {}) {
+  // GPS-LOG: se păstrează doar coordonate reale (fără 0,0 / NaN); lipsa poziției rămâne lipsă.
+  const fix = validFix(extra) ? { lat: extra.lat, lng: extra.lng, ...(Number.isFinite(extra.accuracy) ? { accuracy: extra.accuracy } : {}) } : {};
+  return eventRepository.add({ tourId: tour.id, type, actor, message, ...fix, ...(extra.alert ? { alert: true } : {}) });
+}
+
+/** GPS-LOG: adminul cere poziția curierului acum (doar în tura activă). */
+export async function requestPosition(tour: Tour, user: User) {
+  if (user.role !== "admin") throw new Error("Neautorizat");
+  if (tour.status !== "in-curs") throw new Error("Poziția se poate cere doar în timpul turei active.");
+  const positionRequest = { id: randomUUID(), at: new Date().toISOString(), by: actorOf(user) };
+  await tourRepository.update(tour.id, { positionRequest });
+  await log(tour, "cerere-pozitie", actorOf(user), "Cerere autorizată de poziție trimisă curierului.");
+  return positionRequest;
+}
+
+/** Răspunsul curierului: poziția reală a telefonului (sau refuzul). Fără coordonate valide nu se salvează nimic. */
+export async function answerPosition(tour: Tour, data: { lat?: number; lng?: number; accuracy?: number; decline?: boolean }) {
+  const req = tour.positionRequest;
+  if (!req || req.answeredAt || req.declinedAt) throw new Error("Nu există o cerere de poziție deschisă.");
+  if (tour.status !== "in-curs") throw new Error("Tura nu este în curs.");
+  const now = new Date().toISOString();
+  if (data.decline) {
+    await tourRepository.update(tour.id, { positionRequest: { ...req, declinedAt: now } });
+    await log(tour, "pozitie-refuzata", courierActor(tour), "Curierul nu a putut trimite poziția (GPS indisponibil sau refuzat).");
+    return;
+  }
+  if (!validFix(data)) throw new Error("Poziția telefonului nu e disponibilă. Activează localizarea sau apasă „Nu pot trimite”.");
+  await tourRepository.update(tour.id, { positionRequest: { ...req, answeredAt: now } });
+  await log(tour, "pozitie-cerere", courierActor(tour), `Poziție trimisă la cerere${Number.isFinite(data.accuracy) ? ` (±${Math.round(data.accuracy!)} m)` : ""}.`, { lat: data.lat, lng: data.lng, accuracy: data.accuracy });
 }
 
 /** Coordonatele de pornire ale turei: gospodăria (sau centrul zonei pilot). */
@@ -342,13 +371,13 @@ export async function startTour(
   await log(tour, "pornire", courierActor(tour), `Tura a pornit. Km ${data.odometer}, compartiment ${data.compartmentTemp} °C, igienă ${data.hygieneOk ? "ok" : "neconformă"}. Termen: ${tour.durationHours} ore.`, { lat: data.lat, lng: data.lng, alert: !tempOk(data.compartmentTemp) || !data.hygieneOk });
 }
 
-export async function loadParcel(tour: Tour, parcel: Parcel, data: { temp: number; photoIds: string[]; lat?: number; lng?: number }) {
+export async function loadParcel(tour: Tour, parcel: Parcel, data: { temp: number; photoIds: string[]; lat?: number; lng?: number; accuracy?: number }) {
   assertActive(tour);
   if (tour.status !== "in-curs") throw new Error("Pornește întâi tura");
   if (parcel.tourId !== tour.id) throw new Error("Coletul nu face parte din această tură");
   if (parcel.loaded) throw new Error("Coletul a fost deja încărcat");
   await parcelRepository.update(parcel.id, { loaded: { at: new Date().toISOString(), ...data } });
-  await log(tour, "incarcare", courierActor(tour), `Colet ${parcel.preorderNumber} încărcat, ${data.temp} °C, ${data.photoIds.length} fotografii.`, { lat: data.lat, lng: data.lng, alert: !tempOk(data.temp) });
+  await log(tour, "incarcare", courierActor(tour), `Colet ${parcel.preorderNumber} încărcat, ${data.temp} °C, ${data.photoIds.length} fotografii.`, { lat: data.lat, lng: data.lng, accuracy: data.accuracy, alert: !tempOk(data.temp) });
   // Triple QR: ridicarea fără predarea confirmată de gospodar nu se blochează (livrarea continuă), dar rămâne excepție auditată.
   if (parcel.farmToken && !parcel.handover) {
     const msg = `Excepție: coletul ${parcel.preorderNumber} a fost ridicat fără confirmarea gospodarului (QR „Gospodar”).`;
@@ -396,7 +425,7 @@ export async function deliverParcel(
     // Prima livrare reală fixează locația exactă a clientului, dacă lipsea.
     ...(!preorder?.location && data.lat && data.lng ? { location: { lat: data.lat, lng: data.lng } } : {}),
   });
-  await log(tour, "predare", courierActor(tour), `Colet ${parcel.preorderNumber} predat, ${data.temp} °C, semnătură client.`, { lat: data.lat, lng: data.lng, alert: !tempOk(data.temp) });
+  await log(tour, "predare", courierActor(tour), `Colet ${parcel.preorderNumber} predat, ${data.temp} °C, semnătură client.`, { lat: data.lat, lng: data.lng, accuracy: data.accuracy, alert: !tempOk(data.temp) });
 
   if (preorder) {
     const link = clientParcelUrl(await requestOrigin(), parcel);

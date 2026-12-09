@@ -18,3 +18,7 @@ Definește RPO/RTO după nevoile businessului, inventariază DB și documente, b
 Inventar G06 cu ID, documente, garanții, preventive/corective, prioritate, aprobare, reparație, verificare și hold capacitate; costuri reale și istoric la transfer/retragere, fără anulare automată comenzi.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+G06 menținere incidente/capacitate, fără anulare automată; C06 legătură cu incidente logistice și operaționale.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

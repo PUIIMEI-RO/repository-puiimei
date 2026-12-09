@@ -5,6 +5,7 @@ import { PHOTO_SIDES, extensionReasons, vehicleTypes } from "@/lib/delivery";
 import type { Tour } from "@/lib/domain";
 import { courierAuthorized, grantCourier, pendingRequestId, rememberPinRequest } from "@/server/courier-session";
 import {
+  answerPosition,
   type DriverData,
   deliverParcel,
   finishTour,
@@ -278,6 +279,20 @@ async function extensionAction__impl(token: string, _p: CourierState, fd: FormDa
 }
 
 /* AUD-001: fiecare acțiune lasă un eveniment de audit, în aceeași tranzacție cu modificarea. */
+/** GPS-LOG: răspunsul curierului la cererea de poziție (poziția reală a telefonului sau „Nu pot trimite”). */
+async function answerPositionAction__impl(token: string, fd: FormData): Promise<void> {
+  const tour = await authorizedTour(token);
+  if (!tour) return;
+  const g = gps(fd) as { lat?: number; lng?: number; accuracy?: number };
+  try {
+    await answerPosition(tour, { ...g, decline: str(fd, "decline") === "1" });
+  } catch {
+    // Fără poziție validă nu se salvează nimic; curierul vede din nou cererea.
+  }
+  refresh(tour);
+}
+
+export const answerPositionAction = auditedAction({ action: "courier.livrare.position", workspace: "courier", resourceType: "livrare", fields: ["decline"] }, answerPositionAction__impl);
 export const pairAction = auditedAction({ action: "courier.livrare.pair", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, pairAction__impl);
 export const requestPinAction = auditedAction({ action: "courier.livrare.requestPin", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, requestPinAction__impl);
 export const setPinAction = auditedAction({ action: "courier.livrare.setPin", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, setPinAction__impl);

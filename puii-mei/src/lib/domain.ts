@@ -146,6 +146,8 @@ export interface Preorder {
   notes: string;
   estimate: PriceEstimate;
   marketingConsent: boolean;
+  /** ECO-MORT (GC-11): versiunea informării despre compensare acceptate de client (fără ea, nicio compensare automată). */
+  compensationDisclosure?: { version: string; at: string };
   /** Pinul pus de client pe hartă (livrare la adresă). */
   location?: GeoPoint;
   /** Repere pentru curier (ex. „poarta verde, după pod”). */
@@ -384,6 +386,8 @@ export interface Tour {
   };
   failedPins: number;
   locked: boolean;
+  /** GPS-LOG: ultima cerere autorizată de poziție (admin), în timpul turei active. */
+  positionRequest?: { id: string; at: string; by: string; answeredAt?: string; declinedAt?: string };
   start?: {
     at: string;
     odometer: number;
@@ -409,6 +413,8 @@ export interface TourEvent {
   message: string;
   lat?: number;
   lng?: number;
+  /** Precizia raportată de telefon (m), când există (GPS-LOG). */
+  accuracy?: number;
   alert?: boolean;
 }
 

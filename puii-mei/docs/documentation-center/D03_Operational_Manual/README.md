@@ -107,3 +107,7 @@ Desktop centru achiziții, mobil pentru recepții și sarcini; VAMA pe zonă, fu
 Manual operațional țintă: [CP-GC01-MANUAL.md](CP-GC01-MANUAL.md). Măsurătoare o dată, anexă teren, rotație, mentenanță, jurnal, compensare, GPS curier, decont și repopulare.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+C03 jurnal autorizat; la fiecare ridicare/stop GPS și temperatură, foto curier/client; decont pe livrare, C06 incidente, C07 notificări.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

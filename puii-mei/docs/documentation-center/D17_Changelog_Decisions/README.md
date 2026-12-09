@@ -144,3 +144,14 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## CP-GC01 — P6a (09.12.2026, Claude)
 - C01: comenzile nu se mai leagă de contul clientului după e-mail la crearea contului; clientul le leagă din pagina
   comenzii după PIN (verificare), cu e-mailul comenzii = al contului, atomic. ADR-019.
+
+## CP-GC01 — P5a (09.12.2026, Claude)
+- GPS-LOG: poziția curierului la ridicare, la fiecare predare și la cerere autorizată (admin, tura activă); precizie,
+  oră, sursă; proaspăt / ultim cunoscut / indisponibil, fără poziții inventate. ADR-018; teste GC-12.
+
+- P4b (09.12.2026): acordul opțional pentru completare la precomandă (versionat), clauza de mortalitate în contract,
+  propunerea de completare pe comanda din Admin (sezon, 80 km, locuri, același preț; fără acord → indisponibil).
+
+## Actualizare CP-GC08 — 09.12.2026
+CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 geometrie clarificată; C01 31, G01–G09 menținute.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

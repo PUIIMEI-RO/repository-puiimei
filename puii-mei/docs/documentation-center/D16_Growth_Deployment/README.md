@@ -23,3 +23,7 @@ Validare tehnică și profesională înainte de pilot fizic, apoi extindere doar
 Pilot blocat până la validare juridică/fiscală/veterinară, tehnică și operațională. Nu activa C02 sau producție reală; rollout etapizat și dovezi.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+17/17 validare funcțională; porți juridice/veterinare/fiscale și teste înainte de pilot. Fără merge/deploy.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.

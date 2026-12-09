@@ -37,3 +37,7 @@ Cerere transmisă PR62; identități sintetice separate, login pe rol, fluxuri c
 GC-01–GC-18: autorizare, DXF, rotație, jurnal, stări, capacitate concurentă, 80 km geodezic, rezervă, compensare, KPI, hartă, GPS, OTP, adrese/PJ, E2E; neexecutate până la dovadă.
 
 Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md). [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md). Validat funcțional, nu implementat implicit.
+
+## Actualizare CP-GC08 — 09.12.2026
+GC-01..18 + GC08-01..20, neexecutate ca suită completă; matrice aprobat vs implementat/testat/deployat; scenarii sintetice, verificare VAMA.
+[Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
