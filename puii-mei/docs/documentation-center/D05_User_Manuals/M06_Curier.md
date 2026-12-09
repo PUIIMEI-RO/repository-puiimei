@@ -31,3 +31,8 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 ### Triple QR (as-built, 30.11.2026)
 La ridicare scanezi QR-ul „Curier” și faci fotografiile. Dacă gospodarul nu a confirmat predarea (QR „Gospodar”),
 ridicarea merge mai departe, dar rămâne o excepție în jurnalul turei, verificată de admin.
+
+## Actualizare CP-GC01 — 08.12.2026
+GPS la preluare și fiecare predare, plus interogare autorizată la cerere numai în traseu activ; status actual/vechi/indisponibil. Web suspendat poate eșua; nu marca poziții vechi live.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.

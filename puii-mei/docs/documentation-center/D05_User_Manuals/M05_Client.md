@@ -48,3 +48,8 @@ ridicarea, predarea, confirmarea ta și decontul, cu numărul de fotografii-dova
 - Pe PC: comanda și documentele în stânga, țarcurile în dreapta.
 - Vezi doar comenzile tale. Jurnalul unui țarc îl văd toți clienții care au pui în el; facturile și contractele sunt ale
   fiecăruia. O adresă de țarc / gospodărie care nu ține de comanda selectată răspunde „nu există” și se notează în audit.
+
+## Actualizare CP-GC01 — 08.12.2026
+Profil unic generat la prima precomandă. Cheia comenzii are scope unic; OTP verificat la profil complet. Adrese multiple, modificabile până la stabilirea traseului, cu reverificare 80 km; PJ doar după aviz juridic. Avansul include rezervă temporară, integral creditat, fără supliment mortalitate. Comenzi multiple, documente, istoric, notificări și sesizări.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.

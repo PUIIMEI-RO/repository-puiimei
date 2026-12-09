@@ -49,3 +49,8 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 Din **Astăzi în teritoriu**, deschide gospodăria. Rezumatul arată totalul lucrărilor confirmate; în fișa gospodăriei
 vezi, pe fiecare lot, care țarc are lucrarea sezonieră **Făcut** sau **În așteptare**. Confirmarea vine din jurnalul
 Gospodarului; nu confirmă automat celelalte țarcuri.
+
+## Actualizare CP-GC01 — 08.12.2026
+La înrolare măsoară cu Emlid RX, exportă DXF, verifică suprafață/coordonate și generează anexă; planifică 14 poziții în circuit închis, verifică jurnal, incidente, capacitate, GPS curieri atribuiți.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.

@@ -26,3 +26,6 @@
 - Documentele AS-BUILT (roluri, rute, dicționar DB) se regenerează cu `npm run docs:as-built`; testul
   `src/lib/docs/as-built.test.ts` pică dacă sunt învechite.
 - Documentation Center e în MASTER (`/master/docs`); fiecare cont are „Ajutor” cu manualul profilului (D05).
+
+## Actualizare CP-GC01 — 08.12.2026
+Mandat activ înainte de C02: citește [baseline](puii-mei/docs/architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md) și [mandat de execuție](puii-mei/docs/architecture/CLAUDE-MANDAT-G01-G09-C01-2026-12-08.md); actualizează documentele și PR62 cu dovezi.

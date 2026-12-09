@@ -180,3 +180,6 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] Scoaterea ramei „UNDER CONSTRUCTION” (bandă negru-galben + text transparent): în Vercel `UNDER_CONSTRUCTION=0`,
       apoi Redeploy. Site-ul e live între timp („under construction live”).
 - [ ] `MAINTENANCE_MODE` să rămână șters / `0` (altfel vizitatorii văd doar pagina „Site în construcție”).
+
+## Actualizare CP-GC01 — 08.12.2026
+Decizii neînchise, vezi §11 [baseline](architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md): legal 100 km/PJ/contract, veterinar rotație/repaus, rată rezervă și refund/decont fracționat, SLA, GIS și GPS/temperatură, retenție. Nu le marca validate.

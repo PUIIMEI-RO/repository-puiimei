@@ -45,3 +45,8 @@ cu contul tău), fotografiezi coletul închis și confirmi. Dacă eticheta se re
 ce acel țarc ajunge la ziua 21. Iarna, din ziua pornirii țarcului, folosește **Am schimbat așternutul**; nu se
 cere GPS pentru această operațiune. Jurnalul afișează confirmarea și ora notării. Fiecare țarc se confirmă separat.
 Confirmarea unei lucrări nu trimite un raport zilnic complet.
+
+## Actualizare CP-GC01 — 08.12.2026
+Vara confirmă mutarea zilnică pe poziția afișată în circuitul de 14, cu fotografie și oră, fără GPS zilnic; iarna așternut zilnic. Raportează pierderi/defecțiuni și cere rectificare fără ștergere. Checklist repopulare.
+
+[Manual operațional țintă](../D03_Operational_Manual/CP-GC01-MANUAL.md). Nu presupune că funcțiile sunt deja live.
