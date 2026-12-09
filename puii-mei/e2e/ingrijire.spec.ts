@@ -20,6 +20,8 @@ const lotVara = `IN${S.toUpperCase()}-VARA`;
 const lotIarna = `IN${S.toUpperCase()}-IARNA`;
 const farmIarna = `ingr-iarna-${S}`;
 let db: pg.Client;
+/** PNG 1×1 valid: confirmarea mutării cere o fotografie (G05). */
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64");
 
 const hash = () => {
   const salt = randomBytes(16);
@@ -142,9 +144,17 @@ test("mobil: vara fiecare țarc se confirmă separat și Managerul vede progresu
   await carePen(1).getByRole("link", { name: "Deschide jurnalul" }).click();
   const journal = page.locator(`[data-journal-lot="${lotVara}"]`);
   const pen = (n: number) => journal.locator(`[data-journal-pen="${n}"]`);
+  await expect(pen(1)).toContainText("poziția"); // G05: amplasamentul zilei din circuitul de 14
+  await pen(1).locator("input[name=photo]").setInputFiles({ name: "tarc.png", mimeType: "image/png", buffer: PNG });
   await pen(1).getByRole("button", { name: "Am mutat țarcul" }).click();
   await expect(pen(1).getByRole("status")).toContainText("notată azi");
   await expect(pen(2).getByRole("button", { name: "Am mutat țarcul" })).toBeVisible();
+  // G05: amplasamentul calculat pe server (1…14), cu fotografie, fără GPS.
+  const moved = (await db.query(`select data from documents where collection = 'growth-log' and data->>'lotCode' = $1 and data->>'type' = 'mutare' and data->>'pen' = '1'`, [lotVara])).rows[0].data;
+  expect(moved.position).toBeGreaterThanOrEqual(1);
+  expect(moved.position).toBeLessThanOrEqual(14);
+  expect(moved.photoId).toBeTruthy();
+  expect(moved.lat).toBeUndefined();
 
   await page.goto("/cont/gospodar");
   await expect(carePen(1)).toHaveAttribute("data-done", "1");
@@ -155,6 +165,7 @@ test("mobil: vara fiecare țarc se confirmă separat și Managerul vede progresu
   await expect(managerLot.locator('[data-manager-care-pen="1"]')).toContainText("Făcut");
   await expect(managerLot.locator('[data-manager-care-pen="2"]')).toContainText("În așteptare");
   await carePen(2).getByRole("link").click();
+  await pen(2).locator("input[name=photo]").setInputFiles({ name: "tarc.png", mimeType: "image/png", buffer: PNG });
   await pen(2).getByRole("button", { name: "Am mutat țarcul" }).click();
   await expect(pen(2).getByRole("status")).toContainText("notată azi");
   await manager.reload();

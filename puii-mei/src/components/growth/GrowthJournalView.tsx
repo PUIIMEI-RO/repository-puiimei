@@ -5,7 +5,7 @@ import type { Farm } from "@/lib/domain";
 import { seasonOf } from "@/lib/economy-v2";
 import { todayRo } from "@/lib/today-ro";
 import { GROWTH, lotPens } from "@/lib/growth";
-import { dailyPenWork, growthAlerts, growthEntryLabels, penAgeDays } from "@/lib/growth-log";
+import { dailyPenWork, growthAlerts, growthEntryLabels, penAgeDays, penPlannedPosition } from "@/lib/growth-log";
 import { formatDate } from "@/lib/format";
 import { lotRepository } from "@/server/repositories/catalog";
 import { growthLogRepository } from "@/server/repositories/growth-log";
@@ -64,6 +64,7 @@ export async function GrowthJournalView({ farm, canWrite }: { farm: Pick<Farm, "
               {(lot.penStarts ?? []).map((s) => {
                 const age = penAgeDays(s.date, now);
                 const work = dailyPenWork(lot, s.date, now);
+                const position = work === "mutare" ? penPlannedPosition(s.date, now) : null;
                 const saved = work && mine.find((e) => e.type === work && e.pen === s.n && e.date === date);
                 return (
                   <div key={s.n} id={`tarc-${encodeURIComponent(lot.code)}-${s.n}`} data-journal-pen={s.n} className="scroll-mt-24 rounded-xl bg-white p-4 text-sm ring-1 ring-slate-200">
@@ -72,14 +73,14 @@ export async function GrowthJournalView({ farm, canWrite }: { farm: Pick<Farm, "
                       <span className="text-xs text-slate-500">ziua {age}</span>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">
-                      {age >= lot.growthDays ? "Gata de sacrificare" : age < 0 ? "Nu a pornit încă" : season === "iarna" ? "La interior: schimbă așternutul zilnic" : work === "mutare" ? "Pe pășune: mutare zilnică" : season === "vara" ? `La interior până la ziua ${GROWTH.indoorDays}` : "Regimul lotului nu este stabilit"}
+                      {age >= lot.growthDays ? "Gata de sacrificare" : age < 0 ? "Nu a pornit încă" : season === "iarna" ? "La interior: schimbă așternutul zilnic" : work === "mutare" ? `Pe pășune: azi pe poziția ${position ?? "—"} din circuitul de 14` : season === "vara" ? `La interior până la ziua ${GROWTH.indoorDays}` : "Regimul lotului nu este stabilit"}
                     </p>
                     {saved ? (
                       <p role="status" className="mt-3 font-medium text-green-700">
-                        {growthEntryLabels[saved.type]}: notată azi la {new Date(saved.at).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bucharest" })}
+                        {growthEntryLabels[saved.type]}{saved.position ? ` pe poziția ${saved.position}` : ""}: notată azi la {new Date(saved.at).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bucharest" })}
                       </p>
                     ) : canWrite && work ? (
-                      <div className="mt-3"><GrowthEntryForm lotCode={lot.code} pens={lotPens(lot)} type={work} pen={s.n} compact /></div>
+                      <div className="mt-3"><GrowthEntryForm lotCode={lot.code} pens={lotPens(lot)} type={work} pen={s.n} position={position ?? undefined} compact /></div>
                     ) : null}
                   </div>
                 );

@@ -142,6 +142,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] **Coordonatele exacte ale fiecărei gospodării** (GEO-80): fără ele, comenzile cu livrare nu se alocă. Azi vin din
       localitate; sursa exactă va fi măsurătoarea DXF (P1b). (08.12.2026)
 
+- [ ] **Rotația de 14: de la ziua 1 sau de la ieșirea pe pășune (ziua 22)?** CP-GC01 spune ziua 1, modelul publicat spune
+      21 de zile în interior. Implicit ziua 1 (`CYCLE_POLICY.rotationStartDay`); de validat cu medicul veterinar. (09.12.2026)
+
 - [ ] **Datele de plată ale fiecărei gospodării** (titular, IBAN, bancă, preț furaj): Contul meu → Vedere gospodar →
       „Contul pentru avansul de hrană”. Fără ele, clienții nu pot plăti avansul.
 - [x] **Prețul pieței editabil din admin** (PR #33): Admin → Prețuri (piață + adaos, cu istoric). Implicit 30 lei/kg + 20%

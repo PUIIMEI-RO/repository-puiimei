@@ -1,7 +1,8 @@
 import type { Lot } from "./domain";
+import { CYCLE_POLICY } from "./rotation.ts";
 
 /**
- * Modelul de creștere (docs/plan-platforma.md §1b): pui pășunați în țarcuri mobile de 4 × 3 m,
+ * Modelul de creștere (docs/plan-platforma.md §1b): pui pășunați în țarcuri mobile de 4 × 3 m, ciclu planificat de 70 de zile,
  * 40 de pui / țarc, ~170 m² de pășune / țarc (mutat zilnic, refacere în 14 zile).
  */
 export const GROWTH = {
@@ -9,7 +10,8 @@ export const GROWTH = {
   pastureM2PerPen: 170,
   /** Țarcurile aceluiași lot pornesc la cel mult 7 zile după primul (pui de vârste apropiate). */
   penStartWindowDays: 7,
-  growthDays: 60,
+  /** Durata planificată (CP-GC01: 70 de zile, politica `CYCLE_POLICY`); fiecare lot o poate avea pe a lui (`lot.growthDays`). */
+  growthDays: CYCLE_POLICY.plannedDays,
   indoorDays: 21,
   /** Refacerea pășunii și igienizarea după sacrificare, până la lotul următor (decizia fondatorului, 28.11.2026). */
   turnaroundDays: 14,

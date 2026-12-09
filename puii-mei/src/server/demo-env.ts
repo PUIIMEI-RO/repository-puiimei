@@ -1,4 +1,5 @@
 import "server-only";
+import { GROWTH } from "@/lib/growth";
 import { demoActive } from "@/lib/demo-guard";
 import { randomUUID } from "node:crypto";
 import type { User, UserRole } from "@/lib/domain";
@@ -107,8 +108,8 @@ export async function seedDemo(): Promise<{ created: string[]; skipped: string[]
   const lots = await lotRepository.byFarms(farms.map((f) => f.slug), { all: true });
   if (!lots.some((l) => l.notes?.includes(DEMO_TAG))) {
     const now = Date.now();
-    const growing = await lotRepository.create({ farmSlug: farms[0].slug, breed: "Pui de carne (DEMO)", startDate: iso(new Date(now - 32 * 86400_000)), growthDays: 60, totalBirds: 120, feed: "Furaj DEMO", processor: "Procesare în gospodărie (DEMO)", notes: `${DEMO_TAG}: lot fictiv`, pens: 3, season: "vara" }, "demo", false);
-    const open = await lotRepository.create({ farmSlug: farms[1].slug, breed: "Pui de carne (DEMO)", startDate: iso(new Date(now + 10 * 86400_000)), growthDays: 60, totalBirds: 120, feed: "Furaj DEMO", processor: "Procesare în gospodărie (DEMO)", notes: `${DEMO_TAG}: lot fictiv`, pens: 3, season: "iarna" }, "demo", false);
+    const growing = await lotRepository.create({ farmSlug: farms[0].slug, breed: "Pui de carne (DEMO)", startDate: iso(new Date(now - 32 * 86400_000)), growthDays: GROWTH.growthDays, totalBirds: 120, feed: "Furaj DEMO", processor: "Procesare în gospodărie (DEMO)", notes: `${DEMO_TAG}: lot fictiv`, pens: 3, season: "vara" }, "demo", false);
+    const open = await lotRepository.create({ farmSlug: farms[1].slug, breed: "Pui de carne (DEMO)", startDate: iso(new Date(now + 10 * 86400_000)), growthDays: GROWTH.growthDays, totalBirds: 120, feed: "Furaj DEMO", processor: "Procesare în gospodărie (DEMO)", notes: `${DEMO_TAG}: lot fictiv`, pens: 3, season: "iarna" }, "demo", false);
     const zone = (await zoneRepository.listActive())[0];
     const orders: [string, string, number][] = [["demo-client-1", growing.code, 6], ["demo-client-2", growing.code, 10], ["demo-client-1", open.code, 4]];
     for (const [client, lotCode, birds] of orders) {

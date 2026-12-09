@@ -1,3 +1,4 @@
+import { CYCLE_POLICY } from "./rotation.ts";
 /**
  * Programul zilnic de îngrijire al unui lot (cerința fondatorului, 28.11.2026; mandat #62 7244222987): fiecare îngrijire
  * e un pas de bifat „Făcut” de gospodar. Textul se scrie doar când e ceva de explicat (observația ajunge la managerul
@@ -25,7 +26,7 @@ const TASKS: Record<CareTaskKey, Omit<CareTask, "key">> = {
   "hrana-seara": { title: "Hrană și apă, seara", hint: "Hrănitori plini, apă curată pentru noapte." },
   stare: { title: "Verifică starea puilor", hint: "Comportament, apetit, pui slăbiți sau morți (pe cei morți îi notezi în jurnal)." },
   adapost: { title: "Adăpostul: așternut și căldură", hint: "Așternut uscat, temperatură potrivită, fără curent." },
-  mutare: { title: "Mută țarcul pe pășune proaspătă", hint: "Mutarea se confirmă cu poziția GPS, în jurnal.", where: "jurnal" },
+  mutare: { title: "Mută țarcul", hint: "Pe amplasamentul zilei din circuitul de 14; confirmi cu o fotografie, în jurnal (fără GPS).", where: "jurnal" },
   asternut: { title: "Schimbă așternutul", hint: "Confirmă schimbarea așternutului pentru acest țarc, în jurnal.", where: "jurnal" },
   poza: { title: "Poza săptămânii", hint: "O fotografie a puilor, încărcată în jurnal.", where: "jurnal" },
 };
@@ -34,18 +35,19 @@ const TASKS: Record<CareTaskKey, Omit<CareTask, "key">> = {
  * Pașii zilei `day` a lotului (0 = ziua sosirii puilor). În afara creșterii (înainte de 0, după ultima zi): nimic.
  * Valorile implicite sunt cele din `GROWTH` (src/lib/growth.ts); apelanții din server le trimit explicit.
  */
-export function careProgram(day: number, { growthDays = 60, indoorDays = 21, penWork }: {
+export function careProgram(day: number, { growthDays = CYCLE_POLICY.plannedDays, indoorDays = 21, penWork }: {
   growthDays?: number;
   indoorDays?: number;
-  penWork?: { key: "mutare" | "asternut"; pen: number }[];
+  penWork?: { key: "mutare" | "asternut"; pen: number; position?: number | null }[];
 } = {}): CareTask[] {
   if (!Number.isInteger(day) || day < 0 || day > growthDays) return [];
   const keys: CareTaskKey[] = ["hrana-dimineata", "hrana-seara", "stare"];
   if (day < indoorDays || penWork?.length === 0) keys.push("adapost");
   else if (!penWork) keys.push("mutare"); // compatibilitate pentru apelanții fără date despre țarcuri
   const rows: CareTask[] = keys.map((key) => ({ key, ...TASKS[key] }));
-  for (const { key, pen } of penWork ?? []) {
-    rows.push({ key, pen, ...TASKS[key], title: `${TASKS[key].title} · Țarcul ${pen}` });
+  for (const { key, pen, position } of penWork ?? []) {
+    const where = key === "mutare" && position ? ` pe poziția ${position} din ${CYCLE_POLICY.positions}` : "";
+    rows.push({ key, pen, ...TASKS[key], title: `${TASKS[key].title}${where} · Țarcul ${pen}` });
   }
   if (day > 0 && day % 7 === 0) rows.push({ key: "poza", ...TASKS.poza });
   return rows;

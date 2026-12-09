@@ -124,3 +124,9 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
   automată, împărțire, așteptare și alocarea manuală; decizia versionată rămâne pe comandă; ADR-013; teste GC-09.
 - P1b GIS-01 (09.12.2026): plan măsurat DXF (Stereo70 → WGS84 identic cu PROJ), versiuni imutabile, încărcare de managerul
   local, aprobare admin → poziția exactă a gospodăriei pentru GEO-80; anexă de tipărit pe versiune; ADR-014; teste GC-03.
+
+## CP-GC01 — P2a (09.12.2026, Claude)
+- Ciclul planificat de 70 de zile din politica versionată `G05-CICLU` (nu mai e 60 scris direct); rotația de vară în 14
+  amplasamente (poziția zilei, 5 rotații / 70 zile, 14 → 1); ADR-015; teste GC-04 (planul).
+- P2b: mutarea zilnică pe țarc arată amplasamentul zilei, se confirmă cu fotografie, fără GPS; poziția e calculată pe
+  server și păstrată în jurnal (`position`); E2E `ingrijire` actualizat.

@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { completedRotations, CYCLE_POLICY, plannedPosition, rotationPlan, validCircuit } from "./rotation.ts";
+
+test("GC-04: ziua 1 → 1, 14 → 14, 15 → 1 (revenire), 70 → 14", () => {
+  assert.equal(plannedPosition(1), 1);
+  assert.equal(plannedPosition(14), 14);
+  assert.equal(plannedPosition(15), 1);
+  assert.equal(plannedPosition(28), 14);
+  assert.equal(plannedPosition(29), 1);
+  assert.equal(plannedPosition(70), 14);
+});
+
+test("GC-04: 14 amplasamente contigue, inclusiv 14 → 1; 5 rotații complete în 70 de zile", () => {
+  const plan = rotationPlan();
+  assert.equal(plan.length, 70);
+  for (let i = 1; i < plan.length; i++) {
+    const prev = plan[i - 1].position, cur = plan[i].position;
+    assert.equal(cur, prev === 14 ? 1 : prev + 1, `ziua ${plan[i].day}`);
+  }
+  assert.equal(completedRotations(70), 5);
+  assert.equal(completedRotations(69), 4);
+  assert.equal(completedRotations(14), 1);
+  for (let p = 1; p <= 14; p++) assert.equal(plan.filter((x) => x.position === p).length, 5);
+});
+
+test("GC-04: în afara ciclului nu există poziție planificată; parametrii vin din politica versionată", () => {
+  assert.equal(plannedPosition(0), null);
+  assert.equal(plannedPosition(71), null);
+  assert.equal(plannedPosition(Number.NaN), null);
+  const alt = { ...CYCLE_POLICY, rotationStartDay: 22 };
+  assert.equal(plannedPosition(21, alt), null);
+  assert.equal(plannedPosition(22, alt), 1);
+  assert.equal(plannedPosition(36, alt), 1);
+  assert.match(`${CYCLE_POLICY.id}@${CYCLE_POLICY.version}`, /^G05-CICLU@/);
+});
+
+test("circuitul de pe plan: exact 1…14, fiecare o dată", () => {
+  assert.equal(validCircuit([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]), null);
+  assert.match(validCircuit([1, 2, 3])!, /14/);
+  assert.match(validCircuit([1, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])!, /o singură dată/);
+});

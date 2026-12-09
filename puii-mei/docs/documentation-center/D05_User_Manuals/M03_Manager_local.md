@@ -59,3 +59,7 @@ La înrolare măsoară cu Emlid RX, exportă DXF, verifică suprafață/coordona
 În pagina gospodăriei, „Planul măsurat (DXF)”: încarci exportul din programul de măsurare, în Stereo70, cu parcela pe
 stratul PARCELA și țarcurile pe TARC (doar segmente drepte). Dacă fișierul are o problemă, primești motivul (de exemplu,
 un țarc în afara parcelei). Versiunea validă rămâne „propusă” până o aprobă adminul.
+
+### Rotația pe 14 amplasamente (09.12.2026)
+La gospodăriile din teritoriu vezi, pe țarc, dacă mutarea zilei a fost confirmată (cu poză). Poziția confirmată e
+declarativă (nu e măsurătoare GPS); circuitul se stabilește pe planul măsurat la înrolare.

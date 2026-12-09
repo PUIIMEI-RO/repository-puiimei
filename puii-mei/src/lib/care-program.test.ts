@@ -22,9 +22,10 @@ test("poza la fiecare 7 zile, nu în ziua 0", () => {
 
 test("în afara creșterii: nimic", () => {
   assert.deepEqual(careProgram(-1), []);
-  assert.deepEqual(careProgram(61), []);
+  assert.deepEqual(careProgram(71), []);
   assert.deepEqual(careProgram(1.5), []);
-  assert.equal(careProgram(60).length, 4);
+  assert.equal(careProgram(70).length, 5); // ziua 70: pași + poza săptămânală
+  assert.deepEqual(careProgram(61, { growthDays: 60 }), []);
 });
 
 test("starea: făcut / total / observații", () => {
@@ -73,4 +74,11 @@ test("notarea mutării nu ține loc de schimbarea așternutului", () => {
 
 test("fără țarcuri eligibile nu se cere mutarea în programul zilei", () => {
   assert.ok(!careProgram(26, { penWork: [] }).some((t) => t.key === "mutare"));
+});
+
+test("G05: pasul de mutare arată amplasamentul zilei din circuitul de 14", () => {
+  const rows = careProgram(30, { penWork: [{ key: "mutare", pen: 2, position: 3 }] });
+  const move = rows.find((r) => r.key === "mutare");
+  assert.match(move!.title, /poziția 3 din 14 · Țarcul 2/);
+  assert.match(move!.hint, /fără GPS/);
 });

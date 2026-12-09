@@ -1,6 +1,7 @@
 import type { Lot } from "./domain";
 import { GROWTH } from "./growth.ts";
 import { seasonOf } from "./economy-v2.ts";
+import { plannedPosition } from "./rotation.ts";
 
 /** Ce notează gospodarul în jurnalul de creștere (transparență totală). */
 export type GrowthEntryType = "mutare" | "hranire" | "apa" | "tratament" | "curatenie" | "asternut" | "mortalitate" | "poza" | "veterinar" | "altele";
@@ -32,7 +33,9 @@ export interface GrowthEntry {
   note: string;
   /** Pentru pierderi: câți pui. */
   count?: number;
-  /** Poziția (la mutarea țarcului: locul nou de pe pășune). */
+  /** G05: amplasamentul din circuitul de 14 confirmat la mutare (declarativ, NU măsurătoare GPS). */
+  position?: number;
+  /** Poziția GPS (doar notările vechi; mutarea nu mai cere GPS — CP-GC01 G05). */
   lat?: number;
   lng?: number;
   photoId?: string;
@@ -46,6 +49,9 @@ const today = (now: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europ
 
 /** Ziua de viață a puilor din țarc (de la pornire). */
 export const penAgeDays = (startDate: string, now = new Date()) => Math.floor((d(today(now)) - d(startDate)) / DAY);
+
+/** G05: amplasamentul planificat azi pentru țarc (ziua lotului = vârsta + 1; ziua 1 = amplasarea inițială). */
+export const penPlannedPosition = (startDate: string, now = new Date()) => plannedPosition(penAgeDays(startDate, now) + 1);
 
 /** Acțiunea de teren datorată în ziua cerută pentru un țarc deja pornit. */
 export function dailyPenWork(lot: Lot, startDate: string, now = new Date()): "mutare" | "asternut" | null {
