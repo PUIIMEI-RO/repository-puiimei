@@ -236,6 +236,8 @@ export interface CheckAnswers {
    * permisiunea browserului). „indisponibila” = clientul a refuzat sau telefonul nu a dat poziția; nimic inventat.
    */
   location?: { lat: number; lng: number; accuracy?: number; at: string } | "indisponibila";
+  /** C05: motivul clientului când nici telefonul lui nu dă locația, iar curierul a declarat excepție GPS la predare. */
+  noSignalReason?: string;
 }
 
 /**

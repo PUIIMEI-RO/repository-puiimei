@@ -45,3 +45,14 @@ test("GC08-11: incident deschis blochează predarea; se închide doar cu decizie
   const withdrawn = resolveIncident(inc, "retras", "Produs retras după evaluare", "admin", "t2");
   assert.ok(handoverBlocked([withdrawn]));
 });
+
+import { corroborateGps } from "./stop-evidence.ts";
+
+test("coroborare GPS: curierul fără semnal + clientul fără semnal, ambii cu motiv → confirmată", () => {
+  const exc = { gps: "exceptie" as const, gpsException: "Fără semnal în zonă", temperature: "conforma" as const };
+  assert.equal(corroborateGps({ gps: "valid", temperature: "conforma" }, "indisponibila"), "nu-e-cazul");
+  assert.equal(corroborateGps(exc, undefined), "in-asteptare");
+  assert.equal(corroborateGps(exc, "indisponibila", "scurt"), "in-asteptare");
+  assert.equal(corroborateGps(exc, "indisponibila", "Nici telefonul meu nu are semnal aici"), "confirmata-de-client");
+  assert.equal(corroborateGps(exc, { lat: 47.6, lng: 26.2 }), "neconfirmata-client-cu-semnal");
+});

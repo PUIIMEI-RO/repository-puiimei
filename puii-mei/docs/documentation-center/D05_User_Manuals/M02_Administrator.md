@@ -69,3 +69,6 @@ scoate din predare. Decizia intră în jurnalul turei și în auditul tău.
 În pagina turei, după confirmarea clientului, linkul „Locul recepției” arată unde au fost trimise fotografiile clientului
 și la câți metri e de locul predării înregistrat de curier. Este dovadă de rezervă: dacă clientul a refuzat locația,
 apare „indisponibilă”.
+La un colet predat cu excepție GPS, pagina turei arată una din trei stări: „confirmată de client” (cu motivul
+clientului), „NU e susținută” (telefonul clientului a trimis locația; primești și e-mail) sau „așteaptă confirmarea
+clientului”.

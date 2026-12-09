@@ -161,4 +161,5 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   fără coordonate inventate). Temperatura în afara 0–4 °C deschide un incident: la predare coletul nu se predă până la
   decizia autorizată a adminului („conform după evaluare” sau „retras”), luată cu notă. Fotografiile de recepție ale
   clientului au și locația telefonului, opțional, ca dovadă de rezervă; adminul vede distanța față de locul predării.
-  ADR-021; E2E `livrare-dovezi`.
+  Excepția GPS a curierului e coroborată de client (fără semnal la amândoi, fiecare cu motivul lui) sau marcată
+  nesusținută și escaladată, dacă telefonul clientului a dat locația. ADR-021; E2E `livrare-dovezi`.

@@ -18,7 +18,7 @@ import { site } from "@/lib/site";
 import { store } from "./db/store";
 import { safeEqual } from "./session-token";
 import { validFix } from "@/lib/gps-log";
-import { evaluateStop, handoverBlocked, resolveIncident, type IncidentDecision, type ParcelIncident, type StopDecision, type StopKind } from "@/lib/stop-evidence";
+import { evaluateStop, handoverBlocked, resolveIncident, type GpsCorroboration, type IncidentDecision, type ParcelIncident, type StopDecision, type StopKind } from "@/lib/stop-evidence";
 
 /* ------------------------------------------------------------------ */
 /* Utilitare                                                          */
@@ -537,6 +537,20 @@ export async function logClientConfirmation(parcel: Parcel, ok: boolean) {
   if (!parcel.tourId) return;
   const tour = await tourRepository.byId(parcel.tourId);
   if (tour) await log(tour, "confirmare-client", "Client", `Clientul a confirmat primirea coletului ${parcel.preorderNumber}: ${ok ? "în condițiile promise" : "PROBLEMĂ semnalată"}.`, { alert: !ok });
+}
+
+/** C05: rezultatul coroborării excepției GPS a curierului cu recepția clientului, pe tură; necoroborată → adminii. */
+export async function logReceptionGps(parcel: Parcel, status: GpsCorroboration) {
+  if (status === "nu-e-cazul" || status === "in-asteptare" || !parcel.tourId) return;
+  const tour = await tourRepository.byId(parcel.tourId);
+  if (!tour) return;
+  if (status === "confirmata-de-client") {
+    await log(tour, "gps-coroborat", "Client", `Excepția GPS a curierului la predarea ${parcel.preorderNumber} e confirmată de client: nici telefonul lui nu avea locație.`);
+  } else {
+    const msg = `Excepția GPS a curierului la predarea ${parcel.preorderNumber} NU e susținută: telefonul clientului a trimis locația la recepție.`;
+    await log(tour, "gps-necoroborat", "Client", msg, { alert: true });
+    await notifyAdmins(`Excepție GPS necoroborată: ${parcel.preorderNumber}`, `${msg}\n${site.url}/admin/livrari/${tour.id}`);
+  }
 }
 
 /** C05 (GC08-11): închiderea unui incident de colet, doar prin decizie autorizată (admin), cu notă; auditată pe tură. */

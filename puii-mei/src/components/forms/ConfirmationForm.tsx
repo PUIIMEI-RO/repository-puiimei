@@ -25,7 +25,7 @@ async function compress(file: File): Promise<Blob> {
   }
 }
 
-export function ConfirmationForm({ token, birdsOrdered }: { token: string; birdsOrdered: number }) {
+export function ConfirmationForm({ token, birdsOrdered, courierNoGps = false }: { token: string; birdsOrdered: number; courierNoGps?: boolean }) {
   const [state, formAction] = useActionState(submitConfirmation.bind(null, token), initial);
   const [pending, startTransition] = useTransition();
   const errors = state.status === "error" ? state.errors : {};
@@ -143,6 +143,14 @@ export function ConfirmationForm({ token, birdsOrdered }: { token: string; birds
 
       <div className="space-y-3">
         <p className="text-sm text-muted">După trimitere, confirmarea nu mai poate fi modificată.</p>
+        {courierNoGps && (
+          <div className="rounded-2xl bg-cream-100 p-4 text-sm" data-no-signal>
+            <label htmlFor="noSignalReason" className="block font-semibold text-forest-900">Locația nu merge nici la tine?</label>
+            <p className="mt-1 text-muted">Livratorul a declarat că nu avea semnal GPS la predare. Dacă nici telefonul tău nu dă locația, scrie pe scurt de ce (ex. fără semnal în casă, locație oprită).</p>
+            <textarea id="noSignalReason" name="noSignalReason" rows={2} defaultValue={v.noSignalReason ?? ""} className={`${inputClasses} mt-2`} />
+            {errors.noSignalReason && <p className="mt-1 text-xs font-medium text-red-700">{errors.noSignalReason}</p>}
+          </div>
+        )}
         <p className="text-xs text-muted" data-reception-location-note>
           La trimitere, telefonul îți poate cere locația: o salvăm o singură dată, lângă fotografii, ca dovadă de rezervă a
           recepției. Poți refuza; confirmarea merge și fără.

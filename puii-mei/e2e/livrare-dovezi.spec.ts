@@ -88,8 +88,8 @@ test("GC08-09: fără GPS și fără motiv → refuz; cu motiv → excepție GPS
   expect(ev.rowCount).toBe(1);
 });
 
-async function deliver(temp: string) {
-  await courier.goto(`/livrare/c/${courierToken}`);
+async function deliver(temp: string, token = courierToken, gpsException?: string) {
+  await courier.goto(`/livrare/c/${token}`);
   await courier.waitForLoadState("networkidle");
   await courier.locator("input[name=tempPhoto]").setInputFiles({ name: "t.png", mimeType: "image/png", buffer: PNG });
   await courier.fill("input[name=temp]", temp);
@@ -100,6 +100,10 @@ async function deliver(temp: string) {
   await courier.mouse.down();
   await courier.mouse.move(box.x + 120, box.y + 60, { steps: 8 });
   await courier.mouse.up();
+  if (gpsException) {
+    await courier.getByText("Telefonul nu dă poziția GPS?").click();
+    await courier.fill("#gpsException", gpsException);
+  }
   await courier.getByRole("button", { name: "Predat clientului" }).click();
 }
 
@@ -153,5 +157,45 @@ test("C05: fotografiile de recepție ale clientului au locația telefonului (dov
   const a = await admin(browser);
   await a.goto(`/admin/livrari/${tourId}`);
   await expect(a.locator("[data-reception-location]")).toContainText("m de locul predării");
+  await a.context().close();
+});
+
+test("C05: curierul fără semnal + clientul fără semnal → amândoi justifică, excepția e coroborată", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const id2 = randomUUID();
+  const cTok = randomBytes(24).toString("base64url");
+  const kTok = randomBytes(24).toString("base64url");
+  const now = new Date().toISOString();
+  await db.query(`insert into documents (collection, id, data) values ('parcels', $1, $2)`, [id2, JSON.stringify({
+    id: id2, preorderNumber: `PM9912-${id2.slice(0, 5).toUpperCase()}`, farmSlug: "gospodaria-hreniuc", lotCode: null, birds: 2, version: 1,
+    clientToken: cTok, courierToken: kTok, replacedTokens: [], createdAt: now, createdBy: "test", expiresOn: "2099-12-31", weightGrams: 4500, tourId,
+    loaded: { at: now, temp: 3, photoIds: ["a", "b", "c", "d"], lat: 47.64, lng: 26.24, evidence: { gps: "valid", temperature: "conforma" } },
+  })]);
+  await db.query(`update documents set data = jsonb_set(data, '{parcelIds}', (data->'parcelIds') || $2::jsonb) where collection = 'tours' and id = $1`, [tourId, JSON.stringify([id2])]);
+
+  await courier.context().clearPermissions();
+  await deliver("3", kTok, "Zonă fără semnal, la marginea satului");
+  await expect(courier.getByRole("status")).toContainText("Predat", { timeout: 20_000 });
+
+  const c = await (await browser.newContext()).newPage(); // fără permisiunea de localizare
+  await c.goto(`/confirmare/${cTok}`);
+  await c.waitForLoadState("networkidle");
+  await expect(c.locator("[data-no-signal]")).toBeVisible();
+  for (const f of ["packagingOk", "coldOk", "appearanceOk"]) await c.check(`#${f}`);
+  for (let i = 1; i <= 4; i++) await c.locator(`input[name=photo${i}]`).setInputFiles({ name: `k${i}.png`, mimeType: "image/png", buffer: PNG });
+  await c.getByRole("button", { name: /Confirm primirea/ }).click();
+  await expect(c.getByText("Telefonul tău nu a trimis locația")).toBeVisible({ timeout: 20_000 });
+  for (let i = 1; i <= 4; i++) await c.locator(`input[name=photo${i}]`).setInputFiles({ name: `k${i}.png`, mimeType: "image/png", buffer: PNG });
+  await c.fill("#noSignalReason", "Nici la mine nu e semnal, suntem la marginea satului");
+  await c.getByRole("button", { name: /Confirm primirea/ }).click();
+  await c.waitForURL(/\/evaluare\//, { timeout: 30_000 });
+  await c.context().close();
+
+  const row = (await db.query(`select data from documents where collection = 'parcels' and id = $1`, [id2])).rows[0].data;
+  expect(row.answers.location).toBe("indisponibila");
+  expect(row.answers.noSignalReason).toContain("marginea satului");
+  const a = await admin(browser);
+  await a.goto(`/admin/livrari/${tourId}`);
+  await expect(a.locator("[data-gps-corroboration=confirmata-de-client]")).toBeVisible();
   await a.context().close();
 });

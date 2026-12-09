@@ -51,3 +51,5 @@ La ridicare și la fiecare predare: fotografiile, temperatura și poziția GPS s
 Dacă telefonul nu dă poziția, deschide „Telefonul nu dă poziția GPS?” și scrie de ce. Oprirea se înregistrează ca
 excepție și adminul e anunțat; fără motiv, oprirea nu se salvează. Dacă temperatura la predare e în afara 0–4 °C,
 coletul NU se predă: se deschide un incident și aștepți decizia adminului (mesajul apare și pe pagina coletului).
+Excepția GPS la predare se verifică la recepție: dacă nici telefonul clientului nu dă locația și clientul explică de ce,
+excepția e confirmată. Dacă telefonul clientului trimite locația, excepția nu e susținută și adminul e anunțat.

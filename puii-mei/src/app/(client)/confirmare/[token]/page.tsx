@@ -95,7 +95,7 @@ export default async function ClientParcelPage({ params }: PageProps<"/confirmar
               bifează lista și fotografiază coletul din aceleași 4 laturi ca la ridicare. Confirmarea e deschisă{" "}
               {DELIVERY.confirmationHours} ore, până la <strong>{time.format(new Date(parcel.confirmationDeadline!))}</strong>.
             </p>
-            <ConfirmationForm token={token} birdsOrdered={parcel.birds} />
+            <ConfirmationForm token={token} birdsOrdered={parcel.birds} courierNoGps={parcel.delivered?.evidence?.gps === "exceptie"} />
           </>
         )}
 

@@ -12,6 +12,7 @@ import { eventRepository } from "@/server/repositories/delivery";
 import { fixSourceLabels, fixState, lastFix, requestState } from "@/lib/gps-log";
 import { requestPositionAction, resolveIncidentAction } from "./actions";
 import { geodesicKm } from "@/lib/geo-eligibility";
+import { corroborateGps } from "@/lib/stop-evidence";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Tură", robots: { index: false, follow: false } };
@@ -77,6 +78,18 @@ export default async function AdminTourPage({ params }: PageProps<"/admin/livrar
                   Excepție GPS: {[parcel.loaded?.evidence?.gpsException, parcel.delivered?.evidence?.gpsException].filter(Boolean).join(" · ")}
                 </p>
               )}
+              {parcel.delivered?.evidence?.gps === "exceptie" && (() => {
+                const c = corroborateGps(parcel.delivered.evidence, parcel.answers?.location, parcel.answers?.noSignalReason);
+                return (
+                  <p data-gps-corroboration={c} className={`mt-1 text-sm ${c === "neconfirmata-client-cu-semnal" ? "font-semibold text-red-700" : "text-muted"}`}>
+                    {c === "confirmata-de-client"
+                      ? `Excepția GPS la predare e confirmată de client: „${parcel.answers?.noSignalReason}”`
+                      : c === "neconfirmata-client-cu-semnal"
+                        ? "Excepția GPS la predare NU e susținută: telefonul clientului a trimis locația la recepție."
+                        : "Excepția GPS la predare așteaptă confirmarea clientului."}
+                  </p>
+                );
+              })()}
               {(parcel.incidents ?? []).map((inc) => (
                 <div key={inc.id} className={`mt-2 rounded-2xl p-3 text-sm ${inc.status === "deschis" ? "bg-red-50" : "bg-cream-100"}`} data-incident={inc.status}>
                   <p className="font-semibold">

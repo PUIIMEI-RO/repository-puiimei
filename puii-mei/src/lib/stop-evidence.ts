@@ -70,3 +70,25 @@ export function resolveIncident(incident: ParcelIncident, decision: IncidentDeci
   if (note.trim().length < STOP_POLICY.minExceptionChars) throw new Error("Notează evaluarea (minim 10 caractere).");
   return { ...incident, status: "inchis", resolution: { decision, note: note.trim(), by, at } };
 }
+
+/**
+ * C05 (cerința fondatorului, 09.12.2026): coroborarea excepției GPS a curierului la predare cu recepția clientului.
+ * - Curierul a avut semnal (sau n-a declarat excepție) → „nu-e-cazul”.
+ * - Curierul a declarat excepție GPS, iar clientul NU are nici el locație și își scrie motivul → „confirmata-de-client”:
+ *   amândoi justifică, independent, aceeași situație.
+ * - Curierul a declarat excepție, dar telefonul clientului a dat locația în același loc → „neconfirmata-client-cu-semnal”:
+ *   excepția curierului nu e susținută; se escaladează.
+ * - Clientul n-a confirmat încă → „in-asteptare”.
+ */
+export type GpsCorroboration = "nu-e-cazul" | "in-asteptare" | "confirmata-de-client" | "neconfirmata-client-cu-semnal";
+
+export function corroborateGps(
+  courier: StopEvidence | undefined,
+  client: { lat: number; lng: number } | "indisponibila" | undefined,
+  clientNoSignalReason?: string | null,
+): GpsCorroboration {
+  if (courier?.gps !== "exceptie") return "nu-e-cazul";
+  if (client === undefined) return "in-asteptare";
+  if (client !== "indisponibila") return "neconfirmata-client-cu-semnal";
+  return (clientNoSignalReason ?? "").trim().length >= STOP_POLICY.minExceptionChars ? "confirmata-de-client" : "in-asteptare";
+}

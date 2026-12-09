@@ -29,6 +29,14 @@ blochează predarea normală. Pragurile nu se inventează.
   geodezică față de locul predării.
 - Fără urmărire în afara acestui moment. Locația nu se arată altor clienți.
 
+## Coroborarea excepției GPS (cerința fondatorului, 09.12.2026)
+- Dacă la predare curierul a declarat excepție GPS și nici telefonul clientului nu dă locația la recepție, clientul își
+  scrie propriul motiv (minim 10 caractere). Nu vede motivul curierului, ca justificarea să fie independentă.
+  Rezultatul (`corroborateGps`) e „confirmata-de-client”.
+- Dacă telefonul clientului dă locația, excepția curierului e „neconfirmata-client-cu-semnal”: eveniment de alertă pe
+  tură și e-mail la admini.
+- Fără excepție GPS la curier, clientului nu i se cere niciun motiv.
+
 ## Maparea C05 existentă (fără schimbări aici)
 - Trei QR-uri distincte pe colet (gospodar / curier / client). Regenerarea etichetei invalidează codurile vechi.
 - Acțiunile sunt idempotente: „deja încărcat”, „deja predat”.

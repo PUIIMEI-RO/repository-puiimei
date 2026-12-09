@@ -75,3 +75,5 @@ C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans propor�
 Când trimiți confirmarea primirii, telefonul îți poate cere locația. O salvăm o singură dată, lângă cele 4 fotografii,
 ca dovadă de rezervă a recepției, de exemplu dacă poziția curierului lipsește. Poți refuza; confirmarea merge și fără.
 Nu te urmărim în afara acestui moment.
+Dacă livratorul a declarat că nu avea semnal GPS la predare și nici telefonul tău nu trimite locația, formularul îți
+cere să scrii pe scurt de ce. Așa confirmi situația cu cuvintele tale (nu vezi ce a scris livratorul).
