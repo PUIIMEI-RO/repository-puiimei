@@ -62,7 +62,7 @@ export default async function PricesPage({ searchParams }: PageProps<"/admin/pre
         <p className="font-semibold">Exemplu: 10 pui (prețul curent)</p>
         <ul className="mt-2 space-y-1 text-slate-700">
           <li>~{formatNumber(ex.estimatedKg)} kg pui curățat × {formatLei(s.pricePerKg)} = <strong>{formatLei(ex.productValue)}</strong></li>
-          <li>Avans (pui de o zi + furaj, prețuri orientative): {formatLei(adv.amount)}</li>
+          <li>Avans (pui de o zi + furaj, prețuri orientative, cu rezerva pentru {adv.reservePct}% mortalitate): {formatLei(adv.amount)}</li>
           <li>Rest la livrare: {formatLei(split.atDelivery)} (fără taxa de livrare)</li>
         </ul>
         <p className="mt-2 text-xs text-slate-500">

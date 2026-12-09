@@ -296,6 +296,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 <dl className="mt-2 max-w-sm space-y-1 text-sm">
                   <div className="flex justify-between gap-4"><dt className="text-muted">Pui de o zi: {order.birds} × {formatLei(feed.chickPrice)}</dt><dd className="font-semibold">{formatLei(feed.chickAmount)}</dd></div>
                   <div className="flex justify-between gap-4"><dt className="text-muted">Furaj: ~{formatNumber(feed.kg)} kg × {formatLei(feed.pricePerKg)}</dt><dd className="font-semibold">{formatLei(feed.feedAmount)}</dd></div>
+                  {feed.reserveAmount > 0 && <div className="flex justify-between gap-4"><dt className="text-muted">Rezervă pentru {feed.reservePct}% mortalitate (se recalculează la final)</dt><dd className="font-semibold">{formatLei(feed.reserveAmount)}</dd></div>}
                 </dl>
 
                 <dl className="mt-6 divide-y divide-forest-900/8 rounded-2xl ring-1 ring-forest-900/10">

@@ -1,3 +1,4 @@
+import { MORTALITY_POLICY, reserveFor } from "./mortality-reserve.ts";
 import type { DeliveryZone, PriceEstimate } from "./domain";
 
 /**
@@ -75,7 +76,14 @@ export function feedAdvance(birds: number, pricePerKg: number = pricing.feedPric
   const kg = n * pricing.feedKgPerBird;
   const feedAmount = round(kg * pricePerKg, 2);
   const chickAmount = round(n * chickPrice, 2);
-  return { birds: n, kg, pricePerKg, feedAmount, chickPrice, chickAmount, amount: round(feedAmount + chickAmount, 2) };
+  // ECO-MORT (fondator, 09.12.2026): procent în plus la pui + furaj, cât să acopere 5% mortalitate. La final avansul
+  // se recalculează din costurile reale, iar diferența se scade din restul de plată (C04, ADR-020).
+  const reserveAmount = round(reserveFor(feedAmount + chickAmount), 2);
+  return {
+    birds: n, kg, pricePerKg, feedAmount, chickPrice, chickAmount, reserveAmount,
+    reservePct: MORTALITY_POLICY.coveredMortalityPct ?? 0,
+    amount: round(feedAmount + chickAmount + reserveAmount, 2),
+  };
 }
 
 /** Împărțirea prețului: total estimat = avans (acum) + rest de plată la livrare. */

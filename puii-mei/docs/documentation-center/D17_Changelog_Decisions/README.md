@@ -175,3 +175,5 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   nesusținută și escaladată, dacă telefonul clientului a dat locația. ADR-021; E2E `livrare-dovezi`.
 - C05 (09.12.2026): incidentele de predare raportate de curier (client absent, refuz, lipsă, deteriorare) au descriere,
   fotografie și GPS (sau excepție). Blochează predarea până la decizia cu notă a adminului: „reîncearcă” sau „retras”.
+- ECO-MORT (09.12.2026, fondator): rezerva din avans acoperă 5% mortalitate: (pui + furaj) × 5/95. Apare separat în
+  precomandă și pe pagina comenzii; contractul, Art. 2, o menționează. ADR-017.
