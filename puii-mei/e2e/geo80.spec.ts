@@ -50,7 +50,9 @@ async function order(browser: Browser, km: number): Promise<string> {
   }, pin);
   await page.click("button[type=submit]");
   await expect(page.getByText("Mulțumim").first()).toBeVisible({ timeout: 60_000 });
-  return (await page.locator("body").innerText()).match(/PM\d{4}-[A-Z0-9]{5}/)![0];
+  const number = (await page.locator("body").innerText()).match(/PM\d{4}-[A-Z0-9]{5}/)![0];
+  await page.context().close();
+  return number;
 }
 
 const row = async (number: string) =>
@@ -84,4 +86,5 @@ test("GC-09: la 95 km nu se alocă (peste limită), iar Adminul nu o poate aloca
   await form.getByRole("button", { name: "Alocă lotul" }).click();
   await admin.waitForLoadState("networkidle");
   expect((await row(number)).lotCode).toBeNull();
+  await admin.context().close();
 });
