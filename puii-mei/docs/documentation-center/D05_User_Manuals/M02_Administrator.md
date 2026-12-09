@@ -66,5 +66,6 @@ Admin integral operațional, inclusiv comenzi proprii, fără configurare struct
 ### Decont pe livrare (09.12.2026)
 În pagina comenzii, la „Plăți”, apare „Decont pe livrare (C04)” după cântărirea și predarea coletului: valoarea, avansul
 creditat proporțional cu puii livrați (doar dacă avansul e confirmat „primit”) și soldul. După confirmarea primirii,
-„Decont final” arată regularizarea: restul de avans creditat și suma de plată sau de restituit. Restituirea se face
-printr-un flux autorizat, nu automat.
+„Decont final” arată regularizarea: restul de avans creditat și suma de plată. Nu există restituiri: o „Anomalie: avans peste
+valoarea livrată” înseamnă date greșite, de verificat. „Avansul recalculat la final” arată costurile confirmate ale lotului
+(pui, furaj, transport) pe puii comenzii și diferența scăzută din rest. Ce trece peste avans rămâne la gospodărie.

@@ -35,6 +35,7 @@ import { lotDay } from "@/lib/lots";
 import { passportFrom } from "@/server/passport";
 import { OrderPassport } from "@/components/orders/OrderPassport";
 import { DeliverySettlement } from "@/components/orders/DeliverySettlement";
+import { orderRealAdvance } from "@/server/real-advance";
 import { orderSettlementView } from "@/lib/delivery-settlement";
 import { LocalityPreview } from "@/components/maps/LocalityPreview";
 
@@ -94,6 +95,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
     parcel: parcel ? { id: parcel.id, birds: parcel.birds, weightGrams: parcel.weightGrams, delivered: Boolean(parcel.delivered) } : null,
     closed: order.status === "livrata" && Boolean(parcel?.submittedAt),
   });
+  const realAdv = settlement.state !== "estimat" ? await orderRealAdvance(order, feed.amount) : undefined;
 
   const steps = [
     { label: "Precomandă primită", done: true, note: formatDate(order.createdAt) },
@@ -470,7 +472,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
             {settlement.state !== "estimat" ? (
               <div className="mt-6 border-t border-forest-900/8 pt-5 text-sm">
                 <h3 className="font-semibold">{settlement.state === "final" ? "Decontul final" : "Decontul livrării"}</h3>
-                <div className="mt-2"><DeliverySettlement view={settlement} rowClass="flex flex-wrap justify-between gap-x-4 py-1" /></div>
+                <div className="mt-2"><DeliverySettlement view={settlement} real={realAdv} rowClass="flex flex-wrap justify-between gap-x-4 py-1" /></div>
               </div>
             ) : (
             <dl className="mt-6 grid gap-2 border-t border-forest-900/8 pt-5 text-sm sm:grid-cols-2">

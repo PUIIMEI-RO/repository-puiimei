@@ -7,7 +7,7 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De construit (etapele următoare)
 
-- [ ] (09.12.2026) C04: restituirea autorizată a diferenței de avans și mai multe colete pe aceeași comandă (ADR-020); apoi C05 (foto/GPS/temperatură la fiecare oprire) și C02 (coș multi-gospodărie, contracte separate).
+- [ ] (09.12.2026) C04: procentul pentru mortalitate adăugat la avans (pui + furaj) — de stabilit de fondator; mai multe colete pe aceeași comandă (ADR-020); apoi C05 (foto/GPS/temperatură la fiecare oprire) și C02 (coș multi-gospodărie, contracte separate).
 
 - [ ] (29.11.2026) MASTER: cont demo de **investitor** în simulare (azi simularea are manageri, gospodari, clienți; curierul intră cu PIN pe tură, fără cont).
 - [ ] (29.11.2026) MASTER: A01/A07 pe date reale după aprobarea mufelor VAMA (V01–V06) și a surselor pentru curieri, furnizori, heatmap-uri.

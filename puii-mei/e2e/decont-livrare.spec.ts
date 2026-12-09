@@ -34,7 +34,7 @@ async function admin(browser: Browser) {
 
 const num = (s: string) => s.replace(/\s/g, "");
 
-test("GC08-06: livrare 8 din 10 pui → 840 / 360 / 480", async ({ browser }) => {
+test("livrare 8 din 10 pui (colet unic) → 840 − 450 = 390, avansul se scade integral din plată", async ({ browser }) => {
   test.setTimeout(120_000);
   const page = await (await browser.newContext()).newPage();
   await page.goto("/precomanda?pui=10");
@@ -69,22 +69,40 @@ test("GC08-06: livrare 8 din 10 pui → 840 / 360 / 480", async ({ browser }) =>
   const box = a.locator("[data-delivery-settlement=pe-livrare]");
   await expect(box).toBeVisible();
   const text = num(await box.innerText());
-  for (const v of ["840,00", "360,00", "480,00"]) expect(text).toContain(v);
+  for (const v of ["840,00", "450,00", "390,00"]) expect(text).toContain(v);
 
   // Clientul vede același decont pe pagina comenzii (deschisă de admin, care are acces).
   await a.goto(`/comanda/${row.trackingToken}`);
   const c = a.locator("[data-delivery-settlement=pe-livrare]");
-  if (await c.count()) expect(num(await c.innerText())).toContain("480,00");
+  if (await c.count()) expect(num(await c.innerText())).toContain("390,00");
   await a.context().close();
 });
 
-test("GC08-06: la încheiere, restul de avans (90) se restituie, fără dublare", async ({ browser }) => {
+test("la încheiere: fără restituire ulterioară; avansul real din costurile confirmate ale lotului, diferența scăzută din rest", async ({ browser }) => {
   await db.query(`update documents set data = data || '{"status":"livrata"}' where collection = 'preorders' and id = $1`, [order.id]);
   await db.query(`update documents set data = data || $2::jsonb where collection = 'parcels' and id = $1`, [order.id, JSON.stringify({ submittedAt: new Date().toISOString() })]);
+  const row = (await db.query(`select data from documents where collection = 'preorders' and id = $1`, [order.id])).rows[0].data;
+  test.skip(!row.lotCode, "comanda nu a fost alocată pe un lot în acest mediu");
+  const lot = (await db.query(`select data from documents where collection = 'lots' and id = $1`, [row.lotCode])).rows[0].data;
+  const lotBirds = (await db.query(`select coalesce(sum((data->>'birds')::int), 0) as n from documents where collection = 'preorders' and data->>'lotCode' = $1 and data->>'status' <> 'anulata'`, [row.lotCode])).rows[0].n;
+  // Costuri confirmate ale lotului: 40 lei / pui comandat pentru pui, 20 lei / pui pentru furaj (rotunde, ca să fie ușor de verificat).
+  const now = new Date().toISOString();
+  for (const [category, perBird] of [["pui", 25], ["furaj", 15]] as const) {
+    const id = `exp-${category}-${S}`;
+    await db.query(`insert into documents (collection, id, data) values ('expenses', $1, $2)`, [id, JSON.stringify({
+      id, kind: "cheltuiala", invoiceNumber: `F-${S}`, farmSlug: lot.farmSlug, lotCode: row.lotCode, date: now.slice(0, 10), category, supplier: "Test", description: "test",
+      amount: perBird * Number(lotBirds), createdAt: now, createdBy: "test", confirmedAt: now, confirmedBy: "test",
+    })]);
+  }
   const a = await admin(browser);
   await a.goto(`/admin/comenzi/${encodeURIComponent(order.number)}`);
   const box = a.locator("[data-delivery-settlement=final]");
-  await expect(box).toContainText("de restituit");
-  expect(num(await box.innerText())).toContain("90,00");
+  await expect(box).toBeVisible();
+  expect(num(await box.innerText())).not.toContain("restituit");
+  // 10 pui × (25 + 15) = 400 lei avans real; plătit 450 → 50 lei scăzuți din rest.
+  const real = a.locator("[data-real-advance=calculat]");
+  await expect(real).toBeVisible();
+  const t = num(await real.innerText());
+  for (const v of ["400,00", "450,00", "50,00"]) expect(t).toContain(v);
   await a.context().close();
 });

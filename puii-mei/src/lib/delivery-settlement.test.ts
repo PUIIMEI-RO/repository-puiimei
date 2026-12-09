@@ -56,15 +56,16 @@ test("vedere: fără colet cântărit și predat → estimat", () => {
   assert.equal(orderSettlementView({ ...base, advanceConfirmed: true, parcel: { id: "P", birds: 10, weightGrams: 35000, delivered: false }, closed: false }).state, "estimat");
 });
 
-test("vedere: livrare cu 8 din 10 pui, apoi regularizare finală", () => {
+test("vedere: livrare cu 8 din 10 pui → tot avansul se scade din plată: 840 − 450 = 390, fără restituire ulterioară", () => {
   const parcel = { id: "P", birds: 8, weightGrams: 28000, delivered: true };
   const v = orderSettlementView({ ...base, advanceConfirmed: true, parcel, closed: false });
   assert.ok(v.state === "pe-livrare");
-  assert.deepEqual([v.line.valueBani, v.line.advanceCreditBani, v.line.toPayBani], [84000, 36000, 48000]);
+  assert.deepEqual([v.line.valueBani, v.line.advanceCreditBani, v.line.toPayBani], [84000, 45000, 39000]);
   const f = orderSettlementView({ ...base, advanceConfirmed: true, parcel, closed: true });
   assert.ok(f.state === "final" && f.final);
-  assert.equal(f.final.remainingCreditBani, 9000);
-  assert.equal(f.final.refundBani, 9000);
+  assert.equal(f.final.remainingCreditBani, 0);
+  assert.equal(f.final.toPayBani, 0);
+  assert.equal(f.final.refundBani, 0);
 });
 
 test("vedere: avans neconfirmat → credit 0", () => {
@@ -72,4 +73,16 @@ test("vedere: avans neconfirmat → credit 0", () => {
   assert.ok(v.state === "pe-livrare");
   assert.equal(v.line.advanceCreditBani, 0);
   assert.equal(v.line.toPayBani, 105000);
+});
+
+import { realAdvance } from "./delivery-settlement.ts";
+
+test("avans real: costurile confirmate ale lotului împărțite pe pui comandați; surplusul se scade din rest", () => {
+  // Lot: 100 pui comandați; pui 5000 lei, furaj 12000 lei, transport 1000 lei → comanda de 10 pui: 500 + 1200 + 100 = 1800 lei.
+  const r = realAdvance({ lotCostsBani: { pui: 500000, furaj: 1200000, transport: 100000 }, lotOrderedBirds: 100, orderBirds: 10, paidBani: 198000 });
+  assert.ok(r.state === "calculat");
+  assert.deepEqual([r.puiBani, r.furajBani, r.transportBani, r.realBani, r.surplusBani, r.uncoveredBani], [50000, 120000, 10000, 180000, 18000, 0]);
+  const over = realAdvance({ lotCostsBani: { pui: 500000, furaj: 1200000 }, lotOrderedBirds: 100, orderBirds: 10, paidBani: 160000 });
+  assert.ok(over.state === "calculat" && over.uncoveredBani === 10000 && over.surplusBani === 0);
+  assert.equal(realAdvance({ lotCostsBani: { pui: 1 }, lotOrderedBirds: 100, orderBirds: 10, paidBani: 1 }).state, "indisponibil");
 });

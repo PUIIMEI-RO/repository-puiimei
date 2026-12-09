@@ -67,7 +67,7 @@ Dacă ai cont de client, comenzile nu apar singure în el. Deschide comanda cu n
 ### Dacă se pierd pui în creștere (09.12.2026)
 Prețul pe kg nu crește. La precomandă poți bifa acordul ca, dacă e nevoie, comanda să fie completată din alt lot
 apropiat, la același preț (eventual în livrări separate). Fără acord nu se completează nimic automat; ce nu se livrează
-nu se plătește, iar dacă avansul depășește totalul, diferența ți se restituie.
+nu se plătește; diferențele de avans se compensează în restul de plată.
 
 
 ## Actualizare CP-GC08 — 09.12.2026
@@ -76,6 +76,11 @@ C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans propor�
 
 ### Decontul livrării (09.12.2026)
 După ce coletul e cântărit și predat, pagina comenzii arată decontul livrării. Vezi ce s-a livrat (pui și kg) și valoarea
-livrării (kg × preț). Avansul se scade proporțional cu puii livrați, iar dedesubt apare suma de plată la livrare. Dacă
-s-au livrat mai puțini pui decât ai comandat, la încheierea comenzii restul de avans îți revine: se scade din ce mai ai
-de plată sau se restituie. Avansul se scade o singură dată.
+livrării (kg × preț). Avansul se scade din valoarea livrării; la livrarea care încheie comanda se scade integral, o
+singură dată. Dedesubt apare suma de plată. Nu există sume de restituit.
+
+### Avansul recalculat la final (09.12.2026)
+La început plătești puii de o zi și furajul estimat, cu un procent în plus pentru mortalitate. La final, avansul se
+recalculează din costurile reale ale lotului pentru puii tăi: prețul puilor, furajul consumat la prețul de achiziție și
+transportul. Diferența se scade automat din restul de plată. Decontul arată recalcularea și toate sumele. Nu există
+sume de restituit și nu ți se cere nimic peste avans din cauza mortalității.

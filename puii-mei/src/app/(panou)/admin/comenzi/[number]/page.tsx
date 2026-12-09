@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import type { PreorderStatus } from "@/lib/domain";
 import { formatDate, formatLei } from "@/lib/format";
 import { DeliverySettlement } from "@/components/orders/DeliverySettlement";
+import { orderRealAdvance } from "@/server/real-advance";
 import { orderSettlementView } from "@/lib/delivery-settlement";
 import { toBani } from "@/lib/economy-v2";
 import { compensationProposal } from "@/server/compensation";
@@ -60,6 +61,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
     parcel: parcel ? { id: parcel.id, birds: parcel.birds, weightGrams: parcel.weightGrams, delivered: Boolean(parcel.delivered) } : null,
     closed: order.status === "livrata" && Boolean(parcel?.submittedAt),
   });
+  const realAdv = settlement.state !== "estimat" ? await orderRealAdvance(order, advance) : undefined;
   const [audit, passport] = await Promise.all([store.auditList({ resourceId: order.id, limit: 50 }), passportFrom(order, lot, parcel)]);
   const self = `/admin/comenzi/${encodeURIComponent(order.number)}`;
   const back = (to: string) => `${to}${to.includes("?") ? "&" : "?"}inapoi=${encodeURIComponent(self)}`;
@@ -148,7 +150,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
           {settlement.state !== "estimat" && (
             <div className="mt-3 border-t border-slate-100 pt-2">
               <p className="font-semibold">{settlement.state === "final" ? "Decont final (C04)" : "Decont pe livrare (C04)"}</p>
-              <DeliverySettlement view={settlement} rowClass={row} mutedClass="text-slate-500" />
+              <DeliverySettlement view={settlement} real={realAdv} internal rowClass={row} mutedClass="text-slate-500" />
             </div>
           )}
         </section>
