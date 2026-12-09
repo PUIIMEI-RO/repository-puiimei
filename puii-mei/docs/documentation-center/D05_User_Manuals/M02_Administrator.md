@@ -72,3 +72,11 @@ apare „indisponibilă”.
 La un colet predat cu excepție GPS, pagina turei arată una din trei stări: „confirmată de client” (cu motivul
 clientului), „NU e susținută” (telefonul clientului a trimis locația; primești și e-mail) sau „așteaptă confirmarea
 clientului”.
+
+### Incidente raportate de curier (09.12.2026)
+Pe pagina turei apar și incidentele de predare: client absent, refuz, colet lipsă sau deteriorat. Fiecare are descrierea
+curierului, fotografia și locul (GPS sau motivul lipsei). Decizia se ia cu notă și are două variante:
+- „Reîncearcă predarea” (pentru lipsă: „Coletul a fost găsit”) deblochează predarea;
+- „Retrage coletul” o oprește.
+Deblocarea unui incident care nu e de temperatură nu permite predarea la temperatură neconformă: aceea cere decizie
+separată.

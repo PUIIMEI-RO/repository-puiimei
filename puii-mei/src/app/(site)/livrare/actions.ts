@@ -12,6 +12,7 @@ import {
   deliverParcel,
   finishTour,
   loadParcel,
+  reportDeliveryProblem,
   loginWithPersonalPin,
   pairByApprovedRequest,
   pairWithPickupPin,
@@ -248,6 +249,32 @@ async function deliverAction__impl(courierToken: string, _p: CourierState, fd: F
   return { status: "ok" };
 }
 
+/** C05 (GC08-11): nu se poate preda — client absent, refuz, colet lipsă sau deteriorat → incident pentru admin. */
+async function problemAction__impl(courierToken: string, _p: CourierState, fd: FormData): Promise<CourierState> {
+  const ctx = await parcelForCourier(courierToken);
+  if (!ctx) return fail({}, "Sesiunea a expirat. Deschide din nou linkul turei.");
+  const errors: Record<string, string> = {};
+  const file = photo(fd, "problemPhoto", errors, "fotografia");
+  if (!str(fd, "kind")) errors.kind = "Alege ce s-a întâmplat.";
+  if (str(fd, "note").length < STOP_POLICY.minExceptionChars) errors.note = "Descrie pe scurt situația (minim 10 caractere).";
+  gpsCheck(fd, errors);
+  if (Object.keys(errors).length) return fail(errors);
+  try {
+    await reportDeliveryProblem(ctx.tour, ctx.parcel, {
+      kind: str(fd, "kind"),
+      note: str(fd, "note"),
+      photoId: await photoRepository.save(file!, `parcel:${ctx.parcel.id}`),
+      ...gps(fd),
+      gpsException: str(fd, "gpsException"),
+    });
+  } catch (e) {
+    return fail({}, (e as Error).message);
+  }
+  refresh(ctx.tour);
+  revalidatePath(`/livrare/c/${courierToken}`);
+  return { status: "ok" };
+}
+
 async function finishAction__impl(token: string, _p: CourierState, fd: FormData): Promise<CourierState> {
   const tour = await authorizedTour(token);
   if (!tour) return fail({}, "Sesiunea a expirat. Deschide din nou linkul turei.");
@@ -315,5 +342,6 @@ export const pinLoginAction = auditedAction({ action: "courier.livrare.pinLogin"
 export const startAction = auditedAction({ action: "courier.livrare.start", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, startAction__impl);
 export const loadAction = auditedAction({ action: "courier.livrare.load", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, loadAction__impl);
 export const deliverAction = auditedAction({ action: "courier.livrare.deliver", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, deliverAction__impl);
+export const problemAction = auditedAction({ action: "courier.livrare.problem", workspace: "courier", resourceType: "livrare", fields: ["kind"] }, problemAction__impl);
 export const finishAction = auditedAction({ action: "courier.livrare.finish", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, finishAction__impl);
 export const extensionAction = auditedAction({ action: "courier.livrare.extension", workspace: "courier", resourceType: "livrare", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, extensionAction__impl);

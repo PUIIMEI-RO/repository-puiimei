@@ -163,3 +163,5 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   clientului au și locația telefonului, opțional, ca dovadă de rezervă; adminul vede distanța față de locul predării.
   Excepția GPS a curierului e coroborată de client (fără semnal la amândoi, fiecare cu motivul lui) sau marcată
   nesusținută și escaladată, dacă telefonul clientului a dat locația. ADR-021; E2E `livrare-dovezi`.
+- C05 (09.12.2026): incidentele de predare raportate de curier (client absent, refuz, lipsă, deteriorare) au descriere,
+  fotografie și GPS (sau excepție). Blochează predarea până la decizia cu notă a adminului: „reîncearcă” sau „retras”.

@@ -12,7 +12,7 @@ import { eventRepository } from "@/server/repositories/delivery";
 import { fixSourceLabels, fixState, lastFix, requestState } from "@/lib/gps-log";
 import { requestPositionAction, resolveIncidentAction } from "./actions";
 import { geodesicKm } from "@/lib/geo-eligibility";
-import { corroborateGps } from "@/lib/stop-evidence";
+import { corroborateGps, incidentKindLabels, resumeLabels } from "@/lib/stop-evidence";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Tură", robots: { index: false, follow: false } };
@@ -92,17 +92,23 @@ export default async function AdminTourPage({ params }: PageProps<"/admin/livrar
               })()}
               {(parcel.incidents ?? []).map((inc) => (
                 <div key={inc.id} className={`mt-2 rounded-2xl p-3 text-sm ${inc.status === "deschis" ? "bg-red-50" : "bg-cream-100"}`} data-incident={inc.status}>
-                  <p className="font-semibold">
-                    Incident temperatură {inc.stage === "ridicare" ? "la ridicare" : "la predare"}: {inc.temp} °C ·{" "}
-                    {inc.status === "deschis" ? "deschis, predarea normală e blocată" : inc.resolution?.decision === "retras" ? "închis: retras" : "închis: conform după evaluare"}
+                  <p className="font-semibold" data-incident-kind={inc.kind}>
+                    {incidentKindLabels[inc.kind]} {inc.stage === "ridicare" ? "la ridicare" : "la predare"}{inc.temp !== undefined ? `: ${inc.temp} °C` : ""} ·{" "}
+                    {inc.status === "deschis" ? "deschis, predarea normală e blocată" : inc.resolution?.decision === "retras" ? "închis: retras" : `închis: ${resumeLabels[inc.kind].toLowerCase()}`}
+                  </p>
+                  {inc.note && <p className="mt-1">Curierul: „{inc.note}”</p>}
+                  <p className="mt-1 flex flex-wrap gap-3 text-muted">
+                    {inc.photoId && <a className="font-semibold text-forest-700 underline" href={`/foto/${inc.photoId}`} target="_blank" rel="noopener noreferrer">Fotografia</a>}
+                    {inc.lat !== undefined && <a className="font-semibold text-forest-700 underline" href={`https://www.google.com/maps?q=${inc.lat},${inc.lng}`} target="_blank" rel="noopener noreferrer">Locul (GPS)</a>}
+                    {inc.gpsException && <span>Fără GPS: {inc.gpsException}</span>}
                   </p>
                   {inc.resolution && <p className="text-muted">{inc.resolution.by}: {inc.resolution.note}</p>}
                   {inc.status === "deschis" && (
                     <form action={resolveIncidentAction.bind(null, tour.id, parcel.id, inc.id)} className="mt-2 space-y-2">
-                      <label className="block text-muted" htmlFor={`note-${inc.id}`}>Evaluarea (cine a evaluat și ce a constatat)</label>
+                      <label className="block text-muted" htmlFor={`note-${inc.id}`}>Decizia (cine a evaluat, ce s-a stabilit: ex. reprogramare, retur)</label>
                       <textarea id={`note-${inc.id}`} name="note" rows={2} required minLength={10} className="w-full rounded-xl p-2 ring-1 ring-forest-900/20" />
                       <div className="flex flex-wrap gap-2">
-                        <button name="decision" value="conform-dupa-evaluare" className="rounded-full px-4 py-2 font-semibold ring-1 ring-forest-900/20">Conform după evaluare</button>
+                        <button name="decision" value="conform-dupa-evaluare" className="rounded-full px-4 py-2 font-semibold ring-1 ring-forest-900/20">{resumeLabels[inc.kind]}</button>
                         <button name="decision" value="retras" className="rounded-full px-4 py-2 font-semibold text-red-800 ring-1 ring-red-800/30">Retrage coletul</button>
                       </div>
                     </form>

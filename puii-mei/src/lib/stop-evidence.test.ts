@@ -56,3 +56,22 @@ test("coroborare GPS: curierul fără semnal + clientul fără semnal, ambii cu 
   assert.equal(corroborateGps(exc, "indisponibila", "Nici telefonul meu nu are semnal aici"), "confirmata-de-client");
   assert.equal(corroborateGps(exc, { lat: 47.6, lng: 26.2 }), "neconfirmata-client-cu-semnal");
 });
+
+import { evaluateProblem, temperatureEvaluatedConform } from "./stop-evidence.ts";
+
+test("GC08-11: problema la predare cere tip, descriere, fotografie și GPS (sau excepție)", () => {
+  const bad = evaluateProblem({ kind: "altceva", note: "x", photos: 0, fix: null });
+  assert.ok(!bad.ok && bad.errors.kind && bad.errors.note && bad.errors.photo && bad.errors.gpsException);
+  const ok = evaluateProblem({ kind: "client-absent", note: "Nu răspunde la ușă și nici la telefon", photos: 1, fix: { lat: 47.6, lng: 26.2 } });
+  assert.ok(ok.ok && ok.kind === "client-absent" && ok.gps === "valid");
+  const exc = evaluateProblem({ kind: "refuz", note: "Clientul refuză coletul", photos: 1, fix: null, gpsException: "Fără semnal în zonă" });
+  assert.ok(exc.ok && exc.gps === "exceptie");
+});
+
+test("GC08-11: incident închis „reîncearcă” la client absent deblochează predarea, dar nu și temperatura neconformă", () => {
+  const absent: ParcelIncident = { id: "a", kind: "client-absent", stage: "predare", at: "t", status: "deschis" };
+  assert.match(handoverBlocked([absent])!, /client absent/);
+  const closed = resolveIncident(absent, "conform-dupa-evaluare", "Reprogramat mâine la 10", "admin", "t2");
+  assert.equal(handoverBlocked([closed]), null);
+  assert.equal(temperatureEvaluatedConform([closed]), false);
+});

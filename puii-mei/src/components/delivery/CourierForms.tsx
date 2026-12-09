@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { CourierState } from "@/app/(site)/livrare/actions";
 import { checkPinRequest } from "@/app/(site)/livrare/actions";
 import { PHOTO_SIDES, extensionReasons, vehicleTypes } from "@/lib/delivery";
+import { REPORTABLE_KINDS, incidentKindLabels } from "@/lib/stop-evidence";
 import { prepareForm } from "@/lib/client-media";
 import { buttonClasses } from "@/components/ui/Button";
 import { inputClasses } from "@/components/forms/Field";
@@ -185,13 +186,13 @@ export function StartForm({ action }: { action: Action }) {
   );
 }
 
-function GpsException({ error }: { error?: string }) {
+function GpsException({ error, id = "gpsException" }: { error?: string; id?: string }) {
   // C05: fără GPS, oprirea se acceptă doar ca excepție explicită (auditată, anunțată adminului).
   return (
     <details open={Boolean(error)} className="rounded-2xl bg-cream-100 p-4 text-sm">
       <summary className="cursor-pointer font-semibold text-forest-900">Telefonul nu dă poziția GPS?</summary>
-      <label htmlFor="gpsException" className="mt-3 mb-1.5 block text-muted">Explică de ce (se înregistrează ca excepție și se anunță adminul)</label>
-      <textarea id="gpsException" name="gpsException" rows={2} className={inputClasses} />
+      <label htmlFor={id} className="mt-3 mb-1.5 block text-muted">Explică de ce (se înregistrează ca excepție și se anunță adminul)</label>
+      <textarea id={id} name="gpsException" rows={2} className={inputClasses} />
       {error && <p className="mt-1 text-xs font-medium text-red-700">{error}</p>}
     </details>
   );
@@ -242,6 +243,35 @@ export function DeliverForm({ action }: { action: Action }) {
       <p className="text-xs text-muted">La trimitere se salvează automat ora și poziția GPS.</p>
       <GpsException error={f.errors.gpsException} />
       <Submit busy={f.busy}>Predat clientului</Submit>
+    </form>
+  );
+}
+
+/** C05 (GC08-11): nu se poate preda → incident cu descriere, fotografie și poziție; adminul decide. */
+export function ProblemForm({ action }: { action: Action }) {
+  const f = useCourierForm(action);
+  if (f.state.status === "ok") {
+    return <p role="status" className="rounded-2xl bg-cream-100 p-4 text-sm font-semibold">Incident trimis. Adminul a fost anunțat; păstrează coletul și așteaptă decizia.</p>;
+  }
+  return (
+    <form onSubmit={(e) => f.submit(e)} className="space-y-4" noValidate data-problem-form>
+      <Alert state={f.state} />
+      <div>
+        <label htmlFor="problemKind" className="mb-1.5 block text-sm font-semibold text-forest-900">Ce s-a întâmplat</label>
+        <select id="problemKind" name="kind" defaultValue="" className={inputClasses}>
+          <option value="" disabled>Alege…</option>
+          {REPORTABLE_KINDS.map((k) => <option key={k} value={k}>{incidentKindLabels[k]}</option>)}
+        </select>
+        {f.errors.kind && <p className="mt-1 text-xs font-medium text-red-700">{f.errors.kind}</p>}
+      </div>
+      <div>
+        <label htmlFor="problemNote" className="mb-1.5 block text-sm font-semibold text-forest-900">Descriere</label>
+        <textarea id="problemNote" name="note" rows={3} className={inputClasses} placeholder="Ex.: nu răspunde la ușă și nici la telefon (am sunat de 2 ori)" />
+        {f.errors.note && <p className="mt-1 text-xs font-medium text-red-700">{f.errors.note}</p>}
+      </div>
+      <PhotoInput name="problemPhoto" label="Fotografie (ușa / locul / coletul)" error={f.errors.problemPhoto} />
+      <GpsException id="problemGpsException" error={f.errors.gpsException} />
+      <Submit busy={f.busy}>Trimite incidentul</Submit>
     </form>
   );
 }
