@@ -240,6 +240,9 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                         <option key={l.code} value={l.code}>{l.code} · {farmName.get(l.farmSlug)} · {sellableBirds(l)} locuri</option>
                       ))}
                     </select>
+                    {p.contractVersions?.length ? (
+                      <input name="reason" placeholder="Motiv (obligatoriu la altă gospodărie)" className="rounded-lg border border-forest-900/15 px-2 py-1 text-xs" />
+                    ) : null}
                     <button className="self-start rounded-lg px-2 py-0.5 text-xs font-semibold text-forest-800 ring-1 ring-forest-900/15">Alocă lotul</button>
                   </form>
                   {p.location ? (

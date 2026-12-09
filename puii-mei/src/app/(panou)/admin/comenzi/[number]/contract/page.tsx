@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { ContractDocument } from "@/components/orders/ContractDocument";
+import { contractInputs, contractProps } from "@/lib/contract-snapshot";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { orderFarm } from "@/server/orders";
 import { preorderRepository } from "@/server/repositories/preorders";
@@ -21,7 +22,7 @@ export default async function AdminOrderContractPage({ params }: PageProps<"/adm
   return (
     <Container className="max-w-3xl py-8 print:py-0">
       <div className="mb-4 flex justify-end print:hidden"><PrintButton label="Tipărește contractul" /></div>
-      <ContractDocument order={order} lot={lot} farm={farm} payment={payment} zone={zone} />
+      <ContractDocument {...contractProps(order, contractInputs(order, lot, farm, payment, zone))} />
     </Container>
   );
 }

@@ -155,3 +155,8 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## Actualizare CP-GC08 — 09.12.2026
 CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 geometrie clarificată; C01 31, G01–G09 menținute.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## CP-GC08 — C02 (09.12.2026, Claude)
+- Contractul e o fotografie versionată, cu amprentă SHA-256, înghețată la alocare. Fiecare parte a unei comenzi
+  împărțite are contractul ei (GC08-02). Substituirea gospodăriei cere motiv și anunțarea clientului, iar istoricul nu
+  se suprascrie (GC08-04). ADR-022; E2E `contract-versiuni`.

@@ -1,4 +1,4 @@
-import type { DeliveryZone, FarmPaymentDetails, FarmRecord, Lot, Preorder } from "@/lib/domain";
+import type { ContractInputs, ContractVersion } from "@/lib/contract-snapshot";
 import { formatDate, formatLei, formatNumber } from "@/lib/format";
 import { GROWTH } from "@/lib/growth";
 import { feedAdvance, paymentSplit, pricing } from "@/lib/pricing";
@@ -23,7 +23,14 @@ function Party({ title, rows }: { title: string; rows: [string, string][] }) {
  * Textul contractului de creștere (MODEL, de validat cu juristul): clientul (beneficiar), gospodăria (crescător) și
  * ECORATE S.R.L. (consultant). Același text în panoul clientului și în Admin (fiecare cu ruta și accesul lui).
  */
-export function ContractDocument({ order, lot, farm, payment, zone }: { order: Preorder; lot: Lot | null; farm: FarmRecord | null; payment: FarmPaymentDetails | null; zone: DeliveryZone | null }) {
+const reasonLabels: Record<ContractVersion["reason"], string> = { alocare: "alocare", realocare: "schimbarea gospodăriei", modificare: "modificare" };
+
+/**
+ * C02: contractul se afișează din versiunea înghețată (dacă există), nu din datele curente; dedesubt, istoricul
+ * versiunilor (fără suprascriere). Comenzile nealocate încă arată textul cu datele actuale („se alocă”).
+ */
+export function ContractDocument({ order, lot, farm, payment, zone, versions }: ContractInputs & { versions?: ContractVersion[] }) {
+  const current = versions?.at(-1) ?? null;
   const adv = order.feedPayment?.amount ?? feedAdvance(order.birds, payment?.feedPricePerKg, payment?.chickPricePerBird).amount;
   const split = paymentSplit(order.estimate.total, adv);
   const c = site.company;
@@ -32,6 +39,11 @@ export function ContractDocument({ order, lot, farm, payment, zone }: { order: P
         <header className="text-center">
           <h1 className="text-3xl font-semibold">Contract de creștere la comandă</h1>
           <p className="mt-1 text-muted">nr. {order.number} din {formatDate(order.createdAt)}</p>
+          <p className="mt-1 text-xs text-muted" data-contract-version={current?.version ?? "neinghetat"}>
+            {current
+              ? `Versiunea ${current.version} din ${formatDate(current.at)} (${reasonLabels[current.reason]}) · amprentă ${current.hash.slice(0, 12)}`
+              : "Versiune provizorie: contractul se îngheață la alocarea pe gospodărie."}
+          </p>
         </header>
 
         <section className="grid gap-3 sm:grid-cols-3">
@@ -80,7 +92,7 @@ export function ContractDocument({ order, lot, farm, payment, zone }: { order: P
           <h2 className="text-xl font-semibold">Art. 4. Obligațiile Beneficiarului</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>Să plătească avansul după alocarea pe lot și restul prețului la livrare.</li>
-            <li>Să primească produsul la adresa sau punctul ales ({zone?.name ?? order.zoneId}) și să confirme primirea.</li>
+            <li>Să primească produsul la adresa sau punctul ales ({zone?.name ?? order.zoneId}{order.address ? `: ${order.address}` : ""}) și să confirme primirea.</li>
           </ul>
         </section>
 
@@ -111,6 +123,19 @@ export function ContractDocument({ order, lot, farm, payment, zone }: { order: P
           ))}
         </section>
         <p className="text-xs text-muted">Termenii au fost acceptați de Beneficiar la plasarea precomenzii ({formatDate(order.createdAt)}).</p>
+        {versions && versions.length > 1 && (
+          <section className="text-sm print:hidden" data-contract-history>
+            <h2 className="text-base font-semibold">Istoricul versiunilor</h2>
+            <ol className="mt-2 space-y-1">
+              {versions.map((v) => (
+                <li key={v.version} className="text-muted">
+                  v{v.version} · {formatDate(v.at)} · {reasonLabels[v.reason]} · {v.inputs.farm?.name ?? "—"}, lot {v.inputs.lot?.code ?? "—"}
+                  {v.note ? ` · motiv: „${v.note}”` : ""}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
       </article>
   );
 }

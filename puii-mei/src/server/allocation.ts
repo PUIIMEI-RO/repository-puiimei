@@ -10,6 +10,7 @@ import { preorderRepository } from "./repositories/preorders";
 import { releaseSeats, reserveSeats } from "./seats";
 import { lotsForPreorder } from "@/lib/sandbox";
 import { geoEligibleLots, geoForLot, geoRecord } from "./geo-eligibility";
+import { freezeContract } from "./contract";
 import type { GeoDecision } from "@/lib/geo-eligibility";
 
 /**
@@ -42,6 +43,8 @@ async function assign(p: Preorder, lot: Lot) {
     allocation: { status: "alocata", at: new Date().toISOString() },
   });
   if (updated) {
+    // C02: contractul se îngheață la alocare (gospodăria, lotul, prețul, avansul, adresa).
+    await freezeContract(updated.id, { by: "sistem (alocare automată)", reason: "alocare" });
     await notifyOrderEvent(updated, "alocata");
     await notifyFarm(lot.farmSlug, `Comandă nouă pe lotul ${lot.code}`, `Precomanda ${updated.number} (${updated.birds} pui) a fost alocată automat lotului ${lot.code}.\n${site.url}/cont/gospodar`);
   }

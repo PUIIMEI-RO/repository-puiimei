@@ -45,7 +45,7 @@ export async function notifyNewInvestorApplication(a: InvestorApplication) {
 /* Evenimentele comenzii                                               */
 /* ------------------------------------------------------------------ */
 
-export type OrderEvent = "confirmata" | "alocata" | "alegere" | "plata-primita" | "livrare-programata" | "livrata" | "anulata";
+export type OrderEvent = "confirmata" | "alocata" | "alegere" | "plata-primita" | "livrare-programata" | "livrata" | "anulata" | "contract-modificat";
 
 const orderMessages: Record<OrderEvent, (p: Preorder, extra?: string) => { subject: string; body: string }> = {
   confirmata: (p) => ({ subject: `Precomanda ${p.number} a fost confirmată`, body: "Precomanda ta a fost confirmată. Pe pagina comenzii vezi pasul următor." }),
@@ -64,6 +64,11 @@ const orderMessages: Record<OrderEvent, (p: Preorder, extra?: string) => { subje
   }),
   livrata: (p) => ({ subject: `Comanda ${p.number} a fost livrată`, body: "Confirmă primirea pe pagina comenzii și spune-ne cum a fost." }),
   anulata: (p) => ({ subject: `Precomanda ${p.number} a fost anulată`, body: "Precomanda a fost anulată. Dacă e o greșeală, scrie-ne." }),
+  // C02: o schimbare a convenției (ex. altă gospodărie) nu se face în tăcere; versiunea veche a contractului rămâne.
+  "contract-modificat": (p, what) => ({
+    subject: `Contractul comenzii ${p.number} s-a modificat`,
+    body: `S-a modificat ${what ?? "contractul"}. Vezi noua versiune a contractului și istoricul versiunilor pe pagina comenzii. Dacă nu ești de acord, scrie-ne.`,
+  }),
 };
 
 /** Email către client la fiecare pas important al comenzii (dacă emailul e configurat). */

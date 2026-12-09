@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/server/session";
 import { clientRemote, requireClientResource } from "@/server/client-remote";
 import { ContractDocument } from "@/components/orders/ContractDocument";
+import { contractInputs, contractProps } from "@/lib/contract-snapshot";
 import { PrintButton } from "@/components/orders/PrintButton";
 import { zoneRepository } from "@/server/repositories/catalog";
 
@@ -23,7 +24,7 @@ export default async function ClientContractPage() {
         <Link href="/cont/client" className="inline-flex min-h-11 items-center text-sm font-semibold">‹ Comanda {r.order.number}</Link>
         <PrintButton className="min-h-11 rounded-full border border-slate-300 px-4 text-sm font-semibold" />
       </div>
-      <ContractDocument order={r.order} lot={r.lot} farm={r.farm} payment={r.payment} zone={zone} />
+      <ContractDocument {...contractProps(r.order, contractInputs(r.order, r.lot, r.farm, r.payment, zone))} />
     </div>
   );
 }
