@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { ClientShell } from "@/components/orders/ClientShell";
 import { ContractDocument } from "@/components/orders/ContractDocument";
+import { contractInputs, contractProps } from "@/lib/contract-snapshot";
 import { PrintButton } from "@/components/orders/PrintButton";
 import { buttonClasses } from "@/components/ui/Button";
 import { orderFarm } from "@/server/orders";
@@ -35,7 +36,7 @@ export default async function ContractPage({ params }: PageProps<"/comanda/[toke
         </p>
       </div>
 
-      <ContractDocument order={order} lot={lot} farm={farm} payment={payment} zone={zone} />
+      <ContractDocument {...contractProps(order, contractInputs(order, lot, farm, payment, zone))} />
 
       <div className="mt-8 flex flex-wrap gap-2 print:hidden">
         <PrintButton className={buttonClasses("primary", "md")} />

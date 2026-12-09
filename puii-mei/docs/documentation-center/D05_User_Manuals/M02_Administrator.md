@@ -63,6 +63,11 @@ lipsă, propunerea din loturile eligibile (același sezon, 80 km, locuri libere,
 Admin integral operațional, inclusiv comenzi proprii, fără configurare structurală; gestionează excepții C02–C08.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
 
+### Contracte versionate (09.12.2026)
+La alocare, contractul comenzii se îngheață automat. Dacă muți o comandă cu contract pe un lot al ALTEI gospodării,
+trebuie să scrii motivul în câmpul de lângă „Alocă lotul”. Fără motiv, nu se schimbă nimic. Cu motiv, apare versiunea
+nouă „schimbarea gospodăriei”, clientul e anunțat, iar versiunea veche rămâne în istoricul de pe pagina contractului.
+
 ### Decont pe livrare (09.12.2026)
 În pagina comenzii, la „Plăți”, apare „Decont pe livrare (C04)” după cântărirea și predarea coletului: valoarea, avansul
 creditat proporțional cu puii livrați (doar dacă avansul e confirmat „primit”) și soldul. După confirmarea primirii,

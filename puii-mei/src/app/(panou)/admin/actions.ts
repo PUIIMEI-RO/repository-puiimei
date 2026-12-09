@@ -1,5 +1,6 @@
 "use server";
 
+import { freezeContract } from "@/server/contract";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { PreorderStatus } from "@/lib/domain";
@@ -40,7 +41,7 @@ async function updatePreorderStatus__impl(formData: FormData) {
 
 /** Alocă lotul unei precomenzi (necesar ca gospodarul s-o vadă și să-i genereze eticheta). */
 async function updatePreorderLot__impl(formData: FormData) {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const id = String(formData.get("id") ?? "");
   const raw = String(formData.get("lotCode") ?? "");
   const lot = raw ? await lotRepository.byCode(normalizeLotCode(raw)) : null;
@@ -54,6 +55,11 @@ async function updatePreorderLot__impl(formData: FormData) {
   if (lot && geo && geo.status !== "eligibil" && before.status !== "anulata") {
     throw new Error(geo.status === "peste-limita" ? `Gospodăria lotului ${lot.code} e la ${geo.distanceKm} km (limita GEO-80 e ${GEO_POLICY.limitKm} km în linie dreaptă)` : `Eligibilitate GEO-80 nedeterminată: ${geo.reason}`);
   }
+  // C02: schimbarea gospodăriei pe o comandă cu contract = substituire, doar cu motiv scris (fără substituire silențioasă).
+  const note = String(formData.get("reason") ?? "").trim();
+  const contractFarm = before.contractVersions?.at(-1)?.inputs.farm?.slug;
+  const substitution = Boolean(lot && contractFarm && contractFarm !== lot.farmSlug);
+  if (substitution && note.length < 10) throw new Error("Comanda are deja contract cu altă gospodărie: scrie motivul schimbării (minim 10 caractere). Clientul va fi anunțat.");
   // Alocarea manuală respectă și ea locurile lotului (CG-04).
   const active = before.status !== "anulata";
   if (lot && active && before.lotCode !== lot.code && !(await reserveSeats(lot.code, before.id, before.birds))) {
@@ -66,6 +72,10 @@ async function updatePreorderLot__impl(formData: FormData) {
     await notifyFarm(lot.farmSlug, `Comandă nouă pe lotul ${lot.code}`, `Precomanda ${updated.number} (${updated.birds} pui, ${updated.customer.name}) a fost alocată lotului ${lot.code}.\n${site.url}/cont/gospodar`);
   }
   if (parcel && lot) await parcelRepository.update(id, { lotCode: lot.code, farmSlug: lot.farmSlug });
+  if (updated && lot && before.lotCode !== lot.code) {
+    const frozen = await freezeContract(id, { by: admin.email, reason: substitution ? "realocare" : "alocare", note: note || undefined });
+    if (frozen && before.contractVersions?.length) await notifyOrderEvent(updated, "contract-modificat", frozen.changes.join(", "));
+  }
   revalidatePath("/", "layout");
 }
 

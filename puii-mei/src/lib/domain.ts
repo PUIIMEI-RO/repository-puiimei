@@ -1,3 +1,4 @@
+import type { ContractVersion } from "./contract-snapshot";
 import type { ParcelIncident, StopEvidence } from "./stop-evidence";
 /**
  * Modelul de domeniu Puii mei.
@@ -186,6 +187,8 @@ export interface Preorder {
   parentNumber?: string;
   /** Contul de client (opțional) căruia îi aparține comanda. */
   customerUserId?: string;
+  /** C02: versiunile contractului (fotografii ale convenției, doar cu adăugare). Vezi src/lib/contract-snapshot.ts. */
+  contractVersions?: ContractVersion[];
 }
 
 export type FeedPaymentStatus = "de-platit" | "declarata" | "primita";

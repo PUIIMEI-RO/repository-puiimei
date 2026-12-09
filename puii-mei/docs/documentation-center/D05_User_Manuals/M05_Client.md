@@ -74,6 +74,11 @@ nu se plătește; diferențele de avans se compensează în restul de plată.
 C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans proporțional, sold la fiecare livrare, QR/foto recepție, AI/om, notificări săptămânale și importante imediate, setări mobil/desktop, autentificare la fiecare sesiune.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
 
+### Contractul tău, pe versiuni (09.12.2026)
+Contractul se fixează („îngheață”) când comanda e alocată unei gospodării. Pagina contractului arată versiunea și
+amprenta ei. Dacă comanda e împărțită în mai multe gospodării, fiecare parte are contractul, avansul și livrarea ei.
+Dacă se schimbă ceva important (de exemplu gospodăria), primești un mesaj, iar versiunea veche rămâne în istoric.
+
 ### Decontul livrării (09.12.2026)
 După ce coletul e cântărit și predat, pagina comenzii arată decontul livrării. Vezi ce s-a livrat (pui și kg) și valoarea
 livrării (kg × preț). Avansul se scade din valoarea livrării; la livrarea care încheie comanda se scade integral, o
