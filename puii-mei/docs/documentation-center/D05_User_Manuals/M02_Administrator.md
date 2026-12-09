@@ -41,3 +41,7 @@ versiunea” mută poziția gospodăriei pe centrul parcelei (folosită la regul
 În pagina gospodăriei vezi inventarul și incidentele. Un incident critic arată câte locuri sunt blocate pe lot (și un
 eventual deficit: comenzile confirmate nu se anulează). „Închide și reactivează” (doar din „Verificare funcțională”, cu
 notă) ridică blocarea, repune echipamentul în funcțiune și reia comenzile în așteptare.
+
+### Conturi de client (09.12.2026)
+Crearea unui cont de client nu mai leagă automat comenzile cu același e-mail (e-mailul nu e confirmat). Clientul le
+leagă singur, după PIN. Dacă PIN-ul e pe canalul „manual”, îl dai doar după ce ai verificat persoana.
