@@ -14,5 +14,13 @@ Data: 09.12.2026 · Stare: propus (PR draft) · Cod: `src/lib/delivery-settlemen
 10 pui, 30 lei/kg, avans 450 → L1: 8 pui / 28 kg = 840, credit 360, sold 480; L2: 2 pui / 7 kg = 210, credit 90,
 sold 120; total 1050.
 
+## Legare (09.12.2026)
+- `orderSettlementView` (pur): fără colet cântărit și predat → doar estimare; cu colet → decont pe livrare;
+  comanda „livrată” + primire confirmată → decont final. Avansul se creditează doar dacă e confirmat „primit”.
+- Afișat pe `/comanda/[token]` (secțiunea „Livrarea”) și pe `/admin/comenzi/[number]` („Plăți”); E2E `decont-livrare`.
+- O parte de comandă împărțită are colet și avans proprii, deci decontul se face pe fiecare parte.
+
 ## Rămâne
-Legarea la fluxul de livrare și la pagina comenzii (pasul următor), după unirea #168.
+- Mai multe livrări pentru aceeași parte (de ex. completare din alt lot): modelul le suportă, dar fluxul de colete are
+  azi un singur colet pe comandă.
+- Restituirea efectivă: flux autorizat separat (fără plăți reale în acest mandat).

@@ -30,10 +30,12 @@ import { ClientShell } from "@/components/orders/ClientShell";
 import { canViewOrder, orderAccessUntil } from "@/server/order-access";
 import { orderPens } from "@/lib/order-pens";
 import { StepTrack } from "@/components/panel/Remote";
-import { seasonLabels, seasonOf } from "@/lib/economy-v2";
+import { seasonLabels, seasonOf, toBani } from "@/lib/economy-v2";
 import { lotDay } from "@/lib/lots";
 import { passportFrom } from "@/server/passport";
 import { OrderPassport } from "@/components/orders/OrderPassport";
+import { DeliverySettlement } from "@/components/orders/DeliverySettlement";
+import { orderSettlementView } from "@/lib/delivery-settlement";
 import { LocalityPreview } from "@/components/maps/LocalityPreview";
 
 export const dynamic = "force-dynamic";
@@ -83,6 +85,15 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
   const cancelled = order.status === "anulata";
   const delivered = order.status === "livrata" || Boolean(parcel?.delivered);
   const status = lot ? lotStatus(lot) : null;
+  // C04: decontul pe livrare (avans creditat proporțional cu puii livrați), după cântărirea și predarea coletului.
+  const settlement = orderSettlementView({
+    orderedBirds: order.birds,
+    priceBaniPerKg: toBani(order.estimate.pricePerKg),
+    advanceBani: toBani(feed.amount),
+    advanceConfirmed: feedStatus === "primita",
+    parcel: parcel ? { id: parcel.id, birds: parcel.birds, weightGrams: parcel.weightGrams, delivered: Boolean(parcel.delivered) } : null,
+    closed: order.status === "livrata" && Boolean(parcel?.submittedAt),
+  });
 
   const steps = [
     { label: "Precomandă primită", done: true, note: formatDate(order.createdAt) },
@@ -456,12 +467,19 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 </Link>
               </>
             )}
+            {settlement.state !== "estimat" ? (
+              <div className="mt-6 border-t border-forest-900/8 pt-5 text-sm">
+                <h3 className="font-semibold">{settlement.state === "final" ? "Decontul final" : "Decontul livrării"}</h3>
+                <div className="mt-2"><DeliverySettlement view={settlement} rowClass="flex flex-wrap justify-between gap-x-4 py-1" /></div>
+              </div>
+            ) : (
             <dl className="mt-6 grid gap-2 border-t border-forest-900/8 pt-5 text-sm sm:grid-cols-2">
               <div><dt className="text-muted">Preț total estimat</dt><dd className="font-semibold">{formatLei(order.estimate.total)}</dd></div>
               <div><dt className="text-muted">Minus avansul</dt><dd className="font-semibold">− {formatLei(feed.amount)}</dd></div>
               <div><dt className="text-muted">Rest de plată la livrare (estimativ)</dt><dd className="font-semibold">{formatLei(Math.max(0, order.estimate.total - feed.amount))}</dd></div>
               <div><dt className="text-muted">Prețul final</dt><dd className="font-semibold">după greutatea reală, la cântărire</dd></div>
             </dl>
+            )}
           </section>
         )}
         <div className="mt-8">

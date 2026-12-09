@@ -73,3 +73,9 @@ nu se plătește, iar dacă avansul depășește totalul, diferența ți se rest
 ## Actualizare CP-GC08 — 09.12.2026
 C01–C08: profil unic, comenzi, jurnal toate loturile autorizate, avans proporțional, sold la fiecare livrare, QR/foto recepție, AI/om, notificări săptămânale și importante imediate, setări mobil/desktop, autentificare la fiecare sesiune.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Decontul livrării (09.12.2026)
+După ce coletul e cântărit și predat, pagina comenzii arată decontul livrării. Vezi ce s-a livrat (pui și kg) și valoarea
+livrării (kg × preț). Avansul se scade proporțional cu puii livrați, iar dedesubt apare suma de plată la livrare. Dacă
+s-au livrat mai puțini pui decât ai comandat, la încheierea comenzii restul de avans îți revine: se scade din ce mai ai
+de plată sau se restituie. Avansul se scade o singură dată.

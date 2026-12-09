@@ -92,3 +92,38 @@ export function finalRegularization(input: Parameters<typeof settleDeliveries>[0
     refundBani: Math.max(0, -net),
   };
 }
+
+/**
+ * Ce vede clientul / adminul pe comandă (o parte de comandă = un colet). Avansul se creditează doar dacă e confirmat
+ * („primit”); altfel decontul arată avansul ca neconfirmat și creditul 0. Fără colet cântărit: doar estimare.
+ */
+export type OrderSettlementView =
+  | { state: "estimat" }
+  | {
+      state: "pe-livrare" | "final";
+      line: DeliveryLine;
+      advanceConfirmed: boolean;
+      final?: FinalRegularization;
+    };
+
+export function orderSettlementView(input: {
+  orderedBirds: number;
+  priceBaniPerKg: number;
+  advanceBani: number;
+  advanceConfirmed: boolean;
+  parcel: { id: string; birds: number; weightGrams?: number; delivered: boolean } | null;
+  /** Comanda e încheiată (livrată și confirmată): se face regularizarea finală. */
+  closed: boolean;
+}): OrderSettlementView {
+  const p = input.parcel;
+  if (!p || !p.weightGrams || !p.delivered) return { state: "estimat" };
+  const args = {
+    orderedBirds: input.orderedBirds,
+    priceBaniPerKg: input.priceBaniPerKg,
+    advanceBani: input.advanceConfirmed ? input.advanceBani : 0,
+    deliveries: [{ deliveryId: p.id, birds: Math.min(p.birds, input.orderedBirds), grams: p.weightGrams }],
+  };
+  if (!input.closed) return { state: "pe-livrare", line: settleDeliveries(args).lines[0], advanceConfirmed: input.advanceConfirmed };
+  const { lines, ...final } = finalRegularization(args);
+  return { state: "final", line: lines[0], advanceConfirmed: input.advanceConfirmed, final };
+}

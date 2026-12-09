@@ -48,3 +48,28 @@ test("validări", () => {
   assert.throws(() => settleDeliveries({ ...base, orderedBirds: 0, deliveries: [] }));
   assert.throws(() => settleDeliveries({ ...base, advanceBani: 1.5, deliveries: [] }));
 });
+
+import { orderSettlementView } from "./delivery-settlement.ts";
+
+test("vedere: fără colet cântărit și predat → estimat", () => {
+  assert.equal(orderSettlementView({ ...base, advanceConfirmed: true, parcel: null, closed: false }).state, "estimat");
+  assert.equal(orderSettlementView({ ...base, advanceConfirmed: true, parcel: { id: "P", birds: 10, weightGrams: 35000, delivered: false }, closed: false }).state, "estimat");
+});
+
+test("vedere: livrare cu 8 din 10 pui, apoi regularizare finală", () => {
+  const parcel = { id: "P", birds: 8, weightGrams: 28000, delivered: true };
+  const v = orderSettlementView({ ...base, advanceConfirmed: true, parcel, closed: false });
+  assert.ok(v.state === "pe-livrare");
+  assert.deepEqual([v.line.valueBani, v.line.advanceCreditBani, v.line.toPayBani], [84000, 36000, 48000]);
+  const f = orderSettlementView({ ...base, advanceConfirmed: true, parcel, closed: true });
+  assert.ok(f.state === "final" && f.final);
+  assert.equal(f.final.remainingCreditBani, 9000);
+  assert.equal(f.final.refundBani, 9000);
+});
+
+test("vedere: avans neconfirmat → credit 0", () => {
+  const v = orderSettlementView({ ...base, advanceConfirmed: false, parcel: { id: "P", birds: 10, weightGrams: 35000, delivered: true }, closed: false });
+  assert.ok(v.state === "pe-livrare");
+  assert.equal(v.line.advanceCreditBani, 0);
+  assert.equal(v.line.toPayBani, 105000);
+});
