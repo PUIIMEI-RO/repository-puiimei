@@ -91,7 +91,10 @@ jobs:
           echo "Stocarea de test nu a pornit"; cat fake-s3.log; exit 1
       - name: Pornește serverul
         run: |
-          export SESSION_SECRET="$(openssl rand -hex 32)"
+          # C08: și testele E2E îl primesc (GITHUB_ENV), ca să afle codul OTP din amprenta lui, fără nicio ocolire în aplicație.
+          SECRET="$(openssl rand -hex 32)"
+          echo "SESSION_SECRET=$SECRET" >> "$GITHUB_ENV"
+          export SESSION_SECRET="$SECRET"
           nohup npm start > server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://localhost:3005/ > /dev/null && exit 0; sleep 1; done
           echo "Serverul nu a pornit"; cat server.log; exit 1

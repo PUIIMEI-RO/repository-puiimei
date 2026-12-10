@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { completeOtp } from "./otp";
 import { randomBytes, randomUUID, scryptSync } from "node:crypto";
 import pg from "pg";
 
@@ -38,6 +39,7 @@ test("C01: fără PIN, contul nu vede comanda (nicio legare după e-mail); cu PI
   await page.fill("input[name=email]", email);
   await page.fill("input[name=password]", PW);
   await page.click("button[type=submit]");
+  await completeOtp(page, email);
   await page.waitForURL((u) => !u.pathname.startsWith("/cont/autentificare"));
   await page.goto("/cont/client");
   await expect(page.locator("[data-comanda]")).toHaveCount(0);

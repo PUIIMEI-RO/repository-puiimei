@@ -48,7 +48,7 @@ async function switchPerspective__impl(formData: FormData) {
   jar.set(ACTOR_COOKIE, encodeSession({ uid: admin.id, role: "admin", v: admin.sessionVersion, exp }), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 8 * 3600 });
   // Contul DEMO e activat pentru perspectivă (fără parolă: intră doar prin comutator sau prin linkul de activare).
   if (target.status !== "activ") await userRepository.update(target.id, { status: "activ" });
-  await startSession({ ...target, status: "activ" });
+  await startSession({ ...target, status: "activ" }, "demo");
   auditNote({ resourceId: target.id, changes: { perspectiva: target.role, cont: target.username ?? target.id, actor: admin.id } });
   redirect(homeOf(target));
 }
@@ -60,7 +60,7 @@ async function backToMaster__impl() {
   if (!p || p.role !== "admin") throw new Error("Neautorizat: nu există o sesiune de administrator de restaurat.");
   const admin = p.uid === ENV_ADMIN_ID ? envAdmin() : await userRepository.byId(p.uid);
   if (!admin || !isMaster(admin) || admin.sessionVersion !== p.v) throw new Error("Neautorizat: sesiunea administratorului a expirat.");
-  await startSession(admin);
+  await startSession(admin, "demo");
   jar.delete(ACTOR_COOKIE);
   auditNote({ changes: { revenire: "MASTER" } });
   redirect("/master/demo");

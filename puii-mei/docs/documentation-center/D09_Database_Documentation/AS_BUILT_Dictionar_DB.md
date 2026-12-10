@@ -470,6 +470,30 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | id | id | text | cheie primară |
 | updatedAt | updated_at | ts |  |
 
+## control.auth_sessions — colecția `auth-sessions`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| userId | user_id | text |  |
+| expiresAt | expires_at | ts |  |
+
+## control.auth_challenges — colecția `auth-challenges`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| userId | user_id | text |  |
+| expiresAt | expires_at | ts |  |
+
+## control.account_requests — colecția `account-requests`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| userId | user_id | text |  |
+| status | status | text |  |
+
 ## control.notify_log — colecția `notify-log`
 
 | Cheie JSON | Coloană | Tip | Legătură |

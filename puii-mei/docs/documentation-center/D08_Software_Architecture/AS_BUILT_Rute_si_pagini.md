@@ -87,7 +87,7 @@ Starea fiecărei pagini: **as-built** = ecran real în aplicație; **parțial** 
 | C05 | Livrare | as-built | `/livrare/[token]`, `/confirmare/[token]` | V10.002, V10.005 |
 | C06 | Ajutor și reclamații | parțial | `/contact`, `/evaluare/[token]`, `/comanda/[token]/sesizari`, `/comanda/[token]/sesizari/[id]` | V05.012, V05.014 |
 | C07 | Notificări | parțial | `/comanda/[token]/notificari` | V14.001 |
-| C08 | Profil și setări | parțial | `/cont` | V01.003 |
+| C08 | Profil și setări | parțial | `/cont`, `/cont/client/setari` | V01.003 |
 
 ## M06 Curier
 

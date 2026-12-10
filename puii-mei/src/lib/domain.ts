@@ -585,6 +585,8 @@ export interface User {
   lastLoginAt?: string;
   /** MFA (cod din aplicația de autentificare): cheia criptată, activă după confirmarea primului cod. */
   mfa?: { secret: string; enabledAt?: string; lastStep?: number; pending?: boolean };
+  /** C08: istoricul rectificărilor datelor de contact (nu se suprascrie). */
+  contactHistory?: { at: string; field: "name" | "phone"; from: string; to: string }[];
 }
 
 /* ------------------------------------------------------------------ */

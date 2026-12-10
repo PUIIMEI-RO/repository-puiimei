@@ -66,3 +66,12 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## Actualizare CP-GC08 — 09.12.2026
 C08 autentificare la fiecare sesiune, nu la fiecare pagină; fără remember-me bypass; revocare server, OTP profil vs cheie singură comandă; VAMA per obiect/câmp/acțiune/fișier.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## C08 — sesiuni și date personale (as-built, 10.12.2026, ADR-027)
+- Sesiune pe server pentru toate rolurile, verificată la fiecare cerere și revocabilă individual. Ieșirea din cont o
+  închide și pe server; schimbarea parolei / dezactivarea le închid pe toate.
+- Client: parolă + cod pe e-mail la fiecare sesiune de browser, fără „ține-mă minte”. Durata 12 h, inactivitate 2 h
+  (propus). Codul se păstrează doar ca amprentă.
+- Celelalte roluri: 14 zile, ca înainte (de decis dacă primesc regula C08).
+- Acțiunile sensibile (rectificare, export, dezactivare) cer parola. Dezactivarea nu șterge nimic; obligațiile active o
+  țin în așteptare.

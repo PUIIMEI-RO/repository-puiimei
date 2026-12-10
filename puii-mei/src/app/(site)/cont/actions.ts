@@ -1,16 +1,35 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { roleHome } from "@/lib/roles";
 import { verifyPassword, hashPassword } from "@/server/password";
 import { setupLinkValid, userRepository } from "@/server/repositories/users";
 import { envAdmin, startSession } from "@/server/session";
-import { safeEqual, sessionSecretReady } from "@/server/session-token";
+import { safeEqual, sessionSecretReady, signPayload, verifyPayload } from "@/server/session-token";
+import { newChallenge, verifyChallenge } from "@/server/auth-sessions";
+import { sendEmail } from "@/server/email";
+import { deliverInApp } from "@/server/inbox";
+import { OTP_POLICY, type AuthSession } from "@/lib/account-security";
+import type { User } from "@/lib/domain";
 import { safeInternalPath } from "@/lib/safe-return";
 import { auditNote, auditedAction } from "@/server/audit";
 
-export type AuthFormState = { status: "idle" } | { status: "error"; message: string; email?: string };
+export type AuthFormState = { status: "idle" } | { status: "error"; message: string; email?: string } | { status: "otp"; to: string; message?: string };
+
+/** C08: cookie scurt cu id-ul provocării OTP (semnat, 10 minute); codul în sine nu stă în cookie. */
+const OTP_COOKIE = "puii_otp";
+
+const maskEmail = (e: string) => e.replace(/^(.)(.*)(@.*)$/, (_m, a: string, b: string, c: string) => `${a}${"•".repeat(Math.min(b.length, 6))}${c}`);
+
+/** Sesiunea pornește + alertă de securitate în aplicație (C08: conectare nouă, cu dispozitivul). */
+async function openSession(user: User, method: AuthSession["method"]) {
+  const s = await startSession(user, method);
+  if (user.id !== "env-admin") {
+    await deliverInApp([user.id], { title: `Conectare nouă în cont: ${s.device}`, body: "Dacă nu ai fost tu, închide sesiunea din „Securitate” și schimbă parola.", priority: "normala" }).catch(() => undefined);
+  }
+}
 
 /** Protecție simplă la încercări repetate (per instanță de server). */
 const attempts = new Map<string, { count: number; until: number }>();
@@ -58,9 +77,53 @@ async function login__impl(_prev: AuthFormState, formData: FormData): Promise<Au
   }
 
   attempts.delete(email);
+  // C08: profilul complet al clientului cere, la fiecare sesiune, și un cod unic trimis pe e-mail.
+  if (user.role === "client") {
+    const ret = safeReturn(formData.get("inapoi")) ?? undefined;
+    const { id, code } = await newChallenge(user.id, ret);
+    await sendEmail({
+      to: user.email,
+      subject: "Codul tău de intrare în contul Puii mei",
+      text: `Codul pentru intrarea în cont este ${code}. E valabil ${OTP_POLICY.minutes} minute. Dacă nu ai cerut tu, ignoră mesajul.`,
+      html: `<p>Codul pentru intrarea în cont este <strong>${code}</strong>.</p><p>E valabil ${OTP_POLICY.minutes} minute. Dacă nu ai cerut tu, ignoră mesajul.</p>`,
+    });
+    const jar = await cookies();
+    jar.set(OTP_COOKIE, signPayload({ cid: id, exp: Math.floor(Date.now() / 1000) + OTP_POLICY.minutes * 60 }), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/cont",
+      maxAge: OTP_POLICY.minutes * 60,
+    });
+    auditNote({ resourceId: user.id, changes: { pas: "parolă corectă, cod trimis pe e-mail" } });
+    return { status: "otp", to: maskEmail(user.email) };
+  }
   if (user.id !== "env-admin") await userRepository.update(user.id, { lastLoginAt: new Date().toISOString() });
-  await startSession(user);
+  await openSession(user, "parola");
   redirect(safeReturn(formData.get("inapoi")) ?? roleHome[user.role]);
+}
+
+/** C08: al doilea pas pentru client — codul din e-mail; o singură folosire, expirare, încercări limitate. */
+async function verifyOtp__impl(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const jar = await cookies();
+  const p = verifyPayload<{ cid: string; exp: number }>(jar.get(OTP_COOKIE)?.value);
+  if (!p) return { status: "error", message: "Codul a expirat. Autentifică-te din nou." };
+  const code = String(formData.get("code") ?? "").replace(/\s/g, "");
+  const r = await verifyChallenge(p.cid, code);
+  if (!r.ok) {
+    if (r.error === "Cod greșit.") return { status: "otp", to: "adresa ta de e-mail", message: "Cod greșit. Verifică e-mailul și încearcă din nou." };
+    jar.delete(OTP_COOKIE);
+    return { status: "error", message: r.error };
+  }
+  const user = await userRepository.byId(r.userId);
+  if (!user || user.status !== "activ" || user.role !== "client") {
+    jar.delete(OTP_COOKIE);
+    return { status: "error", message: "Contul nu e activ." };
+  }
+  jar.delete(OTP_COOKIE);
+  await userRepository.update(user.id, { lastLoginAt: new Date().toISOString() });
+  await openSession(user, "parola+otp");
+  redirect(r.returnTo ?? roleHome[user.role]);
 }
 
 const passwordSchema = z
@@ -94,10 +157,11 @@ async function activateAccount__impl(token: string, _prev: AuthFormState, formDa
     lastLoginAt: new Date().toISOString(),
   });
   auditNote({ resourceId: user.id, householdId: user.farmSlug ?? null, changes: { canal: "link de activare (o singură dată)", rol: user.role, activat: "parolă aleasă de titular" } });
-  await startSession(updated ?? user);
+  await openSession(updated ?? user, "activare");
   redirect(roleHome[user.role]);
 }
 
 /* AUD-001: fiecare acțiune lasă un eveniment de audit, în aceeași tranzacție cu modificarea. */
 export const login = auditedAction({ action: "public.cont.login", workspace: "public", resourceType: "cont", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, login__impl);
 export const activateAccount = auditedAction({ action: "public.cont.activateAccount", workspace: "public", resourceType: "cont", fields: ["status", "lotCode", "reason", "decision", "category", "title", "amount", "date", "mode", "received", "choice", "declaredM2", "totalBirds", "startDate", "role", "standing", "kind", "pen", "type", "hours", "how"] }, activateAccount__impl);
+export const verifyOtp = auditedAction({ action: "public.cont.verifyOtp", workspace: "public", resourceType: "cont", fields: [] }, verifyOtp__impl);

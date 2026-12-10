@@ -204,3 +204,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   clientului pe pagina comenzii; „Comunicări” în Admin. Turnul ICA v6. ADR-026; E2E `c07-notificari`.
 - Decizia fondatorului (10.12.2026): rezumatul săptămânal pleacă automat după ultima îngrijire a puilor din săptămână
   (toți pașii confirmați duminică sau în ultima zi a lotului); la cerere, rezumat parțial pentru săptămâna incompletă.
+
+## CP-GC08 — C08 (10.12.2026, Claude)
+- Sesiuni pe server, revocabile individual, pentru toate rolurile. Clientul: parolă + cod pe e-mail la fiecare sesiune
+  de browser, fără „ține-mă minte”, 12 h / 2 h (propus). Celelalte roluri: 14 zile, ca înainte, până la decizie.
+- „Setări și securitate” pentru client: sesiuni active, rectificare cu istoric, export JSON, cerere de dezactivare cu
+  obligații active. „Cereri de cont” în Admin: dezactivare fără ștergere. Turnul ICA v7. ADR-027; E2E `c08-securitate`.
