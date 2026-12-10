@@ -201,6 +201,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
           {lot && <a href="#trasabilitate" className={buttonClasses("ghost", "md")}>Trasabilitatea lotului</a>}
           {lot && journal.length > 0 && <a href="#jurnal" className={buttonClasses("ghost", "md")}>Jurnal și poze</a>}
           <Link href={`/comanda/${token}/sesizari`} className={buttonClasses("ghost", "md")} data-help-link>Ajutor și reclamații</Link>
+          <Link href={`/comanda/${token}/notificari`} className={buttonClasses("ghost", "md")} data-notify-link>Notificări</Link>
           <a href="#cifre" className={buttonClasses("ghost", "md")}>Cifrele comenzii</a>
         </div>
       </Container>

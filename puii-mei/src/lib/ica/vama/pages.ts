@@ -122,7 +122,7 @@ export const PAGES: readonly Page[] = [
   P("M05", "C04", "Plăți și documente", ["/cont/client/contract", "/comanda/[token]/contract"], "parțial", [m("avans", "V06.006", "V", "propriu"), m("contract", "V13.006", "VD", "propriu"), m("factura de avans", "V13.006", "VD", "propriu")]),
   P("M05", "C05", "Livrare", ["/livrare/[token]", "/confirmare/[token]"], "as-built", [m("coletul meu", "V10.002", "V", "propriu"), m("confirm primirea", "V10.005", "X", "propriu")]),
   P("M05", "C06", "Ajutor și reclamații", ["/contact", "/evaluare/[token]", "/comanda/[token]/sesizari", "/comanda/[token]/sesizari/[id]"], "parțial", [m("reclamație", "V05.012", "I", "propriu"), m("evaluare", "V05.014", "X", "propriu")], ["asistentul AI contextual și atașamentele lipsesc"]),
-  P("M05", "C07", "Notificări", [], "lipsă", [m("notificări", "V14.001", "V", "propriu")]),
+  P("M05", "C07", "Notificări", ["/comanda/[token]/notificari"], "parțial", [m("notificări", "V14.001", "V", "propriu")], ["notificările push și escaladarea automată a criticelor lipsesc (politică nedecisă)"]),
   P("M05", "C08", "Profil și setări", ["/cont"], "parțial", [m("profil", "V01.003", "VM", "propriu")]),
 
   // ───────────── M06 Curier

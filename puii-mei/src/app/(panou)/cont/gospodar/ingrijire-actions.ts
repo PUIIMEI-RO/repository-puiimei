@@ -9,6 +9,7 @@ import { careTasksFor, todayRo } from "@/server/care";
 import { lotRepository } from "@/server/repositories/catalog";
 import { careCheckRepository } from "@/server/repositories/care-checks";
 import { auditedAction } from "@/server/audit";
+import { scheduleWeekDigestCheck } from "@/server/weekly-digest";
 
 export type CareFormState = { status: "idle" } | { status: "ok"; task: string } | { status: "error"; error: string };
 
@@ -40,6 +41,8 @@ async function confirmCareAction__impl(_p: CareFormState, formData: FormData): P
     by: `${user.name} (${user.role})`,
     at: now.toISOString(),
   });
+  // C07: după ultima îngrijire a săptămânii pleacă automat rezumatul către clienții lotului.
+  await scheduleWeekDigestCheck(lot.code, now);
   revalidatePath("/cont/gospodar");
   revalidatePath("/cont/manager");
   return { status: "ok", task: task.key };

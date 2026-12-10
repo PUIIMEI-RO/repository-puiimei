@@ -463,6 +463,25 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 |---|---|---|---|
 | id | id | text | cheie primară |
 
+## control.notify_prefs — colecția `notify-prefs`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| updatedAt | updated_at | ts |  |
+
+## control.notify_log — colecția `notify-log`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| recipient | recipient | text |  |
+| event | event | text |  |
+| importance | importance | text |  |
+| preorderId | preorder_id | text |  |
+| at | at | ts |  |
+| digestWeek | digest_week | text |  |
+
 ## proiectii.read_models — colecția `read-models`
 
 | Cheie JSON | Coloană | Tip | Legătură |

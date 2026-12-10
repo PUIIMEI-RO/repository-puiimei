@@ -23,7 +23,7 @@ export async function sendEmail(email: Email, { immediate = false } = {}) {
   if (!email.to) return false;
   if (immediate) return emailEnabled() && (await deliverEmail(email)).ok;
   const { enqueue } = await import("./outbox");
-  return enqueue("email", email);
+  return Boolean(await enqueue("email", email));
 }
 
 /** Livrarea efectivă (Resend). `id`: cheia de idempotență (mesajul din outbox nu se trimite de două ori). */

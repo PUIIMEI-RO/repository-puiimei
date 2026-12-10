@@ -28,6 +28,7 @@ export async function deliverInApp(userIds: string[], msg: { title: string; body
         .catch((err) => console.error("[puii-mei] notificarea în aplicație a eșuat", err)),
     ),
   );
+  return item.id;
 }
 
 export async function markInboxRead(userId: string, ids?: string[]) {

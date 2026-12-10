@@ -95,6 +95,10 @@ export const TABLES: TableSpec[] = [
   { collection: "digest-log", table: "control.digest_log", cols: [] },
   // UI06 Notification Center (v3): cutia din aplicație a unui utilizator; id = id-ul utilizatorului (sau „env-admin”).
   { collection: "inbox", table: "control.inbox", cols: [] },
+  // C07 (v6): preferințele de notificare (id = cheia destinatarului) și evidența comunicărilor (o înregistrare pe
+  // eveniment și destinatar, cu starea pe fiecare canal; fără adrese de e-mail / telefoane în ea).
+  { collection: "notify-prefs", table: "control.notify_prefs", cols: [ts("updatedAt")] },
+  { collection: "notify-log", table: "control.notify_log", cols: [t("recipient"), t("event"), t("importance"), t("preorderId"), ts("at"), t("digestWeek")] },
   // proiectii
   { collection: "read-models", table: "proiectii.read_models", cols: [ts("computedAt")] },
 ];

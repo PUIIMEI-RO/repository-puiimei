@@ -30,6 +30,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         { href: "/admin/monitorizare", label: "Monitorizare creștere", badge: alerts.filter((a) => a.kind === "crestere").length, icon: "crestere", group: "Creștere" },
         { href: "/admin/calitate", label: "Calitate", icon: "calitate", group: "Creștere" },
         { href: "/admin/sesizari", label: "Sesizări", icon: "calitate", group: "Principal" },
+        { href: "/admin/comunicari", label: "Comunicări", icon: "mesaje", group: "Principal" },
         { href: "/admin/documente", label: "Documente", icon: "documente", group: "Creștere" },
         { href: "/admin/investitii", label: "Investiții", icon: "investitii", group: "Afacere" },
         { href: "/admin/parteneri", label: "Solicitări parteneri", badge: newApplications, icon: "parteneri", group: "Afacere" },

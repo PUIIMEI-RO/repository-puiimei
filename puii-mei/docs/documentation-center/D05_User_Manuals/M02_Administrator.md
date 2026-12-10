@@ -109,3 +109,12 @@ livrării, la incident. Coletele deja predate apar în caz, ca să contactezi cl
 ### Locuri ținute la checkout (09.12.2026)
 Locurile ținute de clienți în propunerea de împărțire (15 minute) se scad din locurile libere ale loturilor. După
 expirare se eliberează singure, iar comenzile confirmate nu sunt niciodată afectate.
+
+### Comunicări (10.12.2026)
+„Comunicări” arată ultimele mesaje către clienți și starea fiecăruia pe canal: în aplicație citit / necitit, e-mail și
+SMS expediat / în curs / eșuat / canal neconfigurat. Mesajele eșuate se retrimit din „Mesaje netrimise”. De aici:
+- trimiți rezumatele restante: rezumatul săptămânal pleacă automat după ultima îngrijire a săptămânii. Dacă
+  îngrijirea de la sfârșitul săptămânii n-a fost confirmată complet, aici trimiți ce a rămas. O a doua rulare nu mai
+  trimite nimic;
+- trimiți preanunțul sau anunțul de deschidere a precomenzilor pentru un sezon. Scrii sezonul de două ori, pentru
+  confirmare. Pleacă doar către clienții care au optat, o singură dată pe sezon, fără nicio rezervare.
