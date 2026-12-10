@@ -45,7 +45,7 @@ export async function notifyNewInvestorApplication(a: InvestorApplication) {
 /* Evenimentele comenzii                                               */
 /* ------------------------------------------------------------------ */
 
-export type OrderEvent = "confirmata" | "alocata" | "alegere" | "plata-primita" | "livrare-programata" | "livrata" | "anulata" | "contract-modificat";
+export type OrderEvent = "confirmata" | "alocata" | "alegere" | "plata-primita" | "livrare-programata" | "livrata" | "anulata" | "contract-modificat" | "sesizare";
 
 const orderMessages: Record<OrderEvent, (p: Preorder, extra?: string) => { subject: string; body: string }> = {
   confirmata: (p) => ({ subject: `Precomanda ${p.number} a fost confirmată`, body: "Precomanda ta a fost confirmată. Pe pagina comenzii vezi pasul următor." }),
@@ -64,6 +64,8 @@ const orderMessages: Record<OrderEvent, (p: Preorder, extra?: string) => { subje
   }),
   livrata: (p) => ({ subject: `Comanda ${p.number} a fost livrată`, body: "Confirmă primirea pe pagina comenzii și spune-ne cum a fost." }),
   anulata: (p) => ({ subject: `Precomanda ${p.number} a fost anulată`, body: "Precomanda a fost anulată. Dacă e o greșeală, scrie-ne." }),
+  // C06: progresul unei sesizări (fără note interne; doar starea și numărul cazului).
+  sesizare: (p, what) => ({ subject: `Sesizarea ta pentru comanda ${p.number}`, body: `Sesizarea ${what ?? ""} a avansat. Vezi detaliile și răspunde pe pagina comenzii, la „Ajutor și reclamații”.` }),
   // C02: o schimbare a convenției (ex. altă gospodărie) nu se face în tăcere; versiunea veche a contractului rămâne.
   "contract-modificat": (p, what) => ({
     subject: `Contractul comenzii ${p.number} s-a modificat`,

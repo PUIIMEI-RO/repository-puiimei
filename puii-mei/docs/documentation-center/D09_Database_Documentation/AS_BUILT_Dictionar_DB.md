@@ -200,6 +200,29 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | marketingConsent | marketing_consent | bool |  |
 | parentNumber | parent_number | text |  |
 
+## comert.support_cases — colecția `support-cases`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| preorderId | preorder_id | text | comert.preorders |
+| lotCode | lot_code | text | productie.lots |
+| farmSlug | farm_slug | text | identitate.entities |
+| category | category | text |  |
+| priority | priority | text |  |
+| status | status | text |  |
+| openedAt | opened_at | ts |  |
+
+## comert.case_events — colecția `case-events`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| caseId | case_id | text | comert.support_cases |
+| kind | kind | text |  |
+| visibility | visibility | text |  |
+| at | at | ts |  |
+
 ## comert.interest_signups — colecția `interest-signups`
 
 | Cheie JSON | Coloană | Tip | Legătură |

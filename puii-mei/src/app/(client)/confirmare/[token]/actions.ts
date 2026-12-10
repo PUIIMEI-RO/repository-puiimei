@@ -8,6 +8,8 @@ import { confirmationSchema } from "@/lib/validation/confirmation";
 import { logClientConfirmation, logReceptionGps, openRating } from "@/server/delivery";
 import { parcelRepository, photoRepository } from "@/server/repositories/delivery";
 import { auditedAction } from "@/server/audit";
+import { openCase } from "@/server/support";
+import { preorderRepository } from "@/server/repositories/preorders";
 import { validFix } from "@/lib/gps-log";
 import { STOP_POLICY, corroborateGps } from "@/lib/stop-evidence";
 
@@ -85,6 +87,22 @@ async function submitConfirmation__impl(
     },
   });
   await logClientConfirmation(parcel, conditionOk);
+  // C06: o problemă semnalată la primire devine automat sesizare (creare din sursă). Lanțul de frig neconform → P1
+  // (siguranță alimentară: coletele nepredate ale lotului se blochează); altfel calitatea produsului (P2).
+  if (!conditionOk) {
+    const order = await preorderRepository.byId(parcel.id);
+    if (order) {
+      await openCase({
+        order,
+        category: d.coldOk ? "calitate-produs" : "siguranta-alimentara",
+        body: `La primire: ${d.problem}${d.birdsReceived !== parcel.birds ? ` (primiți ${d.birdsReceived} din ${parcel.birds} pui)` : ""}`,
+        source: "confirmare",
+        actor: order.customer.name,
+        actorType: "client",
+        parcelId: parcel.id,
+      }).catch((e) => console.error("[puii-mei] Sesizarea automată nu a putut fi deschisă", e));
+    }
+  }
   await logReceptionGps(parcel, corroborateGps(parcel.delivered.evidence, location, noSignalReason));
   // Confirmarea deschide lista de satisfacție.
   const rated = await openRating(updated ?? parcel);

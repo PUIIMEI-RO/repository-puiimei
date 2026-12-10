@@ -64,6 +64,9 @@ export const TABLES: TableSpec[] = [
   { collection: "photos", table: "productie.photos", cols: [t("owner"), t("mime"), t("sha256"), n("size"), ts("at"), t("blobKey")] },
   // comert
   { collection: "preorders", table: "comert.preorders", cols: [uq(t("number")), uq(t("trackingToken")), LOT(), fk(t("customerUserId"), "identitate.users"), fk(t("zoneId"), "logistica.zones"), t("status"), n("birds"), ts("createdAt"), b("marketingConsent"), t("parentNumber")] },
+  // C06 (v5): sesizările / reclamațiile și evenimentele lor (mesaje publice, note interne, schimbări de stare).
+  { collection: "support-cases", table: "comert.support_cases", cols: [fk(t("preorderId"), "comert.preorders"), LOT(), FARM(), t("category"), t("priority"), t("status"), ts("openedAt")] },
+  { collection: "case-events", table: "comert.case_events", cols: [fk(t("caseId"), "comert.support_cases"), t("kind"), t("visibility"), ts("at")] },
   { collection: "interest-signups", table: "comert.interest_signups", cols: [ts("createdAt")] },
   { collection: "contact-messages", table: "comert.contact_messages", cols: [ts("createdAt")] },
   // logistica

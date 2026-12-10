@@ -51,13 +51,14 @@ export type IncidentDecision = "conform-dupa-evaluare" | "retras";
  * „temperatura” = deschis automat de server; celelalte le raportează curierul la predare (GC08-11):
  * clientul absent, refuzul, lipsa coletului, deteriorarea.
  */
-export type IncidentKind = "temperatura" | "client-absent" | "refuz" | "lipsa" | "deteriorat";
+export type IncidentKind = "temperatura" | "client-absent" | "refuz" | "lipsa" | "deteriorat" | "siguranta-alimentara";
 export const incidentKindLabels: Record<IncidentKind, string> = {
   temperatura: "Temperatură neconformă",
   "client-absent": "Client absent",
   refuz: "Clientul refuză coletul",
   lipsa: "Colet lipsă",
   deteriorat: "Colet deteriorat",
+  "siguranta-alimentara": "Sesizare de siguranță alimentară pe lot (C06)",
 };
 export const REPORTABLE_KINDS = ["client-absent", "refuz", "lipsa", "deteriorat"] as const satisfies readonly IncidentKind[];
 export type ReportableKind = (typeof REPORTABLE_KINDS)[number];
@@ -68,6 +69,7 @@ export const resumeLabels: Record<IncidentKind, string> = {
   refuz: "Reîncearcă predarea",
   lipsa: "Coletul a fost găsit",
   deteriorat: "Conform după evaluare",
+  "siguranta-alimentara": "Lot conform după evaluarea veterinară",
 };
 
 export interface ParcelIncident {

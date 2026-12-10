@@ -113,3 +113,9 @@ exacte și fără datele altor clienți. La „Cifrele comenzii” vezi:
 - furajul (tipul și câte hrăniri s-au notat), fără costuri.
 La jurnal vezi și schița traseului țarcurilor tale (14 poziții), cu poziția de azi; schița nu e o hartă și nu arată
 locul exact.
+
+### Ajutor și reclamații (09.12.2026)
+Din pagina comenzii, „Ajutor și reclamații”: alegi despre ce e vorba, descrii problema și trimiți. Vezi răspunsurile
+noastre și poți scrie în continuare. Când îți propunem o soluție, o accepți sau o contești. După ce sesizarea e
+închisă, o poți evalua sau redeschide. Dacă la confirmarea primirii semnalezi o problemă, sesizarea se deschide
+automat. Problemele de siguranță alimentară (de exemplu, produs care nu a fost ținut la rece) au prioritate maximă.

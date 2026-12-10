@@ -7,6 +7,8 @@ _Ultima actualizare: 28 noiembrie 2026_
 
 ## De construit (etapele următoare)
 
+- [ ] (09.12.2026) C06: termenele sesizărilor (P1 4 h, P2 24 h, P3 72 h, P4 7 zile) — de validat de fondator; asistent AI cu transfer către om; atașamente; coada managerului local; roluri medic veterinar / financiar (ADR-025).
+
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).
 - [ ] (09.12.2026) C02: politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).
 

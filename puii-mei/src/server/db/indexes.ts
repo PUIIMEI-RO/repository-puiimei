@@ -20,6 +20,8 @@ export const INDEXED_FIELDS = {
   "care-checks": ["date"],
   equipment: ["farmSlug"],
   "equipment-incidents": ["farmSlug"],
+  "support-cases": ["preorderId", "farmSlug", "status"],
+  "case-events": ["caseId"],
 } as const satisfies Record<string, readonly string[]>;
 
 /**
