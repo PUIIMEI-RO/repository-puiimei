@@ -220,3 +220,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 - Teste noi: circuitul sintetic G → C (GC08-20) și testele negative pe C07 / C08 (GC08-19).
 - Decizia fondatorului (10.12.2026): **nu există rambursare** (confirmă modelul de avans din 09.12). Criteriul
   GC08-07 „refund aprobat” nu se aplică. Textele din cod și din Admin care mai vorbeau de „restituire” au fost corectate.
+
+## C08 pasul 2 + corectură (10.12.2026, Claude)
+- Agenda de adrese versionată, cu reevaluare GEO-80, și schimbarea e-mailului prin cod pe adresa nouă. Notificările
+  merg la contactele verificate ale contului (ADR-027).
+- **Corectură:** ziua lotului se calculează pe calendarul României (`calendarDaysSince`), nu din ore. Înainte, un lot
+  pornit în timpul orei de vară trecea iarna la ziua următoare la 23:00. Pe serverul în UTC trecea abia la 02:00.

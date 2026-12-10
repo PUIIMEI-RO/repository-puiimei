@@ -109,7 +109,7 @@ export interface AccountRequest {
 
 export interface ContactChange {
   at: string;
-  field: "name" | "phone";
+  field: "name" | "phone" | "email";
   from: string;
   to: string;
 }
@@ -122,7 +122,7 @@ export function normalizePhone(raw: string): string | null {
 
 /** Exportul datelor proprii: doar ce ține de titular, fără secrete (parolă, chei MFA, tokenuri, sesiuni brute). */
 export function exportBundle(input: {
-  user: { id: string; email: string; name: string; phone: string; role: string; createdAt: string; lastLoginAt?: string; contactHistory?: ContactChange[] };
+  user: { id: string; email: string; name: string; phone: string; role: string; createdAt: string; lastLoginAt?: string; contactHistory?: ContactChange[]; addresses?: unknown[] };
   orders: unknown[];
   prefs: unknown;
   sessions: Pick<AuthSession, "createdAt" | "lastSeenAt" | "device" | "method" | "revokedAt">[];
@@ -134,7 +134,7 @@ export function exportBundle(input: {
   return {
     generat: input.at,
     format: "puii-mei/export-date-personale/v1",
-    cont: { id: user.id, email: user.email, nume: user.name, telefon: user.phone, rol: user.role, creat: user.createdAt, ultimaAutentificare: user.lastLoginAt ?? null, istoricDateContact: user.contactHistory ?? [] },
+    cont: { id: user.id, email: user.email, nume: user.name, telefon: user.phone, rol: user.role, creat: user.createdAt, ultimaAutentificare: user.lastLoginAt ?? null, istoricDateContact: user.contactHistory ?? [], adrese: user.addresses ?? [] },
     comenzi: input.orders,
     preferinteNotificari: input.prefs,
     sesiuni: input.sessions.map((s) => ({ creata: s.createdAt, vazutaUltimaData: s.lastSeenAt, dispozitiv: s.device, metoda: s.method, revocata: s.revokedAt ?? null })),
