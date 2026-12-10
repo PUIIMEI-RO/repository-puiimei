@@ -33,10 +33,22 @@ Turnul ICA v6: tabelele `control.notify_prefs` și `control.notify_log` (aditive
 - **Mesajele externe** sunt minimaliste: subiect, o frază și linkul la pagina comenzii (care cere PIN / cont, VAMA).
   O gardă (`externalSafe`) refuză orice text cu IBAN sau coordonate.
 - **Șabloanele** sunt în română și engleză; limba se alege din preferințe.
+- **Rezumatul săptămânal (decizia fondatorului, 10.12.2026)** — `src/lib/weekly-summary.ts`, `src/server/weekly-digest.ts`:
+  - pleacă **automat după ultima îngrijire a puilor din săptămână**: când toți pașii zilei sunt confirmați („Făcut” sau
+    notarea din jurnal) în ultima zi de îngrijire a săptămânii. Aceasta e duminica (ora României) sau ultima zi de
+    creștere a lotului, dacă vine mai devreme;
+  - verificarea rulează după commit-ul confirmării, deci o eroare nu poate anula confirmarea gospodarului;
+  - se trimite fiecărui client activ al lotului, o singură dată pe lot și săptămână;
+  - conține ziua lotului, zilele cu îngrijire notată, hrănirile, mutările, fotografiile, pierderile (doar numere) și
+    informativele săptămânii; după trimitere, acestea se marchează „trimis în rezumat”;
+  - **la cerere**, clientul vede pe pagina „Notificări” rezumatul **parțial** al săptămânii în curs (incompletă, până
+    azi), fără să se trimită nimic;
+  - „Rezumate restante” (Admin / `/api/cron/rezumat-clienti`, neprogramat) acoperă săptămânile în care îngrijirea de
+    la sfârșit n-a fost confirmată complet.
 
 ## Ce rămâne nedecis (nu se setează fără decizie, mandat CP-GC08)
-- Ziua și ora rezumatului săptămânal: jobul `/api/cron/rezumat-clienti` NU e programat. Adminul îl poate rula manual
-  din „Comunicări” și nu trimite de două ori.
+- Ce se întâmplă dacă îngrijirea de la sfârșitul săptămânii nu se confirmă complet: acum rezumatul nu pleacă automat;
+  îl trimite Adminul, din „Rezumate restante”.
 - Pragul de escaladare a mesajelor critice necitite: `criticalUnreadHours = null`, deci fără escaladare automată.
 - Momentul preanunțului: îl declanșează Adminul, manual, cu confirmarea sezonului.
 - Temeiurile juridice pentru canalele esențiale și textul acordului comercial: de validat juridic.

@@ -10,6 +10,7 @@ import { canViewOrder } from "@/server/order-access";
 import { preorderRepository } from "@/server/repositories/preorders";
 import { notifyLog, prefsOf, recipientKey } from "@/server/notify";
 import { outboxStatuses } from "@/server/outbox";
+import { partialWeekSummary } from "@/server/weekly-digest";
 import { savePrefsAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +26,8 @@ export default async function OrderNotificationsPage({ params, searchParams }: P
   const [prefs, history] = await Promise.all([prefsOf(recipientKey(order)), notifyLog.byOrder(order.id)]);
   const statuses = await outboxStatuses(history.flatMap((r) => r.channels.map((c) => c.outboxId).filter((x): x is string => Boolean(x))));
   const optedIn = prefs.preannounce && consentValid(prefs.consent);
+  // C07: la cerere, rezumatul parțial al săptămânii în curs (nu trimite nimic).
+  const summary = sp.rezumat === "1" ? await partialWeekSummary(order) : null;
   return (
     <ClientShell number={order.number} token={token}>
       <Container className="max-w-3xl py-10">
@@ -46,6 +49,19 @@ export default async function OrderNotificationsPage({ params, searchParams }: P
           <p className="text-xs text-muted">E-mailurile importante despre comandă nu se pot opri: fac parte din contract.</p>
           <button className={buttonClasses("primary", "md")}>Salvează</button>
         </form>
+        <h2 className="mt-10 text-xl font-semibold">Rezumatul săptămânii</h2>
+        <p className="mt-1 text-sm text-muted">Îl primești automat după ultima îngrijire a puilor din săptămână. Până atunci, îl poți vedea parțial, oricând.</p>
+        {sp.rezumat === "1" ? (
+          summary ? (
+            <ul className="mt-3 space-y-1 rounded-3xl bg-white p-5 text-sm ring-1 ring-forest-900/10" data-week-summary data-partial={summary.partial ? "1" : "0"}>
+              {summary.lines.map((l, i) => <li key={i}>{l}</li>)}
+            </ul>
+          ) : (
+            <p className="mt-3 text-sm text-muted" data-week-summary>Lotul comenzii n-a început încă; rezumatul apare după prima zi de creștere.</p>
+          )
+        ) : (
+          <Link href={`/comanda/${token}/notificari?rezumat=1`} className={`${buttonClasses("ghost", "md")} mt-3`} data-week-summary-link>Vezi rezumatul de până acum</Link>
+        )}
         <h2 className="mt-10 text-xl font-semibold">Ce ți-am trimis</h2>
         {history.length === 0 ? (
           <p className="mt-2 text-muted">Încă nimic.</p>

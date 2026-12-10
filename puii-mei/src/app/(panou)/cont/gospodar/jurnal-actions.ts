@@ -11,6 +11,7 @@ import { lotRepository } from "@/server/repositories/catalog";
 import { photoRepository } from "@/server/repositories/delivery";
 import { growthLogRepository } from "@/server/repositories/growth-log";
 import { auditedAction } from "@/server/audit";
+import { scheduleWeekDigestCheck } from "@/server/weekly-digest";
 
 export type GrowthFormState = { status: "idle" } | { status: "ok"; message: string } | { status: "error"; error: string };
 
@@ -76,6 +77,8 @@ async function addGrowthEntryAction__impl(_p: GrowthFormState, formData: FormDat
     vetName: type === "veterinar" ? vetName : undefined,
     by: `${user.name} (${user.role})`,
   });
+  // C07: o notare din jurnal (mutare, poză) poate fi ultimul pas al săptămânii ⇒ rezumatul pleacă automat.
+  await scheduleWeekDigestCheck(lot.code);
   revalidatePath("/cont/gospodar", "layout");
   revalidatePath("/cont/manager", "layout");
   revalidatePath("/admin", "layout");

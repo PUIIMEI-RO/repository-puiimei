@@ -26,7 +26,8 @@ export default async function AdminCommunicationsPage({ searchParams }: PageProp
       <h1 className="text-2xl font-semibold">Comunicări cu clienții</h1>
       <p className="mt-1 text-sm text-slate-500">
         Importantele pleacă imediat (aplicație, e-mail, SMS); informativele intră în rezumatul săptămânal. „Expediat” nu înseamnă „citit”.
-        Escaladarea mesajelor critice necitite și ora rezumatului sunt oprite până la o decizie.
+        Rezumatul săptămânal pleacă automat după ultima îngrijire a puilor din săptămână. Escaladarea mesajelor critice
+        necitite e oprită până la o decizie.
       </p>
       {note && <p role="status" className="mt-4 rounded-xl bg-slate-50 p-3 text-sm">{note}</p>}
       <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -42,9 +43,9 @@ export default async function AdminCommunicationsPage({ searchParams }: PageProp
           <button className="rounded-lg bg-slate-900 px-3 py-1.5 text-white">Trimite anunțul</button>
         </form>
         <form action={digestAction} className="space-y-2 rounded-2xl bg-white p-4 text-sm ring-1 ring-slate-200" data-digest>
-          <h2 className="font-semibold">Rezumatul săptămânal</h2>
-          <p className="text-slate-500">Trimite rezumatul săptămânii trecute celor care îl au activ. O a doua rulare nu mai trimite nimic.</p>
-          <button className="rounded-lg bg-slate-900 px-3 py-1.5 text-white">Trimite rezumatul</button>
+          <h2 className="font-semibold">Rezumate restante</h2>
+          <p className="text-slate-500">Dacă îngrijirea de la sfârșitul săptămânii trecute n-a fost confirmată complet, rezumatul automat n-a plecat. Aici trimiți noutățile rămase în așteptare. O a doua rulare nu mai trimite nimic.</p>
+          <button className="rounded-lg bg-slate-900 px-3 py-1.5 text-white">Trimite rezumatele restante</button>
         </form>
       </div>
       <h2 className="mt-8 text-lg font-semibold">Ultimele comunicări</h2>

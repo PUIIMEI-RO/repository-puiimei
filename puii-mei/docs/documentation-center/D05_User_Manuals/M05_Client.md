@@ -128,5 +128,6 @@ Din pagina comenzii, „Notificări”:
 - poți opta pentru preanunțul și anunțul de deschidere a precomenzilor. Acordul îl poți retrage oricând. Nu se face
   nicio comandă sau rezervare automată.
 
-Mesajele importante (plată, livrare, contract, siguranță) vin imediat. Noutățile despre creștere vin o dată pe
-săptămână. Tot acolo vezi ce ți-am trimis și pe ce canal; „expediat” nu înseamnă că mesajul a fost citit.
+Mesajele importante (plată, livrare, contract, siguranță) vin imediat. Noutățile despre creștere vin într-un rezumat
+săptămânal, după ultima îngrijire a puilor din săptămână. Oricând, la „Vezi rezumatul de până acum”, vezi rezumatul
+parțial al săptămânii în curs. Tot acolo vezi ce ți-am trimis și pe ce canal; „expediat” nu înseamnă că mesajul a fost citit.

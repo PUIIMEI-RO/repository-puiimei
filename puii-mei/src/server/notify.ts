@@ -94,7 +94,7 @@ export async function notify({ event, eventKey, order, params = {} }: NotifyInpu
         to: order.customer.email,
         subject: msg.subject,
         text: `${hello}\n\n${msg.body}\n\n${link}\n\nPuii mei`,
-        html: `<p>${esc(hello)}</p><p>${esc(msg.body)}</p><p><a href="${link}">${prefs.lang === "en" ? "My order" : "Comanda mea"}</a></p><p>Puii mei</p>`,
+        html: `<p>${esc(hello)}</p><p>${esc(msg.body).replace(/\n/g, "<br>")}</p><p><a href="${link}">${prefs.lang === "en" ? "My order" : "Comanda mea"}</a></p><p>Puii mei</p>`,
       });
       channels.push({ channel: ch, key, state: "pus-in-coada", outboxId });
     } else {

@@ -202,3 +202,5 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   rezumatul săptămânal, comercialele doar cu acord valid verificat la expediere. Deduplicare pe eveniment / destinatar /
   canal / șablon. Evidența comunicărilor (expediat ≠ citit), fără adrese în ea. Șabloane RO / EN. Preferințele
   clientului pe pagina comenzii; „Comunicări” în Admin. Turnul ICA v6. ADR-026; E2E `c07-notificari`.
+- Decizia fondatorului (10.12.2026): rezumatul săptămânal pleacă automat după ultima îngrijire a puilor din săptămână
+  (toți pașii confirmați duminică sau în ultima zi a lotului); la cerere, rezumat parțial pentru săptămâna incompletă.

@@ -4,8 +4,9 @@ import { isoWeek } from "@/lib/notify";
 import { runWeeklyDigest } from "@/server/notify";
 
 /**
- * C07: rezumatul săptămânal pentru clienți. NU e programat (lipsește intenționat din vercel.json: ziua și ora rămân de
- * decis). Apel protejat cu `Authorization: Bearer <CRON_SECRET>`. `?proba=1`: doar numără, nu trimite și nu marchează.
+ * C07: rezumatele restante (informativele care n-au intrat într-un rezumat automat de lot, ex. îngrijirea de la sfârșitul
+ * săptămânii n-a fost confirmată complet). Rezumatul normal pleacă automat după ultima îngrijire a săptămânii
+ * (src/server/weekly-digest.ts). NU e programat. Apel protejat cu `Authorization: Bearer <CRON_SECRET>`. `?proba=1`: doar numără, nu trimite și nu marchează.
  */
 export const dynamic = "force-dynamic";
 

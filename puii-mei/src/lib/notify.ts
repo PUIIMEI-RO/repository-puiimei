@@ -5,7 +5,8 @@
  *
  * Reguli (CP-GC08, C07):
  * - importante → imediat: în aplicație + e-mail + SMS (dacă există telefon și SMS-ul nu e oprit); rezumatul nu le amână;
- * - informative → în aplicație imediat; pe e-mail doar în rezumatul săptămânal (dacă e activ în preferințe);
+ * - informative → în aplicație imediat; pe e-mail doar în rezumatul săptămânal (dacă e activ în preferințe), care pleacă
+ *   automat după ultima îngrijire a puilor din săptămână (lib/weekly-summary; decizia fondatorului, 10.12.2026);
  * - comerciale (preanunț / deschiderea precomenzilor) → doar cu consimțământ valid pe versiunea curentă, verificat și la
  *   expediere; un consimțământ revocat oprește trimiterea; mesajul NU creează comandă sau rezervare;
  * - esențialele nu se pot opri pe e-mail (doar SMS-ul și rezumatul sunt opționale);
@@ -38,6 +39,7 @@ export type NotifyEvent =
   | "siguranta-alimentara"
   | "securitate-cont"
   | "productie-actualizare"
+  | "rezumat-saptamanal"
   | "preanunt-precomenzi"
   | "deschidere-precomenzi";
 
@@ -66,6 +68,8 @@ export const CATALOG: Record<NotifyEvent, EventSpec> = {
   "siguranta-alimentara": { category: "siguranta-alimentara", importance: "importanta", essential: true, action: true, critical: true },
   "securitate-cont": { category: "securitate", importance: "importanta", essential: true, action: true, critical: true },
   "productie-actualizare": { category: "productie", importance: "informativa", essential: true, action: false },
+  /** Rezumatul lotului: pleacă după ultima îngrijire a săptămânii (lib/weekly-summary), pe e-mail dacă e activ. */
+  "rezumat-saptamanal": { category: "productie", importance: "informativa", essential: true, action: false },
   "preanunt-precomenzi": { category: "loturi-viitoare", importance: "informativa", essential: false, action: false },
   "deschidere-precomenzi": { category: "loturi-viitoare", importance: "informativa", essential: false, action: false },
 };
@@ -147,6 +151,10 @@ export function plan(event: NotifyEvent, prefs: NotifyPrefs, contact: Contact): 
   if (!spec.essential && !(prefs.preannounce && consentValid(prefs.consent))) return { now: [], digest: false, blocked: "fără consimțământ comercial valid" };
   const now: Channel[] = [];
   if (contact.account) now.push("in-app");
+  if (event === "rezumat-saptamanal") {
+    if (prefs.digest && contact.email) now.push("email");
+    return { now, digest: false };
+  }
   if (spec.importance === "importanta") {
     if (contact.email) now.push("email");
     if (contact.phone && prefs.sms) now.push("sms");
@@ -190,6 +198,7 @@ const ro: Record<NotifyEvent, T> = {
   "siguranta-alimentara": (p) => ({ subject: `Important: comanda ${p.number}`, body: "Avem o informare de siguranță alimentară pentru comanda ta. Deschide pagina comenzii acum." }),
   "securitate-cont": () => ({ subject: "Alertă de securitate pentru contul tău", body: "Am observat o acțiune sensibilă în contul tău. Dacă nu ai fost tu, schimbă accesul și scrie-ne." }),
   "productie-actualizare": (p) => ({ subject: `Noutăți despre lotul ${p.lotCode ?? ""}`, body: p.extra ?? "Am adăugat noutăți despre creșterea lotului tău." }),
+  "rezumat-saptamanal": (p) => ({ subject: `Rezumatul săptămânii pentru lotul ${p.lotCode ?? ""}`, body: p.extra ?? "Rezumatul săptămânii e pe pagina comenzii." }),
   "preanunt-precomenzi": (p) => ({ subject: "În curând: precomenzile pentru sezonul nou", body: `Precomenzile pentru ${p.season ?? "sezonul următor"} se deschid curând. Nu s-a făcut nicio comandă sau rezervare pentru tine.` }),
   "deschidere-precomenzi": (p) => ({ subject: "Precomenzile s-au deschis", body: `Precomenzile pentru ${p.season ?? "sezonul nou"} sunt deschise. Nu s-a făcut nicio comandă sau rezervare pentru tine: dacă vrei, precomanzi pe site.` }),
 };
@@ -208,6 +217,7 @@ const en: Record<NotifyEvent, T> = {
   "siguranta-alimentara": (p) => ({ subject: `Important: order ${p.number}`, body: "We have a food-safety notice for your order. Please open the order page now." }),
   "securitate-cont": () => ({ subject: "Security alert for your account", body: "We noticed a sensitive action on your account. If it wasn't you, change your access and write to us." }),
   "productie-actualizare": (p) => ({ subject: `News about batch ${p.lotCode ?? ""}`, body: p.extra ?? "We added news about your batch." }),
+  "rezumat-saptamanal": (p) => ({ subject: `Weekly summary for batch ${p.lotCode ?? ""}`, body: p.extra ?? "The weekly summary is on the order page." }),
   "preanunt-precomenzi": (p) => ({ subject: "Coming soon: pre-orders for the new season", body: `Pre-orders for ${p.season ?? "the next season"} open soon. No order or reservation has been made for you.` }),
   "deschidere-precomenzi": (p) => ({ subject: "Pre-orders are open", body: `Pre-orders for ${p.season ?? "the new season"} are open. No order or reservation has been made for you: pre-order on the site if you wish.` }),
 };
