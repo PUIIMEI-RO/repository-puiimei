@@ -24,7 +24,7 @@ export async function sendSms(to: string, text: string, { immediate = false } = 
   if (!to) return false;
   if (immediate) return smsEnabled() && (await deliverSms({ to, text })).ok;
   const { enqueue } = await import("./outbox");
-  return enqueue("sms", { to, text });
+  return Boolean(await enqueue("sms", { to, text }));
 }
 
 export async function deliverSms({ to, text }: { to: string; text: string }): Promise<{ ok: boolean; error?: string }> {

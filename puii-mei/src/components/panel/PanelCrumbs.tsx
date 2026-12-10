@@ -12,6 +12,7 @@ const LABELS: Record<string, string> = {
   "/admin/monitorizare": "Monitorizare creștere",
   "/admin/calitate": "Calitate",
   "/admin/sesizari": "Sesizări",
+  "/admin/comunicari": "Comunicări",
   "/admin/documente": "Documente",
   "/admin/investitii": "Investiții",
   "/admin/parteneri": "Solicitări parteneri",

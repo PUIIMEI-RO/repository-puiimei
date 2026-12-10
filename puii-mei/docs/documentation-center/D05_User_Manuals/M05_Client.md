@@ -119,3 +119,14 @@ Din pagina comenzii, „Ajutor și reclamații”: alegi despre ce e vorba, desc
 noastre și poți scrie în continuare. Când îți propunem o soluție, o accepți sau o contești. După ce sesizarea e
 închisă, o poți evalua sau redeschide. Dacă la confirmarea primirii semnalezi o problemă, sesizarea se deschide
 automat. Problemele de siguranță alimentară (de exemplu, produs care nu a fost ținut la rece) au prioritate maximă.
+
+### Notificări (10.12.2026)
+Din pagina comenzii, „Notificări”:
+- alegi limba mesajelor (română / engleză);
+- pornești sau oprești SMS-ul pentru mesajele importante;
+- pornești sau oprești rezumatul săptămânal pe e-mail;
+- poți opta pentru preanunțul și anunțul de deschidere a precomenzilor. Acordul îl poți retrage oricând. Nu se face
+  nicio comandă sau rezervare automată.
+
+Mesajele importante (plată, livrare, contract, siguranță) vin imediat. Noutățile despre creștere vin o dată pe
+săptămână. Tot acolo vezi ce ți-am trimis și pe ce canal; „expediat” nu înseamnă că mesajul a fost citit.

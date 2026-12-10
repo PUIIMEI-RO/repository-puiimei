@@ -22,14 +22,14 @@ async function deliver(kind: OutboxKind, payload: EmailPayload | SmsPayload, id:
   return deliverSms(payload as SmsPayload);
 }
 
-/** Pune mesajul în coadă (în tranzacția curentă, dacă există) și programează trimiterea după commit. */
+/** Pune mesajul în coadă (în tranzacția curentă, dacă există) și programează trimiterea după commit. Întoarce id-ul. */
 export async function enqueue(kind: OutboxKind, payload: EmailPayload | SmsPayload) {
   const m = newMessage(randomUUID(), kind, payload, new Date());
   await store.append(COLLECTION, m);
   await store.afterCommit(async () => {
     await drain([m.id]);
   });
-  return true;
+  return m.id;
 }
 
 async function sendOne(id: string) {
@@ -61,6 +61,16 @@ async function sendOne(id: string) {
 }
 
 /** Mesajele care nu au plecat (în așteptare, în curs, eșuate definitiv, canal neconfigurat), cele mai noi întâi. */
+/** Starea reală a unor mesaje (pentru evidența comunicărilor C07: expediat ≠ citit). */
+export async function outboxStatuses(ids: string[]) {
+  const out = new Map<string, string>();
+  for (const id of new Set(ids)) {
+    const m = await store.get<OutboxMessage>(COLLECTION, id);
+    if (m) out.set(id, m.status);
+  }
+  return out;
+}
+
 export async function unsentMessages(limit = 200) {
   const items = await store.findBy<OutboxMessage>(COLLECTION, "status", ["pending", "sending", "dead", "skipped"]);
   return items.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, limit);

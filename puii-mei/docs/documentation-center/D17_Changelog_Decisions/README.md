@@ -196,3 +196,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   conversație publică și note interne invizibile clientului, flux cu acceptarea sau contestarea soluției, evaluare.
   O problemă semnalată la primire devine automat sesizare; P1 (siguranță) blochează coletele nepredate din lot. Turnul
   ICA v5. ADR-025; E2E `sesizari`.
+
+## CP-GC08 — C07 (10.12.2026, Claude)
+- Notificări pe eveniment canonic: importantele imediat (aplicație, e-mail, SMS după preferințe), informativele în
+  rezumatul săptămânal, comercialele doar cu acord valid verificat la expediere. Deduplicare pe eveniment / destinatar /
+  canal / șablon. Evidența comunicărilor (expediat ≠ citit), fără adrese în ea. Șabloane RO / EN. Preferințele
+  clientului pe pagina comenzii; „Comunicări” în Admin. Turnul ICA v6. ADR-026; E2E `c07-notificari`.
