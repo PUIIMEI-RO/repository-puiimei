@@ -98,6 +98,11 @@ export const TABLES: TableSpec[] = [
   // C07 (v6): preferințele de notificare (id = cheia destinatarului) și evidența comunicărilor (o înregistrare pe
   // eveniment și destinatar, cu starea pe fiecare canal; fără adrese de e-mail / telefoane în ea).
   { collection: "notify-prefs", table: "control.notify_prefs", cols: [ts("updatedAt")] },
+  // C08 (v7): sesiunile verificate pe server, provocările OTP (doar amprenta codului) și cererile titularului
+  // (dezactivare); nimic nu se șterge automat.
+  { collection: "auth-sessions", table: "control.auth_sessions", cols: [t("userId"), ts("expiresAt")] },
+  { collection: "auth-challenges", table: "control.auth_challenges", cols: [t("userId"), ts("expiresAt")] },
+  { collection: "account-requests", table: "control.account_requests", cols: [t("userId"), t("status")] },
   { collection: "notify-log", table: "control.notify_log", cols: [t("recipient"), t("event"), t("importance"), t("preorderId"), ts("at"), t("digestWeek")] },
   // proiectii
   { collection: "read-models", table: "proiectii.read_models", cols: [ts("computedAt")] },

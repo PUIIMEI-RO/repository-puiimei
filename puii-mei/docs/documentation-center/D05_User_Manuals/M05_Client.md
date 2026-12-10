@@ -131,3 +131,14 @@ Din pagina comenzii, „Notificări”:
 Mesajele importante (plată, livrare, contract, siguranță) vin imediat. Noutățile despre creștere vin într-un rezumat
 săptămânal, după ultima îngrijire a puilor din săptămână. Oricând, la „Vezi rezumatul de până acum”, vezi rezumatul
 parțial al săptămânii în curs. Tot acolo vezi ce ți-am trimis și pe ce canal; „expediat” nu înseamnă că mesajul a fost citit.
+
+### Intrarea în cont și „Setări și securitate” (10.12.2026)
+La fiecare intrare în cont scrii parola și apoi codul de 6 cifre primit pe e-mail. Nu există „ține-mă minte”: după ce
+închizi browserul, intri din nou. În „Setări și securitate”:
+- vezi pe ce dispozitive ești conectat și închizi orice altă sesiune;
+- corectezi numele și telefonul;
+- descarci datele tale într-un fișier;
+- ceri dezactivarea contului.
+
+Pentru acțiunile acestea îți cerem parola. Dacă ai o comandă în curs sau o sesizare deschisă, cererea de dezactivare
+așteaptă până se încheie. Contul nu se șterge: comenzile și actele se păstrează cât cere legea.

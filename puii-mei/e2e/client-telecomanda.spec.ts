@@ -1,4 +1,5 @@
 import { expect, test, type Browser } from "@playwright/test";
+import { completeOtp } from "./otp";
 import { randomBytes, randomUUID, scryptSync } from "node:crypto";
 import pg from "pg";
 
@@ -58,6 +59,7 @@ async function login(browser: Browser, username: string, viewport = { width: 390
   await page.fill("input[name=email]", username);
   await page.fill("input[name=password]", PW);
   await page.click("button[type=submit]");
+  await completeOtp(page, `${username}@test.ro`);
   await page.waitForURL(/\/cont\/client/);
   return page;
 }

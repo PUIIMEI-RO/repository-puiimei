@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { activateAccount, login, type AuthFormState } from "@/app/(site)/cont/actions";
+import { activateAccount, login, verifyOtp, type AuthFormState } from "@/app/(site)/cont/actions";
 import { inputClasses } from "./Field";
 import { SubmitButton } from "./SubmitButton";
 
@@ -15,8 +15,28 @@ function ErrorBox({ state }: { state: AuthFormState }) {
   ) : null;
 }
 
+/** C08: al doilea pas pentru clienți — codul unic primit pe e-mail (la fiecare sesiune, fără „ține-mă minte”). */
+function OtpForm({ to, message }: { to: string; message?: string }) {
+  const [state, formAction] = useActionState(verifyOtp, initial);
+  const note = state.status === "otp" ? state.message : message;
+  return (
+    <form action={formAction} className="space-y-5" data-otp-form>
+      <ErrorBox state={state} />
+      {note && <p role="alert" className="rounded-2xl bg-red-50 p-4 text-sm font-medium text-red-800">{note}</p>}
+      <p className="text-sm text-muted">Ți-am trimis un cod de 6 cifre pe {to}. Îl ceri la fiecare intrare în cont; e valabil câteva minute.</p>
+      <div>
+        <label htmlFor="code" className="mb-1.5 block text-sm font-semibold text-forest-900">Codul din e-mail</label>
+        <input id="code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" required className={inputClasses} />
+      </div>
+      <SubmitButton pendingText="Se verifică…">Confirmă codul</SubmitButton>
+      {state.status === "error" && <a href="/cont/autentificare" className="block text-sm underline">Autentifică-te din nou</a>}
+    </form>
+  );
+}
+
 export function LoginForm({ returnTo }: { returnTo?: string }) {
   const [state, formAction] = useActionState(login, initial);
+  if (state.status === "otp") return <OtpForm to={state.to} message={state.message} />;
   return (
     <form action={formAction} className="space-y-5">
       <ErrorBox state={state} />

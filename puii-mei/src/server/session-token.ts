@@ -17,6 +17,8 @@ export interface SessionPayload {
   v: number;
   /** expirare, în secunde (epoch). */
   exp: number;
+  /** C08: id-ul sesiunii verificate pe server (revocabilă individual). */
+  sid?: string;
 }
 
 /** Lungimea minimă a cheii de semnare (caractere). */

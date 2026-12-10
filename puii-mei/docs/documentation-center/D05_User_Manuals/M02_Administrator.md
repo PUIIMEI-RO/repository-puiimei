@@ -118,3 +118,8 @@ SMS expediat / în curs / eșuat / canal neconfigurat. Mesajele eșuate se retri
   trimite nimic;
 - trimiți preanunțul sau anunțul de deschidere a precomenzilor pentru un sezon. Scrii sezonul de două ori, pentru
   confirmare. Pleacă doar către clienții care au optat, o singură dată pe sezon, fără nicio rezervare.
+
+### Cereri de cont (10.12.2026)
+„Cereri de cont” arată cererile de dezactivare trimise de clienți, cu obligațiile active (comenzi în curs, sesizări
+deschise). La „Dezactivează contul” obligațiile se verifică din nou. Dacă mai există, cererea rămâne în așteptare.
+Dacă nu, contul se dezactivează (nu se șterge) și toate sesiunile lui se închid. Poți și respinge cererea, cu o notă.

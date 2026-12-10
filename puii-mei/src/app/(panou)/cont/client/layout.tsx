@@ -11,6 +11,7 @@ export default async function ClientLayout({ children }: LayoutProps<"/cont/clie
     { href: "/cont/client", label: "Comanda mea", short: "Comanda mea", icon: "comenzi", exact: true, tab: true },
     { href: "/cont/client/crestere", label: "Creștere", short: "Creștere", icon: "crestere", tab: true },
     { href: "/cont/client/ajutor", label: "Ajutor", short: "Ajutor", icon: "ajutor", tab: true },
+    { href: "/cont/client/setari", label: "Setări și securitate", short: "Setări", icon: "securitate" },
   ];
   // nav-permis: întoarcerea explicită în Admin (doar pentru administrator).
   if (user.role === "admin") items.push({ href: "/admin", label: "← Panou admin", short: "Admin", icon: "inapoi" });

@@ -2,7 +2,10 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { User, UserRole } from "@/lib/domain";
-import { SESSION_COOKIE, SESSION_DAYS, decodeSession, encodeSession } from "./session-token";
+import { cache } from "react";
+import { policyFor, type AuthSession } from "@/lib/account-security";
+import { SESSION_COOKIE, decodeSession, encodeSession } from "./session-token";
+import { checkSession, createSession, revokeSession } from "./auth-sessions";
 import { userRepository } from "./repositories/users";
 import { isMasterUser, parseMasterUsers } from "@/lib/master-access";
 
@@ -23,31 +26,45 @@ export function envAdmin(): User | null {
   };
 }
 
-/** Utilizatorul autentificat (verifică semnătura, versiunea sesiunii și statusul contului). */
-export async function getCurrentUser(): Promise<User | null> {
+/** Sesiunea curentă (C08): semnătura cookie-ului + înregistrarea de pe server, validă și nerevocată. O dată pe cerere. */
+export const currentSession = cache(async (): Promise<{ user: User; session: AuthSession } | null> => {
   const jar = await cookies();
   const payload = decodeSession(jar.get(SESSION_COOKIE)?.value);
   if (!payload) return null;
-  if (payload.uid === ENV_ADMIN_ID) return envAdmin();
-  const user = await userRepository.byId(payload.uid);
+  const user = payload.uid === ENV_ADMIN_ID ? envAdmin() : await userRepository.byId(payload.uid);
   if (!user || user.status !== "activ" || user.sessionVersion !== payload.v || user.role !== payload.role) return null;
-  return user;
+  const session = await checkSession(payload.sid, user.id);
+  return session ? { user, session } : null;
+});
+
+/** Utilizatorul autentificat (semnătură, sesiune pe server, versiunea sesiunii și statusul contului). */
+export async function getCurrentUser(): Promise<User | null> {
+  return (await currentSession())?.user ?? null;
 }
 
-export async function startSession(user: User) {
+/**
+ * Pornește o sesiune nouă (C08): înregistrare pe server + cookie. Pentru client, cookie de sesiune al browserului, FĂRĂ
+ * durată persistentă („ține-mă minte” nu există): o sesiune nouă de browser cere din nou autentificarea. Celelalte
+ * roluri păstrează durata de până acum (policyFor).
+ */
+export async function startSession(user: User, method: AuthSession["method"] = "parola") {
   const jar = await cookies();
-  const exp = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
-  jar.set(SESSION_COOKIE, encodeSession({ uid: user.id, role: user.role, v: user.sessionVersion, exp }), {
+  const s = await createSession(user, method);
+  const exp = Math.floor(Date.parse(s.expiresAt) / 1000);
+  jar.set(SESSION_COOKIE, encodeSession({ uid: user.id, role: user.role, v: user.sessionVersion, exp, sid: s.id }), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    maxAge: SESSION_DAYS * 86400,
+    ...(policyFor(user.role).persistent ? { maxAge: exp - Math.floor(Date.now() / 1000) } : {}),
   });
+  return s;
 }
 
 export async function endSession() {
   const jar = await cookies();
+  const payload = decodeSession(jar.get(SESSION_COOKIE)?.value);
+  if (payload?.sid) await revokeSession(payload.uid, payload.sid, "ieșire din cont").catch(() => undefined);
   jar.delete(SESSION_COOKIE);
 }
 

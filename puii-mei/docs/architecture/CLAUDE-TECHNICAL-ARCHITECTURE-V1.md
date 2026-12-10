@@ -67,7 +67,7 @@ ca nucleu de producție. Recomand păstrarea interfețelor și a regulilor valid
 | Stil | Tailwind 4.3, tokeni CSS, mod luminos / întunecat (`data-theme`) | `src/app/globals.css` |
 | Validare | Zod 4.6 | `src/lib/validation/*` |
 | Date | `DocumentStore`: PostgreSQL (`pg` 8.16, tabel `documents` JSONB) sau fișiere JSON locale fără `DATABASE_URL` | `src/server/db/*` |
-| Sesiuni | cookie semnat HMAC-SHA256 (`puii_sesiune`, 14 zile), `SESSION_SECRET` obligatoriu în producție | `src/server/session-token.ts`, `session.ts` |
+| Sesiuni | cookie semnat HMAC-SHA256 (`puii_sesiune`) cu id de sesiune pe server (`auth-sessions`, revocabilă); client: sesiune de browser + OTP, 12 h / 2 h; celelalte roluri 14 zile (C08, ADR-027); `SESSION_SECRET` obligatoriu în producție | `src/server/session-token.ts`, `session.ts`, `auth-sessions.ts` |
 | Parole | scrypt (verificare în timp constant) | `src/server/password.ts` |
 | Hărți | Leaflet + OpenStreetMap; imagini satelit Esri | `src/components/maps/*` |
 | QR | `qrcode` | etichete colete |

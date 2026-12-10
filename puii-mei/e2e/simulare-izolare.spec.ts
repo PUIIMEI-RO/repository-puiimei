@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { completeOtp } from "./otp";
 import { randomBytes, randomUUID, scryptSync } from "node:crypto";
 import pg from "pg";
 
@@ -90,6 +91,7 @@ test("precomanda din contul demonstrativ intră doar în simulare și poartă _t
   await page.fill("input[name=email]", username);
   await page.fill("input[name=password]", PW);
   await page.click("button[type=submit]");
+  await completeOtp(page, `${username}@demo.puiimei.ro`);
   await page.waitForURL(/\/cont\/client/);
   const r = await submit(page);
   expect(r.temp).toBe(TEMP);
