@@ -2,8 +2,9 @@
  * ECO-MORT (CP-GC01 §8, GC-10 / GC-11), pur, în bani (întregi). Mortalitatea estimată intră în calculul AVANSULUI ca
  * rezervă temporară; nu majorează prețul / kg și nici suma finală pentru aceeași cantitate. Rezerva nu e taxă, nu e
  * venit al companiei, nu se reportează: la decontarea finală se închide la 0. Totalul final = kg livrate × preț
- * contractual (+ doar componente aprobate contractual). Avansul se creditează O SINGURĂ dată; dacă depășește totalul,
- * diferența intră într-un flux de restituire autorizată, nu în sold negativ. Costul efectiv al mortalității afectează
+ * contractual (+ doar componente aprobate contractual). Avansul se creditează O SINGURĂ dată. NU există rambursare
+ * (fondator, 09.12 și 10.12.2026): avansul nu poate depăși suma finală, diferențele se scad din restul de plată; un
+ * avans peste total (`refundBani` > 0) e o anomalie de date de verificat în Admin, nu o restituire. Costul efectiv al mortalității afectează
  * economia gospodăriei, înregistrat o singură dată.
  *
  * Rata rezervei (fondator, 09.12.2026): cât să acopere o mortalitate de 5%. Ca să rămână puii comandați după o
@@ -75,7 +76,7 @@ export interface FinalSettlement {
   advanceCreditedBani: number;
   /** De plătit de client după avans (≥ 0). */
   toPayBani: number;
-  /** De restituit clientului printr-un flux autorizat (≥ 0), dacă avansul depășește totalul. */
+  /** Avans peste total (≥ 0): anomalie de date de verificat în Admin, NU restituire (nu există rambursare). */
   refundBani: number;
   /** Rezerva după decontare: întotdeauna 0, fără reportare. */
   reserveClosingBani: 0;

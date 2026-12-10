@@ -29,7 +29,7 @@ test("GC-10: costul efectiv se înregistrează o singură dată; peste rezervă 
   assert.equal(st.available, 0);
 });
 
-test("GC-10: avans peste total → restituire autorizată, nu sold negativ; fără supliment de mortalitate", () => {
+test("GC-10: avans peste total → anomalie semnalată (nu există rambursare), nu sold negativ; fără supliment de mortalitate", () => {
   const s = finalSettlement({ deliveredGrams: 15_000, priceBaniPerKg, advanceBani: advance, reserveEvents: [constituted] }); // 450 lei
   assert.equal(s.totalBani, 450 * LEI);
   assert.equal(s.toPayBani, 0);

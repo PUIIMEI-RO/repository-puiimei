@@ -210,3 +210,13 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   de browser, fără „ține-mă minte”, 12 h / 2 h (propus). Celelalte roluri: 14 zile, ca înainte, până la decizie.
 - „Setări și securitate” pentru client: sesiuni active, rectificare cu istoric, export JSON, cerere de dezactivare cu
   obligații active. „Cereri de cont” în Admin: dezactivare fără ștergere. Turnul ICA v7. ADR-027; E2E `c08-securitate`.
+
+## CP-GC08 — P8 (10.12.2026, Claude)
+- Matricea de acceptanță GC08-01…20 (`P8-ACCEPTANTA-CP-GC08-2026-12-10.md`):
+  - 15 criterii implementate și testate;
+  - 3 parțiale: 07, 13, 18;
+  - 1 blocat: 08, plățile;
+  - 1 neimplementat: 12, asistentul AI.
+- Teste noi: circuitul sintetic G → C (GC08-20) și testele negative pe C07 / C08 (GC08-19).
+- Decizia fondatorului (10.12.2026): **nu există rambursare** (confirmă modelul de avans din 09.12). Criteriul
+  GC08-07 „refund aprobat” nu se aplică. Textele din cod și din Admin care mai vorbeau de „restituire” au fost corectate.

@@ -5,7 +5,7 @@ import pg from "pg";
 /**
  * GC08-06 (CP-GC08 C04, ADR-020): decontul pe livrare. Comandă de 10 pui, 30 lei/kg, avans 450 confirmat; se livrează
  * 8 pui / 28 kg → valoare 840, avans creditat 360, de plată 480. La încheiere, restul de avans (90, pentru cei 2 pui
- * nelivrați) se creditează și se restituie. Date sintetice; nicio plată reală.
+ * nelivrați) se scade din restul de plată: nu există rambursare (fondator). Date sintetice; nicio plată reală.
  */
 const url = process.env.DATABASE_URL;
 test.describe.configure({ mode: "serial" });
