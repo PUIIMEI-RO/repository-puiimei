@@ -128,7 +128,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
                   {proposal.parts.length === 0 ? <p>Niciun lot eligibil (sezon, 80 km, locuri libere).</p> : (
                     <ul className="list-disc pl-5">{proposal.parts.map((p) => <li key={p.lotCode}>{p.birds} pui din lotul {p.lotCode}, la {formatLei(p.priceBaniPerKg / 100)} / kg</li>)}</ul>
                   )}
-                  {proposal.remainingDeficit > 0 && <p className="mt-1 text-amber-800">Rămân neacoperiți: {proposal.remainingDeficit} pui (restituire pentru partea nelivrată).</p>}
+                  {proposal.remainingDeficit > 0 && <p className="mt-1 text-amber-800">Rămân neacoperiți: {proposal.remainingDeficit} pui (nu se livrează și nu se facturează; nu există rambursare, diferența se scade din restul de plată).</p>}
                   <p className="mt-1 text-xs text-slate-500">Doar propunere: alocarea efectivă se face separat, cu acordul clientului.</p>
                 </div>
               )

@@ -13,7 +13,7 @@ Stare reală pe `main` la 809af17 (după #182), plus PR-ul P8. Cum se citește u
 | GC08-04 | Modificări doar în etapă / politică, snapshot intact | Implementat + testat | `lib/contract-snapshot.ts` | `contract-snapshot.test.ts`, `contract-versiuni.spec.ts` | #175 |
 | GC08-05 | C03: proiecție autorizată, mortalitate + efect propriu, furaj fără cost | Implementat + testat | `lib/production-view.ts`, ADR-023 | `production-view.test.ts`, `productie-client.spec.ts`, `circuit-gc08.spec.ts` | #178 |
 | GC08-06 | Decont 10 pui / 450 / 480 / 120 / 1050 | Implementat + testat (cu modelul de avans al fondatorului din 09.12) | `lib/delivery-settlement.ts`, ADR-020 | `delivery-settlement.test.ts`, `decont-livrare.spec.ts`, `circuit-gc08.spec.ts` | #172, #176 |
-| GC08-07 | Retry, concurență, rotunjire, avans excedentar, părți decalate | Parțial | `delivery-settlement.ts` | Teste de rotunjire și de părți. | #172 |
+| GC08-07 | Retry, concurență, rotunjire, avans excedentar, părți decalate (fără rambursare: decizia fondatorului) | Parțial | `delivery-settlement.ts`, `mortality-reserve.ts` | Teste de rotunjire și de părți; avansul peste total e anomalie, nu restituire. | #172 |
 | GC08-08 | Plată inițiată / confirmată / reconciliată, webhook | **Blocat** | — | — | — |
 | GC08-09 | QR scoped / anti-replay, foto, GPS și temperatură la fiecare stop | Implementat + testat | `lib/stop-evidence.ts`, `server/delivery.ts` | `stop-evidence.test.ts`, `livrare-dovezi.spec.ts`, `triple-qr.spec.ts` | #149, #173 |
 | GC08-10 | Poziția curierului doar la cerere, prospețime | Implementat + testat | `lib/gps-log.ts` | `gps-log.test.ts`, `gps-curier.spec.ts` | #169 |
@@ -33,16 +33,16 @@ Stare reală pe `main` la 809af17 (după #182), plus PR-ul P8. Cum se citește u
 - **GC08-07.** Nu există încă:
   - un test dedicat de retry / concurență pe plată;
   - avansul excedentar;
-  - rambursarea aprobată. Modelul de avans al fondatorului (09.12) spune că nu există sume de restituit, doar
-    compensare automată din rest, iar criteriul „refund aprobat” intră în conflict cu el. De confirmat dacă refund-ul
-    rămâne doar ca excepție Admin.
+  - **„refund aprobat” nu se aplică.** Decizia fondatorului (09.12, confirmată 10.12.2026): nu există rambursare;
+    avansul nu depășește suma finală, iar diferențele se scad din restul de plată. Un avans peste total e o anomalie de
+    date de verificat în Admin.
 - **GC08-08.** Nu există integrare de plăți. Mandatul interzice plăți reale, iar furnizorul și regimul fiscal nu sunt
   validați. Azi confirmarea e manuală, prin reconciliere de Admin (`feedPayment`).
 - **GC08-12.** Nu există asistent AI în C06; rutarea e automată, pe reguli, iar cazurile ajung la oameni. Criteriul e
   îndeplinit trivial (niciun AI nu acționează), dar componenta AI lipsește.
 - **GC08-13.** Ce există: P1 blochează coletele nepredate ale lotului și listează comenzile afectate; tranzițiile de
   contestare și redeschidere sunt în model. Ce lipsește: testul E2E de redeschidere și deduplicarea
-  compensării / refund-ului (legată de GC08-07 / 08).
+  compensării (fără refund, conform deciziei fondatorului).
 - **GC08-18.** Ce există: rectificare cu istoric, export, dezactivare cu obligații și fără ștergere. Ce lipsește:
   adresele multiple versionate (cu reevaluarea celor 80 km), schimbarea e-mailului prin verificare și retenția
   juridică.
