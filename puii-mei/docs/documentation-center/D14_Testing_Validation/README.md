@@ -41,3 +41,10 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## Actualizare CP-GC08 — 09.12.2026
 GC-01..18 + GC08-01..20, neexecutate ca suită completă; matrice aprobat vs implementat/testat/deployat; scenarii sintetice, verificare VAMA.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## CP-GC08 — P8 acceptanță (10.12.2026)
+- Matricea GC08-01…20, cu stare, cod, teste și PR: `docs/architecture/P8-ACCEPTANTA-CP-GC08-2026-12-10.md`.
+- Circuitul sintetic G → C (GC08-20) rulează în CI: `e2e/circuit-gc08.spec.ts`.
+- Testele negative pe C07 / C08 (GC08-19): `e2e/gc08-19-negativ.spec.ts`.
+- Clientul intră cu OTP. În E2E codul se află din amprentă, cu `SESSION_SECRET` al serverului de test (`e2e/otp.ts`),
+  fără nicio ocolire în aplicație.

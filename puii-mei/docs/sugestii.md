@@ -12,6 +12,7 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] (10.12.2026) C07: pragul de escaladare a mesajelor critice necitite; momentul preanunțului; validarea juridică a acordului comercial și a canalelor esențiale; notificările push (VAPID) (ADR-026).
 - [ ] (10.12.2026) C07: dacă îngrijirea de duminică nu e confirmată complet, rezumatul să plece automat luni dimineață? (acum: Admin › Comunicări › „Rezumate restante”).
 - [ ] (10.12.2026) C08: valorile sesiunii clientului (12 h / 2 h, propuse); se aplică regula „autentificare la fiecare sesiune” și gospodarilor / managerilor / investitorilor / Adminului? (acum: 14 zile, revocabile); e-mailul platformei trebuie configurat înainte ca clienții să intre (OTP); schimbarea e-mailului prin verificare, adrese multiple, favorite, temă (ADR-027).
+- [ ] (10.12.2026) P8: GC08-07 „refund aprobat” vs modelul de avans fără restituiri (09.12) — rămâne refund-ul doar ca excepție Admin?; GC08-08 integrarea plăților (furnizor, fiscal); GC08-12 asistentul AI pentru sesizări (cost AI, de aprobat).
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).
 - [ ] (09.12.2026) C02: politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).
