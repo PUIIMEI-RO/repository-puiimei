@@ -14,6 +14,13 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] (10.12.2026) C08: valorile sesiunii clientului (12 h / 2 h, propuse); se aplică regula „autentificare la fiecare sesiune” și gospodarilor / managerilor / investitorilor / Adminului? (acum: 14 zile, revocabile); e-mailul platformei trebuie configurat înainte ca clienții să intre (OTP); favorite, temă (ADR-027). Adresele multiple și schimbarea e-mailului: făcute (10.12).
 - [x] (10.12.2026) P8: GC08-07 „refund aprobat” — decis: nu există rambursare; diferențele se scad din restul de plată.
 - [ ] (10.12.2026) P8: GC08-08 integrarea plăților (furnizor, fiscal); GC08-12 asistentul AI pentru sesizări (cost AI, de aprobat).
+- [ ] (11.12.2026) C08: schimbarea e-mailului — cod pe ambele adrese (recomandat), doar pe cea veche sau doar pe cea nouă (acum: nouă + alertă pe cea veche)? Fondatorul: „rămâne să o clarificăm”.
+- [ ] (11.12.2026) C08: agenda de adrese de livrare — e necesară (mai multe adrese) sau o singură adresă cu istoric? (de clarificat odată cu e-mailul).
+- [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
+- [ ] (11.12.2026) CP-PROD-APR: verificarea spațiului de furaje și de managerul local (acum doar Adminul); furnizori și prețuri de furaj (A09).
+- [x] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026) — decis: rezerva din avans acoperă 11% (ECO-MORT 2026-12-12).
+- [ ] (12.12.2026) Seria de primăvară mănâncă mai mult: versiune separată a schemei de furaje? Scheme pentru Monaco (semigrei, ~8 kg / pui la 80 de zile) și alte rase?
+- [ ] (12.12.2026) Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).
 - [ ] (09.12.2026) C02: politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).

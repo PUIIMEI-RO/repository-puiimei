@@ -1,5 +1,7 @@
 # P0 — Reconciliere CP-GC01 cu codul (as-built la a71b3b2 + PR-uri deschise)
 
+> Revizie 11.12.2026: document istoric; decizia CP-PROD-APR-20261211 prevalează prospectiv (60 zile, furaje integral per țarc, depozite temporare exclusiv furaje).
+
 Data: 08.12.2026 · Autor: Claude · Sursă: CHECKPOINT-G01-G09-C01-2026-12-08.md, mandatul P0–P7 (#62).
 Coloane distincte: **aprobat** (funcțional, fondator) ≠ **implementat** ≠ **testat** ≠ **publicat**. Status cod:
 as-built / parțial / lipsă / de blocat. Nu e inventar exhaustiv; se completează la fiecare fază.

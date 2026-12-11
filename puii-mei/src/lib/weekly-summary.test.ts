@@ -22,7 +22,7 @@ test("C07: rezumatul (parțial la cerere) numără doar săptămâna, până azi
     {
       lotCode: "L1",
       lotDay: 20,
-      growthDays: 70,
+      growthDays: 60,
       upTo: "2026-12-10",
       partial: true,
       checks: [
@@ -42,10 +42,10 @@ test("C07: rezumatul (parțial la cerere) numără doar săptămâna, până azi
   );
   assert.deepEqual({ careDays: s.careDays, feedings: s.feedings, moves: s.moves, photos: s.photos, losses: s.losses }, { careDays: 3, feedings: 2, moves: 1, photos: 1, losses: 2 });
   assert.match(s.lines[0], /incompletă \(2026-12-07 – 2026-12-10\)/);
-  assert.match(s.lines.join("\n"), /ziua 21 din 70/);
+  assert.match(s.lines.join("\n"), /ziua 21 din 60/);
   assert.match(s.lines.at(-1)!, /Avansul/);
   assert.doesNotMatch(s.lines.join("\n"), /\d{2}\.\d{4,}/, "fără coordonate");
-  const en = weekSummary({ lotCode: "L1", lotDay: 20, growthDays: 70, upTo: "2026-12-13", partial: false, checks: [], journal: [] }, "2026-W50", "en");
+  const en = weekSummary({ lotCode: "L1", lotDay: 20, growthDays: 60, upTo: "2026-12-13", partial: false, checks: [], journal: [] }, "2026-W50", "en");
   assert.match(en.lines[0], /^Week 2026-12-07 – 2026-12-13/);
 });
 

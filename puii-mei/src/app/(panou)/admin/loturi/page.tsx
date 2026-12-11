@@ -8,6 +8,9 @@ import { preorderRepository } from "@/server/repositories/preorders";
 import { governanceRepository } from "@/server/repositories/governance";
 import { landRepository } from "@/server/repositories/land";
 import { effectiveLimits } from "@/lib/governance";
+import { CYCLE_POLICY } from "@/lib/rotation";
+import { legacyLotInventory } from "@/server/cycle-migration";
+import { migrateCycleAction } from "./ciclu-actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Loturi", robots: { index: false, follow: false } };
@@ -21,7 +24,7 @@ export default async function AdminLotsPage({ searchParams }: PageProps<"/admin/
   const sp = await searchParams;
   // Întoarcerea de la o comandă (NAV / CORE): lotul ei se deschide, iar ancora (#tarc-…) duce la țarc.
   const openLot = typeof sp.deschis === "string" ? sp.deschis : "";
-  const [lots, farms] = await Promise.all([lotRepository.list({ all: true }), farmRepository.listAll()]);
+  const [lots, farms, legacy] = await Promise.all([lotRepository.list({ all: true }), farmRepository.listAll(), legacyLotInventory()]);
   const farmName = new Map(farms.map((f) => [f.slug, f.name]));
   const pending = lots.filter((l) => l.approval?.status === "asteapta");
   const rest = lots.filter((l) => l.approval?.status !== "asteapta");
@@ -48,6 +51,32 @@ export default async function AdminLotsPage({ searchParams }: PageProps<"/admin/
       {typeof sp.eroareLot === "string" && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-800">{sp.eroareLot}</p>}
       {typeof sp.lotNou === "string" && <p className="mt-4 rounded-lg bg-green-50 p-3 text-sm font-medium text-green-900">Lotul {sp.lotNou} a fost creat.</p>}
       {typeof sp.lotSalvat === "string" && <p className="mt-4 rounded-lg bg-green-50 p-3 text-sm font-medium text-green-900">Lotul {sp.lotSalvat} a fost salvat.</p>}
+
+      {legacy.length > 0 && (
+        <section id="ciclu" className="mt-6 rounded-xl bg-amber-50 p-4 ring-1 ring-amber-200" data-legacy-lots>
+          <h2 className="text-lg">Loturi neîncepute cu durata veche ({legacy.length})</h2>
+          <p className="text-sm text-slate-700">
+            Politica implicită e acum {CYCLE_POLICY.plannedDays} de zile ({CYCLE_POLICY.id}, versiunea {CYCLE_POLICY.version}). Loturile începute și contractele nu se
+            schimbă retroactiv. Aici treci explicit un lot neînceput la noua durată; un lot cu rezervări se mută doar prin modificare de contract.
+          </p>
+          <ul className="mt-3 space-y-2">
+            {legacy.map((l) => (
+              <li key={l.code} className="rounded-lg bg-white p-3 text-sm ring-1 ring-slate-200" data-legacy-lot={l.code} data-migratable={l.migratable ? "da" : "nu"}>
+                <p className="font-medium">{l.code} · {farmName.get(l.farmSlug) ?? l.farmSlug} · start {l.startDate} · {l.growthDays} de zile</p>
+                <p className="text-slate-600">{l.reason}</p>
+                {l.migratable && (
+                  <form action={migrateCycleAction} className="mt-2 flex flex-wrap gap-2">
+                    <input type="hidden" name="code" value={l.code} />
+                    <input name="confirm" placeholder="Scrie codul lotului" className="rounded-lg border px-2 py-1" />
+                    <button className="rounded-lg bg-slate-900 px-3 py-1.5 text-white">Trece la {CYCLE_POLICY.plannedDays} de zile</button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {typeof sp.ciclu === "string" && sp.ciclu && <p role="status" className="mt-4 rounded-lg bg-green-50 p-3 text-sm font-medium text-green-900">{sp.ciclu}</p>}
 
       {pending.length > 0 && (
         <>

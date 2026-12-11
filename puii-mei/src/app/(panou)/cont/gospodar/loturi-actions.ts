@@ -12,6 +12,7 @@ import { lotRepository } from "@/server/repositories/catalog";
 import { governanceRepository } from "@/server/repositories/governance";
 import { checkLotLimits } from "@/lib/governance";
 import { GROWTH, lotPens, overlapError, penView } from "@/lib/growth";
+import { penStartCheck } from "@/server/feed-supply";
 import { landRepository } from "@/server/repositories/land";
 import { processWaitingPreorders } from "@/server/allocation";
 import { notifyAdmins, notifyFarm } from "@/server/notifications";
@@ -178,6 +179,11 @@ async function startPenAction__impl(formData: FormData) {
     // Primul țarc fixează data reală a lotului: tot un lot pe rând în gospodărie.
     const [farmLots, gov] = await Promise.all([lotRepository.byFarm(lot.farmSlug, { all: true }), governanceRepository.bySlug(lot.farmSlug)]);
     if (!gov?.allowConcurrentLots) error = overlapError(farmLots, date, lot.code);
+  }
+  if (!error) {
+    // CP-PROD-APR (GL-APR-001): furajele țarcului recepționate integral și spațiul verificat, cu schema aprobată.
+    const feed = await penStartCheck(lot, n);
+    if (!feed.ok) error = `Țarcul ${n} nu poate porni: ${feed.problems.filter((p) => !p.startsWith("Schema de furaje")).join(" ")} Vezi „Furaje”.`;
   }
   if (error) redirect(back(formData, `eroareLot=${encodeURIComponent(error)}`));
   const starts = [...(lot.penStarts ?? []), { n, date, at: new Date().toISOString(), by: `${user.name} (${user.role})` }].sort((a, b) => a.n - b.n);

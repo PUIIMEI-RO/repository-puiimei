@@ -30,7 +30,7 @@ Suprafață transversală separată de cele 150 pagini, acces MASTER. Scop: veri
 ### T01 Configurație sintetică
 1 MASTER, 1 admin, 1 manager regional, 1 manager local, 10 gospodării × 3 unități × 40 pui = 1200 efectiv ilustrativ, 2 asistenți, 2 curieri, 3 investitori, 1 contabil, 1 inspector intern, 1 medic veterinar (toate identități fictive); roluri suplimentare sintetice dacă necesare. Referințe economice versionate, fără presupuneri sezoniere neconfirmate. Fixture determinist cu seed, coduri DEMO și fără date reale.
 ### T02 Ceas și scenarii
-Ceas virtual injectat în fluxurile demo, distinct de ceasul real și audit timestamp; +1 zi, +7 zile, salt înainte la dată, pauză, reset exclusiv demo cu confirmare și revizuire domeniu. Înapoi prin snapshot/replay autorizat, nu rescriere istoric producție. Durata creșterii orientativ 70 zile, onboarding/finanțare înainte de ciclu; nu comprima biologic timpul în calendarul real. Evenimente sintetice și interacțiuni prin aceleași contracte de domeniu, fără efecte externe. Reproductibilitate, ID rulare și seed, rezultate așteptate/observate separate.
+Ceas virtual injectat în fluxurile demo, distinct de ceasul real și audit timestamp; +1 zi, +7 zile, salt înainte la dată, pauză, reset exclusiv demo cu confirmare și revizuire domeniu. Înapoi prin snapshot/replay autorizat, nu rescriere istoric producție. Durata creșterii orientativ 60 zile, onboarding/finanțare înainte de ciclu; nu comprima biologic timpul în calendarul real. Evenimente sintetice și interacțiuni prin aceleași contracte de domeniu, fără efecte externe. Reproductibilitate, ID rulare și seed, rezultate așteptate/observate separate.
 ### T03 Circuit
 Integrare → investiție → verificare/activare → precomandă în limită 80 km → lot/jurnal → controale → cântărire carcasă → livrare acceptată → decontare lei/kg → fiscalitate și transfer net simulate → audit. Reconciliază principal, remunerații, costuri, taxe, disponibil și transfer, fără dublare; facturi, documente și rezultate fictive clar etichetate.
 ### T04 Excepții
@@ -62,3 +62,11 @@ obișnuit lucrează în Admin și este trimis înapoi la `/admin` dacă deschide
 ## Actualizare CP-GC08 — 09.12.2026
 Manual client C01–C08 complet; acces la fiecare sesiune, mobil/desktop. Rolele operează aceleași cartonașe, nu copii.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Schema de furaje (11.12.2026)
+„Schema de furaje” (`/master/furaje`) ține necesarul pe pui, pe fiecare fază a ciclului de 60 de zile.
+- Salvezi o versiune nouă, care rămâne „propusă”.
+- O aprobi după validarea unui specialist, scriind cine a validat-o.
+
+Până la aprobare, lipsa furajelor doar avertizează la pornirea țarcurilor. După aprobare, pornirea e blocată fără
+recepție integrală și fără spațiu verificat. Propunerea (7,5 kg / pui pe 60 de zile, calculată din seriile reale 2026: 1,2 kg în zilele 0–20, 8,75 kg până în ziua 65, carcasă ~3,7 kg) e în ADR-029; datele: `DATE-REALE-SERII-2026.md`.

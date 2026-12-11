@@ -43,7 +43,7 @@ test.beforeAll(async ({ browser }) => {
   const older = new Date(Date.now() - 24 * 86400_000).toISOString().slice(0, 10);
   for (const [code, farmSlug, season] of [[lotVara, farmA, "vara"], [lotIarna, farmIarna, "iarna"]]) {
     const at = new Date().toISOString();
-    await put("lots", { id: code, code, farmSlug, season, breed: "test", startDate: older, growthDays: 70, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, penStarts: [1, 2].map((n) => ({ n, date: older, at, by: "test" })), createdAt: at });
+    await put("lots", { id: code, code, farmSlug, season, breed: "test", startDate: older, growthDays: 60, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, penStarts: [1, 2].map((n) => ({ n, date: older, at, by: "test" })), createdAt: at });
   }
   const user = (username: string, role: string, extra: Record<string, unknown>) =>
     put("users", { id: randomUUID(), email: `${username}@test.ro`, username, name: username, phone: "0700 000 555", role, status: "activ", sessionVersion: 1, passwordHash: hash(), createdAt: new Date().toISOString(), ...extra });

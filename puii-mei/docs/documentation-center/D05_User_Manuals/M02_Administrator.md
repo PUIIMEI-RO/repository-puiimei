@@ -123,3 +123,18 @@ SMS expediat / în curs / eșuat / canal neconfigurat. Mesajele eșuate se retri
 „Cereri de cont” arată cererile de dezactivare trimise de clienți, cu obligațiile active (comenzi în curs, sesizări
 deschise). La „Dezactivează contul” obligațiile se verifică din nou. Dacă mai există, cererea rămâne în așteptare.
 Dacă nu, contul se dezactivează (nu se șterge) și toate sesiunile lui se închid. Poți și respinge cererea, cu o notă.
+
+### Loturi cu durata veche (11.12.2026)
+Durata implicită a unui lot e acum de 60 de zile. În „Loturi”, secțiunea „Loturi neîncepute cu durata veche” arată
+loturile încă nepornite care au altă durată (de exemplu 70 de zile):
+- **fără rezervări:** scrii codul lotului și apeși „Trece la 60 de zile”; schimbarea rămâne în audit;
+- **cu rezervări:** nu se schimbă de aici, pentru că termenele sunt în contractele clienților și e nevoie de o
+  modificare de contract.
+
+Loturile deja începute nu se schimbă.
+
+### Furaje (11.12.2026)
+„Furaje” arată, pe fiecare lot, necesarul și recepția pe țarc, plus starea pornirii. Aici:
+- verifici spațiul de depozitare declarat de gospodării, scriind capacitatea verificată în teren;
+- documentezi o excepție pentru un țarc (cu motiv), ca să poată porni fără recepția integrală. Excepția rămâne în
+  evidență.

@@ -33,3 +33,11 @@ rămân decizii ale fondatorului / juridic / financiar.
 - Se adaugă la avans (`feedAdvance`: `reserveAmount`) și apare separat în precomandă și pe pagina comenzii.
 - La final avansul se recalculează din costurile reale, iar diferența se scade din restul de plată (ADR-020). Nu
   există restituiri.
+
+## Versiunea 2026-12-12 (fondator: „ajustează”)
+- Rezerva acoperă **11%** mortalitate (11/89 ≈ 12,36% din pui + furaj), mortalitatea măsurată în seriile reale 2026
+  (10–11%, `DATE-REALE-SERII-2026.md`). Versiunea 2026-12-09 acoperea 5%.
+- **Fără retroactivitate în texte:** `mortalityPolicyAt(dată)` dă procentul în vigoare. Contractul arată procentul de
+  la data versiunii lui, iar pagina comenzii pe cel de la data comenzii.
+- Avansurile **neplătite** se calculează la afișare cu politica curentă. Datele de acum sunt fictive (DEMO). Un avans
+  plătit rămâne suma plătită (`feedPayment.amount`), iar diferențele se scad din restul de plată la decont.

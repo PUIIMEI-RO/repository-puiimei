@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Lot } from "./domain";
 import { dailyPenWork, growthAlerts, penPlannedPosition } from "./growth-log.ts";
 
-const lot = { code: "TEST", farmSlug: "TEST", season: "vara", startDate: "2026-11-01", growthDays: 70, penStarts: [{ n: 1, date: "2026-11-01", by: "test", at: "" }] } as const;
+const lot = { code: "TEST", farmSlug: "TEST", season: "vara", startDate: "2026-11-01", growthDays: 60, penStarts: [{ n: 1, date: "2026-11-01", by: "test", at: "" }] } as const;
 const fixture = { ...lot, penStarts: [...lot.penStarts] } as Lot;
 const now = new Date("2026-11-24T11:00:00Z");
 
@@ -25,6 +25,7 @@ test("G05: amplasamentul zilei pentru un țarc pornit (ziua 1 → 1, ziua 15 →
   assert.equal(penPlannedPosition(started(0), now), 1);
   assert.equal(penPlannedPosition(started(14), now), 1);
   assert.equal(penPlannedPosition(started(21), now), 8);
-  assert.equal(penPlannedPosition(started(69), now), 14);
-  assert.equal(penPlannedPosition(started(70), now), null);
+  // CP-PROD-APR (11.12.2026): ciclul implicit e 60 de zile; ziua 60 → poziția 4, ziua 61 nu mai există.
+  assert.equal(penPlannedPosition(started(59), now), 4);
+  assert.equal(penPlannedPosition(started(60), now), null);
 });

@@ -1,15 +1,15 @@
 /**
  * G05 (CP-GC01 §4, GC-04): rotația de vară a țarcului mobil pe un circuit închis de 14 amplasamente adiacente.
  * Poziția planificată = ((zi − 1) mod 14) + 1: ziua 1 = amplasarea inițială, ziua 14 → 14, ziua 15 = revenire pe 1
- * (inclusiv trecerea 14 → 1); 5 rotații complete în 70 de zile. Pur, fără GPS: gospodarul confirmă mutarea pe poziția
+ * (inclusiv trecerea 14 → 1); 4 rotații complete și 4 poziții în planul abstract de 60 zile; mutările reale încep după faza de interior. Pur, fără GPS: gospodarul confirmă mutarea pe poziția
  * zilei cu fotografie și oră; poziția confirmată e declarativă, nu o măsurătoare.
  * Parametrii sunt versionați (MASTER îi va gestiona); valorile vin din CP-GC01 și rămân de validat veterinar înainte de pilot.
  */
 export const CYCLE_POLICY = {
   id: "G05-CICLU",
-  version: "2026-12-09",
+  version: "2026-12-11",
   /** Durata planificată a creșterii (nu e o autorizație automată de sacrificare). */
-  plannedDays: 70,
+  plannedDays: 60,
   /** Numărul de amplasamente din circuitul de vară. */
   positions: 14,
   /** Ziua lotului de la care se numără rotația (CP-GC01: ziua 1 = amplasarea inițială). */

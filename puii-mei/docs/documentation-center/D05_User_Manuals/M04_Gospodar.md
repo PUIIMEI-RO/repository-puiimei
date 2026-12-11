@@ -68,3 +68,16 @@ Confirmă mutare foto/oră, declarativ fără GNSS zilnic; ridicare foto curier,
 ### Mutarea țarcului pe traseu (09.12.2026)
 Când notezi „Am mutat țarcul”, țarcul trece pe poziția următoare din traseul de 14 (prima mutare: poziția 2; după 14
 urmează 1). Pe fiecare țarc se notează o singură mutare pe zi. O zi fără mutare nu sare peste nicio poziție.
+
+### Furaje pe țarc (11.12.2026)
+Din pagina principală, la „Loturi”, deschizi „Furaje pe țarc”.
+- **Spațiul de depozitare:** declari câte kg de furaj poți ține. Managerul sau Adminul îl verifică în teren.
+- **Necesarul:** vezi câte kg de furaj trebuie aduse pe fiecare țarc, pentru tot ciclul, pe faze (starter, creștere,
+  finisare). Cantitatea e exactă: puii confirmați × necesarul pe pui, fără rezervă în plus (de exemplu, 40 de pui ×
+  7,5 kg = 300 kg).
+- **Recepția:** la fiecare livrare de furaje notezi țarcul, faza, kg, lotul de furaj (de pe sac sau aviz) și
+  furnizorul.
+- **Consumul și pierderile** le notezi separat.
+
+După ce schema de furaje e aprobată, un țarc pornește doar dacă furajele lui au fost recepționate integral și
+spațiul de depozitare e verificat.
