@@ -7,13 +7,27 @@
  * avans peste total (`refundBani` > 0) e o anomalie de date de verificat în Admin, nu o restituire. Costul efectiv al mortalității afectează
  * economia gospodăriei, înregistrat o singură dată.
  *
- * Rata rezervei (fondator, 09.12.2026): cât să acopere o mortalitate de 5%. Ca să rămână puii comandați după o
- * pierdere de p%, se cumpără și se hrănesc N / (1 − p) pui, deci rezerva = necesar × p / (100 − p) = 5/95 ≈ 5,26%. Se
+ * Rata rezervei: cât să acopere mortalitatea reală. Versiunea 2026-12-09 acoperea 5%; versiunea 2026-12-12 (fondator:
+ * „ajustează”) acoperă 11%, mortalitatea măsurată în seriile reale 2026 (10–11%, docs/architecture/DATE-REALE-SERII-2026.md).
+ * Ca să rămână puii comandați după o pierdere de p%, se cumpără și se hrănesc N / (1 − p) pui, deci rezerva = necesar ×
+ * p / (100 − p) = 11/89 ≈ 12,36%. Se
  * aplică la prețul puilor de o zi și al furajului (avansul). Politica e versionată; o politică „nedecisă” întoarce
  * explicit „indisponibil”.
  */
-export const MORTALITY_POLICY: MortalityPolicy = { id: "ECO-MORT", version: "2026-12-09", status: "aprobata", coveredMortalityPct: 5 };
+export const MORTALITY_POLICY: MortalityPolicy = { id: "ECO-MORT", version: "2026-12-12", status: "aprobata", coveredMortalityPct: 11 };
 export type MortalityPolicy = { id: string; version: string; status: "nedecisa" | "aprobata"; coveredMortalityPct: number | null };
+
+/** Istoricul versiunilor ECO-MORT: un contract / o comandă arată procentul în vigoare la data lor (fără retroactivitate). */
+export const MORTALITY_HISTORY: readonly MortalityPolicy[] = [
+  { id: "ECO-MORT", version: "2026-12-09", status: "aprobata", coveredMortalityPct: 5 },
+  MORTALITY_POLICY,
+];
+
+/** Politica în vigoare la o dată (AAAA-LL-ZZ…); înainte de prima versiune: prima versiune. */
+export function mortalityPolicyAt(at: string): MortalityPolicy {
+  const day = at.slice(0, 10);
+  return [...MORTALITY_HISTORY].reverse().find((p) => p.version <= day) ?? MORTALITY_HISTORY[0];
+}
 
 export type Unavailable = { state: "indisponibil"; reason: string };
 const unavailable = (reason: string): Unavailable => ({ state: "indisponibil", reason });

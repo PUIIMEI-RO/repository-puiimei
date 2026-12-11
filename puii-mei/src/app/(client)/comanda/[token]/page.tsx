@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { mortalityPolicyAt } from "@/lib/mortality-reserve";
 import { clientJournal, feedView, mortalityView, orderSeatRange } from "@/lib/production-view";
 import { normalizeCells, simulateCircuit } from "@/lib/gis/pen-circuit";
 import { CircuitSketch } from "@/components/gis/CircuitSketch";
@@ -453,7 +454,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 ...(mortality
                   ? ([
                       ["Pierderi în lot (notate)", `${mortality.lotDeaths} pui (${formatNumber(mortality.lotPct)}%)`],
-                      ["Efectul estimat pe comanda ta", mortality.orderEffect ? `~${formatNumber(mortality.orderEffect)} pui din ${mortality.orderBirds}, acoperit de rezerva pentru mortalitate până la 5%` : "niciun pui pierdut din țarcurile tale"],
+                      ["Efectul estimat pe comanda ta", mortality.orderEffect ? `~${formatNumber(mortality.orderEffect)} pui din ${mortality.orderBirds}, acoperit de rezerva pentru mortalitate până la ${mortalityPolicyAt(order.createdAt).coveredMortalityPct}%` : "niciun pui pierdut din țarcurile tale"],
                     ] as [string, string][])
                   : []),
                 ...(feedInfo ? ([["Furajul", `${feedInfo.type} · ${feedInfo.feedings} ${feedInfo.feedings === 1 ? "hrănire notată" : "hrăniri notate"}`]] as [string, string][]) : []),

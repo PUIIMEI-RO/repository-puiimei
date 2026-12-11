@@ -96,8 +96,8 @@ ca dovadă de rezervă a recepției, de exemplu dacă poziția curierului lipse�
 Nu te urmărim în afara acestui moment.
 Dacă livratorul a declarat că nu avea semnal GPS la predare și nici telefonul tău nu trimite locația, formularul îți
 cere să scrii pe scurt de ce. Așa confirmi situația cu cuvintele tale (nu vezi ce a scris livratorul).
-Rezerva pentru mortalitate e de 5%: avansul conține puii de o zi, furajul și o rezervă (aproximativ 5,26% din ele) care
-acoperă pierderea a până la 5% din pui. Apare pe rând separat în precomandă și pe pagina comenzii.
+Rezerva pentru mortalitate e de 11% din 12.12.2026 (5% pentru comenzile de dinainte): avansul conține puii de o zi, furajul și o rezervă (aproximativ 12,36% din ele) care
+acoperă pierderea a până la 11% din pui. Apare pe rând separat în precomandă și pe pagina comenzii.
 
 ### Împărțirea comenzii: propunere, apoi confirmare (09.12.2026)
 Dacă nu există o gospodărie cu loc pentru toți puii, apasă „Vezi propunerea”. Vezi în câte gospodării se împarte
@@ -109,7 +109,7 @@ nou.
 Pe pagina comenzii vezi jurnalul lotului (mutări cu poziția din 14, hrăniri, verificări, fotografii), fără coordonate
 exacte și fără datele altor clienți. La „Cifrele comenzii” vezi:
 - pierderile notate în lot (număr și procent);
-- efectul estimat pe comanda ta (după puii tăi din fiecare țarc), acoperit de rezerva pentru mortalitate până la 5%;
+- efectul estimat pe comanda ta (după puii tăi din fiecare țarc), acoperit de rezerva pentru mortalitate (11%; 5% pentru comenzile de dinainte de 12.12.2026);
 - furajul (tipul și câte hrăniri s-au notat), fără costuri.
 La jurnal vezi și schița traseului țarcurilor tale (14 poziții), cu poziția de azi; schița nu e o hartă și nu arată
 locul exact.

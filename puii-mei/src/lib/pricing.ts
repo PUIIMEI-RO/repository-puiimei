@@ -76,7 +76,7 @@ export function feedAdvance(birds: number, pricePerKg: number = pricing.feedPric
   const kg = n * pricing.feedKgPerBird;
   const feedAmount = round(kg * pricePerKg, 2);
   const chickAmount = round(n * chickPrice, 2);
-  // ECO-MORT (fondator, 09.12.2026): procent în plus la pui + furaj, cât să acopere 5% mortalitate. La final avansul
+  // ECO-MORT (fondator, 09.12.2026; 12.12: 11%, mortalitatea reală): procent în plus la pui + furaj, cât să acopere mortalitatea. La final avansul
   // se recalculează din costurile reale, iar diferența se scade din restul de plată (C04, ADR-020).
   const reserveAmount = round(reserveFor(feedAmount + chickAmount), 2);
   return {

@@ -1,4 +1,5 @@
 import type { ContractInputs, ContractVersion } from "@/lib/contract-snapshot";
+import { mortalityPolicyAt } from "@/lib/mortality-reserve";
 import { formatDate, formatLei, formatNumber } from "@/lib/format";
 import { GROWTH } from "@/lib/growth";
 import { feedAdvance, paymentSplit, pricing } from "@/lib/pricing";
@@ -72,7 +73,7 @@ export function ContractDocument({ order, lot, farm, payment, zone, versions }: 
             <li>Prețul: <strong>{formatLei(order.estimate.pricePerKg)} / kg</strong> de pui curățat. Total estimat: <strong>{formatLei(order.estimate.total)}</strong> (~{formatNumber(order.estimate.estimatedKg)} kg{order.estimate.deliveryFee ? `, inclusiv livrarea de ${formatLei(order.estimate.deliveryFee)}` : ""}).</li>
             <li>Avansul (puii de o zi și furajul lor): <strong>{formatLei(adv)}</strong>, plătit de Beneficiar <strong>direct în contul Crescătorului</strong>{payment?.iban ? ` (IBAN ${payment.iban})` : ""}. Avansul se scade din preț.</li>
             <li>Restul, estimat la <strong>{formatLei(split.atDelivery)}</strong>, se plătește la livrare, după greutatea reală cântărită.</li>
-            <li>Avansul acoperă puii de o zi și furajul estimat, cu o rezervă cât să acopere o mortalitate de 5%. La final, avansul se recalculează din costurile reale (prețul puilor, cantitatea exactă de furaj la prețul de achiziție, cu transport inclus), iar diferența se scade automat din restul de plată; recalcularea și sumele apar în decont. Prețul pe kg nu crește din cauza mortalității.</li>
+            <li>Avansul acoperă puii de o zi și furajul estimat, cu o rezervă cât să acopere o mortalitate de {mortalityPolicyAt(current?.at ?? new Date().toISOString()).coveredMortalityPct}%. La final, avansul se recalculează din costurile reale (prețul puilor, cantitatea exactă de furaj la prețul de achiziție, cu transport inclus), iar diferența se scade automat din restul de plată; recalcularea și sumele apar în decont. Prețul pe kg nu crește din cauza mortalității.</li>
             <li>Completarea din alte loturi, la același preț / kg (eventual în livrări separate): {order.compensationDisclosure ? `acceptată de Beneficiar (informarea v${order.compensationDisclosure.version})` : "doar cu acordul Beneficiarului"}.</li>
             <li>Consultantul nu încasează prețul și nu vinde produsul; el nu este parte la vânzare.</li>
           </ul>

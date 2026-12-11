@@ -243,3 +243,7 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 - Necesarul exact pe țarc, recepția pe țarc și fază (trasabilitate), consumul și pierderile separat, spațiul
   declarat și verificat, gărzile pornirii țarcului (doar cu schema aprobată) și excepțiile documentate.
 - Turnul ICA v8. ADR-029; E2E `furaje`.
+
+## ECO-MORT 2026-12-12 (fondator: „ajustează”)
+- Rezerva pentru mortalitate trece de la 5% la **11%**, mortalitatea reală din seriile 2026 (ADR-017).
+  `mortalityPolicyAt` păstrează procentul în vigoare la data contractului sau a comenzii.
