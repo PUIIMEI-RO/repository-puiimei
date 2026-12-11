@@ -16,8 +16,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] (10.12.2026) P8: GC08-08 integrarea plăților (furnizor, fiscal); GC08-12 asistentul AI pentru sesizări (cost AI, de aprobat).
 - [ ] (11.12.2026) C08: schimbarea e-mailului — cod pe ambele adrese (recomandat), doar pe cea veche sau doar pe cea nouă (acum: nouă + alertă pe cea veche)? Fondatorul: „rămâne să o clarificăm”.
 - [ ] (11.12.2026) C08: agenda de adrese de livrare — e necesară (mai multe adrese) sau o singură adresă cu istoric? (de clarificat odată cu e-mailul).
-- [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă (0,9 + 2,6 + 3,1 = 6,6 kg / pui, ADR-029) — de validat de specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
+- [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
 - [ ] (11.12.2026) CP-PROD-APR: verificarea spațiului de furaje și de managerul local (acum doar Adminul); furnizori și prețuri de furaj (A09).
+- [ ] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026), peste rezerva de 5% din avans (decizia 09.12) — de reanalizat? Seria de primăvară mănâncă mai mult: versiune separată a schemei de furaje? Scheme pentru Monaco (semigrei, ~8 kg / pui la 80 de zile) și alte rase?
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).
 - [ ] (09.12.2026) C02: politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).

@@ -7,18 +7,24 @@ Turnul ICA v8: `control.feed_schemas`, `productie.feed_receptions`, `productie.f
 ## Schema de furaje (FURAJ-60)
 - **Versionată, configurată de MASTER** (`/master/furaje`), pe faze. Starea e „propusă” până la aprobare. O versiune
   nouă revine la „propusă”; aprobarea cere numele celui care a validat-o.
-- **Propunerea inițială** (Claude, 11.12.2026, la cererea fondatorului), din repere publice pentru rase cu creștere
-  lentă crescute la pășune (~2,5 kg furaj / kg greutate vie la 8–9 săptămâni, ~2,3–2,7 kg greutate vie):
+- **Propunerea** (Claude, 12.12.2026), calculată din seriile reale ale fondatorului (`DATE-REALE-SERII-2026.md`):
+  - zilele 0–20: 145 kg pentru 120 de broileri, adică 1,2 kg / pui;
+  - până în ziua 65: 8,5–9 kg / broiler (media 8,75);
+  - carcasa: ~3,7 kg (3,3–4,4 kg).
+
+  Zilele 21–65 (7,55 kg în 45 de zile) se repartizează cu un consum zilnic în creștere liniară (~100 g → ~235 g / zi).
+  Zilele 61–65 (≈ 1,15 kg) ies din ciclul de 60.
 
 | Faza | Zilele | Furaj | kg / pui |
 |---|---|---|---|
-| Starter (interior) | 1–21 | starter 21–22% proteină | 0,9 |
-| Creștere (exterior / interior mărit iarna) | 22–42 | creștere 19–20% proteină | 2,6 |
-| Finisare | 43–60 | finisare 17–18% proteină | 3,1 |
-| **Total** | 1–60 | | **6,6** |
+| Starter (interior) | 1–21 | starter | 1,2 (măsurat) |
+| Creștere (exterior / interior mărit iarna) | 22–42 | creștere (broiler faza 2) | 2,8 |
+| Finisare | 43–60 | finisare | 3,5 |
+| **Total** | 1–60 | | **7,5** |
 
-  **De validat de un specialist în nutriție aviară** înainte de aprobare. Valorile reale depind de rasă, furaj,
-  anotimp și pășune.
+  O primă variantă (11.12, 6,6 kg / pui) a fost făcută din repere pentru rase mai ușoare și a fost înlocuită pe datele
+  reale. **De confirmat** de fondator / specialist înainte de aprobare. Seria de primăvară mănâncă puțin mai mult:
+  dacă e nevoie, o versiune „primăvară” se salvează separat.
 
 ## Reguli
 - **Necesarul unui țarc** = efectivul confirmat (puii rezervați pe țarc) × necesarul pe pui, pe fiecare fază. Se

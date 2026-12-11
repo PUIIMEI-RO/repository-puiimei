@@ -34,22 +34,24 @@ export interface FeedSchema {
 }
 
 /**
- * Schema propusă (Claude, 11.12.2026), de validat de un specialist în nutriție aviară înainte de aprobare.
- * Repere publice pentru rase cu creștere lentă crescute la pășune, sacrificate la 8–9 săptămâni: ~2,5 kg furaj / kg
- * greutate vie la 2,3–2,7 kg greutate vie, adică ~6–7 kg furaj / pui. Repartizarea pe faze urmează consumul în
- * creștere al puiului (starter la interior, creștere și finisare afară). Total: 6,6 kg / pui în 60 de zile.
+ * Schema propusă (Claude, 12.12.2026), din seriile reale ale fondatorului (docs/architecture/DATE-REALE-SERII-2026.md):
+ * - zilele 0–20: 175 kg pentru 120 de broileri + 60 ISA Brown, din care ~30 kg ISA → 145 / 120 ≈ 1,2 kg / broiler;
+ * - până în ziua 65: ~1,1 t, adică 8,5–9 kg / broiler (media 8,75); carcasa ~3,7 kg (3,3–4,4 kg).
+ * Zilele 21–65 (7,55 kg în 45 de zile) se repartizează cu un consum zilnic în creștere liniară (~100 g → ~235 g):
+ * zilele 22–42 ≈ 2,8 kg, zilele 43–60 ≈ 3,5 kg (zilele 61–65, ≈ 1,15 kg, ies din ciclul de 60). Total 7,5 kg / pui.
+ * Calcul derivat din date reale, nu normă: de confirmat de fondator / specialist înainte de aprobare.
  */
 export const PROPOSED_FEED_SCHEMA: FeedSchema = {
   id: "FURAJ-60",
-  version: "2026-12-11-propunere-1",
+  version: "2026-12-12-serii-2026-60z",
   status: "propusă",
   plannedDays: 60,
   phases: [
-    { key: "starter", label: "Starter (interior)", fromDay: 1, toDay: 21, gramsPerBird: 900, feedType: "starter 21–22% proteină" },
-    { key: "crestere", label: "Creștere (exterior / interior mărit iarna)", fromDay: 22, toDay: 42, gramsPerBird: 2600, feedType: "creștere 19–20% proteină" },
-    { key: "finisare", label: "Finisare", fromDay: 43, toDay: 60, gramsPerBird: 3100, feedType: "finisare 17–18% proteină" },
+    { key: "starter", label: "Starter (interior)", fromDay: 1, toDay: 21, gramsPerBird: 1200, feedType: "starter" },
+    { key: "crestere", label: "Creștere (exterior / interior mărit iarna)", fromDay: 22, toDay: 42, gramsPerBird: 2800, feedType: "creștere (broiler faza 2)" },
+    { key: "finisare", label: "Finisare", fromDay: 43, toDay: 60, gramsPerBird: 3500, feedType: "finisare" },
   ],
-  source: "Propunere Claude 11.12.2026 din repere publice pentru rase cu creștere lentă (Ranger: ~2,5 kg furaj / kg greutate vie la 8–9 săptămâni). De validat de specialist.",
+  source: "Din seriile reale 2026 ale fondatorului: 1,2 kg / broiler în zilele 0–20, 8,75 kg până în ziua 65, carcasă ~3,7 kg → 7,5 kg până în ziua 60 (consum zilnic în creștere liniară). De confirmat înainte de aprobare.",
 };
 
 /** Schema e coerentă: faze contigue de la ziua 1 la ultima zi a ciclului, cantități pozitive. */

@@ -4,7 +4,7 @@ import pg from "pg";
 
 /**
  * CP-PROD-APR-20261211 · GL-APR-001: aprovizionarea integrală cu furaje pe țarc.
- * Gospodarul declară spațiul și vede necesarul exact (40 pui × 6,6 kg = 264 kg, fără rezervă) → MASTER aprobă schema →
+ * Gospodarul declară spațiul și vede necesarul exact (40 pui × 7,5 kg = 300 kg, fără rezervă) → MASTER aprobă schema →
  * pornirea țarcului e blocată (recepție lipsă, spațiu neverificat) → recepție pe fiecare fază, cu lotul de furaj →
  * consum notat separat → Adminul verifică spațiul → țarcul pornește. La final, schema revine la „propusă”.
  */
@@ -51,10 +51,10 @@ test("GL-APR-001: necesar exact pe țarc → schemă aprobată → pornire bloca
   const g = await login(browser, EMAIL, PW, "/cont/gospodar");
   await g.goto("/cont/gospodar/furaje");
   const lot = g.locator(`[data-feed-lot="${LOT}"]`);
-  await expect(lot).toContainText("necesar integral 264 kg");
+  await expect(lot).toContainText("necesar integral 300 kg");
   await expect(lot.locator('[data-feed-pen="1"]')).toHaveAttribute("data-feed-complete", "nu");
   const st = g.locator("[data-feed-storage]");
-  await st.locator("input[name=kg]").fill("300");
+  await st.locator("input[name=kg]").fill("350");
   await st.getByRole("button", { name: "Declară" }).click();
   await expect(g.getByText("Spațiul a fost declarat; așteaptă verificarea.")).toBeVisible();
 
@@ -79,7 +79,7 @@ test("GL-APR-001: necesar exact pe țarc → schemă aprobată → pornire bloca
   expect(await starts()).toBe(0);
 
   // Recepție integrală pe fiecare fază, cu lotul de furaj (trasabilitate).
-  for (const [phase, kg] of [["starter", "36"], ["crestere", "104"], ["finisare", "124"]] as const) {
+  for (const [phase, kg] of [["starter", "48"], ["crestere", "112"], ["finisare", "140"]] as const) {
     await g.goto("/cont/gospodar/furaje");
     const f = g.locator(`[data-feed-lot="${LOT}"]`);
     await f.getByText("Recepție furaje").click();
@@ -93,7 +93,7 @@ test("GL-APR-001: necesar exact pe țarc → schemă aprobată → pornire bloca
   }
   await expect(g.locator(`[data-feed-lot="${LOT}"] [data-feed-pen="1"]`)).toHaveAttribute("data-feed-complete", "da");
   const rec = (await db.query(`select data from documents where collection = 'feed-receptions' and data->>'lotCode' = $1`, [LOT])).rows.map((r) => r.data);
-  expect(rec.map((r) => r.grams).sort((a, b) => a - b)).toEqual([36_000, 104_000, 124_000]);
+  expect(rec.map((r) => r.grams).sort((a, b) => a - b)).toEqual([48_000, 112_000, 140_000]);
   expect(rec.every((r) => r.feedLot.startsWith("FL-") && r.pen === 1)).toBe(true);
 
   // Consumul se notează separat; mai mult decât stocul e refuzat.
@@ -109,7 +109,7 @@ test("GL-APR-001: necesar exact pe țarc → schemă aprobată → pornire bloca
 
   await m.goto("/admin/furaje");
   const row = m.locator(`[data-storage-farm="${FARM}"]`);
-  await row.locator("input[name=kg]").fill("280");
+  await row.locator("input[name=kg]").fill("320");
   await row.getByRole("button", { name: "Verifică" }).click();
   await expect(m.getByText("Spațiul a fost verificat.")).toBeVisible();
 

@@ -69,4 +69,4 @@ Manual client C01–C08 complet; acces la fiecare sesiune, mobil/desktop. Rolele
 - O aprobi după validarea unui specialist, scriind cine a validat-o.
 
 Până la aprobare, lipsa furajelor doar avertizează la pornirea țarcurilor. După aprobare, pornirea e blocată fără
-recepție integrală și fără spațiu verificat. Propunerea inițială (6,6 kg / pui) e în ADR-029.
+recepție integrală și fără spațiu verificat. Propunerea (7,5 kg / pui pe 60 de zile, calculată din seriile reale 2026: 1,2 kg în zilele 0–20, 8,75 kg până în ziua 65, carcasă ~3,7 kg) e în ADR-029; datele: `DATE-REALE-SERII-2026.md`.

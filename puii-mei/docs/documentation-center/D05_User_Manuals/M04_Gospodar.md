@@ -73,7 +73,8 @@ urmează 1). Pe fiecare țarc se notează o singură mutare pe zi. O zi fără m
 Din pagina principală, la „Loturi”, deschizi „Furaje pe țarc”.
 - **Spațiul de depozitare:** declari câte kg de furaj poți ține. Managerul sau Adminul îl verifică în teren.
 - **Necesarul:** vezi câte kg de furaj trebuie aduse pe fiecare țarc, pentru tot ciclul, pe faze (starter, creștere,
-  finisare). Cantitatea e exactă: puii confirmați × necesarul pe pui, fără rezervă în plus.
+  finisare). Cantitatea e exactă: puii confirmați × necesarul pe pui, fără rezervă în plus (de exemplu, 40 de pui ×
+  7,5 kg = 300 kg).
 - **Recepția:** la fiecare livrare de furaje notezi țarcul, faza, kg, lotul de furaj (de pe sac sau aviz) și
   furnizorul.
 - **Consumul și pierderile** le notezi separat.
