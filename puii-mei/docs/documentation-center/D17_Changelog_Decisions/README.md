@@ -1,5 +1,7 @@
 # PUII MEI — D17 Changelog Decisions
 
+> Revizie 11.12.2026: document istoric; decizia CP-PROD-APR-20261211 prevalează prospectiv (60 zile, furaje integral per țarc, depozite temporare exclusiv furaje).
+
 Versiune 0.1 | 30.11.2026 | Specificație de lucru. Funcțiile live, rutele și controalele trebuie confirmate prin dovezi as-built. Nu constituie autorizare de lansare.
 
 ## Decizii și versiuni

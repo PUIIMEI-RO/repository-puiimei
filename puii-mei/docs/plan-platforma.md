@@ -24,9 +24,9 @@ Document de lucru: tot ce s-a stabilit până acum, ce e implementat și ce urme
 - **Sistem**: pui pășunați în **țarc mobil de 4 × 3 m**, mutat zilnic pe suprafață nouă; suprafața se reface în
   **14 zile** ⇒ un țarc are nevoie de ~14 × 12 m² = **~168 m² de pășune** (+ rezervă). **40 de pui / țarc.**
 - **Etape**: 0–21 zile la interior (becuri roșii, pat de rumeguș) → de la **21 de zile** în țarcul de pe pășune →
-  **60 de zile** sacrificare (tradițional, în gospodărie). Ciclu complet 60–70 de zile.
+  **60 de zile** sacrificare (tradițional, în gospodărie). Ciclu complet 60 de zile.
 - **Capacitatea gospodăriei** = numărul de țarcuri pe care le permite terenul × 40 (ex. Mureșan: 5 țarcuri ⇒ 200 pui / lot).
-- **Un lot pe rând** în fiecare gospodărie; lotul următor începe după încheierea celui curent (60–70 zile).
+- **Un lot pe rând** în fiecare gospodărie; lotul următor începe după încheierea celui curent (60 zile).
   Mai multe loturi simultane doar dacă legea permite (de verificat).
 - **Țarcurile ca subloturi**: precomenzile se strâng până la **cel puțin 40 de pui** (un țarc plin) și pornește
   creșterea acelui țarc; al doilea țarc pornește când se adună încă 40 etc. Pornirile din același lot să nu fie prea

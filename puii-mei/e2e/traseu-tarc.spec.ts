@@ -53,7 +53,7 @@ test.beforeAll(async ({ browser }) => {
   };
   await put("farm-land", { id: farm, measurements: [m] });
   const older = new Date(Date.now() - 24 * 86400_000).toISOString().slice(0, 10);
-  await put("lots", { id: lot, code: lot, farmSlug: farm, season: "vara", breed: "test", startDate: older, growthDays: 70, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, penStarts: [1, 2].map((n) => ({ n, date: older, at, by: "test" })), createdAt: at });
+  await put("lots", { id: lot, code: lot, farmSlug: farm, season: "vara", breed: "test", startDate: older, growthDays: 60, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, penStarts: [1, 2].map((n) => ({ n, date: older, at, by: "test" })), createdAt: at });
   const user = (username: string, role: string, extra: Record<string, unknown>) =>
     put("users", { id: randomUUID(), email: `${username}@test.ro`, username, name: username, phone: "0700 000 556", role, status: "activ", sessionVersion: 1, passwordHash: hash(), createdAt: at, ...extra });
   await user(`gtr${S}`, "gospodar", { farmSlug: farm });

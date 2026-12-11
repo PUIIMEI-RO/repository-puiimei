@@ -21,7 +21,7 @@ let db: pg.Client;
 let parts: { id: string; number: string; lotCode: string; trackingToken: string; contractVersions: { version: number; reason: string; inputs: { farm: { slug: string } } }[] }[];
 
 const farm = (slug: string) => ({ id: slug, slug, name: `Gospodăria ${slug}`, owner: "Test", village: "Test", county: "Suceava", commune: "Test", since: 2026, capacityPerLot: 300, shortDescription: "", description: "", practices: [], photos: [], veterinaryRegistration: "x", active: true });
-const lot = (code: string, farmSlug: string, total: number, days: number) => ({ id: code, code, farmSlug, breed: "test", startDate: new Date(Date.now() + days * 86400_000).toISOString().slice(0, 10), growthDays: 70, totalBirds: total, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() });
+const lot = (code: string, farmSlug: string, total: number, days: number) => ({ id: code, code, farmSlug, breed: "test", startDate: new Date(Date.now() + days * 86400_000).toISOString().slice(0, 10), growthDays: 60, totalBirds: total, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() });
 
 async function admin(browser: Browser) {
   const page = await (await browser.newContext()).newPage();

@@ -83,7 +83,7 @@
 
 ## 5. Producție, calitate și siguranță
 
-**SC-019 [CONFIRMAT CA IPOTEZE OPERAȚIONALE, NU CA NORME VALIDATE]** Planul folosește țarc mobil 4×3 m, 40 de pui/țarc, mutare zilnică, 0–21 zile la interior, apoi pășune, ciclu 60–70 zile. Aceste valori sunt configurabile și necesită verificare zootehnică și sanitar-veterinară; nu sunt reguli legale demonstrate.
+**SC-019 [CONFIRMAT CA IPOTEZE OPERAȚIONALE, NU CA NORME VALIDATE]** Planul folosește țarc mobil 4×3 m, 40 de pui/țarc, mutare zilnică, 0–21 zile la interior, apoi pășune, ciclu 60 zile. Aceste valori sunt configurabile și necesită verificare zootehnică și sanitar-veterinară; nu sunt reguli legale demonstrate.
 
 **SC-020 [PROPUS]** Un incident privind sănătatea păsărilor, temperatura, trasabilitatea sau conformitatea poate bloca alocarea/livrarea lotului până la aprobarea persoanei competente. Toate deciziile și dovezile se păstrează.
 

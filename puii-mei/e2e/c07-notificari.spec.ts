@@ -39,7 +39,7 @@ test.beforeAll(async ({ browser }) => {
   await db.connect();
   await db.query(`insert into documents (collection, id, data) values ('farms', $1, $2)`, [slug, JSON.stringify({ id: slug, slug, name: `Gospodăria ${slug}`, owner: "Test", village: "Test", county: "Suceava", commune: "Test", since: 2026, capacityPerLot: 300, shortDescription: "", description: "", practices: [], photos: [], veterinaryRegistration: "x", active: true })]);
   await db.query(`update documents set data = data || '{"closed": true}' where collection = 'lots'`);
-  await db.query(`insert into documents (collection, id, data) values ('lots', $1, $2)`, [code, JSON.stringify({ id: code, code, farmSlug: slug, breed: "test", startDate: new Date(Date.now() + 20 * 86400_000).toISOString().slice(0, 10), growthDays: 70, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() })]);
+  await db.query(`insert into documents (collection, id, data) values ('lots', $1, $2)`, [code, JSON.stringify({ id: code, code, farmSlug: slug, breed: "test", startDate: new Date(Date.now() + 20 * 86400_000).toISOString().slice(0, 10), growthDays: 60, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() })]);
   client = await (await browser.newContext()).newPage();
   await client.goto("/precomanda?pui=10");
   await client.selectOption("#zoneId", "ridicare-personala");
@@ -118,7 +118,7 @@ test("C07 (fondator 10.12): rezumatul pleacă automat după ultima îngrijire a 
   const lotCode = `RZ-2099-${String(Date.now()).slice(-6)}`;
   const start = new Date(Date.now() - 69 * 86_400_000).toISOString().slice(0, 10);
   await db.query(`insert into documents (collection, id, data) values ('farms', $1, $2)`, [farm, JSON.stringify({ id: farm, slug: farm, name: `Gospodăria ${farm}`, owner: "Test", village: "Test", county: "Suceava", commune: "Test", since: 2026, capacityPerLot: 300, shortDescription: "", description: "", practices: [], photos: [], veterinaryRegistration: "x", active: true })]);
-  await db.query(`insert into documents (collection, id, data) values ('lots', $1, $2)`, [lotCode, JSON.stringify({ id: lotCode, code: lotCode, farmSlug: farm, breed: "test", startDate: start, growthDays: 70, totalBirds: 50, reservedBirds: 10, feed: "test", processor: "test", pens: 1, closed: true, createdAt: new Date().toISOString() })]);
+  await db.query(`insert into documents (collection, id, data) values ('lots', $1, $2)`, [lotCode, JSON.stringify({ id: lotCode, code: lotCode, farmSlug: farm, breed: "test", startDate: start, growthDays: 60, totalBirds: 50, reservedBirds: 10, feed: "test", processor: "test", pens: 1, closed: true, createdAt: new Date().toISOString() })]);
   const orderId = randomUUID();
   await db.query(`insert into documents (collection, id, data) values ('preorders', $1, $2)`, [orderId, JSON.stringify({ id: orderId, number: `PMRZ-${S}`, createdAt: new Date().toISOString(), status: "alocata-lot", lotCode, birds: 10, zoneId: "ridicare-personala", estimate: { birds: 10, avgWeightKg: 2, pricePerKg: 30, estimatedKg: 20, productValue: 600, deliveryFee: 0, total: 600 }, trackingToken: randomBytes(16).toString("hex"), customer: { name: "Client Rezumat", phone: "0700000000", email: `rezumat${S}@test.ro` } })]);
   const email = `gospodar.rez.${S}@test.ro`;

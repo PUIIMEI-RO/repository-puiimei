@@ -6,7 +6,7 @@ import { canonicalJson, nextVersion, type ContractInputs, type ContractVersion }
 const sha = (i: ContractInputs) => createHash("sha256").update(canonicalJson(i)).digest("hex");
 const base = (farm: string, lot: string, price = 30): ContractInputs => ({
   order: { number: "PM2612-AAAAA", birds: 10, createdAt: "2026-12-01", zoneId: "z", customer: { name: "C", phone: "07", email: "c@x.ro" }, estimate: { pricePerKg: price, total: 1050, estimatedKg: 35, deliveryFee: 0 }, address: "Str. 1" },
-  lot: { code: lot, growthDays: 70 },
+  lot: { code: lot, growthDays: 60 },
   farm: { slug: farm, name: farm, owner: "o", village: "v", county: "SV", veterinaryRegistration: "x" },
   payment: { holder: "h", iban: "RO49AAAA1B31007593840000", feedPricePerKg: 2, chickPricePerBird: 5 },
   zone: { name: "Suceava" },

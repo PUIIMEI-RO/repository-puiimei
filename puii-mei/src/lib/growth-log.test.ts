@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import type { Lot } from "./domain";
 import { dailyPenWork, growthAlerts, penPlannedPosition } from "./growth-log.ts";
 
-const lot = { code: "TEST", farmSlug: "TEST", season: "vara", startDate: "2026-11-01", growthDays: 70, penStarts: [{ n: 1, date: "2026-11-01", by: "test", at: "" }] } as const;
+const lot = { code: "TEST", farmSlug: "TEST", season: "vara", startDate: "2026-11-01", growthDays: 60, penStarts: [{ n: 1, date: "2026-11-01", by: "test", at: "" }] } as const;
 const fixture = { ...lot, penStarts: [...lot.penStarts] } as Lot;
 const now = new Date("2026-11-24T11:00:00Z");
 

@@ -1,5 +1,7 @@
 # ADR-015 — Ciclul planificat de 70 de zile și rotația de vară în 14 amplasamente
 
+> Revizie 11.12.2026: document istoric; decizia CP-PROD-APR-20261211 prevalează prospectiv (60 zile, furaje integral per țarc, depozite temporare exclusiv furaje).
+
 Data: 09.12.2026 · Stare: acceptat (P2a din CP-GC01-20261208) · Teste: GC-04 (parțial: planul; confirmarea pe țarc în P2b)
 
 ## Context

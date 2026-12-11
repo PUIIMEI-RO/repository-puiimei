@@ -10,7 +10,8 @@ import { applyDelivery, toBani, type Delivery, type Ledger } from "../economy-v2
 import { advance, available, confirm, newFunding, reserve, type Funding } from "../funding.ts";
 import { checkDistance } from "../distance-rule.ts";
 
-export const SIM_DAYS = 70;
+import { CYCLE_POLICY } from "../rotation.ts";
+export const SIM_DAYS = CYCLE_POLICY.plannedDays;
 export const UNITS = 3, BIRDS_PER_UNIT = 40;
 
 function rng(seed: number) {

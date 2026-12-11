@@ -32,7 +32,7 @@ test.beforeAll(async ({ browser }) => {
   await db.connect();
   await put("farms", { id: slug, slug, name: `Gospodăria ${slug}`, owner: "Test", village: commune, county: "Suceava", commune, since: 2026, capacityPerLot: 300, shortDescription: "", description: "", practices: [], photos: [], veterinaryRegistration: "x", active: true });
   const start = new Date(Date.now() + 30 * 86400_000).toISOString().slice(0, 10);
-  await put("lots", { id: code, code, farmSlug: slug, breed: "test", startDate: start, growthDays: 70, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() });
+  await put("lots", { id: code, code, farmSlug: slug, breed: "test", startDate: start, growthDays: 60, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() });
   const user = (username: string, role: string, extra: Record<string, unknown>) =>
     put("users", { id: randomUUID(), email: `${username}@test.ro`, username, name: username, phone: "0700 000 888", role, status: "activ", sessionVersion: 1, passwordHash: hash(), createdAt: new Date().toISOString(), ...extra });
   await user(`geq${S}`, "gospodar", { farmSlug: slug });

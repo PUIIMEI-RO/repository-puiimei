@@ -18,7 +18,7 @@ test("T03: circuitul complet rulează; T012 rămâne blocat (reguli fiscale neva
   assert.ok(r.reconciliation?.reconciled);
 });
 
-test("T02: ceasul virtual — înainte de ziua 70 nu există cântărire / decont", () => {
+test("T02: ceasul virtual — înainte de ziua 60 nu există cântărire / decont", () => {
   const r = runSimulation(2026, 10);
   const by = Object.fromEntries(r.results.map((x) => [x.id, x.status]));
   assert.equal(by.T009, "neexecutat");

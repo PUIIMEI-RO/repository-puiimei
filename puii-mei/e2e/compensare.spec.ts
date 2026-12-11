@@ -24,7 +24,7 @@ test.beforeAll(async ({ browser }) => {
   await db.query(`update documents set data = data || '{"closed": true}' where collection = 'lots'`);
   const day = (d: number) => new Date(Date.now() + d * 86400_000).toISOString().slice(0, 10);
   for (const [code, start] of [[A, day(20)], [B, day(25)]]) {
-    await db.query(`insert into documents (collection, id, data) values ('lots', $1, $2)`, [code, JSON.stringify({ id: code, code, farmSlug: slug, breed: "test", startDate: start, growthDays: 70, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() })]);
+    await db.query(`insert into documents (collection, id, data) values ('lots', $1, $2)`, [code, JSON.stringify({ id: code, code, farmSlug: slug, breed: "test", startDate: start, growthDays: 60, totalBirds: 80, reservedBirds: 0, feed: "test", processor: "test", pens: 2, createdAt: new Date().toISOString() })]);
   }
 });
 test.afterAll(async () => db?.end());

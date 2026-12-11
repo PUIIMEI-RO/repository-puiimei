@@ -8,7 +8,7 @@ Confirmă mediul și identitatea, rolul atribuit și domeniul. În DEMO foloseș
 
 ## M09 Aprovizionare — aprobat anticipat
 Desktop centru achiziții, mobil pentru recepții și sarcini; VAMA pe zonă, furnizor și mandat.
-- AP01 Home: necesar 7/14/30 zile, stocuri, comenzi, întârzieri, alertă deficit; filtre și detalii.
+- AP01 Home: necesar integral per țarc pentru 60 zile; prognoză de consum și alerte de excepție, stocuri, comenzi, întârzieri, alertă deficit; filtre și detalii.
 - AP02 Necesar: articol, unitate, lot/gospodărie, cantitate solicitată/rezervată/disponibilă, termen; centralizează, validează, propune distribuție.
 - AP03 Furnizori: fișă, contact, produse, documente, condiții, termene, istoric; adaugă, actualizează, compară, suspendă.
 - AP04 Catalog: categorii CAPEX/OPEX, variante, unitate, preț istoric/ofertă/cost real, transport, versiune; propune actualizări, compară, păstrează istoric.
@@ -22,4 +22,10 @@ Desktop centru achiziții, mobil pentru recepții și sarcini; VAMA pe zonă, fu
 
 ### Încheiere și suport
 Verifică starea salvării, raportează diferențele cu ID și dată (fără secrete), deconectează la terminare pe dispozitive comune. Capturi as-built, rute și procedură de recuperare: restante.
+
+
+## Revizie 11.12.2026
+- GL-PROD-001: ciclu biologic planificat 60 zile, nu 70. Zilele 1–21 interior; zilele 22–60 exterior vara sau interior cu spațiu mărit iarna. Sacrificarea, livrarea și repausul sanitar sunt distincte; sacrificarea nu este autorizată automat la ziua 60. Rotația rămâne 14 poziții în circuit închis, calculată după faza de interior și mutările confirmate, nu cinci rotații obligatorii.
+- GL-APR-001: aprovizionare integrală cu furaje per țarc pentru toate cele 60 zile, cantitatea exactă calculată din efectivul inițial real/confirmat și schema versionată pe faze. Fără rezervă procentuală implicită sau reaprovizionare periodică standard. Excepții documentate. Recepție și alocare distincte per țarc, cântărire consum și pierderi separat; trasabilitate lot furaj → țarc → lot pui. Spațiul de depozitare din gospodărie este obligatoriu în investiția inițială și verificarea activării, dimensionat pentru necesarul integral simultan. Poate fi comun fizic, cu alocare distinctă. Nu inventa cantități kg/pui: schema 60 zile trebuie calibrată de Master și validată competent.
+- GL-LOG-001: pui după sacrificare exclusiv gospodărie → curier frigorific → client, fără depozit sau procesare intermediară. Depozitele temporare contractate sunt numai pentru furaje, înainte de livrarea integrală în gospodărie. Transport direct sau grupat de furaje permis; fără depozitare a puilor.
 

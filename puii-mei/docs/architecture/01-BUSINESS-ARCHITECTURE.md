@@ -110,7 +110,7 @@
 8. Se organizează procesarea/livrarea legală, se reconciliază plățile și se închide lotul.
 9. Se calculează rentabilitatea reală și se compară cu estimarea inițială.
 
-**[PLAN — pilot pui]** Țarc mobil 4×3 m, 40 pui/țarc, ciclu 60–70 zile și producție în Bucovina. Sunt ipoteze din plan, nu norme validate. **Atenție:** documentele existente diferă la furajul estimat (6 kg vs aproximativ 9,8 kg/pui), greutate și preț; nu codificăm aceste valori drept adevăr unic până la reconciliere.
+**[PLAN — pilot pui]** Țarc mobil 4×3 m, 40 pui/țarc, ciclu 60 zile și producție în Bucovina. Sunt ipoteze din plan, nu norme validate. **Atenție:** documentele existente diferă la furajul estimat (6 kg vs aproximativ 9,8 kg/pui), greutate și preț; nu codificăm aceste valori drept adevăr unic până la reconciliere.
 
 ## 7. Lifecycle client — Marketplace & Traceability
 
