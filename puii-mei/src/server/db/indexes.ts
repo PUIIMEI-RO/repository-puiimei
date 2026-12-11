@@ -24,6 +24,9 @@ export const INDEXED_FIELDS = {
   "case-events": ["caseId"],
   "notify-log": ["recipient", "preorderId", "digestWeek"],
   "auth-sessions": ["userId"],
+  "feed-receptions": ["lotCode"],
+  "feed-movements": ["lotCode"],
+  "feed-exceptions": ["lotCode"],
   "account-requests": ["userId", "status"],
 } as const satisfies Record<string, readonly string[]>;
 

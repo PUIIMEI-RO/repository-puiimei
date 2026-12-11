@@ -470,6 +470,42 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | id | id | text | cheie primară |
 | updatedAt | updated_at | ts |  |
 
+## control.feed_schemas — colecția `feed-schemas`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+
+## productie.feed_receptions — colecția `feed-receptions`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| lotCode | lot_code | text |  |
+| farmSlug | farm_slug | text |  |
+| at | at | ts |  |
+
+## productie.feed_movements — colecția `feed-movements`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| lotCode | lot_code | text |  |
+| at | at | ts |  |
+
+## productie.feed_storage — colecția `feed-storage`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+
+## productie.feed_exceptions — colecția `feed-exceptions`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| lotCode | lot_code | text |  |
+
 ## control.auth_sessions — colecția `auth-sessions`
 
 | Cheie JSON | Coloană | Tip | Legătură |

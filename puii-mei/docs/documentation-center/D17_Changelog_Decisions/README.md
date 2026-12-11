@@ -234,3 +234,10 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   loturilor neîncepute cu durata veche și migrarea explicită, cu confirmare și audit, sunt în Admin › Loturi. ADR-028;
   E2E `ciclu-60`.
 - Testele adaptate la 60 de zile. Un lot vechi de 70 de zile e testat separat (versionat).
+
+## CP-PROD-APR — pasul 2 (11.12.2026, Claude, peste #185)
+- GL-APR-001: schema de furaje FURAJ-60, propusă la cererea fondatorului (6,6 kg / pui: 0,9 + 2,6 + 3,1; de validat
+  de specialist). Se aprobă în MASTER.
+- Necesarul exact pe țarc, recepția pe țarc și fază (trasabilitate), consumul și pierderile separat, spațiul
+  declarat și verificat, gărzile pornirii țarcului (doar cu schema aprobată) și excepțiile documentate.
+- Turnul ICA v8. ADR-029; E2E `furaje`.

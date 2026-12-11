@@ -29,3 +29,12 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 - GL-APR-001: aprovizionare integrală cu furaje per țarc pentru toate cele 60 zile, cantitatea exactă calculată din efectivul inițial real/confirmat și schema versionată pe faze. Fără rezervă procentuală implicită sau reaprovizionare periodică standard. Excepții documentate. Recepție și alocare distincte per țarc, cântărire consum și pierderi separat; trasabilitate lot furaj → țarc → lot pui. Spațiul de depozitare din gospodărie este obligatoriu în investiția inițială și verificarea activării, dimensionat pentru necesarul integral simultan. Poate fi comun fizic, cu alocare distinctă. Nu inventa cantități kg/pui: schema 60 zile trebuie calibrată de Master și validată competent.
 - GL-LOG-001: pui după sacrificare exclusiv gospodărie → curier frigorific → client, fără depozit sau procesare intermediară. Depozitele temporare contractate sunt numai pentru furaje, înainte de livrarea integrală în gospodărie. Transport direct sau grupat de furaje permis; fără depozitare a puilor.
 
+## As-built (11.12.2026, ADR-029)
+- Schema versionată FURAJ-60 (MASTER).
+- Necesarul exact pe țarc și fază.
+- Recepția pe țarc / fază, cu lotul de furaj și furnizorul.
+- Consumul și pierderile, separat.
+- Spațiul declarat și verificat.
+- Gărzile pornirii țarcului și excepțiile documentate.
+
+Rutele: `/cont/gospodar/furaje`, `/admin/furaje`, `/master/furaje`.

@@ -100,6 +100,13 @@ export const TABLES: TableSpec[] = [
   { collection: "notify-prefs", table: "control.notify_prefs", cols: [ts("updatedAt")] },
   // C08 (v7): sesiunile verificate pe server, provocările OTP (doar amprenta codului) și cererile titularului
   // (dezactivare); nimic nu se șterge automat.
+  // CP-PROD-APR (v8): aprovizionarea integrală cu furaje pe țarc — schema versionată (MASTER), recepții pe țarc și fază,
+  // consum / pierderi separate, spațiul de depozitare verificat pe gospodărie, excepțiile documentate.
+  { collection: "feed-schemas", table: "control.feed_schemas", cols: [] },
+  { collection: "feed-receptions", table: "productie.feed_receptions", cols: [t("lotCode"), t("farmSlug"), ts("at")] },
+  { collection: "feed-movements", table: "productie.feed_movements", cols: [t("lotCode"), ts("at")] },
+  { collection: "feed-storage", table: "productie.feed_storage", cols: [] },
+  { collection: "feed-exceptions", table: "productie.feed_exceptions", cols: [t("lotCode")] },
   { collection: "auth-sessions", table: "control.auth_sessions", cols: [t("userId"), ts("expiresAt")] },
   { collection: "auth-challenges", table: "control.auth_challenges", cols: [t("userId"), ts("expiresAt")] },
   { collection: "account-requests", table: "control.account_requests", cols: [t("userId"), t("status")] },

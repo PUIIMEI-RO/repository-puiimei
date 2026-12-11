@@ -14,6 +14,8 @@ const LABELS: Record<string, string> = {
   "/admin/sesizari": "Sesizări",
   "/admin/comunicari": "Comunicări",
   "/admin/cereri-cont": "Cereri de cont",
+  "/admin/furaje": "Furaje",
+  "/cont/gospodar/furaje": "Furaje",
   "/cont/client/setari": "Setări și securitate",
   "/admin/documente": "Documente",
   "/admin/investitii": "Investiții",

@@ -62,3 +62,11 @@ obișnuit lucrează în Admin și este trimis înapoi la `/admin` dacă deschide
 ## Actualizare CP-GC08 — 09.12.2026
 Manual client C01–C08 complet; acces la fiecare sesiune, mobil/desktop. Rolele operează aceleași cartonașe, nu copii.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+### Schema de furaje (11.12.2026)
+„Schema de furaje” (`/master/furaje`) ține necesarul pe pui, pe fiecare fază a ciclului de 60 de zile.
+- Salvezi o versiune nouă, care rămâne „propusă”.
+- O aprobi după validarea unui specialist, scriind cine a validat-o.
+
+Până la aprobare, lipsa furajelor doar avertizează la pornirea țarcurilor. După aprobare, pornirea e blocată fără
+recepție integrală și fără spațiu verificat. Propunerea inițială (6,6 kg / pui) e în ADR-029.

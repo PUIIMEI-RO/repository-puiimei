@@ -31,7 +31,7 @@ Starea fiecărei pagini: **as-built** = ecran real în aplicație; **parțial** 
 | A06 | Clienți (CRM) | lipsă | — | V05.006, V05.007 |
 | A07 | Financiar | parțial | `/admin/loturi/[cod]/decont` | V06.007, V06.008, V06.005, V06.009, V06.014, V06.010 |
 | A08 | Investiții | parțial | `/admin/investitii`, `/admin/investitii/[id]` | V07.001, V07.002, V07.003, V07.005, V13.003 |
-| A09 | Aprovizionare | lipsă | — | V08.001, V08.002, V08.005, V08.007 |
+| A09 | Aprovizionare | parțial | `/admin/furaje` | V08.001, V08.002, V08.005, V08.007 |
 | A10 | Procesare în gospodărie | parțial | `/admin/loturi/[cod]/decont` | V09.001, V09.002, V09.003 |
 | A11 | Logistică | as-built | `/admin/livrari`, `/admin/livrari/[id]`, `/admin/livrari/etichete`, `/admin/zone` | V10.001, V10.002, V10.004, V02.001, V10.008 |
 | A12 | Manageri | parțial | `/admin/utilizatori` | V11.001, V02.002, V06.004 |
@@ -68,7 +68,7 @@ Starea fiecărei pagini: **as-built** = ecran real în aplicație; **parțial** 
 | G02 | Gospodăria mea | as-built | `/cont/gospodar` | V03.002, V03.004, V03.006 |
 | G03 | Loturi | as-built | `/cont/gospodar` | V04.001, V04.009, V04.012 |
 | G04 | Jurnal zilnic | as-built | `/cont/gospodar/jurnal` | V04.007, V04.013, V04.004 |
-| G05 | Aprovizionare și stocuri | lipsă | — | V08.006, V08.005 |
+| G05 | Aprovizionare și stocuri | parțial | `/cont/gospodar/furaje` | V08.006, V08.005 |
 | G06 | Comenzi | as-built | `/cont/gospodar` | V05.001, V06.006 |
 | G07 | Sacrificare și cântărire | parțial | `/cont/gospodar` | V09.004, V09.003, V09.002 |
 | G08 | Predare și livrări | as-built | `/cont/gospodar`, `/cont/gospodar/ture/[id]`, `/cont/gospodar/etichete` | V10.001, V10.002, V10.006 |

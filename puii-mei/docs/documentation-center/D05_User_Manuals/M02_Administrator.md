@@ -132,3 +132,9 @@ loturile încă nepornite care au altă durată (de exemplu 70 de zile):
   modificare de contract.
 
 Loturile deja începute nu se schimbă.
+
+### Furaje (11.12.2026)
+„Furaje” arată, pe fiecare lot, necesarul și recepția pe țarc, plus starea pornirii. Aici:
+- verifici spațiul de depozitare declarat de gospodării, scriind capacitatea verificată în teren;
+- documentezi o excepție pentru un țarc (cu motiv), ca să poată porni fără recepția integrală. Excepția rămâne în
+  evidență.
