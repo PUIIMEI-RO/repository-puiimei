@@ -38,6 +38,21 @@ Turnul ICA v7: `control.auth_sessions`, `control.auth_challenges`, `control.acco
   gospodarilor, managerilor, investitorilor, Adminului.
 - E-mailul platformei (`RESEND_API_KEY`, `EMAIL_FROM`) trebuie configurat înainte ca clienții să se autentifice: fără
   el, codul nu ajunge și profilul complet nu se deschide (fail closed).
-- Schimbarea e-mailului prin verificarea noii adrese; adrese multiple versionate, cu reevaluarea celor 80 km;
-  gospodării favorite, sezon și cantitate preferate; temă deschisă / închisă.
+- Gospodării favorite, sezon și cantitate preferate; temă deschisă / închisă.
 - Retenția și ștergerea după procedura juridică validată (acum nu se șterge nimic automat).
+
+## Pasul 2 (10.12.2026) — adrese și e-mail
+- **Agenda de adrese** (`src/lib/address-book.ts`), cel mult 10 adrese active:
+  - o modificare adaugă o versiune; versiunile vechi rămân neschimbate;
+  - arhivarea nu șterge;
+  - comenzile își păstrează adresa din contract (snapshot). Mutarea unei comenzi pe adresa nouă e o modificare de
+    contract (C02), nu se face automat;
+  - fiecare versiune se reevaluează GEO-80 (80 km geodezic) față de gospodăria fiecărei comenzi active: în limită,
+    peste limită sau nedeterminat (fără pin).
+- **Schimbarea e-mailului:**
+  - parola + codul trimis pe adresa **nouă**; până la confirmare contul folosește adresa veche;
+  - adresa altui cont e refuzată;
+  - la confirmare: istoric `contactHistory` (field `email`), celelalte sesiuni se închid, iar adresa veche primește o
+    alertă.
+- **Notificările** pentru comenzile legate de un cont merg la datele de contact verificate ale contului (e-mail
+  confirmat, telefon rectificat). Comanda își păstrează datele din contract.

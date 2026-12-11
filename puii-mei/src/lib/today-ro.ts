@@ -10,3 +10,8 @@ const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: RO_TZ, year: "numeric",
 export function todayRo(now: Date = new Date()): string {
   return fmt.format(now);
 }
+
+/** Zile de calendar în România de la `startDate` (AAAA-LL-ZZ) până azi: se schimbă la miezul nopții, nu după ore. */
+export function calendarDaysSince(startDate: string, now: Date = new Date()): number {
+  return Math.round((Date.parse(`${todayRo(now)}T00:00:00Z`) - Date.parse(`${startDate}T00:00:00Z`)) / 86_400_000);
+}

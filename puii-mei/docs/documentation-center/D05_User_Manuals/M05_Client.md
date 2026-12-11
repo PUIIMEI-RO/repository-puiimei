@@ -142,3 +142,12 @@ La fiecare intrare în cont scrii parola și apoi codul de 6 cifre primit pe e-m
 
 Pentru acțiunile acestea îți cerem parola. Dacă ai o comandă în curs sau o sesizare deschisă, cererea de dezactivare
 așteaptă până se încheie. Contul nu se șterge: comenzile și actele se păstrează cât cere legea.
+
+### Adrese de livrare și schimbarea e-mailului (10.12.2026)
+- **Adrese de livrare:** în „Setări și securitate” păstrezi până la 10 adrese, fiecare cu pin pe hartă.
+  - Când modifici o adresă, versiunea veche rămâne în istoric.
+  - Comenzile deja făcute își păstrează adresa din contract.
+  - Îți arătăm dacă adresa nouă ar fi la cel mult 80 km de gospodăria fiecărei comenzi în curs.
+  - O adresă de care nu mai ai nevoie o arhivezi; nu se șterge.
+- **Schimbarea e-mailului:** scrii adresa nouă și parola, apoi codul primit pe adresa nouă. Până confirmi, contul
+  rămâne pe adresa veche. După confirmare, celelalte sesiuni se închid, iar pe adresa veche primești o alertă.

@@ -586,7 +586,11 @@ export interface User {
   /** MFA (cod din aplicația de autentificare): cheia criptată, activă după confirmarea primului cod. */
   mfa?: { secret: string; enabledAt?: string; lastStep?: number; pending?: boolean };
   /** C08: istoricul rectificărilor datelor de contact (nu se suprascrie). */
-  contactHistory?: { at: string; field: "name" | "phone"; from: string; to: string }[];
+  contactHistory?: { at: string; field: "name" | "phone" | "email"; from: string; to: string }[];
+  /** C08: agenda de adrese de livrare (versionate, arhivate, niciodată șterse). Vezi src/lib/address-book.ts. */
+  addresses?: import("./address-book").SavedAddress[];
+  /** C08: schimbarea e-mailului în curs: codul a plecat pe adresa nouă; contul o folosește doar după confirmare. */
+  pendingEmail?: { email: string; challengeId: string; at: string };
 }
 
 /* ------------------------------------------------------------------ */

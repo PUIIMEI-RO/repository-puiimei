@@ -1,4 +1,5 @@
 import { penWindowOpen } from "./growth";
+import { calendarDaysSince } from "./today-ro";
 import type { Lot, LotStageDefinition, LotStageKey, LotStatus } from "./domain";
 import type { Species } from "./products";
 
@@ -64,8 +65,14 @@ export function addDays(date: Date, days: number) {
   return new Date(date.getTime() + days * DAY);
 }
 
-export function lotDay(lot: Lot, now = new Date()) {
-  return Math.floor((now.getTime() - startOf(lot).getTime()) / DAY);
+/**
+ * Ziua lotului pe CALENDARUL României (0 = ziua de start): diferența dintre data de azi în România și data de start.
+ * Nu se calculează din ore, ca ziua să se schimbe la miezul nopții în România și să nu sară o oră la trecerea între
+ * ora de vară și cea de iarnă (înainte, un lot pornit în octombrie trecea la ziua următoare la 23:00 iarna, iar pe un
+ * server în UTC abia la 02:00).
+ */
+export function lotDay(lot: Pick<Lot, "startDate">, now = new Date()) {
+  return calendarDaysSince(lot.startDate, now);
 }
 
 export function availabilityDate(lot: Lot) {
