@@ -118,7 +118,7 @@ test("C07 (fondator 10.12): rezumatul pleacă automat după ultima îngrijire a 
   const lotCode = `RZ-2099-${String(Date.now()).slice(-6)}`;
   // Ziua de start pe calendarul României (ziua lotului se numără așa), ca testul să nu depindă de ora rulării.
   const todayRoDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bucharest" }).format(new Date());
-  const start = new Date(Date.parse(`${todayRoDate}T00:00:00Z`) - 69 * 86_400_000).toISOString().slice(0, 10);
+  const start = new Date(Date.parse(`${todayRoDate}T00:00:00Z`) - 59 * 86_400_000).toISOString().slice(0, 10); // ultima zi a lotului de 60 de zile
   await db.query(`insert into documents (collection, id, data) values ('farms', $1, $2)`, [farm, JSON.stringify({ id: farm, slug: farm, name: `Gospodăria ${farm}`, owner: "Test", village: "Test", county: "Suceava", commune: "Test", since: 2026, capacityPerLot: 300, shortDescription: "", description: "", practices: [], photos: [], veterinaryRegistration: "x", active: true })]);
   await db.query(`insert into documents (collection, id, data) values ('lots', $1, $2)`, [lotCode, JSON.stringify({ id: lotCode, code: lotCode, farmSlug: farm, breed: "test", startDate: start, growthDays: 60, totalBirds: 50, reservedBirds: 10, feed: "test", processor: "test", pens: 1, closed: true, createdAt: new Date().toISOString() })]);
   const orderId = randomUUID();

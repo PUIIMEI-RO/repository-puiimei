@@ -22,10 +22,13 @@ test("poza la fiecare 7 zile, nu în ziua 0", () => {
 
 test("în afara creșterii: nimic", () => {
   assert.deepEqual(careProgram(-1), []);
-  assert.deepEqual(careProgram(71), []);
   assert.deepEqual(careProgram(1.5), []);
-  assert.equal(careProgram(70).length, 5); // ziua 70: pași + poza săptămânală
-  assert.deepEqual(careProgram(61, { growthDays: 60 }), []);
+  // CP-PROD-APR (11.12.2026): ciclul implicit e 60 de zile — ziua 60 are pași, ziua 61 nu.
+  assert.equal(careProgram(60).length, 4);
+  assert.deepEqual(careProgram(61), []);
+  // Un lot vechi, versionat pe 70 de zile, își păstrează durata (nu se modifică retroactiv).
+  assert.equal(careProgram(70, { growthDays: 70 }).length, 5); // ziua 70: pași + poza săptămânală
+  assert.deepEqual(careProgram(71, { growthDays: 70 }), []);
 });
 
 test("starea: făcut / total / observații", () => {

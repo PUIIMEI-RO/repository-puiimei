@@ -228,3 +228,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   merg la contactele verificate ale contului (ADR-027).
 - **Corectură:** ziua lotului se calculează pe calendarul României (`calendarDaysSince`), nu din ore. Înainte, un lot
   pornit în timpul orei de vară trecea iarna la ziua următoare la 23:00. Pe serverul în UTC trecea abia la 02:00.
+
+## CP-PROD-APR — pasul 1 (11.12.2026, Claude, peste #185)
+- Ciclul implicit e de 60 de zile (`CYCLE_POLICY` versiunea 2026-12-11), fără modificări retroactive. Inventarul
+  loturilor neîncepute cu durata veche și migrarea explicită, cu confirmare și audit, sunt în Admin › Loturi. ADR-028;
+  E2E `ciclu-60`.
+- Testele adaptate la 60 de zile. Un lot vechi de 70 de zile e testat separat (versionat).

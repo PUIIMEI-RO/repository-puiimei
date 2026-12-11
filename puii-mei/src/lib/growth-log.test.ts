@@ -25,6 +25,7 @@ test("G05: amplasamentul zilei pentru un țarc pornit (ziua 1 → 1, ziua 15 →
   assert.equal(penPlannedPosition(started(0), now), 1);
   assert.equal(penPlannedPosition(started(14), now), 1);
   assert.equal(penPlannedPosition(started(21), now), 8);
-  assert.equal(penPlannedPosition(started(69), now), 14);
-  assert.equal(penPlannedPosition(started(70), now), null);
+  // CP-PROD-APR (11.12.2026): ciclul implicit e 60 de zile; ziua 60 → poziția 4, ziua 61 nu mai există.
+  assert.equal(penPlannedPosition(started(59), now), 4);
+  assert.equal(penPlannedPosition(started(60), now), null);
 });
