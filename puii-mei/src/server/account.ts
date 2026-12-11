@@ -1,6 +1,11 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { activeObligations, exportBundle, normalizePhone, type AccountRequest } from "@/lib/account-security";
+import { archiveAddress, geoReview, saveAddress, validNewEmail, type AddressInput } from "@/lib/address-book";
+import { pickupZoneId } from "./geo-eligibility";
+import { farmRepository, lotRepository } from "./repositories/catalog";
+import { newChallenge, revokeAllSessions as revokeAll, verifyChallenge } from "./auth-sessions";
+import { sendEmail } from "./email";
 import type { User } from "@/lib/domain";
 import { store } from "./db/store";
 import { notifyLog, prefsOf, recipientKey } from "./notify";
@@ -105,4 +110,88 @@ export async function exportFor(user: User) {
     requests: await requestsOf(user.id),
     at: new Date().toISOString(),
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* Agenda de adrese (versionată) și reevaluarea GEO-80                  */
+/* ------------------------------------------------------------------ */
+
+export async function saveAddressFor(user: User, id: string | null, input: AddressInput, makeDefault: boolean) {
+  const fresh = (await userRepository.byId(user.id)) ?? user;
+  const book = saveAddress(fresh.addresses ?? [], id || randomUUID(), input, new Date().toISOString(), makeDefault);
+  await userRepository.update(user.id, { addresses: book });
+  return book;
+}
+
+export async function archiveAddressFor(user: User, id: string) {
+  const fresh = (await userRepository.byId(user.id)) ?? user;
+  const book = archiveAddress(fresh.addresses ?? [], id, new Date().toISOString());
+  await userRepository.update(user.id, { addresses: book });
+  return book;
+}
+
+/** Reevaluarea fiecărei adrese active față de gospodăriile comenzilor în curs (informativ; comenzile nu se mută). */
+export async function addressReviews(user: User) {
+  const { orders } = await ordersAndCases(user);
+  const active = orders.filter((o) => o.status !== "livrata" && o.status !== "anulata" && o.lotCode);
+  const targets: import("@/lib/address-book").ActiveOrderGeo[] = [];
+  for (const o of active) {
+    const lot = await lotRepository.byCode(o.lotCode!, { all: true });
+    const farm = lot ? await farmRepository.bySlug(lot.farmSlug, { includeInactive: true }) : null;
+    targets.push({ number: o.number, pickup: o.zoneId === pickupZoneId, farmName: farm?.name ?? "gospodăria comenzii", farm: farm?.coordinates ?? null });
+  }
+  return new Map((user.addresses ?? []).filter((a) => !a.archivedAt).map((a) => [a.id, geoReview(a, targets)]));
+}
+
+/* ------------------------------------------------------------------ */
+/* Schimbarea e-mailului prin verificarea adresei noi                   */
+/* ------------------------------------------------------------------ */
+
+/** Pasul 1: codul pleacă pe adresa NOUĂ; contul continuă pe cea veche până la confirmare. */
+export async function startEmailChange(user: User, raw: string) {
+  const email = validNewEmail(user.email, raw);
+  const other = await userRepository.byEmail(email);
+  if (other && other.id !== user.id) throw new Error("Adresa e folosită de alt cont.");
+  const { id, code } = await newChallenge(user.id);
+  await sendEmail({
+    to: email,
+    subject: "Confirmă adresa nouă de e-mail pentru contul Puii mei",
+    text: `Codul pentru confirmarea adresei noi este ${code}. E valabil 10 minute. Dacă nu ai cerut tu, ignoră mesajul.`,
+    html: `<p>Codul pentru confirmarea adresei noi este <strong>${code}</strong>.</p><p>E valabil 10 minute. Dacă nu ai cerut tu, ignoră mesajul.</p>`,
+  });
+  await userRepository.update(user.id, { pendingEmail: { email, challengeId: id, at: new Date().toISOString() } });
+  return email;
+}
+
+/**
+ * Pasul 2: codul corect schimbă e-mailul (cu istoric). Celelalte sesiuni se închid. Adresa veche primește o alertă de
+ * securitate.
+ */
+export async function confirmEmailChange(user: User, code: string, keepSession?: string) {
+  const fresh = (await userRepository.byId(user.id)) ?? user;
+  const pending = fresh.pendingEmail;
+  if (!pending) throw new Error("Nu există o schimbare de e-mail în curs.");
+  const r = await verifyChallenge(pending.challengeId, code.replace(/\s/g, ""));
+  if (!r.ok) throw new Error(r.error);
+  if (r.userId !== user.id) throw new Error("Codul nu e pentru acest cont.");
+  const other = await userRepository.byEmail(pending.email);
+  if (other && other.id !== user.id) throw new Error("Adresa e folosită de alt cont.");
+  const at = new Date().toISOString();
+  await userRepository.update(user.id, {
+    email: pending.email,
+    pendingEmail: undefined,
+    contactHistory: [...(fresh.contactHistory ?? []), { at, field: "email", from: fresh.email, to: pending.email }],
+  });
+  await revokeAll(user.id, "e-mail schimbat", keepSession);
+  await sendEmail({
+    to: fresh.email,
+    subject: "E-mailul contului tău Puii mei a fost schimbat",
+    text: `Adresa de e-mail a contului tău a fost schimbată. Dacă nu ai fost tu, scrie-ne imediat.`,
+    html: `<p>Adresa de e-mail a contului tău a fost schimbată. Dacă nu ai fost tu, scrie-ne imediat.</p>`,
+  }).catch(() => undefined);
+  return pending.email;
+}
+
+export async function cancelEmailChange(user: User) {
+  await userRepository.update(user.id, { pendingEmail: undefined });
 }

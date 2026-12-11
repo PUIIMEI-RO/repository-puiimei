@@ -24,7 +24,7 @@ Stare reală pe `main` la 809af17 (după #182), plus PR-ul P8. Cum se citește u
 | GC08-15 | Rezumat săptămânal + important imediat, SMS doar importante, dedup, citit ≠ livrat | Implementat + testat | `lib/notify.ts`, `lib/weekly-summary.ts`, ADR-026 | `notify.test.ts`, `weekly-summary.test.ts`, `c07-notificari.spec.ts` | #181 |
 | GC08-16 | Opt-in preanunț / deschidere, revocare blochează, fără rezervare | Implementat + testat | `lib/notify.ts` | `notify.test.ts`, `c07-notificari.spec.ts` | #181 |
 | GC08-17 | Sesiune nouă = autentificare, revocare, OTP, fără „ține-mă minte” | Implementat + testat (client) | `lib/account-security.ts`, `server/auth-sessions.ts`, ADR-027 | `account-security.test.ts`, `c08-securitate.spec.ts` | #182 |
-| GC08-18 | Contacte / adrese versionate, export, rectificare, dezactivare fără ștergere | Parțial | `server/account.ts` | `c08-securitate.spec.ts` | #182 |
+| GC08-18 | Contacte / adrese versionate, export, rectificare, dezactivare fără ștergere | Implementat + testat (retenția juridică: de validat) | `server/account.ts`, `lib/address-book.ts` | `address-book.test.ts`, `c08-securitate.spec.ts`, `c08-adrese-email.spec.ts` | #182, C08 pas 2 |
 | GC08-19 | Master doar structură, Admin operațional; teste negative câmp / tenant / acțiune / fișier | Implementat + testat (pe suprafețele verificate) | ADR-012, VAMA | `master-admin.spec.ts`, `idor.spec.ts`, `files.spec.ts`, **`gc08-19-negativ.spec.ts`** | #161, P8 |
 | GC08-20 | Circuit sintetic G → C cu 2 gospodării, mortalitate, livrare parțială, reclamație, notificări, regularizare, audit | Implementat + testat (cu limitele de mai jos) | — | **`circuit-gc08.spec.ts`** (5 pași) | P8 |
 
@@ -43,9 +43,8 @@ Stare reală pe `main` la 809af17 (după #182), plus PR-ul P8. Cum se citește u
 - **GC08-13.** Ce există: P1 blochează coletele nepredate ale lotului și listează comenzile afectate; tranzițiile de
   contestare și redeschidere sunt în model. Ce lipsește: testul E2E de redeschidere și deduplicarea
   compensării (fără refund, conform deciziei fondatorului).
-- **GC08-18.** Ce există: rectificare cu istoric, export, dezactivare cu obligații și fără ștergere. Ce lipsește:
-  adresele multiple versionate (cu reevaluarea celor 80 km), schimbarea e-mailului prin verificare și retenția
-  juridică.
+- **GC08-18.** Completat pe 10.12: adresele versionate, cu reevaluare GEO-80, și schimbarea e-mailului prin cod.
+  Rămâne retenția juridică (validare).
 - **GC08-20.** Plata confirmată, coletul predat și pierderea din jurnal se scriu direct în bază: la fel ca în testele
   de card, aceste ecrane au testele lor separate. Regularizarea finală a lotului se verifică în `decont-livrare.spec.ts`,
   nu în circuit.

@@ -59,6 +59,19 @@ export const notifyLog = {
   recent: async (limit = 100) => (await store.page<NotifyRecord>(LOG, { limit: 500 })).items.sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit),
 };
 
+/**
+ * C08: pentru o comandă legată de un cont, mesajele merg la datele de contact VERIFICATE ale contului (e-mail schimbat
+ * prin cod, telefon rectificat); altfel, la cele din comandă. Comanda își păstrează datele din contract (snapshot).
+ */
+export async function contactOf(order: Preorder): Promise<{ email: string; phone: string; name: string }> {
+  if (order.customerUserId) {
+    const { userRepository } = await import("./repositories/users");
+    const u = await userRepository.byId(order.customerUserId);
+    if (u && u.status === "activ") return { email: u.email, phone: u.phone || order.customer.phone, name: u.name || order.customer.name };
+  }
+  return { email: order.customer.email, phone: order.customer.phone, name: order.customer.name };
+}
+
 export interface NotifyInput {
   event: NotifyEvent;
   /** Identitatea evenimentului (ex. `<id comandă>:alocata`): aceeași cheie ⇒ un singur mesaj pe destinatar. */
@@ -74,7 +87,8 @@ export async function notify({ event, eventKey, order, params = {} }: NotifyInpu
   if (await store.get<NotifyRecord>(LOG, id)) return null; // dublură: același eveniment, același destinatar
 
   const prefs = await prefsOf(recipient);
-  const contact = { account: Boolean(order.customerUserId), email: Boolean(order.customer.email), phone: Boolean(order.customer.phone) };
+  const to = await contactOf(order);
+  const contact = { account: Boolean(order.customerUserId), email: Boolean(to.email), phone: Boolean(to.phone) };
   const decided = plan(event, prefs, contact);
   const now = new Date();
   const msg = render(event, prefs.lang, { number: order.number, lotCode: order.lotCode ?? undefined, ...params });
@@ -89,16 +103,16 @@ export async function notify({ event, eventKey, order, params = {} }: NotifyInpu
       const inboxId = await deliverInApp([order.customerUserId!], { title: msg.subject, body: msg.body, href, priority: spec.importance === "importanta" ? "ridicata" : "normala" });
       channels.push({ channel: ch, key, state: "livrat-in-aplicatie", inboxId });
     } else if (ch === "email") {
-      const hello = prefs.lang === "en" ? `Hello, ${order.customer.name}!` : `Bună, ${order.customer.name}!`;
+      const hello = prefs.lang === "en" ? `Hello, ${to.name}!` : `Bună, ${to.name}!`;
       const outboxId = await enqueue("email", {
-        to: order.customer.email,
+        to: to.email,
         subject: msg.subject,
         text: `${hello}\n\n${msg.body}\n\n${link}\n\nPuii mei`,
         html: `<p>${esc(hello)}</p><p>${esc(msg.body).replace(/\n/g, "<br>")}</p><p><a href="${link}">${prefs.lang === "en" ? "My order" : "Comanda mea"}</a></p><p>Puii mei</p>`,
       });
       channels.push({ channel: ch, key, state: "pus-in-coada", outboxId });
     } else {
-      const outboxId = await enqueue("sms", { to: order.customer.phone, text: smsText(msg.subject, link) });
+      const outboxId = await enqueue("sms", { to: to.phone, text: smsText(msg.subject, link) });
       channels.push({ channel: ch, key, state: "pus-in-coada", outboxId });
     }
   }
@@ -153,7 +167,8 @@ export async function runWeeklyDigest(week: string, { sender = outboxDigestSende
     }
     const latest = [...records].sort((a, b) => b.at.localeCompare(a.at))[0];
     const order = latest.preorderId ? await preorderRepository.byId(latest.preorderId) : null;
-    if (!order?.customer.email) {
+    const addr = order ? (await contactOf(order)).email : "";
+    if (!addr) {
       skipped.push({ recipient, reason: "fără adresă de e-mail" });
       continue;
     }
@@ -163,7 +178,7 @@ export async function runWeeklyDigest(week: string, { sender = outboxDigestSende
       sent.push({ recipient, lines: records.length });
       continue;
     }
-    const outboxId = await sender({ to: order.customer.email, subject: d.subject, text: d.text });
+    const outboxId = await sender({ to: addr, subject: d.subject, text: d.text });
     for (const r of records) {
       await store.transact<NotifyRecord, void>(LOG, r.id, (cur) => ({
         patch: cur ? { channels: cur.channels.map((c) => (c.channel === "rezumat" && c.state === "in-rezumat" ? { ...c, state: "rezumat-trimis" as const, outboxId } : c)) } : undefined,
