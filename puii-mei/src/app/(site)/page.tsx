@@ -2,8 +2,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Hero } from "@/components/home/Hero";
-import { Story } from "@/components/home/Story";
+import { HomeBand, HomeHero, HomeSeasons, HomeSteps } from "@/components/home/HomeMacheta";
 import { Faq } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { UpcomingProductGrid } from "@/components/sections/UpcomingProducts";
@@ -32,7 +31,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero
+      <HomeHero
         openLabel={
           openLots.length > 0
             ? `Precomenzi deschise pentru loturile din ${openMonths(openLots.map((l) => l.startDate))}`
@@ -40,7 +39,8 @@ export default async function HomePage() {
         }
       />
 
-      <Story />
+      <HomeSeasons />
+      <HomeSteps />
 
       {/* INTENȚIA */}
       <section className="pb-20 sm:pb-28">
@@ -181,6 +181,7 @@ export default async function HomePage() {
       </section>
 
       <CtaBand />
+      <HomeBand />
     </>
   );
 }

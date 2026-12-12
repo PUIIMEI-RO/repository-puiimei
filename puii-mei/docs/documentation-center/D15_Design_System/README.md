@@ -30,6 +30,19 @@ Sistem vizual original PUII MEI, dark blue glass pentru MASTER, design adaptat r
   panou propriu (curierul intră pe cod de tură în paginile site-ului), așa că se aplică atunci când apar.
 - Grafica finală aprobată înlocuiește paletele din același registru, înainte de lansare.
 
+## Website: prima pagină după macheta 19-website (12.12.2026)
+- Aleasă de fondator. Componente în `src/components/home/HomeMacheta.tsx`:
+  - antet cu fotografie de gospodărie: titlul „Pui crescuți la comanda ta” pe stânga, „Comandă pui” (auriu) și „Cum funcționează” (contur);
+  - cardurile „Pui de vară” (țarc mutat zilnic când permite clima) și „Pui de iarnă” (interior, așternut schimbat zilnic);
+  - „Important de știut”: doar pe precomandă, prețul final după cântărire, fără certificare ecologică, fără date fixe;
+  - pașii comandă → creștere → cântărire → livrare;
+  - banda verde „PUII MEI — Administrator de gospodării” deasupra subsolului.
+- Titluri cu fontul serif Lora (`font-serif`); restul textului rămâne Inter.
+- Bara de sus a site-ului e și pe prima pagină cea obișnuită (crem, fixă), nu mai e transparentă peste scenă.
+- Fotografii **ilustrative**, generate (`public/images/acasa/`): în producție se înlocuiesc cu fotografii autentice,
+  autorizate, din gospodăriile partenere.
+- Secțiunile dinamice de după (loturi deschise, gospodării, trasabilitate, în curând, întrebări) rămân.
+
 ## Referințe vizuale
 - 01-master-home.jpg
 - 02-financiar.jpg

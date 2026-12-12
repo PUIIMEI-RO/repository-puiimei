@@ -224,6 +224,9 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] GDPR: poziții GPS, fotografii, semnături, documente.
 
 ## La lansare
+- [ ] **Fotografii autentice pentru prima pagină** (12 dec. 2026): cele 3 fotografii din `public/images/acasa/` (gospodăria,
+      pui de vară, pui de iarnă) sunt generate (ilustrative); înainte de lansare se înlocuiesc cu fotografii reale,
+      autorizate, din gospodăriile partenere (aceleași nume de fișiere).
 
 - [ ] **Grafica finală aprobată** (handoff #62): se aplică din aceeași configurație de teme înainte de lansare; până
       atunci paletele temporare rămân în preview.

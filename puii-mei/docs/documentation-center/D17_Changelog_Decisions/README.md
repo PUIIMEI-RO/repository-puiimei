@@ -247,3 +247,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 ## ECO-MORT 2026-12-12 (fondator: „ajustează”)
 - Rezerva pentru mortalitate trece de la 5% la **11%**, mortalitatea reală din seriile 2026 (ADR-017).
   `mortalityPolicyAt` păstrează procentul în vigoare la data contractului sau a comenzii.
+
+## Website: prima pagină după macheta 19 (12.12.2026, Claude)
+- Fondatorul: „îmi place asta pentru home website, modifică”. Prima pagină refăcută după
+  `design-references/19-website.jpg` (detalii în D15).
+- Fotografiile sunt generate (Higgsfield, ilustrative) și urmează să fie înlocuite cu imagini autentice.
+- Fostul hero animat (ilustrație) și povestea în 7 pași au fost scoase de pe prima pagină.

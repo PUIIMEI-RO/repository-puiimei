@@ -34,6 +34,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
 
   /* Ierarhia textelor: câteva trepte clare, bine separate. */
   --text-display: clamp(3.2rem, 9vw, 8.5rem);

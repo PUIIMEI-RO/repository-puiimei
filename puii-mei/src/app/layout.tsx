@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Inter } from "next/font/google";
+import { Fredoka, Inter, Lora } from "next/font/google";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -7,6 +7,8 @@ import { themeScript } from "@/components/layout/ThemeToggle";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
 const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin", "latin-ext"], display: "swap" });
+// Titlurile paginii principale (macheta 19-website): serif clasic, cu diacritice.
+const lora = Lora({ variable: "--font-lora", subsets: ["latin", "latin-ext"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -48,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ro" className={`${inter.variable} ${fredoka.variable}`} suppressHydrationWarning>
+    <html lang="ro" className={`${inter.variable} ${fredoka.variable} ${lora.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
