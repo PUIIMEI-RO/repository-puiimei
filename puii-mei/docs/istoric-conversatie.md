@@ -133,3 +133,4 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 ### 12.12.2026 (noaptea) — Toate chaturile ChatGPT copiate
 - 10 din 11 chaturi extrase integral în `docs/architecture/chatgpt-chats/` (+ `DECIZII-FONDATOR.md`); ML01–ML12 (481), MZ01–MZ12 (915), AD01 (80) în inventare. Chatul `6b1da0d4…` dă 503. Lipsesc listele ID cu ID pentru Client și Gospodar. PR #186, fără merge.
 - 12.12.2026 22:xx: încă 7 chaturi copiate (d01–d07), inclusiv „Panou client Puii Mei” cu Gospodar G01–G09 și Client C01–C08 validate. 17/18 linkuri copiate; `6b1da0d4…` dă 503.
+- 12.12.2026 23:xx: copiat chatul „Dashboard Master” (M01 100, M02 186, M03 335 validate; M04 574 propus) în `docs/architecture/master-inventory/`. Al doilea link al chatului 04 dă tot 503.

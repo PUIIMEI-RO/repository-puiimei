@@ -24,7 +24,8 @@ _Ultima actualizare: 12 decembrie 2026_
 - [x] (12.12.2026) CP-ADMIN-DESKTOP: inventarele AD02–AD18, REC, ICA, VAMA, CON, AD-D copiate integral și verificate (hash) în `docs/architecture/admin-inventory/` + transcrierea chatului (PR #186).
 - [x] (12.12.2026) AD01 recuperat (80/80) din chatul „Continuarea pregătirii businessului”; ML01–ML12 și MZ01–MZ12 copiate în `docs/architecture/role-inventory/`.
 - [x] (12.12.2026) Client C01–C08 și Gospodar G01–G09 recuperate din chatul „Panou client Puii Mei” (`docs/architecture/role-inventory/`).
-- [ ] (12.12.2026) Chatul ChatGPT `6b1da0d4…` dă încă eroare 503 — conținutul lui nu e copiat.
+- [ ] (12.12.2026) Chatul ChatGPT cu linkurile `6b1da0d4…` și `6b1db035…` dă eroare 503 — necopiat (probabil chatul 04).
+- [ ] (12.12.2026) Dashboard Master: M04 (574 funcționalități) prezentat de ChatGPT, așteaptă validarea fondatorului.
 - [ ] (12.12.2026) Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
 - [ ] (12.12.2026) Furaj cumpărat integral la start, livrat în 2 tranșe prin depozitul temporar (pornire + ~ziua 35): spațiu în gospodărie ~480 kg în loc de ~900 kg / 120 pui.
 - [ ] (12.12.2026) Curățarea branch-urilor (140, regula „sub 10”) — doar cu aprobarea fondatorului.
