@@ -129,3 +129,6 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 
 ### 12.12.2026 (seara) — Copie integrală chat ChatGPT Admin
 - Transcriere 99 mesaje + inventare AD02–AD18, REC, ICA, VAMA, CON, AD-D în `docs/architecture/admin-inventory/`, verificate SHA-256 (`chat-chatgpt-admin-20261212/VERIFICARE.md`). AD01 lipsește (alt chat). PR #186, fără merge.
+
+### 12.12.2026 (noaptea) — Toate chaturile ChatGPT copiate
+- 10 din 11 chaturi extrase integral în `docs/architecture/chatgpt-chats/` (+ `DECIZII-FONDATOR.md`); ML01–ML12 (481), MZ01–MZ12 (915), AD01 (80) în inventare. Chatul `6b1da0d4…` dă 503. Lipsesc listele ID cu ID pentru Client și Gospodar. PR #186, fără merge.
