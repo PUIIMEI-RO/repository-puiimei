@@ -126,3 +126,6 @@ G01–G09 și C01–C08 validate; baseline-ul nou prevalează prospectiv. G05 ro
 
 ## Checkpoint Claude — 12.12.2026
 Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint, 326/326 unitare). Blocaj: inventarul AD01–AD18 / REC 36/36 lipsește. Propuneri deschise: fereastră de sacrificare 60–65, furaj în 2 tranșe, curățare branch-uri. Vezi [recepția](architecture/CP-CLAUDE-RECEPTIE-ADMIN-DESKTOP-20261212.md).
+
+### 12.12.2026 (seara) — Copie integrală chat ChatGPT Admin
+- Transcriere 99 mesaje + inventare AD02–AD18, REC, ICA, VAMA, CON, AD-D în `docs/architecture/admin-inventory/`, verificate SHA-256 (`chat-chatgpt-admin-20261212/VERIFICARE.md`). AD01 lipsește (alt chat). PR #186, fără merge.

@@ -21,7 +21,8 @@ _Ultima actualizare: 12 decembrie 2026_
 - [x] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026) — decis: rezerva din avans acoperă 11% (ECO-MORT 2026-12-12).
 - [ ] (12.12.2026) Seria de primăvară mănâncă mai mult: versiune separată a schemei de furaje? Scheme pentru Monaco (semigrei, ~8 kg / pui la 80 de zile) și alte rase?
 - [ ] (12.12.2026) Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
-- [ ] (12.12.2026) CP-ADMIN-DESKTOP: inventarul AD01–AD18 (cu AD08.xxx) și REC 36/36 lipsesc din repo și Notion (doar în biblioteca ChatGPT) — de publicat în PR #62 înainte de reconciliere.
+- [x] (12.12.2026) CP-ADMIN-DESKTOP: inventarele AD02–AD18, REC, ICA, VAMA, CON, AD-D copiate integral și verificate (hash) în `docs/architecture/admin-inventory/` + transcrierea chatului (PR #186).
+- [ ] (12.12.2026) **AD01** lipsește: a fost validat într-un chat ChatGPT anterior — trebuie trimis linkul acelui chat sau lista.
 - [ ] (12.12.2026) Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
 - [ ] (12.12.2026) Furaj cumpărat integral la start, livrat în 2 tranșe prin depozitul temporar (pornire + ~ziua 35): spațiu în gospodărie ~480 kg în loc de ~900 kg / 120 pui.
 - [ ] (12.12.2026) Curățarea branch-urilor (140, regula „sub 10”) — doar cu aprobarea fondatorului.
