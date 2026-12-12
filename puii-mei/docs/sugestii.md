@@ -3,7 +3,7 @@
 Listă de sugestii și pași rămași, adunați din discuții. La expresia **„sugestii uitate”** se citește lista și se
 actualizează (se bifează ce s-a făcut, se adaugă ce apare nou).
 
-_Ultima actualizare: 28 noiembrie 2026_
+_Ultima actualizare: 12 decembrie 2026_
 
 ## De construit (etapele următoare)
 
@@ -21,6 +21,10 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [x] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026) — decis: rezerva din avans acoperă 11% (ECO-MORT 2026-12-12).
 - [ ] (12.12.2026) Seria de primăvară mănâncă mai mult: versiune separată a schemei de furaje? Scheme pentru Monaco (semigrei, ~8 kg / pui la 80 de zile) și alte rase?
 - [ ] (12.12.2026) Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
+- [ ] (12.12.2026) CP-ADMIN-DESKTOP: inventarul AD01–AD18 (cu AD08.xxx) și REC 36/36 lipsesc din repo și Notion (doar în biblioteca ChatGPT) — de publicat în PR #62 înainte de reconciliere.
+- [ ] (12.12.2026) Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
+- [ ] (12.12.2026) Furaj cumpărat integral la start, livrat în 2 tranșe prin depozitul temporar (pornire + ~ziua 35): spațiu în gospodărie ~480 kg în loc de ~900 kg / 120 pui.
+- [ ] (12.12.2026) Curățarea branch-urilor (140, regula „sub 10”) — doar cu aprobarea fondatorului.
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).
 - [ ] (09.12.2026) C02: politică versionată pentru modificări automate pe etape; lock pe rând la versiuni concurente (ADR-022).

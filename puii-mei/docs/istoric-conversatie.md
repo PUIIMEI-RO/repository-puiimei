@@ -123,3 +123,6 @@ CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilni
 ## Actualizare CP-GC08 — 09.12.2026
 G01–G09 și C01–C08 validate; baseline-ul nou prevalează prospectiv. G05 rotație numerică 14→1, C04 avans proporțional și sold per livrare; C05 GPS/temperatură fiecare stop, C06–C08 conform baseline.
 [Baseline integral](architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](documentation-center/D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## Checkpoint Claude — 12.12.2026
+Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint, 326/326 unitare). Blocaj: inventarul AD01–AD18 / REC 36/36 lipsește. Propuneri deschise: fereastră de sacrificare 60–65, furaj în 2 tranșe, curățare branch-uri. Vezi [recepția](architecture/CP-CLAUDE-RECEPTIE-ADMIN-DESKTOP-20261212.md).
