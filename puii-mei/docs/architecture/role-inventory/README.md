@@ -1,4 +1,4 @@
-# Inventare Manager local (ML) și Manager zonal (MZ) — validate
+# Inventare pe roluri — Gospodar (G), Client (C), Manager local (ML), Manager zonal (MZ)
 
 Copiate exact din chatul ChatGPT „Continuarea pregătirii businessului” (transcriere: `../chatgpt-chats/c02-continuarea-pregatirii-businessului.md`).
 Fiecare listă a fost extrasă din datele widget-ului și, unde fondatorul a trimis lista în mesajul de validare, comparată automat cu acel mesaj: identice în toate cazurile.
@@ -33,3 +33,29 @@ Fiecare listă a fost extrasă din datele widget-ului și, unde fondatorul a tri
 | MZ12 | 92 | listă în mesajul fondatorului |
 
 Amendamente incluse: ML08 (furaje cântărite, consum live, calibrare Master, cântărirea furajelor aruncate), ML10 (date economice strategice doar Admin/Master), MZ08 (15 amendamente: contractare colectivă, depozit temporar de furaje, entități separate, prestatori plătiți de gospodării).
+
+## Gospodar G01–G09 și Client C01–C08
+
+Din chatul „Panou client Puii Mei” (`../chatgpt-chats/d04-panou-client-puii-mei.md`). Fondatorul a trimis lista completă în mesajul de validare pentru G02–G09 și C02–C07: identică cu widget-ul în toate cazurile. Aici ChatGPT nu a dat ID-uri individuale, doar codul cartonașului.
+
+| Cartonaș | Funcționalități |
+|---|---|
+| G01 | text |
+| G02 | 12 |
+| G03 | 14 |
+| G04 | 16 |
+| G05 | 33 |
+| G06 | 33 |
+| G07 | 20 |
+| G08 | 24 |
+| G09 | 24 |
+| C01 | 31 |
+| C02 | 38 |
+| C03 | 33 |
+| C04 | 34 |
+| C05 | 44 |
+| C06 | 42 |
+| C07 | 38 |
+| C08 | 38 |
+
+Completări G05: 10. Rezerva de mortalitate (G07): doar în avans, fără să mărească plata finală (mesajele [37], [41]).
