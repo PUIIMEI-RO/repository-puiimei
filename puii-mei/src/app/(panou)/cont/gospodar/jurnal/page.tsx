@@ -26,7 +26,7 @@ export default async function GrowthJournalPage({ searchParams }: PageProps<"/co
           <button className="rounded bg-slate-800 px-3 py-1 font-semibold text-white">Afișează</button>
         </form>
       )}
-      <GrowthJournalView farm={farm} canWrite />
+      <GrowthJournalView farm={farm} canWrite={user.role !== "admin"} />
     </Container>
   );
 }

@@ -171,3 +171,4 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - #202 unit („Uneste unde e nevoie si continua”). Celelalte PR-uri deschise sunt documente de coordonare mai vechi (#49–#63), lăsate neatinse.
 - `requireRole` nu mai lasă adminul prin gărzile gospodarului / managerului. Trecerile permise cer capabilitate și sunt
   fixate în test (D12). Declarațiile gospodarului și constatările managerului rămân ale lor.
+- #203 unit. Vederea de admin a gospodăriei nu mai arată formularele gospodarului: jurnalul e doar pentru citire, iar coletul are un mesaj în loc de confirmare.

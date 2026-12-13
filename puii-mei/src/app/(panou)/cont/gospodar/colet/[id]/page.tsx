@@ -48,7 +48,10 @@ export default async function ParcelHandoverPage({ params, searchParams }: { par
         </p>
       )}
       {valid && !parcel.handover && parcel.loaded && <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm">Curierul a ridicat deja coletul; predarea nu mai poate fi confirmată.</p>}
-      {valid && !parcel.handover && !parcel.loaded && (
+      {valid && !parcel.handover && !parcel.loaded && user.role === "admin" && (
+        <p data-handover-admin className="mt-4 rounded-lg bg-amber-50 p-3 text-sm">Predarea o confirmă gospodarul, care scanează eticheta. Adminul doar urmărește coletul.</p>
+      )}
+      {valid && !parcel.handover && !parcel.loaded && user.role !== "admin" && (
         <form action={handoverAction} className="dash-glass space-y-3 p-4 sm:p-5" data-handover-form>
           <p className="text-base font-medium">Fotografiază coletul și confirmă</p>
           <input type="hidden" name="id" value={parcel.id} />
