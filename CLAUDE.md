@@ -5,6 +5,11 @@
 - La începutul unei conversații noi citește `puii-mei/docs/istoric-conversatie.md` (ce s-a construit, decizii,
   setări), `puii-mei/docs/plan-platforma.md` și `puii-mei/docs/sugestii.md`.
 
+## Regulă strictă: rolul ECORATE (fondator, 13.12.2026)
+- ECORATE S.R.L. **nu este intermediar**: este plătită **exclusiv de gospodărie** și **nimic din ce ține de producție nu trece prin contul ECORATE** — toate plățile de producție (avansul clientului, restul la livrare, puii de o zi, furajul, contabilitatea etc.) trec prin **contul fiecărei gospodării**. ECORATE **facturează producătorului local** (entitatea juridică a gospodăriei) **servicii de consultanță și administrare**, pe bază de **contract și mandat**.
+- Orice text, ecran, flux de plată, model de date sau document care contrazice regula se corectează. Nu se propune
+  niciun flux în care banii clientului sau ai producției ajung în contul ECORATE.
+
 ## Sugestii uitate
 
 - Lista se află în `puii-mei/docs/sugestii.md`.

@@ -230,7 +230,10 @@ _Ultima actualizare: 12 decembrie 2026_
       6/2024, de verificat textul final) și 300 / lot (recomandare practică). De confirmat la DSVSA Suceava, plus
       zona în care e permisă vânzarea (județ / județe limitrofe).
 
-- [ ] Rolul de consultant vs. intermediar; vânzarea directă și sacrificarea în gospodărie.
+- [x] Rolul ECORATE: **decis de fondator 13.12.2026** — nu e intermediar; plătit doar de gospodărie, facturează consultanță și
+      administrare pe contract și mandat; nimic din producție nu trece prin contul ECORATE (SC-041).
+- [ ] Vânzarea directă și sacrificarea în gospodărie.
+- [ ] Contractul de consultanță și administrare + mandatul gospodar–ECORATE: modelul validat de jurist.
 - [ ] Plata avansului pentru hrană direct gospodăriei (contract, chitanță/factură).
 - [ ] Confirmarea primirii la livrare (să nu limiteze drepturile consumatorului).
 - [ ] Formularea pentru investitori.

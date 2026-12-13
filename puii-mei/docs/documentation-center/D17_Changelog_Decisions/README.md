@@ -268,3 +268,11 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 
 ## 13.12.2026 — inventare originale recuperate
 Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Admin AD01–AD18, REC, ICA, VAMA, CON, AD-D (`docs/architecture/admin-inventory/`), ML/MZ/G/C (`role-inventory/`), Master M01–M03 (`master-inventory/`), cu transcrierile chaturilor ca sursă. Decizie fondator 13.12.2026: carnea e livrată direct, nu trece prin depozit; AD08 are 67 de cartonașe retrase (389/456 active). [Index Admin](../../architecture/admin-inventory/README.md)
+
+## Regulă strictă: rolul ECORATE (13.12.2026, fondator)
+- „ECORATE nu este intermediar, este plătit doar de gospodar și nimic din ce ține de producție nu trece prin contul
+  ECORATE, ci prin contul fiecărei gospodării. Compania facturează către producătorul local (entitatea juridică a
+  gospodăriei) servicii de consultanță și administrare pe bază de contract și mandat. Regulă strictă.”
+- Consemnată în SC-041 (constituția sistemului), D01, `CLAUDE.md`, planul platformei și istoric; DEC-002 decis,
+  DEC-006 și SC-018 parțial decise. Contractul cu clientul (Art. 2) spune explicit cum e plătit consultantul.
+- Verificat: niciun flux din cod nu direcționează plăți către ECORATE (avansul și restul merg în IBAN-ul gospodăriei).
