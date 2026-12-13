@@ -16,6 +16,7 @@ Rezumatul primei conversații de lucru (noiembrie 2026). Citește împreună cu 
 ## Poziționare (obligatoriu în texte)
 
 - Puii mei e **platformă și consultant**, nu producător și nu intermediar. Nu „noi creștem”.
+- **Regulă strictă (fondator, 13.12.2026):** ECORATE S.R.L. **nu este intermediar**: este plătită **exclusiv de gospodărie** și **nimic din ce ține de producție nu trece prin contul ECORATE** — toate plățile de producție (avansul clientului, restul la livrare, puii de o zi, furajul, contabilitatea etc.) trec prin **contul fiecărei gospodării**. ECORATE **facturează producătorului local** (entitatea juridică a gospodăriei) **servicii de consultanță și administrare**, pe bază de **contract și mandat**.
 - Gospodăriile cresc, **sacrifică tradițional în gospodărie** și vând **direct** clientului.
 - Clientul plătește **un avans = puii de o zi + furajul** (~6 kg / pui), **direct în contul gospodăriei**. Avansul se
   scade din prețul total; la livrare plătește diferența, după greutatea reală (5 kg / pui estimat, 34 lei/kg).

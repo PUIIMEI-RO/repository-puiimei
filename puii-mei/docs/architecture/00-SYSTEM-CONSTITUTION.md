@@ -23,7 +23,7 @@
 
 **SC-040 [CONFIRMAT CA DIRECȚIE DE BUSINESS]** PUII MEI este prestatorul de administrare integrală a activităților economice ale gospodăriilor partenere: identifică programe de venit, coordonează formalizarea juridică, documentele, autorizările, contractele, fiscalitatea prin profesioniști externi, aprovizionarea, marketingul, precomenzile, monitorizarea și logistica. Gospodăria rămâne producătorul independent și titularul obligațiilor legale care îi revin.
 
-**SC-041 [CONFIRMAT]** PUII MEI primește venituri pentru serviciile sale numai de la gospodărie. Clientul final achită produsele direct în contul gospodăriei. PUII MEI poate pregăti, administra și executa operațiuni în numele gospodăriei numai prin mandat și mecanism bancar legal validat; fondurile nu devin proprietatea PUII MEI.
+**SC-041 [CONFIRMAT — REGULĂ STRICTĂ, fondator 13.12.2026]** ECORATE S.R.L. (PUII MEI) nu este intermediar. Este plătită exclusiv de gospodărie și nimic din ce ține de producție nu trece prin contul ECORATE, ci prin contul fiecărei gospodării. ECORATE facturează producătorului local (entitatea juridică a gospodăriei) servicii de consultanță și administrare, pe bază de contract și mandat. PUII MEI primește venituri pentru serviciile sale numai de la gospodărie. Clientul final achită produsele direct în contul gospodăriei. PUII MEI poate pregăti, administra și executa operațiuni în numele gospodăriei numai prin mandat și mecanism bancar legal validat; fondurile nu devin proprietatea PUII MEI.
 
 **SC-042 [CONFIRMAT]** Contabilitatea este externalizată către prestatori competenți. PUII MEI coordonează relația, documentele și plata serviciului contabil din contul gospodăriei, în limitele autorizării; nu pretinde că efectuează el însuși acte profesionale rezervate contabililor.
 
@@ -75,11 +75,11 @@
 
 **SC-015 [CONFIRMAT ÎN PLANUL ACTUAL, DAR DESCHIS PENTRU VALIDARE]** Planul descrie avansul achitat direct gospodăriei și scăzut din prețul final, după greutatea reală; fără plăți online în prima versiune. Nicio modificare a beneficiarului plății fără ADR și validare contractuală.
 
-**SC-016 [PROPUS]** Sistemul separă: sumă estimată, obligație contractuală, avans declarat de client, avans confirmat de beneficiar, sold, sumă finală, comision PUII MEI și eventuale rambursări. Statusurile declarative nu sunt dovadă bancară.
+**SC-016 [PROPUS]** Sistemul separă: sumă estimată, obligație contractuală, avans declarat de client, avans confirmat de beneficiar, sold, sumă finală, onorariul de consultanță și administrare facturat de ECORATE gospodăriei (SC-041) și eventuale rambursări. Statusurile declarative nu sunt dovadă bancară.
 
 **SC-017 [PROPUS]** O plată se reconciliază cu un identificator extern/document justificativ și un beneficiar. Un agent AI nu poate confirma încasarea doar pe baza unui mesaj al clientului.
 
-**SC-018 [DESCHIS]** Titularul juridic al contractului, proprietatea păsărilor pe parcursul creșterii, încasarea, facturarea, comisionul și tratamentul fiscal trebuie decise înainte de modelul final al bazei de date.
+**SC-018 [PARȚIAL DECIS]** Încasarea și facturarea sunt decise prin SC-041 (încasează gospodăria; ECORATE facturează gospodăriei consultanță și administrare). Titularul juridic al contractului, proprietatea păsărilor pe parcursul creșterii și tratamentul fiscal trebuie decise înainte de modelul final al bazei de date.
 
 ## 5. Producție, calitate și siguranță
 
@@ -167,11 +167,11 @@ din CI. Un link nou care iese din Admin fără marcaj explicit oprește integrar
 | ID | Decizie | Stare |
 |---|---|---|
 | DEC-001 | Contract tripartit: părți, obligații, mandat, semnături | DESCHIS — validare juridică |
-| DEC-002 | Beneficiarul încasărilor și fluxul decontărilor | DESCHIS — planul indică gospodar |
+| DEC-002 | Beneficiarul încasărilor și fluxul decontărilor | DECIS 13.12.2026 — gospodăria (SC-041) |
 | DEC-003 | Proprietatea păsărilor și riscurile pe durata creșterii | DESCHIS |
 | DEC-004 | Sacrificare/procesare, autorizări și responsabilități | DESCHIS — validare DSVSA |
 | DEC-005 | Transport, lanț de frig, certificări și responsabilități | DESCHIS — validare externă |
-| DEC-006 | Comision, facturare, taxe și raportare | DESCHIS |
+| DEC-006 | Comision, facturare, taxe și raportare | PARȚIAL DECIS 13.12.2026 — fără comision pe vânzare; ECORATE facturează gospodăriei consultanță și administrare (SC-041); taxe și raportare deschise |
 | DEC-007 | Investitorii: statut juridic, obligații și flux financiar | DESCHIS |
 | DEC-008 | Valori de preț, greutate, furaj, capacitate și condiții de producție | DESCHIS — reconciliere documente |
 | DEC-009 | Ce date pot vedea clientul, investitorul și partenerii | DESCHIS — GDPR |

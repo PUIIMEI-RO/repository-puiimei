@@ -262,3 +262,11 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 
 ## E2E în 3 job-uri paralele (13.12.2026, Claude)
 - La cererea fondatorului: durata CI scade de la ~25 la ~10 minute, cu rezervă față de limita de timp (detalii în D14).
+
+## Regulă strictă: rolul ECORATE (13.12.2026, fondator)
+- „ECORATE nu este intermediar, este plătit doar de gospodar și nimic din ce ține de producție nu trece prin contul
+  ECORATE, ci prin contul fiecărei gospodării. Compania facturează către producătorul local (entitatea juridică a
+  gospodăriei) servicii de consultanță și administrare pe bază de contract și mandat. Regulă strictă.”
+- Consemnată în SC-041 (constituția sistemului), D01, `CLAUDE.md`, planul platformei și istoric; DEC-002 decis,
+  DEC-006 și SC-018 parțial decise. Contractul cu clientul (Art. 2) spune explicit cum e plătit consultantul.
+- Verificat: niciun flux din cod nu direcționează plăți către ECORATE (avansul și restul merg în IBAN-ul gospodăriei).

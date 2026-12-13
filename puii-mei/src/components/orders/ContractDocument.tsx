@@ -75,7 +75,8 @@ export function ContractDocument({ order, lot, farm, payment, zone, versions }: 
             <li>Restul, estimat la <strong>{formatLei(split.atDelivery)}</strong>, se plătește la livrare, după greutatea reală cântărită.</li>
             <li>Avansul acoperă puii de o zi și furajul estimat, cu o rezervă cât să acopere o mortalitate de {mortalityPolicyAt(current?.at ?? new Date().toISOString()).coveredMortalityPct}%. La final, avansul se recalculează din costurile reale (prețul puilor, cantitatea exactă de furaj la prețul de achiziție, cu transport inclus), iar diferența se scade automat din restul de plată; recalcularea și sumele apar în decont. Prețul pe kg nu crește din cauza mortalității.</li>
             <li>Completarea din alte loturi, la același preț / kg (eventual în livrări separate): {order.compensationDisclosure ? `acceptată de Beneficiar (informarea v${order.compensationDisclosure.version})` : "doar cu acordul Beneficiarului"}.</li>
-            <li>Consultantul nu încasează prețul și nu vinde produsul; el nu este parte la vânzare.</li>
+            <li>Consultantul nu încasează prețul și nu vinde produsul; el nu este parte la vânzare și nu este intermediar. Nicio sumă din acest contract nu trece prin contul Consultantului.</li>
+            <li>Consultantul este plătit exclusiv de Crescător, pentru servicii de consultanță și administrare, pe bază de contract și mandat, cu factură emisă către Crescător.</li>
           </ul>
         </section>
 
