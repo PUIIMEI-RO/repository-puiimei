@@ -11,6 +11,7 @@ import { markPoPaid, movePoById, receivePo } from "@/server/procurement";
 import type { PoMove } from "@/lib/procurement";
 import type { FeedMovement } from "@/lib/feed-supply";
 import { LOSS_KINDS } from "@/lib/procurement";
+import { addSupplyOutflow } from "@/server/supplies";
 
 const LOSS_KEYS = Object.keys(LOSS_KINDS);
 
@@ -84,6 +85,13 @@ async function paidPoAction__impl(fd: FormData) {
   await done(() => markPoPaid(f(fd, "id"), { date: f(fd, "date"), reference: f(fd, "reference") }, actor), "Plata a fost notată.");
 }
 
+/** Folosirea sau pierderea de pui, așternut, materiale: declarația gospodarului (stocul nu poate deveni negativ). */
+async function supplyOutflowAction__impl(fd: FormData) {
+  const actor = await farmer();
+  const pen = Number(f(fd, "pen"));
+  await done(() => addSupplyOutflow(actor.farmSlug, { item: f(fd, "item"), kind: f(fd, "kind"), quantity: Number(f(fd, "quantity").replace(",", ".")), lossKind: f(fd, "lossKind") || undefined, note: f(fd, "note") || undefined, lotCode: f(fd, "lotCode") || undefined, pen: pen > 0 ? pen : undefined }, `${actor.name} (gospodar)`), "Mișcarea a fost înregistrată.");
+}
+
 const meta = (action: string) => ({ action, workspace: "household" as const, resourceType: "furaje", fields: ["pen", "phase", "kg", "kind"] });
 export const receptionAction = auditedAction(meta("household.furaje.reception"), receptionAction__impl);
 export const movementAction = auditedAction(meta("household.furaje.movement"), movementAction__impl);
@@ -91,3 +99,4 @@ export const storageAction = auditedAction(meta("household.furaje.storage"), sto
 export const movePoFarmerAction = auditedAction({ action: "household.aprovizionare.movePo", workspace: "household", resourceType: "aprovizionare", fields: ["id", "move", "note"] }, movePoAction__impl);
 export const receivePoFarmerAction = auditedAction({ action: "household.aprovizionare.receivePo", workspace: "household", resourceType: "aprovizionare", fields: ["id", "lineId", "quantity", "supplierLot", "pen", "nonconformity"] }, receivePoAction__impl);
 export const paidPoFarmerAction = auditedAction({ action: "household.aprovizionare.paidPo", workspace: "household", resourceType: "aprovizionare", fields: ["id", "date", "reference"] }, paidPoAction__impl);
+export const supplyOutflowAction = auditedAction({ action: "household.stoc.outflow", workspace: "household", resourceType: "stoc", fields: ["item", "kind", "quantity", "lossKind", "lotCode", "pen"] }, supplyOutflowAction__impl);

@@ -175,3 +175,4 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - #204 unit. Sarcini generate din reguli: documentul care expiră → sarcină pentru gospodar; jurnalul întârziat →
   sarcină pentru managerul local (sau Admin). Închidere automată; rulare zilnică + buton în Admin › Sarcini. Turn v13.
 - #205 unit. Managerul local raportează incidente din teren, în fișa gospodăriei; ele intră în același registru, iar gospodarul e anunțat.
+- #206 unit. Stocul de pui de o zi, așternut și materiale pe gospodărie: intrările vin din recepția comenzilor, ieșirile le declară gospodarul, iar stocul nu poate deveni negativ. Turn v14.

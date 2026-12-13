@@ -9,6 +9,8 @@ import { currentSchema } from "@/server/feed-supply";
 import { allPos, allSuppliers, feedStock } from "@/server/procurement";
 import { adminCapsFor, requireAdminPage } from "@/server/session";
 import { createPoAction } from "./actions";
+import { allSupplyMoves } from "@/server/supplies";
+import { SUPPLY_ITEMS, SUPPLY_LOSS_KINDS, supplyStock } from "@/lib/supplies";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Aprovizionare", robots: { index: false, follow: false } };
@@ -34,6 +36,8 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/admi
   const sp = await searchParams;
   const today = todayRo();
   const [pos, suppliers, farms, lots, schema, stock] = await Promise.all([allPos(), allSuppliers(), farmRepository.listAll(), lotRepository.list({ all: true }), currentSchema(), feedStock()]);
+  const supplyMoves = await allSupplyMoves();
+  const supplyFarms = [...new Set(supplyMoves.map((m) => m.farmSlug))].map((slug) => ({ slug, rows: supplyStock(supplyMoves.filter((m) => m.farmSlug === slug)) }));
   const farmName = new Map(farms.map((f) => [f.slug, f.name]));
   const filter = typeof sp.stare === "string" && sp.stare in FILTERS ? sp.stare : "";
   const shown = pos.filter((p) => (filter ? FILTERS[filter].match(p, today) : p.status !== "anulata" && p.status !== "receptionata"));
@@ -99,6 +103,22 @@ export default async function ProcurementPage({ searchParams }: PageProps<"/admi
           </tbody>
         </table>
         {!stock.length && <p className="text-sm text-slate-500">Niciun lot în pregătire sau în creștere.</p>}
+      </section>
+
+      <section className="rounded-xl bg-white p-4 ring-1 ring-slate-200" data-admin-supply-stock>
+        <h2 className="font-semibold">Pui, așternut și materiale, pe gospodărie</h2>
+        <table className="mt-2 w-full text-sm">
+          <thead><tr className="text-left text-xs text-slate-500"><th>Gospodăria</th>{Object.values(SUPPLY_ITEMS).map((v) => <th key={v.label}>{v.label} (stoc / pierdut)</th>)}</tr></thead>
+          <tbody>
+            {supplyFarms.map((f) => (
+              <tr key={f.slug} data-supply-farm={f.slug}>
+                <td>{farmName.get(f.slug) ?? f.slug}</td>
+                {f.rows.map((r) => <td key={r.item} data-supply={r.item} data-stock={r.stock} title={Object.entries(r.losses).map(([k, q]) => `${SUPPLY_LOSS_KINDS[k as keyof typeof SUPPLY_LOSS_KINDS]}: ${q}`).join("; ")}>{r.stock} / {r.lost} {SUPPLY_ITEMS[r.item].unit}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {!supplyFarms.length && <p className="text-sm text-slate-500">Nicio recepție de pui, așternut sau materiale încă.</p>}
       </section>
 
       <section className="rounded-xl bg-white p-4 ring-1 ring-slate-200" data-feed-losses>

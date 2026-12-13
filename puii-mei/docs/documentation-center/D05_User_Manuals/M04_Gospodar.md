@@ -115,3 +115,9 @@ spațiul de depozitare e verificat.
 ## Sarcini automate (13.12.2026)
 - Când un document al gospodăriei expiră în cel mult 30 de zile, sau a expirat deja, primiți în „Sarcini” sarcina „Reînnoiește documentul”.
 - Încărcați documentul nou la Documente. Sarcina se închide singură, nu trebuie să o marcați voi.
+
+## Pui, așternut și materiale (13.12.2026)
+- În pagina Furaje, secțiunea „Pui, așternut și materiale” arată stocul gospodăriei: cât a intrat, cât s-a folosit, cât s-a pierdut și cât a rămas.
+- Stocul crește singur la recepția comenzii de aprovizionare, cu numărul comenzii și lotul furnizorului.
+- Când folosiți ceva (de exemplu așternutul schimbat) sau se pierde (pui morți la sosire, materiale ude), notați cantitatea. La o pierdere alegeți și motivul.
+- Nu puteți scoate mai mult decât e în stoc.

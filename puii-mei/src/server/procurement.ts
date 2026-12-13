@@ -1,4 +1,6 @@
 import "server-only";
+import { addSupplyIntake } from "@/server/supplies";
+import { supplyItemOfLine } from "@/lib/supplies";
 import { randomUUID } from "node:crypto";
 import { store } from "@/server/db/store";
 import { auditNote } from "@/server/audit";
@@ -150,6 +152,8 @@ export async function receivePo(id: string, input: { lineId: string; quantity: n
       if (!doc || doc.receptions.length !== cur.receptions.length) throw new Error("Comanda s-a schimbat între timp; reîncarcă pagina.");
       return { patch: clean({ receptions: next.receptions, status: next.status, history: next.history }), result: undefined };
     });
+    const item = supplyItemOfLine(line.kind);
+    if (item) await addSupplyIntake({ farmSlug: cur.farmSlug, item, quantity: rec.quantity, lotCode: cur.lotCode, poNumber: cur.number, supplierLot: rec.supplierLot, by });
     if (line.kind === "furaje" && cur.lotCode) {
       const lot = await lotRepository.byCode(cur.lotCode, { all: true });
       if (!lot) throw new Error("Lotul comenzii nu mai există.");

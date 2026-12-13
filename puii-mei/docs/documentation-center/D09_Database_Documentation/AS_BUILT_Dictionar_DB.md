@@ -605,6 +605,19 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | active | active | bool |  |
 | createdAt | created_at | ts |  |
 
+## productie.supply_movements — colecția `supply-movements`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| farmSlug | farm_slug | text | identitate.entities |
+| item | item | text |  |
+| kind | kind | text |  |
+| quantity | quantity | num |  |
+| lotCode | lot_code | text | productie.lots |
+| poNumber | po_number | text |  |
+| at | at | ts |  |
+
 ## productie.purchase_orders — colecția `purchase-orders`
 
 | Cheie JSON | Coloană | Tip | Legătură |

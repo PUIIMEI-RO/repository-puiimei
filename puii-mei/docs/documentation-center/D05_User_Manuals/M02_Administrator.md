@@ -253,3 +253,7 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
 - **Un criteriu critic neîndeplinit sau neverificat blochează gospodăria**, oricât de mare ar fi procentul.
 - „Intervenții prioritare” grupează blocajele pe criteriu, cu locul de unde se rezolvă.
 - Criteriile sunt în cod, versionate; Adminul nu le poate schimba. Versiunea actuală e propusă și se aprobă de MASTER.
+
+## Stocul de pui, așternut și materiale (13.12.2026)
+- Admin › Aprovizionare › „Pui, așternut și materiale, pe gospodărie”: stocul și pierderile fiecărei gospodării. Treceți cu mouse-ul peste o celulă ca să vedeți motivele pierderilor.
+- Intrările vin doar din recepția comenzilor. Folosirile și pierderile le notează gospodarul; adminul nu le poate nota în locul lui.
