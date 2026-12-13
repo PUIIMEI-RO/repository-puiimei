@@ -268,3 +268,8 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 
 ## 13.12.2026 — inventare originale recuperate
 Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Admin AD01–AD18, REC, ICA, VAMA, CON, AD-D (`docs/architecture/admin-inventory/`), ML/MZ/G/C (`role-inventory/`), Master M01–M03 (`master-inventory/`), cu transcrierile chaturilor ca sursă. Decizie fondator 13.12.2026: carnea e livrată direct, nu trece prin depozit; AD08 are 67 de cartonașe retrase (389/456 active). [Index Admin](../../architecture/admin-inventory/README.md)
+
+## Inventare validate în main + reconcilierea AD01 (13.12.2026, Claude)
+- #187 unit prin #193, iar #186 închis ca înlocuit. Inventarele validate sunt acum în `main`: AD01–AD18, ML, MZ, G, C, M01–M03.
+- Mandatul CP-ADMIN-DESKTOP, pasul 1: matricea AD01 (`architecture/admin-inventory/reconciliere/AD01-MATRICE.md`):
+  16 IMPLEMENTED, 41 PARTIAL, 23 MISSING din 80. Urmează AD02–AD18 în același format.
