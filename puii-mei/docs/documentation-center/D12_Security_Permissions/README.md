@@ -135,3 +135,7 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 - Fără capabilități noi: `admin.aprovizionare.citire/scriere` acoperă acum și furnizorii și comenzile (catalogul rămâne 34).
 - Aprobarea comenzii e doar a gospodăriei (verificat pe server: rolul și gospodăria comenzii). Compania nu o poate aproba.
 - Gospodarul acționează doar pe comenzile gospodăriei lui.
+
+## Harta operațională (13.12.2026, pasul 6)
+- Fără capabilități noi: `/admin/harta` cere `admin.comanda.citire` (catalogul rămâne 34).
+- Pe hartă apar doar numele publice ale gospodăriilor și localitatea; fără adresele sau pozițiile clienților.

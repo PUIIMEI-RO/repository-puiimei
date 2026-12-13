@@ -62,3 +62,7 @@ Admin › Onorarii ECORATE: facturile de consultanță și administrare către g
 ## Aprovizionare (13.12.2026)
 - Admin › Aprovizionare: comenzile gospodăriilor (pe mandat), stocul de furaje pe lot și pierderile; Admin › Aprovizionare › Furnizori: registrul central.
 - Capabilitățile `admin.aprovizionare.citire/scriere` (D12). Pașii sunt în M02 și M09.
+
+## Harta operațională (13.12.2026)
+- Admin › Harta operațională (`/admin/harta`): harta rețelei din datele reale ale gospodăriilor, pe straturi și județe.
+- Capabilitatea `admin.comanda.citire` (centrul de comandă, D12). Pașii sunt în M02.

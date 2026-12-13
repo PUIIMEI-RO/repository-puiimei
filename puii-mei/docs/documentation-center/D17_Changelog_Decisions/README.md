@@ -346,3 +346,13 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Recepția furajelor pe comandă scrie, în aceeași tranzacție, recepția pe țarc existentă (cu numărul comenzii).
 - Comenzile apar în „De făcut azi” (de aprobat, în drum) și în coada „Aprobări” (de trimis furnizorului).
 - Turnul ICA v12 adaugă `productie.suppliers` și `productie.purchase_orders`, aditiv.
+
+## Harta operațională reală în Admin (13.12.2026, Claude)
+- Pasul 6 din ordinea aprobată (AD01.A, AD15 geografic).
+- `lib/admin-map.ts` (pur): semnalele gospodăriei → culoare, motive, cifră pe strat; calitatea poziției
+  (exactă / localitate / județ / lipsă).
+- `server/admin-map.ts`: un număr fix de citiri (loturi, incidente, restricții, comenzi, sarcini, ture), grupate în
+  memorie; poziția din coordonate, apoi localitate (cache), apoi reședința județului.
+- Decizie: harta Adminului folosește datele reale. Consola MASTER A01 rămâne pe datele demo până la o decizie
+  separată (MASTER e pentru structură; Adminul operează).
+- Fără tabele noi.
