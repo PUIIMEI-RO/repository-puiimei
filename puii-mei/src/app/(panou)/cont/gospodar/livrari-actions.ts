@@ -22,7 +22,7 @@ const refresh = () => {
 
 /** Generează (sau regenerează) eticheta unei comenzi și deschide pagina de tipărire. */
 async function generateLabelAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.livrari.scriere" });
   const id = String(formData.get("id") ?? "");
   const weightKg = Number(String(formData.get("kg") ?? "").replace(/\s/g, "").replace(",", "."));
   try {
@@ -37,7 +37,7 @@ async function generateLabelAction__impl(formData: FormData) {
 export type TourFormState = { status: "idle" } | { status: "error"; error: string };
 
 async function createTourAction__impl(_p: TourFormState, formData: FormData): Promise<TourFormState> {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.livrari.scriere" });
   const parcelIds = formData.getAll("parcelIds").map(String).filter(Boolean);
   const date = String(formData.get("date") ?? "");
   const hours = Number(formData.get("durationHours"));
@@ -57,7 +57,7 @@ async function createTourAction__impl(_p: TourFormState, formData: FormData): Pr
 
 /** Mută o oprire în sus/jos sau recalculează traseul optim. */
 async function routeAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.livrari.scriere" });
   const tour = await tourRepository.byId(String(formData.get("tourId") ?? ""));
   if (!tour) throw new Error("Tura nu există");
   const how = String(formData.get("how") ?? "");
@@ -76,13 +76,13 @@ async function routeAction__impl(formData: FormData) {
 }
 
 async function cancelTourAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.livrari.scriere" });
   await cancelTour(String(formData.get("tourId") ?? ""), user);
   refresh();
 }
 
 async function pinRequestAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.livrari.scriere" });
   await decidePinRequest(
     String(formData.get("tourId") ?? ""),
     String(formData.get("requestId") ?? ""),
@@ -93,7 +93,7 @@ async function pinRequestAction__impl(formData: FormData) {
 }
 
 async function courierAccessAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.livrari.scriere" });
   const mode = formData.get("mode") === "resetare" ? "resetare" : "deblocare";
   await resetCourierAccess(String(formData.get("tourId") ?? ""), user, mode);
   refresh();

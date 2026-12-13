@@ -105,7 +105,7 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
   - `src/lib/ica/admin-caps.test.ts` verifică toate cele 57 de acțiuni și toate paginile Admin: fiecare are gardă, fiecare capabilitate e folosită, iar meniul cere aceeași capabilitate ca pagina;
   - E2E `vama-admin.spec.ts`: MASTER atribuie profilul, adminul operațional e refuzat pe server, iar adminul nu-și poate schimba singur profilul.
 - **Încă deschis:**
-  - `requireRole` lasă în continuare adminul să treacă prin gărzile altor roluri (ex. acțiunile gospodarului). Pasul următor este să cerem capabilitate și acolo.
+  - ~~`requireRole` lasă în continuare adminul să treacă prin gărzile altor roluri~~ — rezolvat pe 13.12.2026 (vezi mai jos).
   - Capabilitățile per ID AD (granularitate mai fină) vin odată cu implementarea fiecărui modul.
 
 ## Sarcini și aprobări (13.12.2026, pasul 3)
@@ -147,3 +147,26 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 - Profilurile `operational`, `financiar` și `citire` le au pe amândouă (sunt de citire).
 - Valorile în lei din analize (pagină și CSV) apar doar cu `admin.financiar.citire`.
 - Raportul CSV nu conține date ale clienților; textele care încep cu `=`, `+`, `-` sau `@` sunt neutralizate (fără formule în Excel).
+
+## Adminul în acțiunile altor roluri (as-built, 13.12.2026)
+- `requireRole(roles, { admin })` nu mai lasă adminul să treacă implicit. Adminul intră într-o acțiune a gospodarului
+  doar dacă acțiunea declară capabilitatea cerută și profilul lui o are (MASTER are tot). Implicit: refuz.
+- Lista aprobată (verificată de `admin-caps.test.ts`; orice trecere nouă cere modificarea testului):
+
+  | Acțiunile gospodarului | Capabilitatea cerută adminului |
+  |---|---|
+  | Loturi: lot nou, modificare, pornirea țarcului | `admin.loturi.scriere` |
+  | Terenul declarat (din vederea gospodăriei) | `admin.gospodarii.scriere` |
+  | Încărcarea documentelor | `admin.documente.scriere` |
+  | Cheltuielile (adăugare, modificare, anulare) | `admin.financiar.scriere` |
+  | Etichete, ture, PIN și acces curier | `admin.livrari.scriere` |
+  | Recepția și mișcările de furaj pe țarc | `admin.aprovizionare.scriere` |
+  | Securitatea propriului cont (cod de confirmare) | `admin.panou` |
+
+- Adminul **nu** mai poate face în locul gospodarului:
+  - confirmarea îngrijirii zilnice și jurnalul de creștere (sunt declarațiile gospodarului; în vederea gospodăriei sunt doar previzualizare);
+  - declararea spațiului de furaje;
+  - decizia de cumpărare din comenzile de aprovizionare: aprobarea, recepția și plata, pentru că gospodăria e cumpărătorul (regula „ECORATE nu e intermediar”);
+  - predarea coletului (QR) și raportarea problemelor la echipamente.
+- Acțiunile managerului local / zonal nu mai acceptă adminul. Ce măsoară managerul, adminul doar confirmă (separarea sarcinilor).
+

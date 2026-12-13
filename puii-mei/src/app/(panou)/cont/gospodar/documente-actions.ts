@@ -48,7 +48,7 @@ const refresh = () => {
 
 /** Încarcă un document justificativ (factură, aviz, DSV, contract…). */
 async function uploadDocumentAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.documente.scriere" });
   const farmSlug = t(formData, "farmSlug");
   if (!canManageFarm(user, farmSlug)) throw new Error("Neautorizat");
   let error = "";
@@ -135,7 +135,7 @@ const fiscalMissing = (invoiceNumber?: string, documentId?: string) =>
  * ulterior) sau direct confirmat, dacă are numărul și documentul fiscal.
  */
 async function addExpenseAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.financiar.scriere" });
   const farmSlug = t(formData, "farmSlug");
   if (!canManageFarm(user, farmSlug)) throw new Error("Neautorizat");
   let error = "";
@@ -174,7 +174,7 @@ async function addExpenseAction__impl(formData: FormData) {
 
 /** Completează sau corectează o ciornă (inclusiv actul adăugat ulterior); opțional o și confirmă. */
 async function updateDraftExpenseAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.financiar.scriere" });
   const existing = await expenseRepository.get(t(formData, "id"));
   if (!existing || !canManageFarm(user, existing.farmSlug)) throw new Error("Neautorizat");
   let error = "";
@@ -212,7 +212,7 @@ async function updateDraftExpenseAction__impl(formData: FormData) {
 
 /** Anulează o cheltuială greșită (rămâne în registru, tăiată, cu motivul). */
 async function voidExpenseAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.financiar.scriere" });
   const expense = await expenseRepository.get(t(formData, "id"));
   if (!expense || !canManageFarm(user, expense.farmSlug)) throw new Error("Neautorizat");
   const reason = t(formData, "reason");

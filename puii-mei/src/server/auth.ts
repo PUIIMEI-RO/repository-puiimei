@@ -8,10 +8,18 @@ import { decideAdminCap } from "@/lib/ica/librarian";
  * Verificări de acces pentru server actions și route handlers (pe lângă proxy,
  * care redirecționează paginile protejate spre autentificare).
  */
-export async function requireRole(roles: UserRole[]): Promise<User> {
+export async function requireRole(roles: UserRole[], opts: { admin?: AdminCap } = {}): Promise<User> {
   const user = await getCurrentUser();
-  if (!user || (user.role !== "admin" && !roles.includes(user.role))) throw new Error("Neautorizat");
-  return user;
+  if (!user) throw new Error("Neautorizat");
+  if (roles.includes(user.role)) return user;
+  // VAMA: adminul nu mai trece automat prin gărzile altor roluri. Intră doar unde acțiunea declară
+  // capabilitatea de admin cerută și profilul lui o are (MASTER are tot). Implicit refuz.
+  if (user.role === "admin" && opts.admin) {
+    const d = decideAdminCap(adminCapsOf({ role: user.role, adminProfile: user.adminProfile, master: isMaster(user) }), opts.admin);
+    if (d.allow) return user;
+    throw new Error(`Neautorizat: profilul tău de admin nu include „${opts.admin}”.`);
+  }
+  throw new Error("Neautorizat");
 }
 
 /** Doar administratorii. */

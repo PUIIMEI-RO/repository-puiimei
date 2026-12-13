@@ -16,7 +16,7 @@ import { auditNote, auditedAction } from "@/server/audit";
  * Puii mei o măsoară în teren și o confirmă; abia atunci se pot crea loturi.
  */
 async function declareLandAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.gospodarii.scriere" });
   const farmSlug = String(formData.get("farmSlug") ?? "");
   if (!canManageFarm(user, farmSlug)) throw new Error("Neautorizat");
   const back = `/cont/gospodar${user.role === "admin" ? `?gospodarie=${encodeURIComponent(farmSlug)}&` : "?"}`;
