@@ -12,7 +12,7 @@
   - `RETRAS`: retras de fondator (AD08, 67 de ID-uri).
   - `IMPLEMENTED` se acordă numai la verificarea manuală, înainte de implementarea fiecărui modul.
 - Un eșantion de ~40 de rânduri a fost verificat manual. Au fost corectate potriviri false (ex. „ica” în „verificarea”, „mandat” în „comandat”).
-- **Permisiune:** toate paginile Admin sunt protejate pe rol (`requireUser(["admin"])`), fără capabilitate VAMA per funcție.
+- **Permisiune:** la data auditului, paginile Admin erau protejate doar pe rol (`requireUser(["admin"])`). De la 13.12.2026 au capabilități VAMA pe funcție (R1 rezolvat, D12).
 
 ## Rezultat pe module
 
@@ -62,7 +62,7 @@
 
 Criteriul: ce blochează lansarea pilotului și ce reutilizează multe ID-uri.
 
-1. **Capabilități VAMA per funcție Admin** (AD16, R1). Fundația pentru toate celelalte; azi accesul e doar pe rol.
+1. ✅ **Capabilități VAMA per funcție Admin** (AD16, R1). **Implementat 13.12.2026**: 30 de capabilități și 4 profiluri, atribuite din MASTER (D12). Fundația pentru toate celelalte; azi accesul e doar pe rol.
 2. **Facturarea onorariului ECORATE către gospodărie** (AD06, regula strictă SC-041). Lipsește complet și e necesară legal.
 3. **Motor de sarcini și aprobări unificate** (AD11 + AD01.G + AD03). Acoperă sute de ID-uri: sarcini pentru manageri, escaladare către MASTER, execuția deciziilor.
 4. **Registrul central de incidente** (AD12), cu restricții sanitar-veterinare (AD10) legate de loturi și țarcuri.

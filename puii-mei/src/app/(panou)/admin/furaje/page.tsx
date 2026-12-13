@@ -5,7 +5,7 @@ import { fmtKg, startCheck } from "@/lib/feed-supply";
 import { lotStatus } from "@/lib/lots";
 import { farmRepository, lotRepository } from "@/server/repositories/catalog";
 import { lotFeedView, storageOf } from "@/server/feed-supply";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { exceptionAction, verifyStorageAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ const input = "rounded-lg border border-slate-300 px-2 py-1";
 
 /** CP-PROD-APR: Adminul verifică spațiul de depozitare și documentează excepțiile; vede necesarul și recepția pe țarc. */
 export default async function AdminFeedPage({ searchParams }: PageProps<"/admin/furaje">) {
-  await requireUser(["admin"], "/admin/furaje");
+  await requireAdminPage("admin.aprovizionare.citire", "/admin/furaje");
   const sp = await searchParams;
   const farms = await farmRepository.listAll();
   const storages = await Promise.all(farms.map(async (f) => ({ farm: f, storage: await storageOf(f.slug) })));

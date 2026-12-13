@@ -146,7 +146,7 @@ Se aplică regula SC-041: încasările sunt ale gospodăriei; ECORATE își urm�
 | **Total** | **80** |
 
 ## Riscuri și următorii pași
-- **R1 (VAMA):** funcțiile Admin sunt protejate pe rol, nu pe capabilitate. Trebuie definit un cod de capabilitate pentru fiecare grup AD01.A–H în VAMA și verificat pe server prin Librarian.
+- **R1 (VAMA):** funcțiile Admin sunt protejate pe rol, nu pe capabilitate. Trebuie definit un cod de capabilitate pentru fiecare grup AD01.A–H în VAMA și verificat pe server prin Librarian. **Rezolvat 13.12.2026:** capabilități VAMA pe funcție (D12, `src/lib/ica/admin-caps.ts`).
 - **R2 (date demo):** harta (A01) și economia (A07, E01–E10) sunt în MASTER, pe date demo. În Admin trebuie să vină din date reale.
 - **R3 (lipsuri de model):** sarcinile managerilor, inspecțiile, restricțiile veterinare, furajele aruncate și escaladarea către MASTER nu au încă entități.
 - **Următorul pas propus:** AD02–AD18 în același format, apoi ordinea de implementare. Prioritatea propusă e hartă reală în Admin, sarcini și aprobări unificate, capabilități VAMA.

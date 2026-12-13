@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { CaseStatus, Priority } from "@/lib/support";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { auditedAction } from "@/server/audit";
 import { preorderRepository } from "@/server/repositories/preorders";
 import { changePriority, replyCase, supportRepository, transitionCase } from "@/server/support";
@@ -13,7 +13,7 @@ const msg = (e: unknown) => encodeURIComponent((e as Error).message);
 
 /** Răspuns către client (public) sau notă internă. */
 async function adminReplyAction__impl(id: string, fd: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.incidente.scriere");
   try {
     await replyCase(id, { body: String(fd.get("body") ?? ""), visibility: fd.get("visibility") === "intern" ? "intern" : "public", actor: admin.email, actorType: "staff" });
   } catch (e) {
@@ -24,7 +24,7 @@ async function adminReplyAction__impl(id: string, fd: FormData) {
 }
 
 async function adminStepAction__impl(id: string, fd: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.incidente.scriere");
   const to = String(fd.get("to") ?? "") as CaseStatus;
   const c = await supportRepository.byId(id);
   const order = c?.preorderId ? await preorderRepository.byId(c.preorderId) : null;
@@ -38,7 +38,7 @@ async function adminStepAction__impl(id: string, fd: FormData) {
 }
 
 async function adminPriorityAction__impl(id: string, fd: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.incidente.scriere");
   const p = String(fd.get("priority") ?? "") as Priority;
   if (!["P1", "P2", "P3", "P4"].includes(p)) redirect(back(id));
   try {

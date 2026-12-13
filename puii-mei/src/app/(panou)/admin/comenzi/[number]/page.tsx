@@ -18,7 +18,7 @@ import { preorderRepository } from "@/server/repositories/preorders";
 import { passportFrom } from "@/server/passport";
 import { OrderPassport } from "@/components/orders/OrderPassport";
 import { zoneRepository } from "@/server/repositories/catalog";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Comanda (admin)", robots: { index: false, follow: false } };
@@ -34,7 +34,7 @@ const status: Record<PreorderStatus, string> = {
  */
 export default async function AdminOrderPage({ params, searchParams }: PageProps<"/admin/comenzi/[number]">) {
   const { number } = await params;
-  await requireUser(["admin"], `/admin/comenzi/${number}`);
+  await requireAdminPage("admin.comenzi.citire", `/admin/comenzi/${number}`);
   const order = await preorderRepository.byNumber(decodeURIComponent(number));
   if (!order) notFound();
   const sp = await searchParams;

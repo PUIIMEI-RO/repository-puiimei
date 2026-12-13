@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireRole } from "@/server/auth";
+import { requireRole, requireAdminCap } from "@/server/auth";
 import {
   cancelTour,
   createTour,
@@ -101,7 +101,7 @@ async function courierAccessAction__impl(formData: FormData) {
 
 /** Doar adminul aprobă prelungirile (verificat și în decideExtension). */
 async function extensionDecisionAction__impl(formData: FormData) {
-  const user = await requireRole(["admin"]);
+  const user = await requireAdminCap("admin.livrari.scriere");
   const approve = formData.get("decision") === "aproba";
   const hours = Math.max(0, Math.min(12, Number(formData.get("hours") ?? 0)));
   await decideExtension(

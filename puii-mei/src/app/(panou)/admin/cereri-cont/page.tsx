@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { openRequests } from "@/server/account";
 import { userRepository } from "@/server/repositories/users";
 import { processAction } from "./actions";
@@ -17,7 +17,7 @@ const results: Record<string, string> = {
 
 /** C08: cererile de dezactivare ale titularilor. Nimic nu se șterge automat; retenția urmează procedura juridică. */
 export default async function AccountRequestsPage({ searchParams }: PageProps<"/admin/cereri-cont">) {
-  await requireUser(["admin"], "/admin/cereri-cont");
+  await requireAdminPage("admin.inrolare.citire", "/admin/cereri-cont");
   const sp = await searchParams;
   const requests = await openRequests();
   const users = new Map((await Promise.all(requests.map((r) => userRepository.byId(r.userId)))).filter(Boolean).map((u) => [u!.id, u!]));

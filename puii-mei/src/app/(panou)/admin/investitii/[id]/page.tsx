@@ -1,4 +1,4 @@
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { todayRo } from "@/lib/today-ro";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -21,7 +21,7 @@ const input = "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2
 
 export default async function AdminInvestmentPage({ params, searchParams }: PageProps<"/admin/investitii/[id]">) {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  await requireUser(["admin"], "/admin/investitii");
+  await requireAdminPage("admin.investitii.citire", "/admin/investitii");
   const { id } = await params;
   const sp = await searchParams;
   const inv = await investmentRepository.get(id);

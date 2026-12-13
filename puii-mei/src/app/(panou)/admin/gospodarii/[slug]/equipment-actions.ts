@@ -2,14 +2,14 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { auditedAction } from "@/server/audit";
 import { addEquipmentFromForm, advanceIncidentFromForm } from "@/server/equipment";
 import { processWaitingPreorders } from "@/server/allocation";
 
 /** G06: adminul gestionează inventarul și închide incidentele după verificare (reactivează capacitatea). */
 async function addEquipmentAdminAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.infrastructura.scriere");
   const slug = String(formData.get("farmSlug") ?? "");
   const err = await addEquipmentFromForm(formData, slug, `${admin.name} (admin)`);
   revalidatePath("/admin", "layout");
@@ -17,7 +17,7 @@ async function addEquipmentAdminAction__impl(formData: FormData) {
 }
 
 async function advanceIncidentAdminAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.infrastructura.scriere");
   const slug = String(formData.get("farmSlug") ?? "");
   const r = await advanceIncidentFromForm(formData, slug, "admin", `${admin.name} (admin)`);
   // Capacitatea reactivată poate primi comenzile din așteptare.

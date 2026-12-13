@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { Container } from "@/components/ui/Container";
 import { lotSettlementView } from "@/server/settlement";
 import { lei, seasonLabels } from "@/lib/economy-v2";
@@ -21,7 +21,7 @@ const bani = (b: number) => formatLei(lei(b));
  */
 export default async function LotSettlementPage({ params, searchParams }: PageProps<"/admin/loturi/[cod]/decont">) {
   const { cod } = await params;
-  await requireUser(["admin"], `/admin/loturi/${encodeURIComponent(cod)}/decont`);
+  await requireAdminPage("admin.financiar.citire", `/admin/loturi/${encodeURIComponent(cod)}/decont`);
   const sp = await searchParams;
   const v = await lotSettlementView(decodeURIComponent(cod));
   if (!v) notFound();

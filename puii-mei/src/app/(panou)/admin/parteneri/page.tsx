@@ -1,5 +1,5 @@
 import { LocalityPreview } from "@/components/maps/LocalityPreview";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -23,7 +23,7 @@ const badge: Record<FarmApplicationStatus, string> = {
 
 export default async function PartnerApplicationsPage({ searchParams }: PageProps<"/admin/parteneri">) {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  await requireUser(["admin"], "/admin/parteneri");
+  await requireAdminPage("admin.inrolare.citire", "/admin/parteneri");
   const { status, tip } = await searchParams;
   const investorsTab = tip === "investitori";
   const [farmApps, investorApps] = await Promise.all([applicationRepository.list(), investorRepository.list()]);

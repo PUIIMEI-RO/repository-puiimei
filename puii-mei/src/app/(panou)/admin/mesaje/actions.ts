@@ -1,12 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { auditedAction, auditNote } from "@/server/audit";
 import { retryMessage } from "@/server/outbox";
 
 async function retryMessageAction__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.comunicare.scriere");
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/.test(id)) return;
   const ok = await retryMessage(id);

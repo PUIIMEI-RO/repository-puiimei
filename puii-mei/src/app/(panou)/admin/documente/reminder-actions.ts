@@ -1,13 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { sendDocumentReminders } from "@/server/document-alerts";
 import { auditedAction } from "@/server/audit";
 
 /** Trimite acum alertele de expirare scadente (aceleași ca jobul zilnic; o alertă nu se trimite de două ori). */
 async function sendRemindersAction__impl() {
-  await requireAdmin();
+  await requireAdminCap("admin.documente.scriere");
   const r = await sendDocumentReminders();
   redirect(`/admin/documente?alerte=${r.sent}&scadente=${r.due}#expirari`);
 }

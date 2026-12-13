@@ -585,6 +585,8 @@ export interface User {
   lastLoginAt?: string;
   /** MFA (cod din aplicația de autentificare): cheia criptată, activă după confirmarea primului cod. */
   mfa?: { secret: string; enabledAt?: string; lastStep?: number; pending?: boolean };
+  /** Doar pentru admini: profilul VAMA (src/lib/ica/admin-caps.ts), atribuit numai din MASTER. Lipsă = „complet”. */
+  adminProfile?: string;
   /** C08: istoricul rectificărilor datelor de contact (nu se suprascrie). */
   contactHistory?: { at: string; field: "name" | "phone" | "email"; from: string; to: string }[];
   /** C08: agenda de adrese de livrare (versionate, arhivate, niciodată șterse). Vezi src/lib/address-book.ts. */

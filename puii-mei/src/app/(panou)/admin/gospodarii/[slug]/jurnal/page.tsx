@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { GrowthJournalView } from "@/components/growth/GrowthJournalView";
 import { farmRepository } from "@/server/repositories/catalog";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Jurnal de creștere (admin)", robots: { index: false, follow: false } };
@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Jurnal de creștere (admin)", robots
  */
 export default async function AdminFarmJournalPage({ params }: PageProps<"/admin/gospodarii/[slug]/jurnal">) {
   const { slug } = await params;
-  await requireUser(["admin"], `/admin/gospodarii/${slug}/jurnal`);
+  await requireAdminPage("admin.gospodarii.citire", `/admin/gospodarii/${slug}/jurnal`);
   const farm = await farmRepository.bySlug(slug, { includeInactive: true });
   if (!farm) notFound();
   return (

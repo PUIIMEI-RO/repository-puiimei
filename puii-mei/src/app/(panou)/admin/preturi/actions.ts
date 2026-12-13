@@ -2,12 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { priceSettingsRepository } from "@/server/repositories/settings";
 import { auditedAction } from "@/server/audit";
 
 async function savePriceAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.financiar.scriere");
   const market = Number(String(formData.get("marketPricePerKg") ?? "").replace(",", "."));
   const markup = Number(String(formData.get("markupPct") ?? "").replace(",", "."));
   const note = String(formData.get("note") ?? "").trim().slice(0, 300);

@@ -1,4 +1,4 @@
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Documente", robots: { index: false, 
 
 export default async function AdminDocumentsPage({ searchParams }: PageProps<"/admin/documente">) {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  await requireUser(["admin"], "/admin/documente");
+  await requireAdminPage("admin.documente.citire", "/admin/documente");
   const sp = await searchParams;
   // O singură citire a cheltuielilor (nu una pe gospodărie) și totul în paralel.
   const [farms, docs, expenses, st] = await Promise.all([farmRepository.listAll(), documentRepository.list(), expenseRepository.list(), storageStatus()]);

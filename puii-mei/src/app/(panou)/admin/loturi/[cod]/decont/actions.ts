@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { auditedAction } from "@/server/audit";
 import { recordWeighing, saveFundingPlan, setParcelWeight, settleLot } from "@/server/settlement";
 import { lotRepository } from "@/server/repositories/catalog";
@@ -13,7 +13,7 @@ const back = (code: string, q: string) => `/admin/loturi/${encodeURIComponent(co
 const fail = (code: string, msg: string): never => redirect(back(code, `eroare=${encodeURIComponent(msg)}`));
 
 async function weighLotAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.loturi.scriere");
   const code = String(formData.get("lotCode") ?? "");
   const kg = num(formData, "carcassKg");
   if (!(kg >= 0 && kg <= 100_000)) fail(code, "Greutatea carcaselor trebuie să fie între 0 și 100.000 kg.");
@@ -23,7 +23,7 @@ async function weighLotAction__impl(formData: FormData) {
 }
 
 async function weighParcelAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.loturi.scriere");
   const code = String(formData.get("lotCode") ?? "");
   const kg = num(formData, "kg");
   if (!(kg > 0 && kg <= 5_000)) fail(code, "Greutatea coletului trebuie să fie între 0 și 5.000 kg.");
@@ -36,14 +36,14 @@ async function weighParcelAction__impl(formData: FormData) {
 }
 
 async function settleLotAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.financiar.scriere");
   const code = String(formData.get("lotCode") ?? "");
   const r = await settleLot(code, `${admin.name} (admin)`);
   redirect(back(code, `decontate=${r.settled.length}&blocate=${r.blocked.length}`));
 }
 
 async function savePlanAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const code = String(formData.get("lotCode") ?? "");
   const lot = await lotRepository.byCode(code, { all: true });
   if (!lot) fail(code, "Lot inexistent");

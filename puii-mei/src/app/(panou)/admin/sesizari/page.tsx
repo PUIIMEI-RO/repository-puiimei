@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { supportRepository } from "@/server/support";
 import { priorityLabels, slaState, statusLabels } from "@/lib/support";
 
@@ -12,7 +12,7 @@ const when = (iso: string) => new Date(iso).toLocaleString("ro-RO", { timeZone: 
 
 /** C06: coada sesizărilor deschise, după prioritate și vechime; termenul depășit e marcat pentru escaladare. */
 export default async function AdminCasesPage() {
-  await requireUser(["admin"], "/admin/sesizari");
+  await requireAdminPage("admin.incidente.citire", "/admin/sesizari");
   const cases = await supportRepository.open();
   const now = new Date();
   return (
