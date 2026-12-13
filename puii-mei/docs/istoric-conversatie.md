@@ -146,3 +146,8 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
   același cod, deci e o problemă a mediului de preview.
 - Pasul 3: motorul de sarcini; Admin `/admin/sarcini`, `/admin/aprobari`; manager și gospodar „Sarcinile mele”; turn ICA
   v10.
+
+### 13.12.2026 — Pasul 3 unit (#198), pasul 4: incidente și restricții
+- #198 unit; deploy-ul de producție a reușit.
+- Pasul 4: registrul central `/admin/incidente`, restricțiile `/admin/incidente/restrictii`, gospodarul „Incident”;
+  gărzi pe server (livrare, pornire țarc, precomenzi); turn ICA v11.

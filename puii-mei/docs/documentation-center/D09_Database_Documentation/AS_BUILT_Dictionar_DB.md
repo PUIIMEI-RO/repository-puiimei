@@ -149,6 +149,36 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | status | status | text |  |
 | at | at | ts |  |
 
+## productie.farm_incidents — colecția `farm-incidents`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| number | number | text (unic) |  |
+| farmSlug | farm_slug | text | identitate.entities |
+| lotCode | lot_code | text | productie.lots |
+| pen | pen | num |  |
+| category | category | text |  |
+| severity | severity | text |  |
+| status | status | text |  |
+| occurredOn | occurred_on | date |  |
+| reportedAt | reported_at | ts |  |
+| reportedBy | reported_by | text |  |
+| closedAt | closed_at | ts |  |
+
+## productie.vet_restrictions — colecția `vet-restrictions`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| kind | kind | text |  |
+| farmSlug | farm_slug | text | identitate.entities |
+| lotCode | lot_code | text | productie.lots |
+| incidentId | incident_id | text | productie.farm_incidents |
+| imposedAt | imposed_at | ts |  |
+| imposedBy | imposed_by | text |  |
+| validUntil | valid_until | date |  |
+
 ## productie.care_checks — colecția `care-checks`
 
 | Cheie JSON | Coloană | Tip | Legătură |

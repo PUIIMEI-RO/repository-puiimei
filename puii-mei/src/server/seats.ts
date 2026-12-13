@@ -1,4 +1,5 @@
 import "server-only";
+import { lotRestricted } from "./incidents";
 import { store } from "./db/store";
 import { lotSeatCapacities, lotSeatCapacity } from "./repositories/catalog";
 import { applyHold, CHECKOUT_HOLD_MS, emptyLedger, placeCheckoutHold, reconcile, release, releaseCheckoutHold, releaseHold, reserve, seatViolation, setCapacity, type PreorderSnapshot, type SeatLedger } from "./seats-core";
@@ -31,6 +32,8 @@ async function lotSnapshot(code: string, ledger?: SeatLedger | null): Promise<Pr
 
 /** Ocupă `birds` locuri pe lot pentru precomandă. `false` = nu mai e loc (registrul nu primește precomanda). */
 export async function reserveSeats(code: string, preorderId: string, birds: number, opts: { fromHold?: string } = {}): Promise<boolean> {
+  // Pasul 4 (AD10): carantina / suspiciunea de boală opresc precomenzile noi pe lot.
+  if (await lotRestricted(code, "rezervari")) return false;
   const [cap, snap] = await Promise.all([lotSeatCapacity(code), lotSnapshot(code)]);
   if (!cap) return false;
   const now = new Date();
@@ -52,6 +55,7 @@ export async function reserveSeats(code: string, preorderId: string, birds: numb
  */
 export async function holdCart(cartId: string, parts: { lotCode: string; birds: number }[], ttlMs = CHECKOUT_HOLD_MS): Promise<{ ok: true; expiresAt: string } | { ok: false; lotCode: string; free: number }> {
   const sorted = [...parts].sort((a, b) => a.lotCode.localeCompare(b.lotCode));
+  for (const p of sorted) if (await lotRestricted(p.lotCode, "rezervari")) return { ok: false, lotCode: p.lotCode, free: 0 };
   const pre = await Promise.all(sorted.map(async (p) => ({ ...p, cap: await lotSeatCapacity(p.lotCode), snap: await lotSnapshot(p.lotCode) })));
   const now = new Date();
   const missing = pre.find((p) => !p.cap);

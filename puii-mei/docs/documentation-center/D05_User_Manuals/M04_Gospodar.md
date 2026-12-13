@@ -93,3 +93,11 @@ spațiul de depozitare e verificat.
 - În „De făcut azi” și la „Sarcini” (`/cont/gospodar/sarcini`), pe pagina principală, găsiți sarcinile primite de la companie pentru gospodăria
   dumneavoastră, de exemplu un document de încărcat.
 - Le începeți sau le finalizați. Dacă ceva vă oprește, apăsați „Blochează” și scrieți motivul.
+
+## Incidente (13.12.2026)
+- La „Incident”, pe pagina principală (`/cont/gospodar/incidente`), raportați ce s-a întâmplat: mortalitate
+  neobișnuită, semne de boală, probleme cu furajele, apa sau echipamentele.
+- La **suspiciune de boală**, platforma oprește preventiv, pe lot (sau pe gospodărie), livrările, pornirea țarcurilor și
+  precomenzile noi, până când medicul veterinar verifică. Restricția apare sus în „De făcut azi”.
+- Restricția o ridică doar compania, cu actul medicului veterinar.
+- Măsurile cerute de companie vă vin ca sarcini, la „Sarcini”.

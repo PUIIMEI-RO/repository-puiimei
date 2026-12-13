@@ -59,6 +59,9 @@ export const TABLES: TableSpec[] = [
   // G06 (v4): echipamentele și incidentele corective.
   { collection: "equipment", table: "productie.equipment", cols: [FARM(), t("category"), t("status"), n("pen"), ts("createdAt")] },
   { collection: "equipment-incidents", table: "productie.equipment_incidents", cols: [FARM(), fk(t("equipmentId"), "productie.equipment"), t("severity"), t("status"), ts("at")] },
+  // Pasul 4 (v11, AD12 + AD10): incidentele gospodăriilor și restricțiile sanitar-veterinare.
+  { collection: "farm-incidents", table: "productie.farm_incidents", cols: [uq(t("number")), FARM(), LOT(), n("pen"), t("category"), t("severity"), t("status"), d("occurredOn"), ts("reportedAt"), t("reportedBy"), ts("closedAt")] },
+  { collection: "vet-restrictions", table: "productie.vet_restrictions", cols: [t("kind"), FARM(), LOT(), fk(t("incidentId"), "productie.farm_incidents"), ts("imposedAt"), t("imposedBy"), d("validUntil")] },
   { collection: "care-checks", table: "productie.care_checks", cols: [LOT(), FARM(), d("date"), t("task"), ts("at"), t("by")] },
   { collection: "lot-weighings", table: "productie.weighings", idRef: "productie.lots", cols: [LOT(), FARM(), n("carcassGrams"), ts("at"), t("by")] },
   { collection: "photos", table: "productie.photos", cols: [t("owner"), t("mime"), t("sha256"), n("size"), ts("at"), t("blobKey")] },

@@ -39,6 +39,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         { href: "/admin/aprobari", label: "Aprobări", icon: "documente", group: "Principal" },
         { href: "/admin/sarcini", label: "Sarcini", icon: "azi", group: "Principal" },
         { href: "/admin/sesizari", label: "Sesizări", icon: "calitate", group: "Principal" },
+        { href: "/admin/incidente", label: "Incidente și restricții", icon: "calitate", group: "Principal" },
         { href: "/admin/comunicari", label: "Comunicări", icon: "mesaje", group: "Principal" },
         { href: "/admin/cereri-cont", label: "Cereri de cont", icon: "securitate", group: "Principal" },
         { href: "/admin/furaje", label: "Furaje", icon: "loturi", group: "Principal" },

@@ -31,3 +31,11 @@ Cont și flux de documente încă de definit; repaus, rotație, densitate și co
 ## Actualizare CP-GC08 — 09.12.2026
 Temperatură la ridicare și fiecare livrare, praguri de validat; incidente P1 și identificare comenzi afectate.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## Restricții sanitar-veterinare în platformă (13.12.2026)
+- Medicul veterinar nu are încă un cont propriu. Decizia lui intră în platformă prin Admin:
+  - restricția (carantină, suspiciune, perioadă de așteptare, interdicție de livrare sau de populare) se impune din
+    Admin › Incidente și restricții;
+  - ridicarea cere obligatoriu actul veterinar (număr, dată, emitent), care rămâne în istoric.
+- Restricția automată la suspiciune de boală e o regulă de precauție a platformei; politica exactă (ce oprește, cât
+  durează) e de validat cu medicul veterinar.
