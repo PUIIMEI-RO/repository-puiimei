@@ -36,6 +36,9 @@ test.beforeAll(async () => {
   const put = (c: string, id: string, d: unknown) => db.query(`insert into documents (collection, id, data) values ($1, $2, $3)`, [c, id, JSON.stringify(d)]);
   await put("farms", FARM, { id: FARM, slug: FARM, name: `Gospodăria ${FARM}`, owner: "Test", village: "Test", county: "Suceava", commune: "Test", since: 2026, capacityPerLot: 300, shortDescription: "", description: "", practices: [], photos: [], veterinaryRegistration: "x", active: true });
   await put("lots", LOT, { id: LOT, code: LOT, farmSlug: FARM, breed: "test", startDate: new Date(Date.now() + 2 * 86400_000).toISOString().slice(0, 10), growthDays: 60, totalBirds: 40, reservedBirds: 40, feed: "test", processor: "test", pens: 1, closed: true, createdAt: new Date().toISOString() });
+  // 45 de pui de o zi intrați în stoc prin recepția unei comenzi; la pornirea țarcului ies automat cei 40 așezați.
+  const sm = randomUUID();
+  await put("supply-movements", sm, { id: sm, farmSlug: FARM, item: "pui", kind: "intrare", quantity: 45, poNumber: "CA-2026-99999", supplierLot: `PUI-${T}`, at: new Date().toISOString(), by: "test" });
   const salt = randomBytes(16);
   const id = randomUUID();
   await put("users", id, { id, email: EMAIL, name: "Gospodar Furaje", phone: "0722 000 606", role: "gospodar", farmSlug: FARM, status: "activ", sessionVersion: 1, passwordHash: `scrypt$${salt.toString("base64url")}$${scryptSync(PW, salt, 64).toString("base64url")}`, createdAt: new Date().toISOString() });
@@ -115,6 +118,10 @@ test("GL-APR-001: necesar exact pe țarc → schemă aprobată → pornire bloca
 
   await start();
   await expect.poll(starts, { timeout: 15_000 }).toBe(1);
+  const used = (await db.query(`select data from documents where collection = 'supply-movements' and data->>'farmSlug' = $1 and data->>'kind' = 'folosire'`, [FARM])).rows.map((r) => r.data);
+  expect(used).toEqual([expect.objectContaining({ item: "pui", quantity: 40, lotCode: LOT, pen: 1 })]);
+  await g.goto("/cont/gospodar/furaje#stoc");
+  await expect(g.locator("[data-supply-stock] [data-supply=pui]")).toHaveAttribute("data-stock", "5");
   const audit = await db.query(`select action from audit_events where action in ('master.furaje.approveSchema', 'household.furaje.reception', 'admin.furaje.verifyStorage') and result = 'ok'`);
   expect(new Set(audit.rows.map((r) => r.action)).size).toBe(3);
 });

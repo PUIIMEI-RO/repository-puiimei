@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { supplyItemOfLine, supplyStock, validateOutflow } from "./supplies.ts";
+import { penStartUsage, supplyItemOfLine, supplyStock, validateOutflow } from "./supplies.ts";
 
 const moves = [
   { item: "pui" as const, kind: "intrare" as const, quantity: 120 },
@@ -29,4 +29,11 @@ test("ieșirea: nu sub zero, bucăți întregi, motiv obligatoriu la pierdere", 
   assert.deepEqual(validateOutflow({ item: "pui", kind: "pierdere", quantity: 18, lossKind: "mort-sosire" }, s), { item: "pui", kind: "pierdere", quantity: 18, lossKind: "mort-sosire" });
   assert.equal(supplyItemOfLine("furaje"), null);
   assert.equal(supplyItemOfLine("asternut"), "asternut");
+});
+
+test("pornirea țarcului: scade puii doar când stocul îi acoperă integral", () => {
+  const s = supplyStock(moves); // 18 pui în stoc
+  assert.equal(penStartUsage(s, 18), 18);
+  assert.equal(penStartUsage(s, 40), null);
+  assert.equal(penStartUsage(s, 0), null);
 });

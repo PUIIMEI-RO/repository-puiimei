@@ -1,5 +1,8 @@
 "use server";
 
+import { addSupplyOutflow, farmSupplyStock } from "@/server/supplies";
+import { penStartUsage } from "@/lib/supplies";
+
 import { assertNotRestricted } from "@/server/incidents";
 import { fundingBlocksLots } from "@/lib/funding";
 import { todayRo } from "@/lib/today-ro";
@@ -197,6 +200,15 @@ async function startPenAction__impl(formData: FormData) {
   if (error) redirect(back(formData, `eroareLot=${encodeURIComponent(error)}`));
   const starts = [...(lot.penStarts ?? []), { n, date, at: new Date().toISOString(), by: `${user.name} (${user.role})` }].sort((a, b) => a.n - b.n);
   await lotRepository.update(lot.code, { penStarts: starts, ...(starts.length === 1 ? { startDate: date } : {}) });
+  // Puii așezați ies automat din stocul gospodăriei (dacă au intrat prin recepția unei comenzi).
+  const usage = penStartUsage(await farmSupplyStock(lot.farmSlug), pen!.birds);
+  if (usage) {
+    try {
+      await addSupplyOutflow(lot.farmSlug, { item: "pui", kind: "folosire", quantity: usage, lotCode: lot.code, pen: n, note: `Pornirea țarcului ${n} (automat)` }, `${user.name} (${user.role}), la pornirea țarcului`);
+    } catch {
+      // Stocul s-a schimbat între timp: țarcul a pornit; ieșirea se poate nota manual.
+    }
+  }
   refresh();
   redirect(back(formData, `lotSalvat=${lot.code}`));
 }

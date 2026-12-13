@@ -121,3 +121,4 @@ spațiul de depozitare e verificat.
 - Stocul crește singur la recepția comenzii de aprovizionare, cu numărul comenzii și lotul furnizorului.
 - Când folosiți ceva (de exemplu așternutul schimbat) sau se pierde (pui morți la sosire, materiale ude), notați cantitatea. La o pierdere alegeți și motivul.
 - Nu puteți scoate mai mult decât e în stoc.
+- La pornirea țarcului, puii așezați ies **automat** din stoc, dacă stocul îi acoperă în întregime. Dacă puii au venit altfel decât prin comandă, nu se scade nimic.

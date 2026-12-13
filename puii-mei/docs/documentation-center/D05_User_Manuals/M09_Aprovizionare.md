@@ -54,3 +54,4 @@ Rutele: `/cont/gospodar/furaje`, `/admin/furaje`, `/master/furaje`.
 - Comenzile pot avea acum și linii de **așternut** (în kg), pe lângă furaje, pui de o zi și materiale.
 - La recepție, liniile care nu sunt furaje intră în stocul gospodăriei. Furajele intră, ca până acum, în stocul țarcului.
 - Admin › Aprovizionare arată stocul și pierderile pe fiecare gospodărie. Ieșirile le declară gospodarul.
+- **Furajele nu au termen de valabilitate în platformă** (decizia fondatorului, 13.12.2026). Se cumpără exact necesarul unui ciclu de creștere, pe fiecare țarc, la începutul ciclului, într-o singură aprovizionare.

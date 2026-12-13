@@ -79,5 +79,14 @@ export function validateOutflow(input: { item: string; kind: string; quantity: n
   return { item, kind: input.kind as "folosire" | "pierdere", quantity: q, ...(input.kind === "pierdere" ? { lossKind: input.lossKind as SupplyLossKind } : {}) };
 }
 
+/**
+ * Pornirea țarcului: puii de o zi așezați ies din stocul gospodăriei, automat, doar dacă stocul îi acoperă integral
+ * (puii aduși altfel decât prin comandă nu au intrat în stoc; atunci nu se scade nimic, iar gospodarul vede stocul).
+ */
+export function penStartUsage(stock: SupplyStock[], birds: number): number | null {
+  const have = stock.find((s) => s.item === "pui")?.stock ?? 0;
+  return birds > 0 && Number.isInteger(birds) && have >= birds ? birds : null;
+}
+
 /** Articolul de stoc corespunzător unei linii de comandă (furajele au stocul lor pe țarc). */
 export const supplyItemOfLine = (kind: string): SupplyItem | null => (kind === "pui" || kind === "asternut" || kind === "materiale" ? kind : null);
