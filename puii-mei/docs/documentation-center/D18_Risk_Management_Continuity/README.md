@@ -61,3 +61,13 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## Actualizare CP-GC08 — 09.12.2026
 Risc: mortalitate fără suprataxă, regularizare avans, incident P1 / frig, suspendare capacitate, GPS indisponibil explicit, notificări critice escaladate, revocare sesiuni.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## Pregătirea operațională în platformă (13.12.2026, pasul 7)
+- `/admin/pregatire` (AD18) calculează din datele ICA pregătirea fiecărei gospodării, după criteriile versionate
+  `R-2026-12-13` (propuse, de aprobat de MASTER): 7 critice (cont gospodar, entitate juridică, cont bancar,
+  înregistrare sanitar-veterinară, fără restricții active, teren verificat, spațiu de furaje verificat) și 4 necritice
+  (poziție exactă, documente valabile, fără sarcini restante, fără incidente critice).
+- Reguli: neverificat ≠ îndeplinit; criticul nu se compensează; procentul e limitat la 0–100%; metodologia nu se
+  schimbă din Admin.
+- Încă deschise: criteriile la nivel de companie (proceduri, contracte, juridic, fiscal, personal, sisteme), aprobarea
+  lor în MASTER și raportul de disponibilitate pentru decizia de lansare.

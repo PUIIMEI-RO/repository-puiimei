@@ -227,3 +227,24 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
 - „Poziții de completat”: gospodăriile care apar doar aproximativ (reședința județului). Poziția exactă vine din
   planul măsurat aprobat.
 - Harta arată doar gospodăriile, niciodată adresele clienților.
+
+## Analize (13.12.2026)
+- `/admin/analize` arată, din datele reale (fără simulări):
+  - gospodăriile active / total, loturile (în pregătire, în creștere, încheiate), puii în creștere și țarcurile active;
+  - comenzile (confirmate, livrate, anulate) și clienții distincți;
+  - kg livrate (din decont, nu estimări); cu profil financiar și valorile în lei: producția gospodăriilor, partea
+    companiei, onorariile facturate;
+  - incidentele deschise și cele raportate în perioadă.
+- Filtrezi pe județ, gospodărie și perioadă; „Resetează” le șterge. Perioada se aplică doar fluxurilor (comenzi, livrări,
+  facturi, incidente); loturile și puii sunt starea de azi.
+- Fiecare cifră e un link spre lista din care vine. Tabelul compară județele sau gospodăriile.
+- „Descarcă raportul (CSV)” dă același tabel, cu aceleași filtre, pentru Excel (separator „;”). Fără date ale clienților.
+
+## Pregătire operațională (13.12.2026)
+- `/admin/pregatire` verifică, pentru fiecare gospodărie, 11 criterii din datele platformei (contul gospodarului,
+  entitatea juridică, contul bancar, înregistrarea sanitar-veterinară, restricțiile, terenul, spațiul de furaje,
+  poziția exactă, documentele, sarcinile, incidentele critice).
+- Fiecare criteriu e „îndeplinit”, „neîndeplinit”, „neverificat” (declarat, dar nevalidat) sau „neaplicabil”.
+- **Un criteriu critic neîndeplinit sau neverificat blochează gospodăria**, oricât de mare ar fi procentul.
+- „Intervenții prioritare” grupează blocajele pe criteriu, cu locul de unde se rezolvă.
+- Criteriile sunt în cod, versionate; Adminul nu le poate schimba. Versiunea actuală e propusă și se aprobă de MASTER.

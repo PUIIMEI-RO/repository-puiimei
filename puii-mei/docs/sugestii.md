@@ -7,6 +7,13 @@ _Ultima actualizare: 12 decembrie 2026_
 
 ## De construit (etapele următoare)
 
+- [ ] Analize și pregătire (13.12.2026), după pasul 7:
+  - aprobarea în MASTER a criteriilor de pregătire (versiunea `R-2026-12-13` e propusă de Claude);
+  - criteriile la nivel de companie (proceduri, contracte, juridic, fiscal, personal, sisteme) și raportul de
+    disponibilitate pentru decizia de lansare (AD18.048–066);
+  - perspective analitice salvate, analize pe zi / săptămână / sezon, comparația cu obiectivele aprobate (AD15.028);
+  - filtre pe manager, furnizor, curier, investitor.
+
 - [ ] Harta (13.12.2026), după pasul 6:
   - consola MASTER A01 pe date reale (acum demo) — de decis dacă MASTER o vrea reală sau rămâne macheta de structură;
   - furnizorii și depozitele temporare pe hartă (au nevoie de localitate în registru);
@@ -37,7 +44,7 @@ _Ultima actualizare: 12 decembrie 2026_
 
 - [ ] (13.12.2026) VAMA: `requireRole` lasă încă adminul prin gărzile altor roluri (acțiunile gospodarului); de trecut pe capabilități. Capabilități mai fine (per ID AD) odată cu fiecare modul.
 
-- [ ] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. ✅ capabilități VAMA per funcție (13.12.2026); 2. ✅ facturarea onorariului ECORATE către gospodărie (SC-041); 3. ✅ sarcini și aprobări unificate; 4. ✅ registrul de incidente + restricții veterinare; 5. ✅ aprovizionare reală; 6. ✅ hartă reală în Admin; 7. analize și continuitate — aprobat de fondator (13.12.2026), în lucru în această ordine.
+- [x] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. ✅ capabilități VAMA per funcție (13.12.2026); 2. ✅ facturarea onorariului ECORATE către gospodărie (SC-041); 3. ✅ sarcini și aprobări unificate; 4. ✅ registrul de incidente + restricții veterinare; 5. ✅ aprovizionare reală; 6. ✅ hartă reală în Admin; 7. ✅ analize și continuitate — aprobat de fondator (13.12.2026); toți cei 7 pași implementați (#196–#202).
 
 - [ ] (09.12.2026) C06: termenele sesizărilor (P1 4 h, P2 24 h, P3 72 h, P4 7 zile) — de validat de fondator; asistent AI cu transfer către om; atașamente; coada managerului local; roluri medic veterinar / financiar (ADR-025).
 - [x] (10.12.2026) C07: momentul rezumatului săptămânal — decis: automat după ultima îngrijire a săptămânii, parțial la cerere.

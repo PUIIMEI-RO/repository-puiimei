@@ -13,7 +13,7 @@
  * Fișier pur, fără importuri la rulare (folosit în teste, pe server și în MASTER).
  */
 
-export type AdminModule = "AD01" | "AD02" | "AD03" | "AD04" | "AD05" | "AD06" | "AD07" | "AD08" | "AD09" | "AD10" | "AD11" | "AD12" | "AD13" | "AD14" | "AD16" | "AD17" | "AD18";
+export type AdminModule = "AD01" | "AD02" | "AD03" | "AD04" | "AD05" | "AD06" | "AD07" | "AD08" | "AD09" | "AD10" | "AD11" | "AD12" | "AD13" | "AD14" | "AD15" | "AD16" | "AD17" | "AD18";
 
 export const ADMIN_CAPS = {
   "admin.panou": { module: "AD01", label: "Intrarea în panoul Admin și notificările proprii", ops: "citire" },
@@ -47,8 +47,10 @@ export const ADMIN_CAPS = {
   "admin.documente.scriere": { module: "AD13", label: "Documente: aprobare, încărcare, memento-uri, legislație", ops: "scriere" },
   "admin.comunicare.citire": { module: "AD14", label: "Comunicări, mesaje netrimise", ops: "citire" },
   "admin.comunicare.scriere": { module: "AD14", label: "Comunicări: trimitere, retrimiterea mesajelor", ops: "scriere" },
+  "admin.analize.citire": { module: "AD15", label: "Analize din date reale: indicatorii rețelei, comparații pe județe și gospodării, raportul CSV", ops: "citire" },
   "admin.securitate.citire": { module: "AD16", label: "Harta accesului (doar citire)", ops: "citire" },
   "admin.infrastructura.scriere": { module: "AD17", label: "Echipamentele gospodăriilor și incidentele lor", ops: "scriere" },
+  "admin.pregatire.citire": { module: "AD18", label: "Pregătirea operațională: criteriile pe gospodărie, blocajele critice, intervențiile prioritare", ops: "citire" },
   "admin.sistem.citire": { module: "AD18", label: "Diagnosticul sistemului", ops: "citire" },
 } as const satisfies Record<string, { module: AdminModule; label: string; ops: "citire" | "scriere" | "aprobare" }>;
 
@@ -92,6 +94,8 @@ export function adminCapsOf(actor: { role: string; adminProfile?: string | null;
 export const ADMIN_NAV_CAPS: Record<string, AdminCap> = {
   "/admin/azi": "admin.comanda.citire",
   "/admin/harta": "admin.comanda.citire",
+  "/admin/analize": "admin.analize.citire",
+  "/admin/pregatire": "admin.pregatire.citire",
   "/admin": "admin.comenzi.citire",
   "/admin/loturi": "admin.loturi.citire",
   "/admin/livrari": "admin.livrari.citire",

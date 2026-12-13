@@ -356,3 +356,14 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Decizie: harta Adminului folosește datele reale. Consola MASTER A01 rămâne pe datele demo până la o decizie
   separată (MASTER e pentru structură; Adminul operează).
 - Fără tabele noi.
+
+## Analize din date reale și pregătire operațională (13.12.2026, Claude)
+- Pasul 7, ultimul din ordinea aprobată (AD15 + AD18).
+- `lib/analytics.ts` (pur): indicatorii rețelei cu filtre (județ, gospodărie, perioadă), defalcarea și raportul CSV.
+  Simulările (`_temp`) sunt excluse; kg și lei vin din decont, nu din estimări.
+- `lib/readiness.ts` (pur): 11 criterii versionate (7 critice), patru stări, procent limitat, blocaj critic necompensabil.
+- Pagini `/admin/analize` (+ `/raport` CSV) și `/admin/pregatire`; capabilități `admin.analize.citire` și
+  `admin.pregatire.citire`.
+- Decizie: metodologia de pregătire e propusă de Claude și marcată ca atare; MASTER o aprobă (nu există încă ecranul de
+  aprobare — în sugestii).
+- Fără tabele noi.
