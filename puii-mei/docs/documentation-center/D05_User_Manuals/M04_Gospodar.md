@@ -88,3 +88,8 @@ spațiul de depozitare e verificat.
   principală, la „Administrează loturile”.
 - Plătiți din contul gospodăriei, în contul ECORATE de pe factură.
 - Banii clienților și ai producției rămân în contul gospodăriei.
+
+## Sarcinile mele (13.12.2026)
+- În „De făcut azi” și la „Sarcini” (`/cont/gospodar/sarcini`), pe pagina principală, găsiți sarcinile primite de la companie pentru gospodăria
+  dumneavoastră, de exemplu un document de încărcat.
+- Le începeți sau le finalizați. Dacă ceva vă oprește, apăsați „Blochează” și scrieți motivul.

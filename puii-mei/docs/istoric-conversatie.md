@@ -140,3 +140,9 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - Ciornă pe lot din decont (partea „companie”), emitere numerotată blocată fără date fiscale reale, plată din contul
   gospodăriei; Admin `/admin/onorarii`, MASTER `/master/facturare`, gospodar `/cont/gospodar/onorarii`; turn ICA v9.
   Fără e-Factura (contabilitatea).
+
+### 13.12.2026 — Pasul 2 unit (#197), pasul 3: sarcini și aprobări
+- #197 unit; deploy-ul de producție a reușit. Preview-ul Vercel a eșuat la #196 și la #197, dar producția a mers cu
+  același cod, deci e o problemă a mediului de preview.
+- Pasul 3: motorul de sarcini; Admin `/admin/sarcini`, `/admin/aprobari`; manager și gospodar „Sarcinile mele”; turn ICA
+  v10.

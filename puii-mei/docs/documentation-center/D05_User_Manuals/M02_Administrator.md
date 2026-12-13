@@ -158,3 +158,21 @@ Pașii:
 O ciornă se poate anula, cu motiv. O factură emisă nu se șterge: corecturile se fac prin storno, la contabilitate.
 
 Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acțiunile cer `admin.financiar.scriere`.
+
+## Sarcini și Aprobări (13.12.2026)
+- **Sarcini** (`/admin/sarcini`):
+  - Creezi o sarcină și alegi responsabilul:
+    - un rol (ex. toți managerii locali);
+    - o persoană;
+    - o gospodărie, pentru gospodar.
+  - Stabilești termenul (ora României), prioritatea și dacă vrei să verifici finalizarea.
+  - Cifrele de sus deschid filtrele: restante, escaladate, de verificat, blocate.
+  - O sarcină restantă devine „escaladată”. După 48 de ore, sau imediat dacă e urgentă, devine „critică” și urcă în capul listei.
+- **Verificarea:** o finalizare care cere verificare ajunge în „Aprobări”.
+  - O accepți, sau o respingi scriind motivul. Responsabilul vede motivul și reface sarcina.
+  - Istoricul complet e pe pagina sarcinii.
+- **Aprobări** (`/admin/aprobari`): toate deciziile care te așteaptă, cele mai vechi primele:
+  - loturi, conturi bancare, prelungiri de tură;
+  - cereri de cont, gospodării noi, documente;
+  - facturi de onorariu, sarcini de verificat.
+  - „Decide” te duce în fluxul în care se ia decizia.

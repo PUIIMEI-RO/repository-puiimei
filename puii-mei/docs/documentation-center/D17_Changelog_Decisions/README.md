@@ -304,3 +304,23 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   contabilitate.
 - Fără e-Factura (ANAF): transmiterea o face contabilitatea.
 - Turnul ICA v9 adaugă `financiar.fee_invoices` și `financiar.farm_fiscal`. Tabelele se creează aditiv, la pornire.
+
+## Sarcini și aprobări unificate (13.12.2026, Claude)
+- Pasul 3 din ordinea aprobată (AD11 + AD01.D/G + AD03).
+- Motorul de sarcini (`lib/tasks.ts`):
+  - responsabilul poate fi un rol, o persoană sau o gospodărie;
+  - fiecare sarcină are termen (ora României) și prioritate;
+  - verificarea de către admin e opțională;
+  - stări: programată → activă → în lucru / blocată → în verificare → finalizată / anulată;
+  - istoricul fiecărei tranziții se păstrează, iar motivul e obligatoriu la blocare, respingere și anulare.
+- Escaladarea se calculează, nu se scrie:
+  - nivelul 1 = restantă;
+  - nivelul 2 („critică”) = restantă de peste 48 de ore, sau urgentă și restantă;
+  - o sarcină blocată de peste 24 de ore urcă și ea la nivelul 1.
+- Paginile Admin:
+  - `/admin/sarcini`: cifrele, orizonturile, filtrele, crearea;
+  - `/admin/sarcini/[id]`: istoricul și verificarea;
+  - `/admin/aprobari`: coada unificată din opt fluxuri, cele mai vechi primele.
+- Paginile responsabililor: `/cont/manager/sarcini` și `/cont/gospodar/sarcini`. Primesc și notificare în aplicație.
+- MASTER nu primește sarcini operaționale: Adminul operează integral, iar MASTER rămâne la structură.
+- Turnul ICA v10 adaugă tabelul `control.tasks`, aditiv.

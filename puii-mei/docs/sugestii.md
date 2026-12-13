@@ -7,6 +7,13 @@ _Ultima actualizare: 12 decembrie 2026_
 
 ## De construit (etapele următoare)
 
+- [ ] Sarcini (13.12.2026), după pasul 3:
+  - generarea automată din reguli, de exemplu documentul care expiră → sarcină pentru gospodar, sau jurnalul întârziat →
+    sarcină pentru managerul local;
+  - notificări pe e-mail / SMS la atribuire și la escaladare (acum doar în aplicație);
+  - calendarul și harta sarcinilor (AD11.006, AD11.021);
+  - motivul obligatoriu la respingere în toate fluxurile vechi (AD01.70).
+
 - [ ] (13.12.2026) VAMA: `requireRole` lasă încă adminul prin gărzile altor roluri (acțiunile gospodarului); de trecut pe capabilități. Capabilități mai fine (per ID AD) odată cu fiecare modul.
 
 - [ ] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. ✅ capabilități VAMA per funcție (13.12.2026); 2. facturarea onorariului ECORATE către gospodărie (SC-041); 3. sarcini și aprobări unificate; 4. registrul de incidente + restricții veterinare; 5. aprovizionare reală; 6. hartă reală în Admin; 7. analize și continuitate — aprobat de fondator (13.12.2026), în lucru în această ordine.
@@ -159,6 +166,10 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] **Ordinea de merge** propusă: #160 (docs CP-GC01) → #158 (palete) → #159 (jurnal pe sezon, după rebase) → P0 (08.12.2026)
 
 ## De configurat (Vercel / servicii)
+
+- [ ] Deploy-urile de previzualizare Vercel eșuează la #196 și #197 (13.12.2026), deși CI-ul și producția trec cu același
+      cod. Cauza e în jurnalul Vercel (`vercel inspect … --logs`), pe care Claude nu îl poate citi din sesiune; de verificat
+      variabilele de mediu Preview.
 - [x] **GitHub Actions blocat de facturare** (13 dec. 2026, rezolvat de fondator în aceeași zi): după mutarea în PUIIMEI-RO, job-urile nu pornesc („payments
       have failed / spending limit”). Decizia fondatorului: plan / limită de cheltuieli sau repository public. Până
       atunci, testele se rulează local. Protecția ramurii `main` pe repository privat cere GitHub Pro.
