@@ -90,3 +90,7 @@ marchează în teren, pentru ghidaj.
   - **Blochează:** scrii ce te oprește.
   - **Finalizează:** dacă sarcina cere verificare, adminul o acceptă sau ți-o întoarce cu motivul.
 - Sarcinile restante apar marcate „escaladată”.
+
+## Sarcini automate (13.12.2026)
+- Când o gospodărie din comuna dumneavoastră are o mutare lipsă pe pășune sau nu a pus poza săptămânii, primiți automat o sarcină.
+- Sunați gospodarul sau verificați în teren. Sarcina se închide singură când jurnalul e completat.

@@ -168,6 +168,11 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
   - Stabilești termenul (ora României), prioritatea și dacă vrei să verifici finalizarea.
   - Cifrele de sus deschid filtrele: restante, escaladate, de verificat, blocate.
   - O sarcină restantă devine „escaladată”. După 48 de ore, sau imediat dacă e urgentă, devine „critică” și urcă în capul listei.
+- **Sarcini generate automat** (secțiunea „Sarcini generate automat” din aceeași pagină):
+  - **Document care expiră:** cu cel mult 30 de zile înainte, sau după expirare, gospodarul primește sarcina „Reînnoiește documentul”. Când încarcă documentul nou, sarcina se închide singură.
+  - **Jurnal întârziat** (mutare lipsă pe pășune, poza săptămânii lipsă): sarcina merge la managerul local al comunei; dacă nu există manager, vine la Admin. Se închide singură când jurnalul e completat.
+  - Regulile rulează zilnic, odată cu alertele de documente. Le poți rula și imediat, cu „Rulează regulile acum”.
+  - O situație are cel mult o sarcină deschisă. În istoric, închiderile automate apar cu „Sistem (regulă automată)”.
 - **Verificarea:** o finalizare care cere verificare ajunge în „Aprobări”.
   - O accepți, sau o respingi scriind motivul. Responsabilul vede motivul și reface sarcina.
   - Istoricul complet e pe pagina sarcinii.

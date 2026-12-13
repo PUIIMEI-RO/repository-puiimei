@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdminCap } from "@/server/auth";
 import { auditedAction } from "@/server/audit";
 import { actOnTask, createTask } from "@/server/tasks";
+import { runTaskRules } from "@/server/task-rules";
 import { userRepository } from "@/server/repositories/users";
 import { roLocalToIso, type TaskAction } from "@/lib/tasks";
 
@@ -63,5 +64,14 @@ async function taskActionBySupervisor__impl(fd: FormData) {
   redirect(`${back}?ok=${encodeURIComponent("Sarcina a fost actualizată.")}`);
 }
 
+/** Rularea manuală a regulilor (aceeași ca jobul zilnic): sarcini noi pentru situațiile noi, închiderea celor rezolvate. */
+async function runRulesAction__impl() {
+  await requireAdminCap("admin.sarcini.scriere");
+  const r = await runTaskRules();
+  revalidatePath(PAGE);
+  redirect(`${PAGE}?reguli=${r.created}-${r.closed}&ok=${encodeURIComponent(`Regulile au rulat: ${r.created} sarcini noi, ${r.closed} închise automat.`)}`);
+}
+
+export const runRulesAction = auditedAction({ action: "admin.sarcini.reguli", workspace: "admin", resourceType: "sarcini", fields: [] }, runRulesAction__impl);
 export const createTaskAction = auditedAction({ action: "admin.sarcini.create", workspace: "admin", resourceType: "sarcini", fields: ["title", "category", "priority", "dueAt", "assigneeRole", "assigneeUserId", "farmSlug", "lotCode"] }, createTaskAction__impl);
 export const taskActionBySupervisor = auditedAction({ action: "admin.sarcini.act", workspace: "admin", resourceType: "sarcini", fields: ["id", "action", "note"] }, taskActionBySupervisor__impl);

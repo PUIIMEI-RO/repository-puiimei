@@ -7,7 +7,8 @@ import { farmRepository } from "@/server/repositories/catalog";
 import { userRepository } from "@/server/repositories/users";
 import { allTasks } from "@/server/tasks";
 import { adminCapsFor, requireAdminPage } from "@/server/session";
-import { createTaskAction, taskActionBySupervisor } from "./actions";
+import { createTaskAction, runRulesAction, taskActionBySupervisor } from "./actions";
+import { TASK_RULES, ruleOf } from "@/lib/task-rules";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Sarcini", robots: { index: false, follow: false } };
@@ -77,6 +78,26 @@ export default async function AdminTasksPage({ searchParams }: PageProps<"/admin
         {shown.map((t) => <TaskCard key={t.id} task={t} today={today} now={now} supervisor={canWrite} action={taskActionBySupervisor} farmName={t.farmSlug ? farmName.get(t.farmSlug) : undefined} detailHref={`/admin/sarcini/${t.id}`} />)}
       </ul>
       {!shown.length && <p className="text-sm text-slate-500" data-no-tasks>Nicio sarcină în acest filtru.</p>}
+
+      <section id="reguli" className="scroll-mt-6 rounded-xl bg-white p-4 ring-1 ring-slate-200" data-task-rules>
+        <h2 className="font-semibold">Sarcini generate automat</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Regulile rulează zilnic, odată cu alertele de documente. Fiecare situație are cel mult o sarcină deschisă, iar sarcina se închide singură când situația se rezolvă.
+        </p>
+        <ul className="mt-2 space-y-1 text-sm">
+          {Object.entries(TASK_RULES).map(([k, r]) => (
+            <li key={k} data-rule={k}>
+              <strong>{r.label}</strong>: {r.when} Responsabil: {r.who}. Închidere: {r.closes}{" "}
+              <span className="text-slate-500">({tasks.filter((t) => ruleOf(t) === k && isOpen(t.status)).length} deschise)</span>
+            </li>
+          ))}
+        </ul>
+        {canWrite && (
+          <form action={runRulesAction} className="mt-3">
+            <button className="rounded-lg bg-[var(--pd-green)] px-3 py-1.5 text-sm font-semibold text-white" data-run-rules>Rulează regulile acum</button>
+          </form>
+        )}
+      </section>
 
       {canWrite && (
         <section id="noua" className="scroll-mt-6 rounded-xl bg-white p-4 ring-1 ring-slate-200">

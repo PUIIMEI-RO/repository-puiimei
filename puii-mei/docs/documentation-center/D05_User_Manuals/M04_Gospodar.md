@@ -111,3 +111,7 @@ spațiul de depozitare e verificat.
   sau stricat scrieți la „Neconformitate”.
 - După plată, notați data și ordinul de plată.
 - La „Consum sau pierdere”, pentru o pierdere alegeți și motivul (deteriorat, expirat, vărsat, rozătoare).
+
+## Sarcini automate (13.12.2026)
+- Când un document al gospodăriei expiră în cel mult 30 de zile, sau a expirat deja, primiți în „Sarcini” sarcina „Reînnoiește documentul”.
+- Încărcați documentul nou la Documente. Sarcina se închide singură, nu trebuie să o marcați voi.

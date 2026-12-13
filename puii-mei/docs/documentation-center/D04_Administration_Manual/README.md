@@ -53,6 +53,7 @@ Admin › Onorarii ECORATE: facturile de consultanță și administrare către g
 - Admin › Sarcini: sarcinile echipei, cu termen, prioritate, escaladare și verificare.
 - Admin › Aprobări: coada unificată a deciziilor.
 - Capabilitățile sunt `admin.sarcini.citire` și `admin.sarcini.scriere` (D12). Pașii sunt în M02.
+- Sarcinile generate automat (documente care expiră, jurnal întârziat) rulează zilnic în jobul `/api/cron/alerte-documente`; rularea manuală cere `admin.sarcini.scriere`.
 
 ## Incidente și restricții sanitar-veterinare (13.12.2026)
 - Admin › Incidente și restricții: registrul central (AD12) și restricțiile pe gospodării, loturi și țarcuri (AD10).
