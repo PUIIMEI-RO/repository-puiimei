@@ -32,6 +32,7 @@ export const INDEXED_FIELDS = {
   tasks: ["assigneeUserId", "assigneeRole", "farmSlug", "status"],
   "farm-incidents": ["farmSlug", "status"],
   "vet-restrictions": ["farmSlug"],
+  "purchase-orders": ["farmSlug", "status"],
 } as const satisfies Record<string, readonly string[]>;
 
 /**

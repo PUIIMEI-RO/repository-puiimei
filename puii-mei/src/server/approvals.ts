@@ -10,10 +10,11 @@ import type { AdminCap } from "@/lib/ica/admin-caps";
 import type { FeeInvoice } from "@/lib/fee-invoice";
 import type { Task } from "@/lib/tasks";
 import { INCIDENT_CATEGORIES, SEVERITY_LABEL, type Incident } from "@/lib/incidents";
+import type { PurchaseOrder } from "@/lib/procurement";
 
 export interface ApprovalItem {
   id: string;
-  kind: "lot" | "iban" | "prelungire" | "cont" | "gospodarie" | "document" | "onorariu" | "sarcina" | "incident";
+  kind: "lot" | "iban" | "prelungire" | "cont" | "gospodarie" | "document" | "onorariu" | "sarcina" | "incident" | "aprovizionare";
   title: string;
   detail: string;
   /** Unde se ia decizia (fluxul existent, cu garda și auditul lui). */
@@ -34,6 +35,7 @@ export const APPROVAL_KIND_LABEL: Record<ApprovalItem["kind"], string> = {
   onorariu: "Factură de onorariu",
   sarcina: "Sarcină de verificat",
   incident: "Incident nou",
+  aprovizionare: "Comandă de trimis furnizorului",
 };
 
 /**
@@ -53,6 +55,7 @@ export async function pendingApprovals(): Promise<ApprovalItem[]> {
     store.findBy<Task>("tasks", "status", "in-verificare"),
   ]);
   const incidents = await store.findBy<Incident>("farm-incidents", "status", "raportat");
+  const pos = await store.findBy<PurchaseOrder>("purchase-orders", "status", "aprobata");
   const farmName = new Map(farms.map((f) => [f.slug, f.name]));
   const name = (slug?: string) => (slug ? (farmName.get(slug) ?? slug) : "");
   const items: ApprovalItem[] = [];
@@ -86,6 +89,10 @@ export async function pendingApprovals(): Promise<ApprovalItem[]> {
   }
   for (const i of incidents) {
     items.push({ id: `inc-${i.id}`, kind: "incident", title: `${i.number} · ${i.title}`, detail: `${name(i.farmSlug)}: ${INCIDENT_CATEGORIES[i.category]}, gravitate ${SEVERITY_LABEL[i.severity]}. De preluat în analiză.`, href: `/admin/incidente/${i.id}`, since: i.reportedAt, cap: "admin.incidente.scriere" });
+  }
+  for (const p of pos) {
+    const approved = [...p.history].reverse().find((e) => e.to === "aprobata");
+    items.push({ id: `po-${p.id}`, kind: "aprovizionare", title: `${p.number} · ${p.supplierName}`, detail: `${name(p.farmSlug)}: aprobată de gospodărie; de trimis furnizorului pe numele entității gospodăriei.`, href: `/admin/aprovizionare/${p.id}`, since: approved?.at ?? p.createdAt, cap: "admin.aprovizionare.scriere" });
   }
   return items.sort((a, b) => a.since.localeCompare(b.since));
 }

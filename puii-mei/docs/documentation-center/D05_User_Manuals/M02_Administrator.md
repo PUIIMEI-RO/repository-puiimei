@@ -199,3 +199,18 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
   - O ridici doar cu motiv și cu actul veterinar (număr, dată, emitent).
 - **Automat:** o suspiciune de boală raportată pune, preventiv, restricția „suspiciune de boală” pe lot (sau pe
   gospodărie). Adminii primesc mesaj. Restricția rămâne până o ridici cu actul medicului veterinar.
+
+## Aprovizionare (13.12.2026)
+- **Furnizori** (`/admin/aprovizionare/furnizori`): registrul central, cu cod unic `FUR-0001`, ce livrează, județ și
+  contact. Un furnizor inactiv nu mai poate primi comenzi.
+- **Comenzile** (`/admin/aprovizionare`):
+  - Pregătești comanda pentru o gospodărie: furnizorul, lotul (obligatoriu la furaje), data estimată și liniile
+    (furaje pe fază, pui de o zi, materiale), cu prețul estimat dacă îl știi.
+  - Comanda rămâne ciornă până o **aprobă gospodăria**: ea cumpără. Tu nu o poți aproba în locul ei.
+  - Comanda aprobată apare în „Aprobări”. Apeși „Furnizorul a confirmat” după ce o trimiți furnizorului. Fără datele
+    entității gospodăriei (Gospodărie › Date fiscale) nu merge: comanda pleacă pe numele gospodăriei.
+  - Apoi: „Marfa e în drum”, recepția (de obicei la gospodărie), plata notată de gospodărie.
+  - Cifrele de sus deschid filtrele: planificate, confirmate, în transport, recepționate, restante, cu neconformități.
+- **Stocul** pe lot: necesar, primit, consumat, pierdut, stoc. **Pierderile** apar pe motiv (deteriorat, expirat,
+  vărsat, rozătoare).
+- ECORATE nu plătește și nu încasează nimic din aprovizionare.

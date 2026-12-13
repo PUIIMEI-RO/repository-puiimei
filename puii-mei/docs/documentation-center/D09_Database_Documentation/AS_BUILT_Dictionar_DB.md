@@ -588,6 +588,31 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | id | id | text | cheie primară |
 | lotCode | lot_code | text |  |
 
+## productie.suppliers — colecția `suppliers`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| code | code | text (unic) |  |
+| name | name | text |  |
+| cui | cui | text |  |
+| active | active | bool |  |
+| createdAt | created_at | ts |  |
+
+## productie.purchase_orders — colecția `purchase-orders`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| number | number | text (unic) |  |
+| farmSlug | farm_slug | text | identitate.entities |
+| lotCode | lot_code | text | productie.lots |
+| supplierId | supplier_id | text | productie.suppliers |
+| status | status | text |  |
+| expectedOn | expected_on | date |  |
+| createdAt | created_at | ts |  |
+| createdBy | created_by | text |  |
+
 ## control.auth_sessions — colecția `auth-sessions`
 
 | Cheie JSON | Coloană | Tip | Legătură |

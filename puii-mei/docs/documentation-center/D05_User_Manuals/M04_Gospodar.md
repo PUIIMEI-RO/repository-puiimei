@@ -101,3 +101,13 @@ spațiul de depozitare e verificat.
   precomenzile noi, până când medicul veterinar verifică. Restricția apare sus în „De făcut azi”.
 - Restricția o ridică doar compania, cu actul medicului veterinar.
 - Măsurile cerute de companie vă vin ca sarcini, la „Sarcini”.
+
+## Comenzile de aprovizionare (13.12.2026)
+- La „Furaje”, sus, găsiți comenzile pregătite de companie pentru gospodărie. Apar și în „De făcut azi”.
+- **Aprobați** comanda: gospodăria e cumpărătorul. Furnizorul vă facturează dumneavoastră, iar plata o faceți din
+  contul gospodăriei, direct furnizorului.
+- La sosire, **recepționați pe comandă**: alegeți linia, cantitatea, țarcul (la furaje) și lotul furnizorului de pe sac
+  sau aviz. Furajul intră direct în stocul țarcului. Nu puteți recepționa mai mult decât s-a comandat; ce e în plus
+  sau stricat scrieți la „Neconformitate”.
+- După plată, notați data și ordinul de plată.
+- La „Consum sau pierdere”, pentru o pierdere alegeți și motivul (deteriorat, expirat, vărsat, rozătoare).

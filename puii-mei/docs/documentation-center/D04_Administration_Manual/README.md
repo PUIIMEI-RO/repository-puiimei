@@ -58,3 +58,7 @@ Admin › Onorarii ECORATE: facturile de consultanță și administrare către g
 - Admin › Incidente și restricții: registrul central (AD12) și restricțiile pe gospodării, loturi și țarcuri (AD10).
 - Capabilitățile: registrul cere `admin.incidente.citire/scriere`; restricțiile cer `admin.sanitar.citire/scriere` (D12).
 - Pașii sunt în M02.
+
+## Aprovizionare (13.12.2026)
+- Admin › Aprovizionare: comenzile gospodăriilor (pe mandat), stocul de furaje pe lot și pierderile; Admin › Aprovizionare › Furnizori: registrul central.
+- Capabilitățile `admin.aprovizionare.citire/scriere` (D12). Pașii sunt în M02 și M09.

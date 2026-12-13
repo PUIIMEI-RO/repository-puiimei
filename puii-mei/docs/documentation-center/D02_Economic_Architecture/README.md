@@ -208,3 +208,8 @@ contul ECORATE.
 - **TVA:** cota configurată în MASTER (0 dacă firma nu e plătitoare); se rotunjește la ban.
 - **Plata:** din contul gospodăriei în contul ECORATE de pe factură.
 - **Conținut:** factura nu include prețul produsului, avansul sau alte sume ale clientului.
+
+## Aprovizionarea gospodăriilor (13.12.2026, pasul 5)
+- Cumpărătorul fiecărei comenzi este gospodăria (entitatea ei juridică), care plătește furnizorul direct, din contul propriu. ECORATE pregătește și urmărește comanda pe bază de contract și mandat; nu cumpără, nu încasează și nu plătește nimic din producție.
+- Comanda nu are niciun câmp pentru un cont ECORATE. Se notează doar referința plății gospodăriei (ordinul de plată).
+- Prețurile din comandă sunt estimate; valoarea reală e pe factura furnizorului către gospodărie.

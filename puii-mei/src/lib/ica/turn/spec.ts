@@ -115,6 +115,8 @@ export const TABLES: TableSpec[] = [
   { collection: "feed-movements", table: "productie.feed_movements", cols: [t("lotCode"), ts("at")] },
   { collection: "feed-storage", table: "productie.feed_storage", cols: [] },
   { collection: "feed-exceptions", table: "productie.feed_exceptions", cols: [t("lotCode")] },
+  { collection: "suppliers", table: "productie.suppliers", cols: [uq(t("code")), t("name"), t("cui"), b("active"), ts("createdAt")] },
+  { collection: "purchase-orders", table: "productie.purchase_orders", cols: [uq(t("number")), FARM(), LOT(), fk(t("supplierId"), "productie.suppliers"), t("status"), d("expectedOn"), ts("createdAt"), t("createdBy")] },
   { collection: "auth-sessions", table: "control.auth_sessions", cols: [t("userId"), ts("expiresAt")] },
   { collection: "auth-challenges", table: "control.auth_challenges", cols: [t("userId"), ts("expiresAt")] },
   { collection: "account-requests", table: "control.account_requests", cols: [t("userId"), t("status")] },

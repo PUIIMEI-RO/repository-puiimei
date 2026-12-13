@@ -38,3 +38,14 @@ Verifică starea salvării, raportează diferențele cu ID și dată (fără sec
 - Gărzile pornirii țarcului și excepțiile documentate.
 
 Rutele: `/cont/gospodar/furaje`, `/admin/furaje`, `/master/furaje`.
+
+## As-built (13.12.2026, pasul 5)
+- Cumpărătorul fiecărei comenzi este gospodăria (entitatea ei juridică), care plătește furnizorul direct, din contul propriu. ECORATE pregătește și urmărește comanda pe bază de contract și mandat; nu cumpără, nu încasează și nu plătește nimic din producție.
+- Registrul furnizorilor (`/admin/aprovizionare/furnizori`), cod unic `FUR-0001`.
+- Comenzi de aprovizionare `CA-AAAA-NNNNN`: ciornă (companie) → aprobată (gospodărie) → confirmată de furnizor (pe
+  numele entității gospodăriei) → în transport → recepționată; anularea cere motiv și nu mai e posibilă după prima
+  recepție.
+- Recepție pe linie: fără depășirea cantității; lotul furnizorului obligatoriu la furaje și pui; furajele intră direct
+  în stocul țarcului (trasabilitate comandă → lot furaj → țarc → lot pui); neconformități notate.
+- Situația centralizată: planificate, confirmate, în transport, recepționate, restante, neconforme, valoare estimată;
+  stocul live pe lot și pierderile pe motiv.

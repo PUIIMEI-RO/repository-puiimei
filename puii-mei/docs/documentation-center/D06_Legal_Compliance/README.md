@@ -42,3 +42,9 @@ Porți profesionale: 100 km legal, mandat și beneficiari, procesare plăți/fis
   - cota TVA aplicabilă;
   - mențiunile obligatorii pe factură;
   - termenul de transmitere în e-Factura.
+
+## Comenzile de aprovizionare (13.12.2026, pasul 5)
+- Regula strictă SC-041 se aplică și aprovizionării: Cumpărătorul fiecărei comenzi este gospodăria (entitatea ei juridică), care plătește furnizorul direct, din contul propriu. ECORATE pregătește și urmărește comanda pe bază de contract și mandat; nu cumpără, nu încasează și nu plătește nimic din producție.
+- Gospodăria aprobă fiecare comandă. Comanda pleacă la furnizor doar pe numele entității gospodăriei (denumire, CUI,
+  adresă), fixate în comandă la trimitere.
+- Datele furnizorilor (CUI etc.) se trec doar cum sunt pe documentele reale; platforma nu le completează singură.
