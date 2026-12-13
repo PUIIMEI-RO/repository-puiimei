@@ -387,6 +387,36 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | at | at | ts |  |
 | by | by | text |  |
 
+## financiar.fee_invoices — colecția `fee-invoices`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| farmSlug | farm_slug | text | identitate.entities |
+| lotCode | lot_code | text | productie.lots |
+| status | status | text |  |
+| number | number | text (unic) |  |
+| issueDate | issue_date | date |  |
+| dueDate | due_date | date |  |
+| netBani | net_bani | num |  |
+| vatBani | vat_bani | num |  |
+| totalBani | total_bani | num |  |
+| createdAt | created_at | ts |  |
+| createdBy | created_by | text |  |
+| issuedAt | issued_at | ts |  |
+| issuedBy | issued_by | text |  |
+
+## financiar.farm_fiscal — colecția `farm-fiscal`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară, FK identitate.entities |
+| legalName | legal_name | text |  |
+| cui | cui | text |  |
+| address | address | text |  |
+| updatedAt | updated_at | ts |  |
+| updatedBy | updated_by | text |  |
+
 ## financiar.funding_plans — colecția `funding-plans`
 
 | Cheie JSON | Coloană | Tip | Legătură |

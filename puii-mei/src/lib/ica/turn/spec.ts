@@ -84,6 +84,9 @@ export const TABLES: TableSpec[] = [
   { collection: "investments", table: "financiar.investments", cols: [fk(t("investorId"), "identitate.users"), FARM(), t("status")] },
   { collection: "preturi", table: "financiar.prices", cols: [] },
   { collection: "settlements", table: "financiar.settlements", idRef: "logistica.parcels", cols: [LOT(), FARM(), t("preorderNumber"), t("season"), n("deliveredGrams"), n("priceBaniPerKg"), t("tariffVersion"), n("grossBani"), n("availableBani"), ts("at"), t("by")] },
+  // Pasul 2 (v9, SC-041): facturile de onorariu ECORATE → gospodărie și datele fiscale ale entității gospodăriei.
+  { collection: "fee-invoices", table: "financiar.fee_invoices", cols: [FARM(), LOT(), t("status"), uq(t("number")), d("issueDate"), d("dueDate"), n("netBani"), n("vatBani"), n("totalBani"), ts("createdAt"), t("createdBy"), ts("issuedAt"), t("issuedBy")] },
+  { collection: "farm-fiscal", table: "financiar.farm_fiscal", idRef: ENTITIES, cols: [t("legalName"), t("cui"), t("address"), ts("updatedAt"), t("updatedBy")] },
   { collection: "funding-plans", table: "financiar.funding_plans", idRef: ENTITIES, cols: [n("repaymentLeiPerKg"), n("principalBani"), n("remunerationBani"), ts("updatedAt"), t("updatedBy")] },
   { collection: "iban-audit", table: "financiar.account_audit", cols: [FARM(), ts("at"), t("action"), t("by")] },
   // control

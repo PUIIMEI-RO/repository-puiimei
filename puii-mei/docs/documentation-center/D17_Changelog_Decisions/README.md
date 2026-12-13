@@ -293,3 +293,14 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Fondatorul: „începe cu capabilitățile VAMA”, primul pas din ordinea propusă după reconcilierea AD01–AD18.
 - Paginile și acțiunile Admin cer acum o capabilitate, nu doar rolul. Profilurile se atribuie doar din MASTER. Fără
   profil, contul păstrează accesul complet (compatibilitate). Detalii în D12.
+
+## Facturarea onorariului ECORATE către gospodărie (13.12.2026, Claude)
+- Pasul 2 din ordinea aprobată, aplicarea regulii stricte SC-041: ECORATE îi facturează producătorului local
+  (entitatea gospodăriei) consultanța și administrarea. Onorariul este partea „companie” din decontul lei/kg al
+  lotului.
+- Fluxul: ciornă pe lot, apoi emitere cu număr din serie (contor atomic, fără goluri), apoi plată din contul
+  gospodăriei. Emiterea e blocată până există datele fiscale reale ECORATE (MASTER › Facturare ECORATE) și ale
+  entității gospodăriei (Admin › gospodărie). O factură emisă nu se șterge; corecturile se fac prin storno, în
+  contabilitate.
+- Fără e-Factura (ANAF): transmiterea o face contabilitatea.
+- Turnul ICA v9 adaugă `financiar.fee_invoices` și `financiar.farm_fiscal`. Tabelele se creează aditiv, la pornire.

@@ -32,7 +32,7 @@ function Icon({ d }: { d: string }) {
 const pageHref = (p: { module: ModuleId; id: string }) => (p.module === "M02" && p.id === "A01" ? "/master" : `/master/${p.module.toLowerCase()}/${p.id.toLowerCase()}`);
 const STATUS_LABEL: Record<string, string> = { "as-built": "gata", "parțial": "parțial", "lipsă": "lipsă" };
 const TOOLS: [string, string][] = [
-  ["/master/m02/a19", "VAMA"], ["/master/audit", "Audit General"], ["/master/trasabilitate", "Proveniență"], ["/master/control", "Project Control"], ["/master/furaje", "Schema de furaje"],
+  ["/master/m02/a19", "VAMA"], ["/master/audit", "Audit General"], ["/master/trasabilitate", "Proveniență"], ["/master/control", "Project Control"], ["/master/furaje", "Schema de furaje"], ["/master/facturare", "Facturare ECORATE"],
   ["/master/simulare", "Simulation Center"], ["/master/demo", "Conturi DEMO"], ["/master/docs", "Documentation Center"], ["/master/builder", "Interface Builder"], ["/admin", "Admin (clasic)"],
 ];
 const statusDot = (status: string) => (status === "as-built" ? "bg-emerald-400" : status === "parțial" ? "bg-amber-400" : "bg-slate-500");
@@ -46,7 +46,7 @@ export function MasterShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const seg = path.split("/").filter(Boolean); // ["master", "m02", "a05"]
   const mod = (seg[1]?.toUpperCase() as ModuleId | undefined) ?? (path === "/master" ? "M02" : undefined);
-  const special = seg[1] === "vama" ? "VAMA" : seg[1] === "builder" ? "Interface Builder" : seg[1] === "audit" ? "Audit General" : seg[1] === "control" ? "Project Control" : seg[1] === "simulare" ? "Simulation Center" : seg[1] === "demo" ? "Conturi DEMO" : seg[1] === "docs" ? "Documentation Center" : seg[1] === "trasabilitate" ? "Proveniență" : seg[1] === "furaje" ? "Schema de furaje" : null;
+  const special = seg[1] === "vama" ? "VAMA" : seg[1] === "builder" ? "Interface Builder" : seg[1] === "audit" ? "Audit General" : seg[1] === "control" ? "Project Control" : seg[1] === "simulare" ? "Simulation Center" : seg[1] === "demo" ? "Conturi DEMO" : seg[1] === "docs" ? "Documentation Center" : seg[1] === "trasabilitate" ? "Proveniență" : seg[1] === "furaje" ? "Schema de furaje" : seg[1] === "facturare" ? "Facturare ECORATE" : null;
   const activeModule = special ? null : mod && MODULES[mod] ? mod : null;
   const pageId = path === "/master" ? "A01" : seg[2]?.toUpperCase();
   const page = PAGES.find((p) => p.id === pageId);
@@ -98,6 +98,9 @@ export function MasterShell({ children }: { children: ReactNode }) {
           </Link>
           <Link href="/master/furaje" aria-current={special === "Schema de furaje" ? "page" : undefined} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[var(--m-muted)] hover:bg-white/5 hover:text-white" data-master-feed>
             Schema de furaje
+          </Link>
+          <Link href="/master/facturare" aria-current={special === "Facturare ECORATE" ? "page" : undefined} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[var(--m-muted)] hover:bg-white/5 hover:text-white" data-master-billing>
+            Facturare ECORATE
           </Link>
           <Link href="/master/control" aria-current={special === "Project Control" ? "page" : undefined} className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-[var(--m-muted)] hover:bg-white/5 hover:text-white">
             <Icon d="M4 20V10M10 20V4M16 20v-7M22 20H2" /> Project Control

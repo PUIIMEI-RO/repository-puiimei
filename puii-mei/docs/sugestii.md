@@ -238,6 +238,9 @@ _Ultima actualizare: 12 decembrie 2026_
       administrare pe contract și mandat; nimic din producție nu trece prin contul ECORATE (SC-041).
 - [ ] Vânzarea directă și sacrificarea în gospodărie.
 - [ ] Contractul de consultanță și administrare + mandatul gospodar–ECORATE: modelul validat de jurist.
+- [ ] Facturile de onorariu ECORATE (13.12.2026): contabilul confirmă cota TVA, mențiunile obligatorii și fluxul
+      e-Factura (ANAF); platforma nu transmite în e-Factura. Datele fiscale reale ECORATE se completează în MASTER ›
+      Facturare ECORATE după înființare; ale fiecărei gospodării, în Admin.
 - [ ] Plata avansului pentru hrană direct gospodăriei (contract, chitanță/factură).
 - [ ] Confirmarea primirii la livrare (să nu limiteze drepturile consumatorului).
 - [ ] Formularea pentru investitori.

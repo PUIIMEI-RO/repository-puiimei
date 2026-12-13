@@ -42,3 +42,9 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 
 ## Profiluri de acces Admin (13.12.2026)
 Fiecare cont de admin are un profil de acces: complet, operațional, financiar sau doar citire. Profilul stabilește ce pagini și ce acțiuni vede și poate folosi. Îl schimbă doar fondatorul, din MASTER › VAMA › Profiluri Admin. Dacă deschizi o pagină care nu e în profilul tău, apare „Acces refuzat”. Detalii tehnice: D12.
+
+## Onorariile ECORATE (13.12.2026)
+Admin › Onorarii ECORATE: facturile de consultanță și administrare către gospodării (SC-041).
+- Datele fiscale ECORATE se setează doar din MASTER.
+- Datele entității gospodăriei se setează din Admin, cu profil financiar.
+- Pașii sunt în M02.

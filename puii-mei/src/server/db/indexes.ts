@@ -28,6 +28,7 @@ export const INDEXED_FIELDS = {
   "feed-movements": ["lotCode"],
   "feed-exceptions": ["lotCode"],
   "account-requests": ["userId", "status"],
+  "fee-invoices": ["farmSlug", "lotCode"],
 } as const satisfies Record<string, readonly string[]>;
 
 /**

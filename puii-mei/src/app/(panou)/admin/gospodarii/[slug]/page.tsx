@@ -8,6 +8,8 @@ import { inputClasses } from "@/components/forms/Field";
 import { farmRepository } from "@/server/repositories/catalog";
 import { saveFarm, toggleFarmActive } from "../../partner-actions";
 import { saveCompanyAccountAction } from "./cont-actions";
+import { saveFarmFiscalAction } from "./fiscal-actions";
+import { farmFiscal } from "@/server/fee-invoices";
 import { decideMeasurementAction } from "./plan-actions";
 import { addEquipmentAdminAction, advanceIncidentAdminAction } from "./equipment-actions";
 import { EquipmentPanel } from "@/components/equipment/EquipmentPanel";
@@ -27,7 +29,7 @@ export default async function EditFarmPage({ params, searchParams }: PageProps<"
   const sp = await searchParams;
   const farm = await farmRepository.bySlug(slug, { includeInactive: true });
   if (!farm) notFound();
-  const [payment, land, equipment, incidents] = await Promise.all([farmPaymentRepository.bySlug(slug), landRepository.bySlug(slug), equipmentRepository.byFarm(slug), incidentRepository.byFarm(slug)]);
+  const [payment, land, equipment, incidents, fiscal] = await Promise.all([farmPaymentRepository.bySlug(slug), landRepository.bySlug(slug), equipmentRepository.byFarm(slug), incidentRepository.byFarm(slug), farmFiscal(slug)]);
   const plans = [...(land?.measurements ?? [])].reverse();
 
   return (
@@ -141,6 +143,32 @@ export default async function EditFarmPage({ params, searchParams }: PageProps<"
             <input name="chickPricePerBird" required inputMode="decimal" defaultValue={payment?.chickPricePerBird ?? ""} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
           </label>
           <button className="rounded-full bg-forest-700 px-5 py-2.5 font-semibold text-white sm:col-span-2 sm:justify-self-start">Salvează contul și prețurile</button>
+        </form>
+      </section>
+
+      <section id="fiscal" className="mt-6 scroll-mt-6 rounded-3xl bg-white p-6 ring-1 ring-forest-900/10 sm:p-8" data-farm-fiscal>
+        <h2 className="text-xl font-semibold">Datele fiscale ale entității (pentru facturile de onorariu)</h2>
+        <p className="mt-1 text-sm text-muted">
+          ECORATE îi facturează producătorului local (entitatea juridică a gospodăriei) serviciile de consultanță și administrare, pe bază
+          de contract și mandat. Fără aceste date, factura de onorariu rămâne ciornă.
+        </p>
+        {sp.fiscalSalvat && <Notice tone="ok">Datele fiscale au fost salvate.</Notice>}
+        {typeof sp.eroareFiscal === "string" && <Notice tone="error">{sp.eroareFiscal}</Notice>}
+        <form action={saveFarmFiscalAction} className="mt-4 grid gap-4 sm:grid-cols-2">
+          <input type="hidden" name="farmSlug" value={farm.slug} />
+          <label className="text-sm font-medium sm:col-span-2">
+            Denumirea entității (ex. PFA / II / ÎF)
+            <input name="legalName" required defaultValue={fiscal?.legalName ?? ""} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
+          </label>
+          <label className="text-sm font-medium">
+            CUI / CIF
+            <input name="cui" required defaultValue={fiscal?.cui ?? ""} autoComplete="off" className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono" />
+          </label>
+          <label className="text-sm font-medium">
+            Sediul / adresa
+            <input name="address" required defaultValue={fiscal?.address ?? ""} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2" />
+          </label>
+          <button className="rounded-full bg-forest-700 px-5 py-2.5 font-semibold text-white sm:col-span-2 sm:justify-self-start">Salvează datele fiscale</button>
         </form>
       </section>
 

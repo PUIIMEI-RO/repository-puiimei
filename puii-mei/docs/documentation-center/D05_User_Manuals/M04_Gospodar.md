@@ -81,3 +81,10 @@ Din pagina principală, la „Loturi”, deschizi „Furaje pe țarc”.
 
 După ce schema de furaje e aprobată, un țarc pornește doar dacă furajele lui au fost recepționate integral și
 spațiul de depozitare e verificat.
+
+## Facturile de onorariu ECORATE (13.12.2026)
+- ECORATE vă facturează serviciile de consultanță și administrare, pe bază de contract și mandat.
+- Facturile emise sunt la „Facturile de onorariu ECORATE” (`/cont/gospodar/onorarii`). Le găsiți și în pagina
+  principală, la „Administrează loturile”.
+- Plătiți din contul gospodăriei, în contul ECORATE de pe factură.
+- Banii clienților și ai producției rămân în contul gospodăriei.

@@ -101,6 +101,7 @@ export const ADMIN_NAV_CAPS: Record<string, AdminCap> = {
   "/admin/parteneri": "admin.inrolare.citire",
   "/admin/gospodarii": "admin.gospodarii.citire",
   "/admin/preturi": "admin.financiar.citire",
+  "/admin/onorarii": "admin.financiar.citire",
   "/admin/zone": "admin.livrari.citire",
   "/admin/interes": "admin.inrolare.citire",
   "/admin/utilizatori": "admin.utilizatori.citire",
