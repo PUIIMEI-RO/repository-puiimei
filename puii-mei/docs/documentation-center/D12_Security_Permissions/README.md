@@ -169,4 +169,8 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
   - decizia de cumpărare din comenzile de aprovizionare: aprobarea, recepția și plata, pentru că gospodăria e cumpărătorul (regula „ECORATE nu e intermediar”);
   - predarea coletului (QR) și raportarea problemelor la echipamente.
 - Acțiunile managerului local / zonal nu mai acceptă adminul. Ce măsoară managerul, adminul doar confirmă (separarea sarcinilor).
+- Interfața urmează aceeași regulă:
+  - în vederea gospodăriei, jurnalul e doar pentru citire, iar îngrijirea zilnică arată doar starea;
+  - pagina coletului îi spune adminului că predarea o confirmă gospodarul;
+  - paginile de furaje, echipamente și incidente ale gospodarului cer contul legat de gospodărie.
 

@@ -44,7 +44,7 @@ _Ultima actualizare: 12 decembrie 2026_
 
 - [x] (13.12.2026) VAMA: `requireRole` nu mai lasă adminul implicit prin gărzile altor roluri; trecerile permise cer capabilitate (D12).
 - [ ] (13.12.2026) Capabilități mai fine (per ID AD) odată cu fiecare modul.
-- [ ] (13.12.2026) În vederea gospodăriei, ascunderea formularelor pe care adminul nu le mai poate trimite (îngrijire, jurnal, spațiu de furaje, comenzile de aprovizionare). Acum dau „Neautorizat” la trimitere.
+- [x] (13.12.2026) În vederea gospodăriei, adminul nu mai vede formularele pe care nu le poate trimite (jurnal: doar citire; coletul: mesaj în loc de confirmare; îngrijirea era deja doar citire; furaje, echipamente, incidente: paginile cer contul gospodarului).
 
 - [x] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. ✅ capabilități VAMA per funcție (13.12.2026); 2. ✅ facturarea onorariului ECORATE către gospodărie (SC-041); 3. ✅ sarcini și aprobări unificate; 4. ✅ registrul de incidente + restricții veterinare; 5. ✅ aprovizionare reală; 6. ✅ hartă reală în Admin; 7. ✅ analize și continuitate — aprobat de fondator (13.12.2026); toți cei 7 pași implementați (#196–#202).
 
