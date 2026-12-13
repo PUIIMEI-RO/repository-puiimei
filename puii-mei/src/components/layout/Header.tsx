@@ -11,12 +11,13 @@ import { NavLink } from "./NavLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 /**
- * Pe prima pagină, meniul plutește transparent peste scena din hero (text alb, pastilă
- * translucidă); după derulare și pe celelalte pagini devine bara obișnuită.
+ * Bara de sus a site-ului: fixă la derulare, pe fundal crem (și pe prima pagină, după macheta 19-website, unde
+ * fotografia începe sub bară). Varianta transparentă peste scenă rămâne pentru o eventuală pagină care o cere.
  */
 export function Header() {
   const pathname = usePathname();
-  const home = pathname === "/";
+  // Prima pagină nu mai are scena pe tot ecranul sub meniu (macheta 19-website): bara e cea obișnuită.
+  const home = false && pathname === "/";
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
