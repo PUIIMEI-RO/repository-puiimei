@@ -70,7 +70,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] (12.12.2026) Dashboard Master: M04 (574 funcționalități) prezentat de ChatGPT, așteaptă validarea fondatorului.
 - [ ] (12.12.2026) [decis 13.12.2026: fereastra de sacrificare e bine să existe — de implementat] Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
 - [x] (12.12.2026) ~~Furaj livrat în 2 tranșe prin depozitul temporar~~ — decis de fondator (13.12.2026): aprovizionarea se face pe fiecare țarc, la începutul ciclului, cu tot necesarul.
-- [ ] (13.12.2026) Rotația celor 14 amplasamente — decis de fondator: doar pentru țarcul afară, după ziua 21 sau cum permite vremea. De implementat (acum: rotație din prima zi).
+- [x] (13.12.2026) Rotația celor 14 amplasamente — decis și implementat: doar pentru țarcul afară, după ziua 21; când vremea nu permite, gospodarul notează „rămâne la interior”.
 - [ ] (12.12.2026) Curățarea branch-urilor (140, regula „sub 10”) — doar cu aprobarea fondatorului.
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).

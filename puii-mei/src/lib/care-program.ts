@@ -84,7 +84,9 @@ export function careStatus(
   const confirmed = new Map(checks.map((c) => [c.task, c]));
   const rows = tasks.map((t) => {
     if (t.where === "jurnal") {
-      const entry = journalToday.find((e) => e.type === t.key && (t.pen === undefined || e.pen === t.pen));
+      // Mutarea e făcută și când gospodarul a notat că țarcul rămâne la interior din cauza vremii (fondator, 13.12.2026).
+      const types = t.key === "mutare" ? ["mutare", "interior-vreme"] : [t.key];
+      const entry = journalToday.find((e) => types.includes(e.type) && (t.pen === undefined || e.pen === t.pen));
       return { ...t, check: entry ? { task: t.key, at: entry.at, note: undefined } : null };
     }
     return { ...t, check: confirmed.get(t.key) ?? null };

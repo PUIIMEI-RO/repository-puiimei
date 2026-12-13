@@ -65,7 +65,7 @@ export async function GrowthJournalView({ farm, canWrite }: { farm: Pick<Farm, "
               {(lot.penStarts ?? []).map((s) => {
                 const age = penAgeDays(s.date, now);
                 const work = dailyPenWork(lot, s.date, now);
-                const saved = work && mine.find((e) => e.type === work && e.pen === s.n && e.date === date);
+                const saved = work && mine.find((e) => (e.type === work || (work === "mutare" && e.type === "interior-vreme")) && e.pen === s.n && e.date === date);
                 // G05: următorul amplasament simulat după ultima mutare confirmată (sau cel confirmat azi).
                 const lastMove = mine.filter((e) => e.type === "mutare" && e.pen === s.n && e.date < date).sort((a, b) => a.at.localeCompare(b.at)).at(-1);
                 const position = work === "mutare" ? (saved && saved.position) || nextPosition(lastMove?.position ?? null) : null;
@@ -83,7 +83,11 @@ export async function GrowthJournalView({ farm, canWrite }: { farm: Pick<Farm, "
                         {growthEntryLabels[saved.type]}{saved.position ? ` pe poziția ${saved.position}` : ""}: notată azi la {new Date(saved.at).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bucharest" })}
                       </p>
                     ) : canWrite && work ? (
-                      <div className="mt-3"><GrowthEntryForm lotCode={lot.code} pens={lotPens(lot)} type={work} pen={s.n} position={position ?? undefined} compact /></div>
+                      <div className="mt-3 space-y-2">
+                        <GrowthEntryForm lotCode={lot.code} pens={lotPens(lot)} type={work} pen={s.n} position={position ?? undefined} compact />
+                        {/* Fondator (13.12.2026): afară „cum permite vremea” — ziua la interior ține locul mutării. */}
+                        {work === "mutare" && <div data-weather-form><GrowthEntryForm lotCode={lot.code} pens={lotPens(lot)} type="interior-vreme" pen={s.n} compact /></div>}
+                      </div>
                     ) : null}
                   </div>
                 );

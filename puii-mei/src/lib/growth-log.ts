@@ -4,10 +4,11 @@ import { seasonOf } from "./economy-v2.ts";
 import { plannedPosition } from "./rotation.ts";
 
 /** Ce notează gospodarul în jurnalul de creștere (transparență totală). */
-export type GrowthEntryType = "mutare" | "hranire" | "apa" | "tratament" | "curatenie" | "asternut" | "mortalitate" | "poza" | "veterinar" | "verificare-traseu" | "altele";
+export type GrowthEntryType = "mutare" | "interior-vreme" | "hranire" | "apa" | "tratament" | "curatenie" | "asternut" | "mortalitate" | "poza" | "veterinar" | "verificare-traseu" | "altele";
 
 export const growthEntryLabels: Record<GrowthEntryType, string> = {
   mutare: "Mutarea țarcului",
+  "interior-vreme": "Rămâne la interior (vremea nu permite)",
   hranire: "Hrănire",
   apa: "Apă",
   tratament: "Tratament / vaccin",
@@ -51,7 +52,10 @@ const today = (now: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europ
 /** Ziua de viață a puilor din țarc (de la pornire). */
 export const penAgeDays = (startDate: string, now = new Date()) => Math.floor((d(today(now)) - d(startDate)) / DAY);
 
-/** G05: amplasamentul planificat azi pentru țarc (ziua lotului = vârsta + 1; ziua 1 = amplasarea inițială). */
+/**
+ * G05: amplasamentul planificat azi pentru țarc, după calendar (ziua lotului = vârsta + 1). Rotația începe în prima zi
+ * afară (ziua 22, decizia fondatorului 13.12.2026); înainte de ea nu există amplasament.
+ */
 export const penPlannedPosition = (startDate: string, now = new Date()) => plannedPosition(penAgeDays(startDate, now) + 1);
 
 /** Acțiunea de teren datorată în ziua cerută pentru un țarc deja pornit. */
@@ -73,6 +77,13 @@ export interface GrowthAlert {
 }
 
 /**
+ * Decizia fondatorului (13.12.2026): rotația celor 14 amplasamente e doar pentru țarcul afară, după ziua 21 „sau cum
+ * permite vremea”. O zi în care gospodarul notează că țarcul rămâne la interior din cauza vremii ține locul mutării:
+ * nu e restanță și nu avansează circuitul.
+ */
+export const MOVE_OR_WEATHER: GrowthEntryType[] = ["mutare", "interior-vreme"];
+
+/**
  * Alertele de monitorizare pentru loturile în creștere:
  * - țarcul de pe pășune (de la ziua 21) nemutat ieri sau azi;
  * - lipsa pozei săptămânale (la fiecare 7 zile de la pornirea primului țarc).
@@ -89,7 +100,7 @@ export function growthAlerts(lots: Lot[], entries: GrowthEntry[], now = new Date
     for (const s of starts) {
       const age = penAgeDays(s.date, now);
       if (age <= GROWTH.indoorDays || dailyPenWork(lot, s.date, now) !== "mutare") continue;
-      const last = mine.filter((e) => e.type === "mutare" && e.pen === s.n).map((e) => e.date).sort().at(-1);
+      const last = mine.filter((e) => MOVE_OR_WEATHER.includes(e.type) && e.pen === s.n).map((e) => e.date).sort().at(-1);
       // Prima mutare e datorată de a doua zi pe pășune; apoi zilnic (alertă dacă lipsește și ieri).
       const since = last ? penAgeDays(last, now) : age - GROWTH.indoorDays;
       if (since >= 2) {
@@ -119,12 +130,15 @@ export function growthAlerts(lots: Lot[], entries: GrowthEntry[], now = new Date
   return alerts;
 }
 
-/** G05: câte zile de mutare a avut țarcul până azi inclusiv (după perioada de interior, doar vara). */
-export function expectedMoves(lot: Lot, startDate: string, now = new Date()): number {
+/**
+ * G05: câte zile de mutare a avut țarcul până azi inclusiv (după perioada de interior, doar vara). `weatherDays`: zilele
+ * notate „rămâne la interior (vremea)” — nu se cer mutări în ele.
+ */
+export function expectedMoves(lot: Lot, startDate: string, now = new Date(), weatherDays: number = 0): number {
   const age = penAgeDays(startDate, now);
   let n = 0;
   for (let a = 1; a <= Math.min(age, lot.growthDays - 1); a++) {
     if (dailyPenWork(lot, startDate, new Date(d(startDate) + a * DAY)) === "mutare") n++;
   }
-  return n;
+  return Math.max(0, n - weatherDays);
 }
