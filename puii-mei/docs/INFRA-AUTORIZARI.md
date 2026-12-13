@@ -74,7 +74,7 @@ Bifează pe rând. Nicio valoare nu se trimite în conversație: se lipește dir
 | A6 | `CRON_SECRET` | Vercel → Environment Variables (Production); un șir aleator lung, generat în Vercel sau cu un generator de parole | protejează joburile zilnice | 180 de zile | medie |
 | A7 | `SESSION_SECRET` | Vercel → Environment Variables (Production), minimum 32 de caractere aleatoare | semnează sesiunile | la nevoie (rotația deloghează pe toată lumea) | DE VERIFICAT că e setat |
 | A8 | `ADMIN_USER` / `ADMIN_PASSWORD` | Vercel → Environment Variables | adminul de urgență (nu se poate revoca din aplicație) | parolă lungă; schimbată la 90 de zile sau la orice suspiciune | medie |
-| A9 | Conectorul GitHub pentru Claude | claude.ai → Settings → Connectors → GitHub: acces la `Masteryourh/Masteryourh` | mai puține cereri de acces la fiecare sesiune | OAuth; se reconectează la nevoie | medie |
+| A9 | Conectorul GitHub pentru Claude | claude.ai → Settings → Connectors → GitHub: acces la `PUIIMEI-RO/repository-puiimei` (aplicația Claude instalată pe organizația PUIIMEI-RO) | mai puține cereri de acces la fiecare sesiune | OAuth; se reconectează la nevoie | medie |
 | A10 | Conectorul Notion (jurnal) | setările fiecărui asistent care scrie în jurnal | jurnalul proiectului | OAuth; se reconectează la nevoie | mică |
 | – | Token Vercel | **nu se creează** acum (§3) | – | – | – |
 | – | Twilio, stocare S3 | doar când se decide SMS-ul sau mutarea fișierelor | – | 90 de zile | amânat |
