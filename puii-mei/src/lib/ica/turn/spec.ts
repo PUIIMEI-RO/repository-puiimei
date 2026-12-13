@@ -92,6 +92,8 @@ export const TABLES: TableSpec[] = [
   // control
   { collection: "legal", table: "control.legal_sources", cols: [t("kind"), t("title"), t("url"), d("date"), b("verified"), ts("createdAt"), t("createdBy")] },
   { collection: "settings", table: "control.settings", cols: [] },
+  // Pasul 3 (v10, AD11): sarcinile operaționale, cu responsabil, termen și verificare.
+  { collection: "tasks", table: "control.tasks", cols: [t("title"), t("category"), t("source", "task_source"), t("priority"), t("status"), ts("createdAt"), t("createdBy"), d("plannedStart"), ts("dueAt"), ts("startedAt"), ts("completedAt"), t("assigneeRole"), t("assigneeUserId"), FARM(), LOT(), b("requiresVerification")] },
   { collection: "livrare", table: "control.delivery_settings", cols: [] },
   { collection: "outbox", table: "control.outbox", cols: [t("status"), t("kind"), n("attempts"), ts("createdAt"), ts("nextAttemptAt"), ts("sentAt")] },
   { collection: "rate-limits", table: "control.rate_limits", cols: [] },

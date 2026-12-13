@@ -83,3 +83,10 @@ Pe pagina gospodăriei, „Traseul țarcurilor” arată:
 Țarcul trece pe poziția următoare la fiecare mutare confirmată de gospodar. Verifică în teren că traseul corespunde
 celui proiectat, din ziua 1 până se închide circuitul (14 mutări), apoi apasă „Traseu verificat în teren”. Zona se
 marchează în teren, pentru ghidaj.
+
+## Sarcinile mele (13.12.2026)
+- În „Sarcinile mele” (`/cont/manager/sarcini`) găsești sarcinile primite de la companie, cu termen și prioritate.
+- Le poți începe, bloca sau finaliza:
+  - **Blochează:** scrii ce te oprește.
+  - **Finalizează:** dacă sarcina cere verificare, adminul o acceptă sau ți-o întoarce cu motivul.
+- Sarcinile restante apar marcate „escaladată”.

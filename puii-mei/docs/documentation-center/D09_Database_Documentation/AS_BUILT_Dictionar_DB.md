@@ -457,6 +457,28 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 |---|---|---|---|
 | id | id | text | cheie primară |
 
+## control.tasks — colecția `tasks`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+| title | title | text |  |
+| category | category | text |  |
+| source | task_source | text |  |
+| priority | priority | text |  |
+| status | status | text |  |
+| createdAt | created_at | ts |  |
+| createdBy | created_by | text |  |
+| plannedStart | planned_start | date |  |
+| dueAt | due_at | ts |  |
+| startedAt | started_at | ts |  |
+| completedAt | completed_at | ts |  |
+| assigneeRole | assignee_role | text |  |
+| assigneeUserId | assignee_user_id | text |  |
+| farmSlug | farm_slug | text | identitate.entities |
+| lotCode | lot_code | text | productie.lots |
+| requiresVerification | requires_verification | bool |  |
+
 ## control.delivery_settings — colecția `livrare`
 
 | Cheie JSON | Coloană | Tip | Legătură |

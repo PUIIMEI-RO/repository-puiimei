@@ -107,3 +107,16 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 - **Încă deschis:**
   - `requireRole` lasă în continuare adminul să treacă prin gărzile altor roluri (ex. acțiunile gospodarului). Pasul următor este să cerem capabilitate și acolo.
   - Capabilitățile per ID AD (granularitate mai fină) vin odată cu implementarea fiecărui modul.
+
+## Sarcini și aprobări (13.12.2026, pasul 3)
+- Două capabilități noi (AD11), deci catalogul are acum 32:
+  - `admin.sarcini.citire`: panoul sarcinilor și coada de aprobări;
+  - `admin.sarcini.scriere`: creare, atribuire, verificare, anulare.
+- Profilurile:
+  - `operational` le are pe amândouă;
+  - `financiar` și `citire` au doar citirea.
+- Coada `/admin/aprobari` arată fiecărui profil doar elementele pe care are dreptul să le decidă (capabilitatea de
+  scriere a fluxului).
+- Responsabilul (gospodar, manager) acționează doar pe sarcinile atribuite lui. Serverul verifică atribuirea.
+- Doar supervizorul (adminul) poate face aceste acțiuni: acceptă, respinge, anulează, redeschide.
+- Respingerea, blocarea și anularea cer motiv.

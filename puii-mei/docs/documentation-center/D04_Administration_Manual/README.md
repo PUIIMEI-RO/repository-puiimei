@@ -48,3 +48,8 @@ Admin › Onorarii ECORATE: facturile de consultanță și administrare către g
 - Datele fiscale ECORATE se setează doar din MASTER.
 - Datele entității gospodăriei se setează din Admin, cu profil financiar.
 - Pașii sunt în M02.
+
+## Sarcini și aprobări (13.12.2026)
+- Admin › Sarcini: sarcinile echipei, cu termen, prioritate, escaladare și verificare.
+- Admin › Aprobări: coada unificată a deciziilor.
+- Capabilitățile sunt `admin.sarcini.citire` și `admin.sarcini.scriere` (D12). Pașii sunt în M02.
