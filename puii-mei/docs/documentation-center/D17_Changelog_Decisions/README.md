@@ -281,3 +281,10 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - #187 unit prin #193, iar #186 închis ca înlocuit. Inventarele validate sunt acum în `main`: AD01–AD18, ML, MZ, G, C, M01–M03.
 - Mandatul CP-ADMIN-DESKTOP, pasul 1: matricea AD01 (`architecture/admin-inventory/reconciliere/AD01-MATRICE.md`):
   16 IMPLEMENTED, 41 PARTIAL, 23 MISSING din 80. Urmează AD02–AD18 în același format.
+
+## Reconcilierea AD02–AD18 (13.12.2026, Claude)
+- La cererea fondatorului („continuă cu AD02–AD18”): 10.328 de ID-uri pre-clasificate reproductibil
+  (`scripts/docs/reconciliere-ad.mjs`, catalog de componente verificat manual). Rezultat: 5.542 atinse în cod,
+  4.669 fără componentă, 50 absente confirmat, 67 retrase (AD08).
+- Sumarul, evaluarea manuală pe module și ordinea propusă de implementare sunt în
+  `architecture/admin-inventory/reconciliere/README.md`. `IMPLEMENTED` se acordă numai la verificarea manuală.

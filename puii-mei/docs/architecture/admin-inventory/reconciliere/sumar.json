@@ -1,0 +1,148 @@
+{
+  "generat": "scripts/docs/reconciliere-ad.mjs",
+  "module": [
+    {
+      "ad": "AD02",
+      "total": 80,
+      "partial": 47,
+      "missingAuto": 33,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "ad": "AD03",
+      "total": 106,
+      "partial": 48,
+      "missingAuto": 58,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "ad": "AD04",
+      "total": 154,
+      "partial": 91,
+      "missingAuto": 63,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "ad": "AD05",
+      "total": 210,
+      "partial": 125,
+      "missingAuto": 85,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "ad": "AD06",
+      "total": 356,
+      "partial": 202,
+      "missingAuto": 154,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "ad": "AD07",
+      "total": 314,
+      "partial": 223,
+      "missingAuto": 91,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "ad": "AD08",
+      "total": 456,
+      "partial": 236,
+      "missingAuto": 153,
+      "missing": 0,
+      "retras": 67
+    },
+    {
+      "ad": "AD09",
+      "total": 536,
+      "partial": 330,
+      "missingAuto": 206,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "ad": "AD10",
+      "total": 711,
+      "partial": 330,
+      "missingAuto": 380,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "ad": "AD11",
+      "total": 712,
+      "partial": 289,
+      "missingAuto": 422,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "ad": "AD12",
+      "total": 755,
+      "partial": 415,
+      "missingAuto": 338,
+      "missing": 2,
+      "retras": 0
+    },
+    {
+      "ad": "AD13",
+      "total": 896,
+      "partial": 674,
+      "missingAuto": 217,
+      "missing": 5,
+      "retras": 0
+    },
+    {
+      "ad": "AD14",
+      "total": 993,
+      "partial": 644,
+      "missingAuto": 321,
+      "missing": 28,
+      "retras": 0
+    },
+    {
+      "ad": "AD15",
+      "total": 1149,
+      "partial": 541,
+      "missingAuto": 601,
+      "missing": 7,
+      "retras": 0
+    },
+    {
+      "ad": "AD16",
+      "total": 594,
+      "partial": 278,
+      "missingAuto": 314,
+      "missing": 2,
+      "retras": 0
+    },
+    {
+      "ad": "AD17",
+      "total": 1078,
+      "partial": 508,
+      "missingAuto": 569,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "ad": "AD18",
+      "total": 1228,
+      "partial": 561,
+      "missingAuto": 664,
+      "missing": 3,
+      "retras": 0
+    }
+  ],
+  "total": {
+    "total": 10328,
+    "partial": 5542,
+    "missingAuto": 4669,
+    "missing": 50,
+    "retras": 67
+  }
+}
