@@ -198,3 +198,13 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## Actualizare CP-GC08 — 09.12.2026
 C04: sold la fiecare livrare, avans proporțional după număr pui, regularizare finală, transfer/online fără numerar. Rezervă temporară zero la închidere, fără dublarea costului.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## Onorariul ECORATE: facturare (13.12.2026)
+Regula strictă SC-041: ECORATE nu este intermediar; e plătită doar de gospodărie, iar banii producției nu trec prin
+contul ECORATE.
+- **Suma:** onorariul e partea `companie` din decontul fiecărei livrări (tarif lei/kg × kg livrate, economy v2).
+- **Facturarea:** o factură pe lot, către entitatea juridică a gospodăriei. Descrierea serviciului: „Servicii de
+  consultanță și administrare, conform contractului și mandatului”.
+- **TVA:** cota configurată în MASTER (0 dacă firma nu e plătitoare); se rotunjește la ban.
+- **Plata:** din contul gospodăriei în contul ECORATE de pe factură.
+- **Conținut:** factura nu include prețul produsului, avansul sau alte sume ale clientului.

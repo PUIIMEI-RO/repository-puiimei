@@ -70,3 +70,12 @@ Manual client C01–C08 complet; acces la fiecare sesiune, mobil/desktop. Rolele
 
 Până la aprobare, lipsa furajelor doar avertizează la pornirea țarcurilor. După aprobare, pornirea e blocată fără
 recepție integrală și fără spațiu verificat. Propunerea (7,5 kg / pui pe 60 de zile, calculată din seriile reale 2026: 1,2 kg în zilele 0–20, 8,75 kg până în ziua 65, carcasă ~3,7 kg) e în ADR-029; datele: `DATE-REALE-SERII-2026.md`.
+
+## Facturare ECORATE (13.12.2026)
+„Facturare ECORATE” (`/master/facturare`) ține datele de pe facturile de onorariu către gospodării:
+- denumirea, CUI-ul, nr. Reg. Com. și sediul;
+- IBAN-ul și banca;
+- cota TVA (0 dacă firma nu e plătitoare);
+- seria facturilor și termenul de plată.
+
+Câtă vreme lipsesc sau firma e „în curs de înființare”, facturile rămân ciorne. Modificările se auditează.

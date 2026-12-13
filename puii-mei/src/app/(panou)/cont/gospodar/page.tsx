@@ -416,6 +416,9 @@ export default async function FarmerDashboard({ searchParams }: PageProps<"/cont
         <p className="mt-2 text-sm">
           <a href="/cont/gospodar/furaje" className="font-semibold underline" data-feed-link>Furaje pe țarc: necesar, recepție, stoc și spațiul de depozitare</a>
         </p>
+        <p className="mt-2 text-sm">
+          <a href="/cont/gospodar/onorarii" className="font-semibold underline" data-fee-link>Facturile de onorariu ECORATE (consultanță și administrare)</a>
+        </p>
         <div className="mt-4 space-y-2">
           {lots.map((l) => (
             <LotAdminRow key={l.code} lot={l} returnTo={backTo} canApprove={user.role === "admin"} maxPens={limits.pens} orders={farmPreorders} ordersHref={backTo} />

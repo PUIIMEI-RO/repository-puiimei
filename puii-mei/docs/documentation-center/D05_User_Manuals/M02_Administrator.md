@@ -141,3 +141,20 @@ Loturile deja începute nu se schimbă.
 
 ## Profilul tău de acces (13.12.2026)
 Meniul îți arată doar secțiunile incluse în profilul tău de administrator (complet, operațional, financiar sau doar citire). Dacă ai nevoie de o secțiune care nu apare, cere-o fondatorului: profilul se schimbă din consola MASTER, nu din Admin.
+
+## Onorarii ECORATE (13.12.2026)
+„Onorarii ECORATE” (`/admin/onorarii`) arată:
+- loturile decontate al căror onorariu nu e încă facturat;
+- facturile existente.
+
+Pașii:
+1. Apeși „Creează ciorna” pe un lot.
+2. Dacă emiterea e blocată, ciorna arată ce lipsește:
+   - datele ECORATE le completează fondatorul în MASTER;
+   - datele fiscale ale gospodăriei le completezi pe pagina gospodăriei, secțiunea „Datele fiscale ale entității”.
+3. Apeși „Emite factura”. Factura primește numărul din serie și TVA-ul.
+4. Când gospodăria plătește, apeși „Marchează plătită”, cu data și referința ordinului de plată.
+
+O ciornă se poate anula, cu motiv. O factură emisă nu se șterge: corecturile se fac prin storno, la contabilitate.
+
+Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acțiunile cer `admin.financiar.scriere`.

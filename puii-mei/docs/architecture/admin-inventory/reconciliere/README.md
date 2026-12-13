@@ -63,7 +63,7 @@
 Criteriul: ce blochează lansarea pilotului și ce reutilizează multe ID-uri.
 
 1. ✅ **Capabilități VAMA per funcție Admin** (AD16, R1). **Implementat 13.12.2026**: 30 de capabilități și 4 profiluri, atribuite din MASTER (D12). Fundația pentru toate celelalte; azi accesul e doar pe rol.
-2. **Facturarea onorariului ECORATE către gospodărie** (AD06, regula strictă SC-041). Lipsește complet și e necesară legal.
+2. ✅ **Facturarea onorariului ECORATE către gospodărie** (AD06, regula strictă SC-041). **Implementat 13.12.2026**: ciornă din decont → emitere numerotată (blocată fără date fiscale reale) → plătită; Admin, MASTER, gospodar (D02, D06, M02). Fără e-Factura (contabilitatea).
 3. **Motor de sarcini și aprobări unificate** (AD11 + AD01.G + AD03). Acoperă sute de ID-uri: sarcini pentru manageri, escaladare către MASTER, execuția deciziilor.
 4. **Registrul central de incidente** (AD12), cu restricții sanitar-veterinare (AD10) legate de loturi și țarcuri.
 5. **Aprovizionare reală**: furnizori, achiziții, recepție, stoc live și furaje aruncate (AD09 + ML08).
