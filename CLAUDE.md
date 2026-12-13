@@ -33,3 +33,6 @@ Mandat activ înainte de C02: citește [baseline](puii-mei/docs/architecture/CHE
 ## Actualizare CP-GC08 — 09.12.2026
 Mandatul CP-GC08 extinde CP-GC01: C02–C08 sunt acum autorizate funcțional. Folosește P0–P8 și GC08-01..20; fără merge/deploy/migrare producție, plăți reale sau reset.
 [Baseline integral](puii-mei/docs/architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](puii-mei/docs/documentation-center/D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](puii-mei/docs/architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## Checkpoint 12.12.2026 — Admin Desktop / ML–MZ
+Citește înainte de modificări `puii-mei/docs/architecture/CP-VERIFICARE-20261212.md`, `CP-ADMIN-DESKTOP-20261212.md` și `CHECKPOINT-ML-MZ-2026-12-10.md` din același director. Păstrează toate aprobările și ID-urile originale, raportează lipsurile de sursă ca BLOCKED_SOURCE_MISSING; nu inventa implementări sau inventare. Regulile mai noi din #185 prevalează prospectiv. Fără merge/deploy din checkpoint documentar.
