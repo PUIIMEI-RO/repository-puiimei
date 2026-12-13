@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { LotFeedPanel, StorageLine } from "@/components/feed/LotFeedPanel";
 import { fmtKg, startCheck } from "@/lib/feed-supply";
+import { LOSS_KINDS } from "@/lib/procurement";
 import { lotStatus } from "@/lib/lots";
 import { farmRepository, lotRepository } from "@/server/repositories/catalog";
 import { lotFeedView, storageOf } from "@/server/feed-supply";
 import { requireUser } from "@/server/session";
-import { movementAction, receptionAction, storageAction } from "./actions";
+import { PoView } from "@/components/procurement/PoView";
+import { lotPens } from "@/lib/growth";
+import { posOfFarm } from "@/server/procurement";
+import { movePoFarmerAction, movementAction, paidPoFarmerAction, receivePoFarmerAction, receptionAction, storageAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Furaje", robots: { index: false, follow: false } };
@@ -21,7 +25,9 @@ export default async function FeedPage({ searchParams }: PageProps<"/cont/gospod
   if (!farm) return <Container className="py-8"><p>Contul nu e legat de o gospodărie.</p></Container>;
   const lots = (await lotRepository.byFarm(farm.slug, { all: true })).filter((l) => ["precomenzi-deschise", "in-crestere"].includes(lotStatus(l)) || (l.closed && lotStatus(l) !== "livrat"));
   const views = await Promise.all(lots.map(async (l) => ({ lot: l, view: await lotFeedView(l) })));
-  const storage = await storageOf(farm.slug);
+  const [storage, pos] = await Promise.all([storageOf(farm.slug), posOfFarm(farm.slug)]);
+  const openPos = pos.filter((p) => p.status !== "anulata" && (p.status !== "receptionata" || !p.paidByFarm));
+  const pensOf = new Map(lots.map((l) => [l.code, Array.from({ length: lotPens(l) }, (_, i) => i + 1)]));
   return (
     <Container className="space-y-6 py-8">
       <h1 className="text-2xl font-semibold">Furaje</h1>
@@ -31,6 +37,17 @@ export default async function FeedPage({ searchParams }: PageProps<"/cont/gospod
       </p>
       {typeof sp.eroare === "string" && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm font-medium text-red-800">{sp.eroare}</p>}
       {typeof sp.ok === "string" && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm font-medium text-green-900">{sp.ok}</p>}
+
+      <section id="comenzi" className="scroll-mt-6 space-y-3" data-farm-pos>
+        <h2 className="font-semibold">Comenzile de aprovizionare ale gospodăriei</h2>
+        <p className="text-sm text-slate-600">
+          Compania vă pregătește comenzile pe baza mandatului; dumneavoastră le aprobați, fiindcă gospodăria cumpără. Furnizorul facturează
+          gospodăriei, iar plata se face din contul gospodăriei, direct furnizorului. La sosire, recepționați pe comandă: furajele intră direct în
+          stocul țarcului.
+        </p>
+        {openPos.map((p) => <PoView key={p.id} po={p} role="gospodar" pens={p.lotCode ? (pensOf.get(p.lotCode) ?? []) : []} actions={{ move: movePoFarmerAction, receive: receivePoFarmerAction, paid: paidPoFarmerAction }} />)}
+        {!openPos.length && <p className="text-sm text-slate-500" data-no-pos>Nicio comandă în curs.</p>}
+      </section>
 
       <section className="rounded-xl bg-white p-4 ring-1 ring-slate-200" data-feed-storage>
         <h2 className="font-semibold">Spațiul de depozitare</h2>
@@ -72,6 +89,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/cont/gospod
                 <label>Țarc<select name="pen" className={`${input} ml-1`}>{view.pens.map((p) => <option key={p.pen} value={p.pen}>{p.pen}</option>)}</select></label>
                 <label>Faza<select name="phase" className={`${input} ml-1`}>{view.schema.phases.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</select></label>
                 <label>Tip<select name="kind" className={`${input} ml-1`}><option value="consum">Consum (cântărit)</option><option value="pierdere">Pierdere</option></select></label>
+                <label>Motivul pierderii<select name="lossKind" className={`${input} ml-1`} defaultValue=""><option value="">— (doar la pierdere)</option>{Object.entries(LOSS_KINDS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
                 <label>Kg<input name="kg" inputMode="decimal" required className={`${input} ml-1 w-24`} /></label>
                 <input name="note" placeholder="Observații (opțional)" className={`${input} sm:col-span-2`} />
                 <button className="rounded-lg bg-slate-900 px-3 py-1.5 text-white sm:col-span-3">Înregistrează</button>

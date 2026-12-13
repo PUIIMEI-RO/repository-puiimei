@@ -14,6 +14,7 @@ import { growthLogRepository } from "./repositories/growth-log";
 import { store } from "./db/store";
 import { PRIORITY_LABEL, escalationLevel, isOpen, sortTasks, type Task } from "@/lib/tasks";
 import { EFFECT_LABEL, RESTRICTIONS, isActive, type VetRestriction } from "@/lib/incidents";
+import type { PurchaseOrder } from "@/lib/procurement";
 
 /** Ziua de azi în calendarul din România (AAAA-LL-ZZ). */
 
@@ -49,6 +50,8 @@ export async function farmerDayBatch(farmSlugs: string[], { q = "", now = new Da
   // Restricțiile sanitar-veterinare active (pasul 4): primele în listă, ca să se știe de ce o acțiune e oprită.
   const restrictions = (await store.findBy<VetRestriction>("vet-restrictions", "farmSlug", farmSlugs)).filter((r) => isActive(r, todayRo(now)));
   const tasks = (await store.findBy<Task>("tasks", "farmSlug", farmSlugs)).filter((t) => t.assigneeRole === "gospodar" && !t.assigneeUserId && isOpen(t.status));
+  // Comenzile de aprovizionare (pasul 5): de aprobat de gospodărie (cumpărătorul) sau de recepționat la sosire.
+  const pos = (await store.findBy<PurchaseOrder>("purchase-orders", "farmSlug", farmSlugs)).filter((p) => p.status === "ciorna" || p.status === "in-transport");
   const today = todayRo(now);
   for (const farmSlug of farmSlugs) {
     const lots = allLots.filter((l) => l.farmSlug === farmSlug);
@@ -89,6 +92,15 @@ export async function farmerDayBatch(farmSlugs: string[], { q = "", now = new Da
           detail: `Oprită: ${RESTRICTIONS[r.kind].effects.map((e) => EFFECT_LABEL[e]).join(", ")}${r.validUntil ? ` până la ${r.validUntil}` : ""}. ${r.reason}`,
           href: "/cont/gospodar/incidente",
           action: "Vezi",
+        })),
+        pos.filter((p) => p.farmSlug === farmSlug).map((p) => ({
+          id: `aprovizionare-${p.id}`,
+          kind: "aprovizionare",
+          severity: "atentie" as const,
+          title: p.status === "ciorna" ? `Comandă de aprobat: ${p.number} · ${p.supplierName}` : `Marfă în drum: ${p.number} · ${p.supplierName}`,
+          detail: p.status === "ciorna" ? `Livrare estimată ${p.expectedOn}. Gospodăria cumpără și plătește direct furnizorului.` : `Recepționați pe comandă la sosire (livrare estimată ${p.expectedOn}).`,
+          href: "/cont/gospodar/furaje#comenzi",
+          action: p.status === "ciorna" ? "Aprobă" : "Recepționează",
         })),
         sortTasks(tasks.filter((t) => t.farmSlug === farmSlug), now).map((t) => ({
           id: `sarcina-${t.id}`,

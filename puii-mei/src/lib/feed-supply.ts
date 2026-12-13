@@ -100,6 +100,8 @@ export interface FeedReception {
   by: string;
   /** Recepție prin depozit temporar contractat (doar pentru furaje), înainte de livrarea în gospodărie. */
   viaDepot?: string;
+  /** Comanda de aprovizionare din care vine recepția (pasul 5), dacă există. */
+  poNumber?: string;
 }
 
 export interface FeedMovement {
@@ -109,6 +111,8 @@ export interface FeedMovement {
   phase: string;
   kind: "consum" | "pierdere";
   grams: number;
+  /** Motivul pierderii (ML08.14), doar la „pierdere”: deteriorat, expirat, vărsat… */
+  lossKind?: "deteriorat" | "expirat" | "varsat" | "rozatoare" | "altul";
   note?: string;
   at: string;
   by: string;

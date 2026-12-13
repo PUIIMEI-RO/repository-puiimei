@@ -337,3 +337,12 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Decizie de precauție (de validat cu medicul veterinar): suspiciunea de boală pune automat restricția preventivă.
 - Gărzi pe server în livrare, pornirea țarcurilor și rezervări; restricțiile active apar urgent în „De făcut azi”.
 - Turnul ICA v11 adaugă `productie.farm_incidents` și `productie.vet_restrictions`, aditiv.
+
+## Aprovizionarea reală (13.12.2026, Claude)
+- Pasul 5 din ordinea aprobată (AD09 + ML08).
+- Decizie (regula strictă a fondatorului): cumpărătorul e gospodăria. Comanda pleacă la furnizor doar după aprobarea
+  gospodăriei și doar pe numele entității ei; plata se notează ca referință a plății gospodăriei; niciun cont ECORATE.
+- `lib/procurement.ts`: furnizori, comenzi, recepție pe linie, plată, cifrele situației, motivele pierderilor.
+- Recepția furajelor pe comandă scrie, în aceeași tranzacție, recepția pe țarc existentă (cu numărul comenzii).
+- Comenzile apar în „De făcut azi” (de aprobat, în drum) și în coada „Aprobări” (de trimis furnizorului).
+- Turnul ICA v12 adaugă `productie.suppliers` și `productie.purchase_orders`, aditiv.

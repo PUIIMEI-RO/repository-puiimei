@@ -67,7 +67,10 @@ export async function addMovement(lot: Lot, input: Omit<FeedMovement, "id" | "lo
   if (!Number.isInteger(input.grams) || input.grams <= 0) throw new Error("Cantitatea trebuie să fie pozitivă.");
   const state = (await lotFeedView(lot)).pens.find((p) => p.pen === input.pen);
   if (state && input.grams > state.stock) throw new Error("Cantitatea depășește stocul țarcului.");
-  return store.append<FeedMovement>("feed-movements", { ...input, id: randomUUID(), lotCode: lot.code, at: new Date().toISOString() });
+  if (input.kind === "pierdere" && !input.lossKind) throw new Error("Alege motivul pierderii.");
+  const doc = { ...input, id: randomUUID(), lotCode: lot.code, at: new Date().toISOString() };
+  if (input.kind !== "pierdere") delete doc.lossKind;
+  return store.append<FeedMovement>("feed-movements", doc);
 }
 
 /** Gospodarul declară spațiul (devine neverificat până la o nouă verificare). */

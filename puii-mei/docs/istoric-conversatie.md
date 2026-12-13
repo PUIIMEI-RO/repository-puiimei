@@ -151,3 +151,8 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - #198 unit; deploy-ul de producție a reușit.
 - Pasul 4: registrul central `/admin/incidente`, restricțiile `/admin/incidente/restrictii`, gospodarul „Incident”;
   gărzi pe server (livrare, pornire țarc, precomenzi); turn ICA v11.
+
+### 13.12.2026 — Pasul 4 unit (#199), pasul 5: aprovizionarea reală
+- #199 unit.
+- Pasul 5: furnizori, comenzi pe mandat aprobate de gospodărie (cumpărătorul), recepție pe comandă în stocul țarcului,
+  plata gospodăriei, stoc live și pierderi pe motiv; turn ICA v12.

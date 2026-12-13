@@ -130,3 +130,8 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 - Gărzile restricțiilor sunt pe server, nu în interfață: crearea turei și ridicarea coletului (livrare), pornirea
   țarcului (populare), rezervarea locurilor și coșul (precomenzi).
 - Gospodarul raportează doar pentru gospodăria lui; lotul trebuie să fie al gospodăriei (verificat pe server).
+
+## Aprovizionare (13.12.2026, pasul 5)
+- Fără capabilități noi: `admin.aprovizionare.citire/scriere` acoperă acum și furnizorii și comenzile (catalogul rămâne 34).
+- Aprobarea comenzii e doar a gospodăriei (verificat pe server: rolul și gospodăria comenzii). Compania nu o poate aproba.
+- Gospodarul acționează doar pe comenzile gospodăriei lui.
