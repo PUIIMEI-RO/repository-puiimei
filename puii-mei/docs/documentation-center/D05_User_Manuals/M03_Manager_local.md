@@ -94,3 +94,14 @@ marchează în teren, pentru ghidaj.
 ## Sarcini automate (13.12.2026)
 - Când o gospodărie din comuna dumneavoastră are o mutare lipsă pe pășune sau nu a pus poza săptămânii, primiți automat o sarcină.
 - Sunați gospodarul sau verificați în teren. Sarcina se închide singură când jurnalul e completat.
+
+## Incidente raportate din teren (13.12.2026)
+- În fișa gospodăriei (Gospodării › gospodăria), la „Incidente în gospodărie”, raportați ce constatați la vizită:
+  - mortalitate neobișnuită;
+  - semne de boală;
+  - probleme cu furajele sau apa;
+  - biosecuritate.
+- Alegeți categoria, gravitatea și, dacă e cazul, lotul și țarcul.
+- Incidentul intră în registrul companiei, cu număr. Gospodarul e anunțat și îl vede la „Incidente”.
+- La suspiciune de boală, livrările și pornirea țarcurilor se opresc preventiv până la verificarea medicului veterinar.
+- Puteți raporta doar pentru gospodăriile din comunele dumneavoastră. Analiza, măsurile și închiderea rămân la Admin.

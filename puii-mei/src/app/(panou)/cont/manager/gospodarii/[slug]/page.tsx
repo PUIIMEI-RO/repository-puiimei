@@ -14,7 +14,7 @@ import { ManagerFarmDetail } from "@/components/panel/ManagerFarm";
 import { landRepository } from "@/server/repositories/land";
 import { governanceRepository } from "@/server/repositories/governance";
 import { fundingLabels } from "@/lib/funding";
-import { addEquipmentAction, advanceFundingAction, advanceIncidentManagerAction, measureLandAction, reportIncidentManagerAction, uploadMeasurementAction, verifyRouteAction } from "../../actions";
+import { addEquipmentAction, advanceFundingAction, advanceIncidentManagerAction, measureLandAction, reportFarmIncidentManagerAction, reportIncidentManagerAction, uploadMeasurementAction, verifyRouteAction } from "../../actions";
 import { EquipmentPanel } from "@/components/equipment/EquipmentPanel";
 import { equipmentRepository, incidentRepository } from "@/server/repositories/equipment";
 import { MeasurementPlan, circuitIssues, measurementStatus } from "@/components/gis/MeasurementPlan";
@@ -22,6 +22,9 @@ import { growthLogRepository } from "@/server/repositories/growth-log";
 import { expectedMoves } from "@/lib/growth-log";
 import { routeProgress } from "@/lib/rotation";
 import { SUPPORTED_CRS } from "@/lib/gis/measurement";
+import { IncidentReportForm } from "@/components/incidents/IncidentReportForm";
+import { incidentsOfFarm } from "@/server/incidents";
+import { INCIDENT_CATEGORIES, INCIDENT_STATUS_LABEL, SEVERITY_LABEL } from "@/lib/incidents";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Gospodăria", robots: { index: false, follow: false } };
@@ -47,6 +50,7 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
     equipmentRepository.byFarm(slug),
     incidentRepository.byFarm(slug),
   ]);
+  const farmIncidents = await incidentsOfFarm(slug);
   const funding = gov?.funding;
   const lei = (b: number) => `${(b / 100).toLocaleString("ro-RO")} lei`;
   const row = {
@@ -79,6 +83,7 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
         <LocalityPreview village={farm.village} commune={farm.commune} county={farm.county} coordinates={farm.coordinates} label={farm.name} layer="satelit" />
       </section>
       {typeof sp.eroare === "string" && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-800">{sp.eroare}</p>}
+      {typeof sp.ok === "string" && <p role="status" className="mt-4 rounded-lg bg-green-50 p-3 text-sm font-medium text-green-900" data-ok>{sp.ok}</p>}
       {sp.salvat && <p className="mt-4 rounded-lg bg-green-50 p-3 text-sm font-medium text-green-900">Salvat. Adminul a primit notificarea.</p>}
       <section id="teren" data-manager-teren className="dash-glass mt-6 p-4 sm:p-5">
         <h2 className="text-lg font-semibold">Suprafața, măsurată în teren</h2>
@@ -93,6 +98,20 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
           <label className="text-sm font-semibold">Observații<input name="note" defaultValue={land?.fieldNote} placeholder="Ex. pășune îngrădită, acces auto" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" /></label>
           <div className="self-end"><button className="w-full rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white">Trimite măsurătoarea</button></div>
         </form>
+      </section>
+      <section id="incidente" data-manager-incidente className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
+        <h2 className="text-lg font-semibold">Incidente în gospodărie</h2>
+        <p className="text-sm text-slate-600">Ce constatați în teren: mortalitate neobișnuită, semne de boală, probleme cu furajele sau apa. Compania și gospodarul sunt anunțați. La suspiciune de boală, livrările și pornirea țarcurilor se opresc preventiv.</p>
+        <IncidentReportForm action={reportFarmIncidentManagerAction} lots={lots} today={todayRo()} farmSlug={slug} observedLabel="Ce ați constatat în teren" />
+        <ul className="mt-4 space-y-2">
+          {farmIncidents.map((i) => (
+            <li key={i.id} className="rounded-xl bg-white p-3 text-sm ring-1 ring-slate-200" data-farm-incident={i.number}>
+              <p className="font-medium">{i.number} · {i.title}</p>
+              <p className="text-slate-600">{INCIDENT_CATEGORIES[i.category]} · {SEVERITY_LABEL[i.severity]} · <strong>{INCIDENT_STATUS_LABEL[i.status]}</strong> · raportat de {i.reportedBy}</p>
+            </li>
+          ))}
+          {!farmIncidents.length && <li className="text-sm text-slate-500">Niciun incident raportat.</li>}
+        </ul>
       </section>
       <section id="echipamente" data-manager-echipamente className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
         <h2 className="text-lg font-semibold">Echipamente și incidente</h2>

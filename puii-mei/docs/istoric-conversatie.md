@@ -174,3 +174,4 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - #203 unit. Vederea de admin a gospodăriei nu mai arată formularele gospodarului: jurnalul e doar pentru citire, iar coletul are un mesaj în loc de confirmare.
 - #204 unit. Sarcini generate din reguli: documentul care expiră → sarcină pentru gospodar; jurnalul întârziat →
   sarcină pentru managerul local (sau Admin). Închidere automată; rulare zilnică + buton în Admin › Sarcini. Turn v13.
+- #205 unit. Managerul local raportează incidente din teren, în fișa gospodăriei; ele intră în același registru, iar gospodarul e anunțat.

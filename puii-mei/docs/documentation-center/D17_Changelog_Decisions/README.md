@@ -383,3 +383,9 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   - sarcinile manuale nu sunt atinse;
   - gospodăriile din simulare sunt ignorate.
 - Turn ICA v13: tabelul `control.task_rule_claims` (rezervare atomică: o sarcină nouă pe situație și zi).
+
+## Incidente raportate de managerul local (13.12.2026, Claude)
+- Fișa gospodăriei din contul managerului are secțiunea „Incidente în gospodărie”. Raportul intră în același registru (`farm-incidents`), cu `reporterRole = manager-local`.
+- Teritoriul e verificat pe server (`farmsInScope`), iar lotul trebuie să fie al gospodăriei. Gospodarul primește o notificare.
+- Formularul e comun (`components/incidents/IncidentReportForm.tsx`), folosit de gospodar și de manager.
+- Fără tabele noi.

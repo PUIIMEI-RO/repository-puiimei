@@ -173,4 +173,4 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
   - în vederea gospodăriei, jurnalul e doar pentru citire, iar îngrijirea zilnică arată doar starea;
   - pagina coletului îi spune adminului că predarea o confirmă gospodarul;
   - paginile de furaje, echipamente și incidente ale gospodarului cer contul legat de gospodărie.
-
+- Managerul local raportează incidente doar în gospodăriile din comunele lui (verificat pe server). Analiza, măsurile, restricțiile și închiderea rămân la Admin (`admin.incidente.scriere`, `admin.sanitar.scriere`).
