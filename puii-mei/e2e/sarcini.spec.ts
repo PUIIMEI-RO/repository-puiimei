@@ -124,6 +124,8 @@ test("sarcina gospodăriei: o vede doar gospodarul ei; fără verificare se înc
   const id = a.url().split("?")[0].split("/").at(-1)!;
 
   const g = await login(browser, FARMER.email, PW, "/cont/gospodar");
+  // Sarcina apare în „De făcut azi”, cu legătura spre „Sarcinile mele”.
+  await expect(g.getByText(`Sarcină: Încarcă autorizația ${T}`)).toBeVisible();
   await g.goto("/cont/gospodar/sarcini");
   await g.locator(`[data-task="${id}"]`).getByRole("button", { name: "Finalizează" }).click();
   await expect(g.getByText("Sarcina a fost actualizată.")).toBeVisible();

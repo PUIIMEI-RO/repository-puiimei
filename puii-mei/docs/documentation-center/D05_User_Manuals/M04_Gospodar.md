@@ -90,6 +90,6 @@ spațiul de depozitare e verificat.
 - Banii clienților și ai producției rămân în contul gospodăriei.
 
 ## Sarcinile mele (13.12.2026)
-- În meniu, la „Sarcinile mele” (`/cont/gospodar/sarcini`), găsiți sarcinile primite de la companie pentru gospodăria
+- În „De făcut azi” și la „Sarcini” (`/cont/gospodar/sarcini`), pe pagina principală, găsiți sarcinile primite de la companie pentru gospodăria
   dumneavoastră, de exemplu un document de încărcat.
 - Le începeți sau le finalizați. Dacă ceva vă oprește, apăsați „Blochează” și scrieți motivul.

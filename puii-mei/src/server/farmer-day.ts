@@ -11,6 +11,8 @@ import { parcelRepository, tourRepository } from "./repositories/delivery";
 import { farmPaymentRepository } from "./repositories/farm-payments";
 import { documentRepository } from "./repositories/documents";
 import { growthLogRepository } from "./repositories/growth-log";
+import { store } from "./db/store";
+import { PRIORITY_LABEL, escalationLevel, isOpen, sortTasks, type Task } from "@/lib/tasks";
 
 /** Ziua de azi în calendarul din România (AAAA-LL-ZZ). */
 
@@ -42,6 +44,8 @@ export async function farmerDayBatch(farmSlugs: string[], { q = "", now = new Da
     documentRepository.byFarm(farmSlugs),
     growthLogRepository.byFarm(farmSlugs),
   ]);
+  // Sarcinile gospodăriei (AD11), deschise, în ordinea de lucru: intră în „De făcut azi”, cu legătura spre ele.
+  const tasks = (await store.findBy<Task>("tasks", "farmSlug", farmSlugs)).filter((t) => t.assigneeRole === "gospodar" && !t.assigneeUserId && isOpen(t.status));
   const today = todayRo(now);
   for (const farmSlug of farmSlugs) {
     const lots = allLots.filter((l) => l.farmSlug === farmSlug);
@@ -73,7 +77,17 @@ export async function farmerDayBatch(farmSlugs: string[], { q = "", now = new Da
         orders: orders.length,
         tours: farmTours.map((t) => ({ id: t.id, code: t.code, date: t.date, status: t.status, parcels: t.parcelIds.length })),
         readyParcels: ready.length,
-      }),
+      }).concat(
+        sortTasks(tasks.filter((t) => t.farmSlug === farmSlug), now).map((t) => ({
+          id: `sarcina-${t.id}`,
+          kind: "sarcina",
+          severity: escalationLevel(t, now) > 0 || t.priority === "urgenta" ? ("urgent" as const) : ("atentie" as const),
+          title: `Sarcină: ${t.title}`,
+          detail: `Prioritate ${PRIORITY_LABEL[t.priority]}, termen ${new Date(t.dueAt).toLocaleString("ro-RO", { timeZone: "Europe/Bucharest", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}.`,
+          href: "/cont/gospodar/sarcini",
+          action: "Deschide",
+        })),
+      ),
     );
   }
   return result;
