@@ -19,6 +19,8 @@ import { lotRepository } from "@/server/repositories/catalog";
 import { growthLogRepository } from "@/server/repositories/growth-log";
 import { routeProgress } from "@/lib/rotation";
 import { todayRo } from "@/lib/today-ro";
+import { reportIncident } from "@/server/incidents";
+import { notifyFarm } from "@/server/notifications";
 
 /**
  * Validările managerului local, în teren, doar pentru gospodăriile din teritoriul lui (scope verificat pe server).
@@ -134,6 +136,31 @@ async function advanceIncidentManagerAction__impl(formData: FormData) {
   redirect(page(slug, `${r.ok ? "salvat=incident" : `eroare=${encodeURIComponent(r.error)}`}#echipamente`));
 }
 
+/** Managerul local raportează din teren un incident de producție în gospodăria din teritoriul lui (același registru). */
+async function reportFarmIncidentManagerAction__impl(formData: FormData) {
+  const slug = t(formData, "farmSlug");
+  const user = await inScope(slug);
+  let number = "";
+  try {
+    const lotCode = t(formData, "lotCode");
+    if (lotCode) {
+      const lot = await lotRepository.byCode(lotCode, { all: true });
+      if (!lot || lot.farmSlug !== slug) throw new Error("Lotul nu e al acestei gospodării.");
+    }
+    const pen = Number(t(formData, "pen"));
+    const inc = await reportIncident({ farmSlug: slug, lotCode: lotCode || undefined, pen: Number.isInteger(pen) && pen > 0 ? pen : undefined, category: t(formData, "category"), severity: t(formData, "severity"), title: t(formData, "title"), description: t(formData, "description"), occurredOn: t(formData, "occurredOn") }, { name: user.name, role: user.role });
+    number = inc.number;
+    // Gospodarul află ce a constatat managerul în gospodăria lui.
+    await notifyFarm(slug, `Incident raportat de managerul local: ${inc.number}`, `${user.name}: ${inc.title}\n${site.url}/cont/gospodar/incidente`);
+  } catch (e) {
+    redirect(`${page(slug, `eroare=${encodeURIComponent(e instanceof Error ? e.message : "Nu s-a putut raporta.")}`)}#incidente`);
+  }
+  revalidatePath(`/cont/manager/gospodarii/${slug}`);
+  revalidatePath("/admin", "layout");
+  redirect(`${page(slug, `ok=${encodeURIComponent(`Incidentul ${number} a fost raportat. Compania și gospodarul au fost anunțați.`)}`)}#incidente`);
+}
+
+export const reportFarmIncidentManagerAction = auditedAction({ action: "manager.incidente.report", workspace: "manager", resourceType: "incidente", fields: ["farmSlug", "lotCode", "pen", "category", "severity", "title", "occurredOn"] }, reportFarmIncidentManagerAction__impl);
 export const addEquipmentAction = auditedAction({ action: "manager.echipamente.add", workspace: "manager", resourceType: "echipament", fields: ["category", "name", "pen", "serial", "owner", "financer"] }, addEquipmentAction__impl);
 export const reportIncidentManagerAction = auditedAction({ action: "manager.echipamente.incident", workspace: "manager", resourceType: "incident", fields: ["equipmentId", "severity"] }, reportIncidentManagerAction__impl);
 /**

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { RestrictionRow } from "@/components/incidents/RestrictionViews";
-import { INCIDENT_CATEGORIES, INCIDENT_STATUS_LABEL, SEVERITY_LABEL, defaultSeverity, isActive } from "@/lib/incidents";
+import { INCIDENT_CATEGORIES, INCIDENT_STATUS_LABEL, SEVERITY_LABEL, isActive } from "@/lib/incidents";
+import { IncidentReportForm } from "@/components/incidents/IncidentReportForm";
 import { todayRo } from "@/lib/today-ro";
 import { farmRepository, lotRepository } from "@/server/repositories/catalog";
 import { incidentsOfFarm, restrictionsOfFarm } from "@/server/incidents";
@@ -10,8 +11,6 @@ import { reportIncidentFarmerAction } from "../incidente-actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Incidente", robots: { index: false, follow: false } };
-
-const input = "mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm font-normal";
 
 /** Gospodarul: raportează incidente, vede ce a raportat și restricțiile sanitar-veterinare active pe gospodărie. */
 export default async function FarmIncidentsPage({ searchParams }: PageProps<"/cont/gospodar/incidente">) {
@@ -37,25 +36,7 @@ export default async function FarmIncidentsPage({ searchParams }: PageProps<"/co
       <section className="rounded-xl bg-white p-4 ring-1 ring-slate-200">
         <h2 className="font-semibold">Raportează un incident</h2>
         <p className="text-sm text-slate-600">Mortalitate neobișnuită, semne de boală, probleme cu furajele sau apa, animale străine în adăpost. La suspiciune de boală, livrările și pornirea țarcurilor se opresc preventiv până la verificarea medicului veterinar.</p>
-        <form action={reportIncidentFarmerAction} className="mt-3 grid gap-3 sm:grid-cols-2" data-report-form>
-          <label className="text-sm font-medium">Categoria
-            <select name="category" className={input} defaultValue="mortalitate">{Object.entries(INCIDENT_CATEGORIES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
-          </label>
-          <label className="text-sm font-medium">Gravitatea
-            <select name="severity" className={input} defaultValue={defaultSeverity("mortalitate")}>{Object.entries(SEVERITY_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
-          </label>
-          <label className="text-sm font-medium">Lotul (opțional)
-            <select name="lotCode" className={input} defaultValue="">
-              <option value="">—</option>
-              {lots.map((l) => <option key={l.code} value={l.code}>{l.code}</option>)}
-            </select>
-          </label>
-          <label className="text-sm font-medium">Țarcul (opțional)<input name="pen" inputMode="numeric" className={input} /></label>
-          <label className="text-sm font-medium">Data<input name="occurredOn" type="date" required defaultValue={today} className={input} /></label>
-          <label className="text-sm font-medium">Pe scurt<input name="title" required maxLength={140} className={input} /></label>
-          <label className="text-sm font-medium sm:col-span-2">Ce ați observat<textarea name="description" required rows={3} className={input} /></label>
-          <div className="sm:col-span-2"><button className="rounded-lg bg-slate-900 px-4 py-2 text-white">Trimite</button></div>
-        </form>
+        <IncidentReportForm action={reportIncidentFarmerAction} lots={lots} today={today} />
       </section>
       <section>
         <h2 className="font-semibold">Incidentele gospodăriei</h2>

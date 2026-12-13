@@ -29,7 +29,7 @@ _Ultima actualizare: 12 decembrie 2026_
   - termenele de valabilitate ale loturilor de furaj (ML08.04).
 
 - [ ] Incidente și restricții (13.12.2026), după pasul 4:
-  - raportarea incidentelor de către managerul local, din teren;
+  - ✅ raportarea incidentelor de către managerul local, din teren (13.12.2026);
   - registrul veterinar complet: tratamente, medicamente, perioade de așteptare legate automat de tratament;
   - lista de verificare a biosecurității (AD10) și contul medicului veterinar;
   - politica restricției automate la suspiciune de boală (ce oprește, cât durează) — de validat cu medicul veterinar;
