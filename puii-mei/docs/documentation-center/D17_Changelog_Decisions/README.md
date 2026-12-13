@@ -253,3 +253,8 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
   `design-references/19-website.jpg` (detalii în D15).
 - Fotografiile sunt generate (Higgsfield, ilustrative) și urmează să fie înlocuite cu imagini autentice.
 - Fostul hero animat (ilustrație) și povestea în 7 pași au fost scoase de pe prima pagină.
+
+## Migrarea repository-ului (13.12.2026, Claude)
+- Repository-ul a fost mutat în organizația **PUIIMEI-RO**, cu numele `repository-puiimei` (fondator). Referințele au fost
+  actualizate, iar auditul e în D10.
+- Deschis: GitHub Actions e blocat de facturare (fără plăți activate); Vercel și Neon de confirmat la primul commit nou.

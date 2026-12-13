@@ -26,7 +26,7 @@ async function neon<T>(path: string, init: RequestInit = {}): Promise<T> {
 function activeGitBranches(): Set<string> | null {
   try {
     // Ownership PR: doar branch-urile cu PR DESCHIS țin în viață branch-ul de bază preview/<git>.
-    const out = execFileSync("gh", ["api", "--paginate", "repos/Masteryourh/Masteryourh/pulls?state=open&per_page=100", "--jq", ".[].head.ref"], { encoding: "utf8" });
+    const out = execFileSync("gh", ["api", "--paginate", `repos/${process.env.GITHUB_REPOSITORY ?? "PUIIMEI-RO/repository-puiimei"}/pulls?state=open&per_page=100`, "--jq", ".[].head.ref"], { encoding: "utf8" });
     return new Set(out.split("\n").filter(Boolean));
   } catch {
     return null;

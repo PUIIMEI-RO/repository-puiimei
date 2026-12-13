@@ -2,7 +2,7 @@
 
 **Version:** 1.0 proposal | **Status:** Draft pending Product Owner approval  
 **Participants:** Product Owner (human), ChatGPT (business/system architecture and independent review), Claude Code (implementation and technical testing).  
-**Source of truth:** GitHub repository `Masteryourh/Masteryourh`. This document governs collaboration; it does not authorize deployments or change legal responsibilities.
+**Source of truth:** GitHub repository `PUIIMEI-RO/repository-puiimei` (formerly `Masteryourh/Masteryourh`, transferred 13.12.2026). This document governs collaboration; it does not authorize deployments or change legal responsibilities.
 
 ## 1. Responsibilities and decision rights
 
