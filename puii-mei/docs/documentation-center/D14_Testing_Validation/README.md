@@ -48,3 +48,15 @@ GC-01..18 + GC08-01..20, neexecutate ca suită completă; matrice aprobat vs imp
 - Testele negative pe C07 / C08 (GC08-19): `e2e/gc08-19-negativ.spec.ts`.
 - Clientul intră cu OTP. În E2E codul se află din amprentă, cu `SESSION_SECRET` al serverului de test (`e2e/otp.ts`),
   fără nicio ocolire în aplicație.
+
+## E2E în CI: 3 job-uri paralele (13.12.2026, Claude)
+- Suita E2E (61 de spec-uri, ~200 de teste, `workers: 1`) ajunsese la ~20 de minute, plus circuitul-pilot (~3 minute),
+  deci aproape de limita de 30 de minute a job-ului.
+- Acum rulează în **3 job-uri paralele** (`npx playwright test --shard=N/3`, matricea `shard: [1, 2, 3]`). Fiecare are
+  baza lui PostgreSQL, serverul și stocarea S3 de test. Împărțirea: 70 / 67 / 62 de teste.
+  - Harness-ul schemei-țintă (R01–R07) rulează doar în partea 1;
+  - circuitul-pilot rulează doar în partea 3;
+  - raportul Playwright, la eșec, are câte un artefact pe parte.
+- Job-ul **„E2E (Playwright + PostgreSQL)”** (numele de dinainte) adună rezultatul: trece doar dacă trec toate cele 3 părți.
+- Testele nu mai pot depinde de date create de alte spec-uri: `paginare.spec.ts` își creează singur comanda de pornire
+  dacă baza e goală. Înainte, testul era sărit pe tăcute (18-G3 din review-ul #100).

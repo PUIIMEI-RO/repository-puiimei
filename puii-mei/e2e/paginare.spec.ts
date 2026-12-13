@@ -20,8 +20,7 @@ test("Admin › Precomenzi: paginare, totaluri complete, întoarcere pe aceeași
   await db.connect();
   try {
     // 60 de comenzi vechi (sintetice), create „acum o zi”, ca să fie pe paginile următoare.
-    const template = (await db.query(`select data from documents where collection = 'preorders' limit 1`)).rows[0]?.data;
-    test.skip(!template, "nicio comandă de pornire în baza de test");
+    const template = await preorderTemplate(db);
     for (let i = 0; i < 60; i++) {
       const id = `pag-${Date.now()}-${i}`;
       const doc = { ...template, id, number: `PM9001-P${String(i).padStart(4, "0")}`, birds: 1, status: "noua", lotCode: null, parentNumber: undefined, trackingToken: undefined };
@@ -74,8 +73,7 @@ test("Admin › Precomenzi: căutare după număr, nume, telefon (cu sau fără 
   const db = new pg.Client({ connectionString: url });
   await db.connect();
   try {
-    const template = (await db.query(`select data from documents where collection = 'preorders' limit 1`)).rows[0]?.data;
-    test.skip(!template, "nicio comandă de pornire în baza de test");
+    const template = await preorderTemplate(db);
     const id = `cautare-${Date.now()}`;
     const doc = { ...template, id, number: "PM9002-CAUTA", status: "noua", lotCode: null, parentNumber: undefined, trackingToken: undefined, customer: { ...template.customer, name: "Ionela Căutătoarea", phone: "0744 987 654", email: "ionela.cauta@test.ro" } };
     // Creată „acum o săptămână”: nu e pe prima pagină, deci o găsim doar prin căutare.
@@ -105,3 +103,18 @@ test("Admin › Precomenzi: căutare după număr, nume, telefon (cu sau fără 
     await db.end();
   }
 });
+
+/**
+ * O comandă de pornire pentru comenzile sintetice: o comandă existentă din baza de test sau, dacă nu există încă
+ * (ex. când spec-ul rulează primul, în job-urile E2E paralele), una minimă, completă, creată aici.
+ */
+async function preorderTemplate(db: pg.Client) {
+  const row = (await db.query(`select data from documents where collection = 'preorders' limit 1`)).rows[0]?.data;
+  if (row) return row;
+  return {
+    customer: { name: "Client paginare", phone: "0700 000 900", email: "paginare@test.ro" },
+    birds: 1, lotCode: null, zoneId: "suceava", address: "Strada Test 1", notes: "", marketingConsent: false,
+    estimate: { birds: 1, avgWeightKg: 4.8, pricePerKg: 36, estimatedKg: 4.8, productValue: 172.8, deliveryFee: 0, total: 172.8 },
+    createdAt: new Date().toISOString(), status: "noua",
+  };
+}
