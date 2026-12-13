@@ -30,10 +30,11 @@ Audit după migrare (verificat prin API):
 | Element | Stare | Notă |
 |---|---|---|
 | Aplicația Claude pe organizație | OK | instalată de fondator; repository-ul se clonează și se citește |
-| GitHub Actions | **blocat** | „recent account payments have failed or your spending limit needs to be increased”: job-urile nu pornesc (CI, E2E, verificări infra, curățare Neon). Fără activare de plăți: testele se rulează local până la decizia fondatorului. |
+| GitHub Actions | OK (13.12) | facturarea a fost rezolvată de fondator; CI (Lint/TS/build, E2E) rulează și trece |
 | Protecția ramurii `main` | indisponibilă | pe un repository privat cere GitHub Pro (plătit); regula de lucru rămâne „fără merge fără aprobarea fondatorului” |
 | Secrete / variabile / permisiuni Actions / webhook-uri | neverificate din Claude | proxy-ul sesiunii nu permite aceste căi. Workflow-urile folosesc: `NEON_API_KEY`, `PROD_ADMIN_USER`, `PROD_ADMIN_PASSWORD` (secrete), `NEON_PROJECT_ID`, `NEON_API_KEY_CREATED` (variabile). La transfer se mută doar cele ale repository-ului; de verificat în Settings. |
-| Vercel | de confirmat | statusul Vercel pe `main` (`20a1e6f`) e de dinainte de transfer. Confirmarea: un status Vercel pe primul commit nou (PR-ul migrării). Altfel: Vercel → Settings → Git → reconectare la `PUIIMEI-RO/repository-puiimei`, Root Directory `puii-mei`, Production Branch `main`. |
-| Neon | de confirmat | integrarea Neon trece prin Vercel; cheia API din mediul Claude a fost respinsă (rotită?). Secretul GitHub `NEON_API_KEY` trebuie să aibă cheia curentă. |
+| Vercel | OK (13.12) | reconectat de fondator la `PUIIMEI-RO/repository-puiimei`; `main` `7462a45` publicat („Deployment has completed”) |
+| Neon | OK (13.12) | cheie API nouă în secretul `NEON_API_KEY`; workflow-ul „Verificări infrastructură” (rularea 49093957570) trece |
 | Referințe în cod / documente | actualizate | `scripts/neon/branch-lifecycle.ts` (din `GITHUB_REPOSITORY`), TEAM-WORKFLOW, INFRA-AUTORIZARI, D10, README din rădăcină |
-| ChatGPT, Notion | la fondator | autorizarea organizației în conectorul GitHub al ChatGPT; linkurile din Notion |
+| Notion | OK (13.12) | linkurile spre GitHub actualizate pe 18 pagini |
+| ChatGPT | la fondator | autorizarea organizației PUIIMEI-RO în conectorul GitHub |

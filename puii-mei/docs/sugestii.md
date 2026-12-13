@@ -147,10 +147,10 @@ _Ultima actualizare: 28 noiembrie 2026_
 - [ ] **Ordinea de merge** propusă: #160 (docs CP-GC01) → #158 (palete) → #159 (jurnal pe sezon, după rebase) → P0 (08.12.2026)
 
 ## De configurat (Vercel / servicii)
-- [ ] **GitHub Actions blocat de facturare** (13 dec. 2026): după mutarea în PUIIMEI-RO, job-urile nu pornesc („payments
+- [x] **GitHub Actions blocat de facturare** (13 dec. 2026, rezolvat de fondator în aceeași zi): după mutarea în PUIIMEI-RO, job-urile nu pornesc („payments
       have failed / spending limit”). Decizia fondatorului: plan / limită de cheltuieli sau repository public. Până
       atunci, testele se rulează local. Protecția ramurii `main` pe repository privat cere GitHub Pro.
-- [ ] **Vercel și Neon după mutare** (13 dec. 2026): reconectarea proiectului Vercel la `PUIIMEI-RO/repository-puiimei`,
+- [x] **Vercel și Neon după mutare** (13 dec. 2026, rezolvat: Vercel reconectat, cheia Neon nouă verificată): reconectarea proiectului Vercel la `PUIIMEI-RO/repository-puiimei`,
       dacă primul commit nou nu primește status Vercel; secretul `NEON_API_KEY` cu cheia curentă.
 
 - [ ] `MASTER_USERS` în Vercel, doar dacă alt administrator în afară de fondator trebuie să intre în MASTER (08.12.2026).
