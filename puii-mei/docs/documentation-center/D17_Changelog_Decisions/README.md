@@ -258,3 +258,4 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 - Repository-ul a fost mutat în organizația **PUIIMEI-RO**, cu numele `repository-puiimei` (fondator). Referințele au fost
   actualizate, iar auditul e în D10.
 - Deschis: GitHub Actions e blocat de facturare (fără plăți activate); Vercel și Neon de confirmat la primul commit nou.
+- 13.12, mai târziu: Actions, Vercel și Neon confirmate funcționale după mutare; linkurile din Notion actualizate (18 pagini); ChatGPT autorizat pe organizație. Migrarea e încheiată.
