@@ -1,4 +1,4 @@
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -22,7 +22,7 @@ function late(t: Tour) {
 /** Toate turele, semi-live: progresul se actualizează la fiecare livrare încheiată. */
 export default async function LiveDeliveriesPage() {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  await requireUser(["admin"], "/admin/livrari");
+  await requireAdminPage("admin.livrari.citire", "/admin/livrari");
   const [tours, parcels, events, farms] = await Promise.all([
     tourRepository.list(),
     parcelRepository.list(),

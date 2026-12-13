@@ -8,6 +8,8 @@ import { SESSION_COOKIE, decodeSession, encodeSession } from "./session-token";
 import { checkSession, createSession, revokeSession } from "./auth-sessions";
 import { userRepository } from "./repositories/users";
 import { isMasterUser, parseMasterUsers } from "@/lib/master-access";
+import { adminCapsOf, type AdminCap } from "@/lib/ica/admin-caps";
+import { decideAdminCap } from "@/lib/ica/librarian";
 
 /** Administratorul definit prin variabilele de mediu (ADMIN_USER / ADMIN_PASSWORD). */
 export const ENV_ADMIN_ID = "env-admin";
@@ -76,6 +78,26 @@ export async function requireUser(roles: UserRole[], returnTo?: string): Promise
   const user = await getCurrentUser();
   if (!user) redirect(`/cont/autentificare${returnTo ? `?inapoi=${encodeURIComponent(returnTo)}` : ""}`);
   if (user.role !== "admin" && !roles.includes(user.role)) redirect("/cont");
+  return user;
+}
+
+/** Capabilitățile VAMA efective ale contului (admin cu profil; MASTER = toate; restul = niciuna). */
+export function adminCapsFor(user: User) {
+  return adminCapsOf({ role: user.role, adminProfile: user.adminProfile, master: isMaster(user) });
+}
+
+/**
+ * Pagini Admin: rolul „admin” + capabilitatea VAMA. Fără sesiune → autentificare; alt rol → /cont; admin fără
+ * capabilitate → pagina „Acces refuzat” din Admin (cere doar „admin.panou”, deci fără buclă de redirecționare).
+ */
+export async function requireAdminPage(cap: AdminCap, returnTo?: string): Promise<User> {
+  const user = await getCurrentUser();
+  if (!user) redirect(`/cont/autentificare${returnTo ? `?inapoi=${encodeURIComponent(returnTo)}` : ""}`);
+  if (user.role !== "admin") redirect("/cont");
+  if (!decideAdminCap(adminCapsFor(user), cap).allow) {
+    if (cap === "admin.panou") redirect("/cont");
+    redirect(`/admin/acces-refuzat?cap=${encodeURIComponent(cap)}`);
+  }
   return user;
 }
 

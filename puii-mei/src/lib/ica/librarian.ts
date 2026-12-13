@@ -1,4 +1,5 @@
 import type { Action, Corridor, Decision, Resource } from "./contracts";
+import type { AdminCap } from "./admin-caps";
 
 /**
  * Librarian (ICA): punctul unic de politică. Pur și determinist: aceeași intrare, aceeași decizie. Codifică regulile
@@ -40,3 +41,11 @@ export const allowed = (c: Corridor, action: Action, r: Resource) => decide(c, a
 
 /** Lumea unei înregistrări sau a unui cont, după marcajul „rădăcinii temp” (src/lib/sandbox.ts). */
 export const worldOf = (x: { _temp?: string | null } | null | undefined): "real" | "simulare" => (x?._temp ? "simulare" : "real");
+
+/**
+ * VAMA Admin (R1 din reconcilierea AD01–AD18): o funcție Admin e permisă doar dacă actorul are capabilitatea în
+ * profilul atribuit din MASTER (`adminCapsOf`, admin-caps.ts). Implicit refuz; rolul singur nu ajunge.
+ */
+export function decideAdminCap(caps: ReadonlySet<AdminCap>, cap: AdminCap): Decision {
+  return caps.has(cap) ? OK : no("rol");
+}

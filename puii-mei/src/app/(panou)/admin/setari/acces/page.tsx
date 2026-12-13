@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { Container } from "@/components/ui/Container";
 import { Switchboard } from "@/components/access/Switchboard";
 import { PORTS, catalogProblems } from "@/lib/ica/ports";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Setări › Acces", robots: { index:
  * cerere (Librarian, gărzile de pagină și de rută). Catalogul: src/lib/ica/ports.ts.
  */
 export default async function AccessSettingsPage() {
-  await requireUser(["admin"], "/admin/setari/acces");
+  await requireAdminPage("admin.securitate.citire", "/admin/setari/acces");
   const problems = catalogProblems();
   return (
     <Container className="max-w-6xl py-6">

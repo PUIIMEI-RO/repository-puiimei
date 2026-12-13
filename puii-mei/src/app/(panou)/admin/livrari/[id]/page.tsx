@@ -7,7 +7,7 @@ import { TripleQrStatus } from "@/components/delivery/TripleQrStatus";
 import { ratingTargets } from "@/lib/delivery";
 import { tourRepository } from "@/server/repositories/delivery";
 import { loadTourView } from "@/server/tour-view";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { eventRepository } from "@/server/repositories/delivery";
 import { fixSourceLabels, fixState, lastFix, requestState } from "@/lib/gps-log";
 import { requestPositionAction, resolveIncidentAction } from "./actions";
@@ -19,7 +19,7 @@ export const metadata: Metadata = { title: "Tură", robots: { index: false, foll
 
 export default async function AdminTourPage({ params }: PageProps<"/admin/livrari/[id]">) {
   const { id } = await params;
-  const user = await requireUser(["admin"], `/admin/livrari/${id}`);
+  const user = await requireAdminPage("admin.livrari.citire", `/admin/livrari/${id}`);
   const tour = await tourRepository.byId(id);
   if (!tour) notFound();
   const { stops } = await loadTourView(tour);

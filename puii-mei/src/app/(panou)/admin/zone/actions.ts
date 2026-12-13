@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { slugify } from "@/lib/slug";
 import { zoneRepository } from "@/server/repositories/catalog";
 import { deliverySettingsRepository } from "@/server/repositories/settings";
@@ -13,7 +13,7 @@ const num = (v: FormDataEntryValue | null) => Number(String(v ?? "").replace(","
 
 /** Salvează o zonă (existentă sau nouă). */
 async function saveZoneAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.livrari.scriere");
   const existingId = String(formData.get("id") ?? "").trim();
   const name = String(formData.get("name") ?? "").trim().slice(0, 80);
   const localities = String(formData.get("localities") ?? "").trim().slice(0, 400);
@@ -51,7 +51,7 @@ async function saveZoneAction__impl(formData: FormData) {
 }
 
 async function saveFreeDeliveryAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.livrari.scriere");
   const v = num(formData.get("freeDeliveryFrom"));
   if (!Number.isFinite(v) || v < 0 || v > 100000) back("eroare=" + encodeURIComponent("Pragul trebuie să fie între 0 și 100.000 lei."));
   await deliverySettingsRepository.save(Math.round(v), `${admin.name} (admin)`);

@@ -1,4 +1,4 @@
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Interes produse", robots: { index: f
 
 export default async function InterestAdminPage() {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  await requireUser(["admin"], "/admin/interes");
+  await requireAdminPage("admin.inrolare.citire", "/admin/interes");
   const [signups, farmApps] = await Promise.all([interestRepository.list(), applicationRepository.list()]);
 
   const counties = [...new Set(signups.map((s) => s.county))];

@@ -7,7 +7,7 @@ import { PrintButton } from "@/components/admin/PrintButton";
 import { orderFarm } from "@/server/orders";
 import { preorderRepository } from "@/server/repositories/preorders";
 import { zoneRepository } from "@/server/repositories/catalog";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Contractul comenzii (admin)", robots: { index: false, follow: false } };
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Contractul comenzii (admin)", robots
 /** Contractul de creștere al comenzii, în spațiul Admin (același text ca în panoul clientului). */
 export default async function AdminOrderContractPage({ params }: PageProps<"/admin/comenzi/[number]/contract">) {
   const { number } = await params;
-  await requireUser(["admin"], `/admin/comenzi/${number}/contract`);
+  await requireAdminPage("admin.comenzi.citire", `/admin/comenzi/${number}/contract`);
   const order = await preorderRepository.byNumber(decodeURIComponent(number));
   if (!order) notFound();
   const [{ lot, farm, payment }, zone] = await Promise.all([orderFarm(order), zoneRepository.byId(order.zoneId, { includeInactive: true })]);

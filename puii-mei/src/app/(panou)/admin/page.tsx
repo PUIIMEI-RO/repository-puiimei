@@ -1,4 +1,4 @@
-import { isMaster, requireUser } from "@/server/session";
+import { isMaster, adminCapsFor, requireAdminPage } from "@/server/session";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
@@ -36,7 +36,8 @@ const statusLabels: Record<PreorderStatus, string> = {
 
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  const adminUser = await requireUser(["admin"], "/admin");
+  const adminUser = await requireAdminPage("admin.comenzi.citire", "/admin");
+  const canIban = adminCapsFor(adminUser).has("admin.financiar.iban");
   const sp = await searchParams;
   const after = typeof sp.dupa === "string" ? sp.dupa : null;
   const query = typeof sp.cauta === "string" ? sp.cauta.trim().slice(0, 80) : "";
@@ -93,7 +94,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           {seatProblems.map((v) => `${v.lot} (${v.used} / ${v.capacity})`).join(", ")}. Mută sau anulează comenzi până la capacitate.
         </p>
       )}
-      {(ibanPending.length > 0 || sp.eroareIban || sp.ibanConfirmat || sp.ibanRespins) && (
+      {canIban && (ibanPending.length > 0 || sp.eroareIban || sp.ibanConfirmat || sp.ibanRespins) && (
         <section id="iban" className="mt-6 scroll-mt-6 rounded-2xl bg-amber-50 p-5 ring-1 ring-amber-300">
           <h2 className="text-lg font-semibold text-amber-950">Schimbări de cont bancar în verificare</h2>
           <p className="mt-1 text-sm text-amber-950">

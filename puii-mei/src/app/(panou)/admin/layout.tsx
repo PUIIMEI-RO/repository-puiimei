@@ -1,6 +1,7 @@
 import { PanelShell } from "@/components/panel/PanelShell";
 import { applicationRepository, investorRepository } from "@/server/repositories/applications";
-import { requireUser } from "@/server/session";
+import { adminCapsFor, requireAdminPage } from "@/server/session";
+import { ADMIN_NAV_CAPS } from "@/lib/ica/admin-caps";
 import { lotRepository } from "@/server/repositories/catalog";
 import Link from "next/link";
 import { AlertWatcher } from "@/components/admin/AlertWatcher";
@@ -10,12 +11,18 @@ import { unsentMessages } from "@/server/outbox";
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
-  const user = await requireUser(["admin"], "/admin");
+  const user = await requireAdminPage("admin.panou", "/admin");
   const [apps, investors] = await Promise.all([applicationRepository.list(), investorRepository.list()]);
   const newApplications = [...apps, ...investors].filter((a) => a.status === "noua").length;
   const pendingLots = (await lotRepository.list({ all: true })).filter((l) => l.approval?.status === "asteapta").length;
   const alerts = await adminAlerts();
   const deadMessages = (await unsentMessages()).filter((m) => m.status === "dead").length;
+  // VAMA: meniul arată doar paginile pentru care profilul are capabilitate (garda fiecărei pagini decide oricum).
+  const caps = adminCapsFor(user);
+  const visible = (href: string) => {
+    const cap = ADMIN_NAV_CAPS[href];
+    return cap ? caps.has(cap) : false;
+  };
   return (
     <PanelShell
       user={user}
@@ -47,7 +54,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         { href: "/admin/diagnostic", label: "Diagnostic tehnic", icon: "diagnostic", group: "Sistem" },
         // nav-permis: schimbare EXPLICITĂ de spațiu (NAV-06); în spațiul gospodarului apare bannerul „Înapoi în Admin”.
         { href: "/cont/gospodar", label: "Schimbă spațiul: vedere gospodar", icon: "vedere", group: "Sistem" },
-      ]}
+      ].filter((i) => visible(i.href))}
     >
       {alerts.length > 0 && (
         <div role="alert" className="border-b border-amber-300 bg-amber-100 px-4 py-3 text-sm text-amber-950 sm:px-6 lg:px-8">

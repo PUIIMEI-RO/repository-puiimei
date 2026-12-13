@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { Species } from "@/lib/products";
 import type { Season } from "@/lib/economy-v2";
-import { requireRole } from "@/server/auth";
+import { requireRole, requireAdminCap } from "@/server/auth";
 import { canManageFarm } from "@/server/delivery";
 import { lotRepository } from "@/server/repositories/catalog";
 import { governanceRepository } from "@/server/repositories/governance";
@@ -137,7 +137,7 @@ async function updateLotAction__impl(formData: FormData) {
 
 /** Adminul aprobă sau respinge un lot propus de gospodar. */
 async function decideLotAction__impl(formData: FormData) {
-  const admin = await requireRole(["admin"]);
+  const admin = await requireAdminCap("admin.loturi.scriere");
   const lot = await lotRepository.byCode(String(formData.get("code") ?? ""), { all: true });
   if (!lot || lot.approval?.status !== "asteapta") redirect(back(formData, "lotSalvat=1"));
   const approve = formData.get("decision") === "aproba";

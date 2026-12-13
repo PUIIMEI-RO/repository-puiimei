@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { measureLatency } from "@/server/diagnostic";
 import { writeCeiling } from "@/lib/db-region";
 import { store } from "@/server/db/store";
@@ -16,7 +16,7 @@ const ms = (v: number | null) => (v === null ? "—" : `${v.toFixed(1)} ms`);
  * Rezultatul alege rândul relevant din benchmark-ul de scriere (docs/architecture/CLAUDE-BENCH-C3-SCRIERE.md).
  */
 export default async function DiagnosticPage() {
-  await requireUser(["admin"], "/admin/diagnostic");
+  await requireAdminPage("admin.sistem.citire", "/admin/diagnostic");
   const m = await measureLatency();
   // Raportul trecerii pe turnul ICA (src/lib/ica/turn/migrate.ts), salvat în control.settings.
   const turn = m.storage === "postgres" ? await store.get<TurnReport & { id: string }>("settings", "turn-migrare") : null;

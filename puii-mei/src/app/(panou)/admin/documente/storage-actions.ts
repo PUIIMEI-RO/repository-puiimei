@@ -1,13 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { migrateBatch } from "@/server/files/migrate";
 import { auditedAction } from "@/server/audit";
 
 /** Mută următoarele fișiere vechi din baza de date în stocarea externă (pe loturi, ca să nu depășească timpul). */
 async function migrateFilesAction__impl() {
-  await requireAdmin();
+  await requireAdminCap("admin.documente.scriere");
   let q: string;
   try {
     const r = await migrateBatch(25);

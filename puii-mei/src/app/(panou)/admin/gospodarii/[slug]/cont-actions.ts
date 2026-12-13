@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { auditedAction } from "@/server/audit";
 import { setCompanyAccount } from "@/server/iban";
 import { normalizeIban } from "@/server/iban-core";
@@ -13,7 +13,7 @@ import { farmRepository } from "@/server/repositories/catalog";
  * o zi și furajul, de la furnizor), setate de companie. Decizia fondatorului, 29.11.2026.
  */
 async function saveCompanyAccountAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.financiar.scriere");
   const slug = String(formData.get("farmSlug") ?? "");
   const back = `/admin/gospodarii/${encodeURIComponent(slug)}`;
   if (!(await farmRepository.bySlug(slug, { includeInactive: true }))) redirect(`${back}?eroare=${encodeURIComponent("Gospodăria nu există.")}`);

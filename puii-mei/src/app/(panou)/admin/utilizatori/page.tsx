@@ -10,7 +10,7 @@ import { roleLabels } from "@/lib/roles";
 import { formatDate } from "@/lib/format";
 import { farmRepository } from "@/server/repositories/catalog";
 import { setupLinkValid, userRepository } from "@/server/repositories/users";
-import { getCurrentUser, isMaster, requireUser } from "@/server/session";
+import { getCurrentUser, isMaster, requireAdminPage } from "@/server/session";
 import { deleteUser, regenerateLink, toggleUserStatus, resetUserMfa } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +30,7 @@ function whatsapp(phone: string, text: string) {
 
 export default async function UsersPage() {
   // Gardă proprie (defense in depth, P2 din CLAUDE-ICA-PAS0-5.md): nu doar layout-ul Admin.
-  await requireUser(["admin"], "/admin/utilizatori");
+  await requireAdminPage("admin.utilizatori.citire", "/admin/utilizatori");
   const [users, farms, me, h] = await Promise.all([
     userRepository.list(),
     farmRepository.listAll(),

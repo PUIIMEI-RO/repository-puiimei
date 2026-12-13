@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { DEFAULT_LIMITS, type FarmGovernance, type FarmStanding, standingLabels } from "@/lib/governance";
 import { site } from "@/lib/site";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { notifyFarm } from "@/server/notifications";
 import { farmRepository } from "@/server/repositories/catalog";
 import { governanceRepository } from "@/server/repositories/governance";
@@ -30,7 +30,7 @@ const refresh = () => {
 
 /** Limite proprii pe gospodărie (gol = limita implicită), cu motivul lor. */
 async function saveLimitsAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.gospodarii.scriere");
   const slug = t(formData, "slug");
   if (!(await farmRepository.bySlug(slug, { includeInactive: true }))) redirect("/admin/gospodarii");
   const num = (k: string) => (t(formData, k) ? Math.round(Number(t(formData, k))) : undefined);
@@ -65,7 +65,7 @@ async function saveLimitsAction__impl(formData: FormData) {
 
 /** Avertizare, suspendare, excludere sau reactivare, cu motiv obligatoriu. */
 async function setStandingAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.gospodarii.scriere");
   const slug = t(formData, "slug");
   const farm = await farmRepository.bySlug(slug, { includeInactive: true });
   if (!farm) redirect("/admin/gospodarii");
@@ -109,7 +109,7 @@ async function setStandingAction__impl(formData: FormData) {
 
 /** Adminul confirmă suprafața măsurată în teren (sau o corectează) și, opțional, permite loturi simultane. */
 async function verifyLandAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.gospodarii.scriere");
   const slug = t(formData, "slug");
   const m2 = Math.round(Number(t(formData, "verifiedM2").replace(",", ".")));
   if (!(m2 >= 0 && m2 <= 1_000_000)) redirect(page(slug, `eroare=${encodeURIComponent("Suprafața nu e validă.")}`));
@@ -139,7 +139,7 @@ async function verifyLandAction__impl(formData: FormData) {
 
 /** Finanțare · pasul 1 (admin): devizul de modernizare și contribuția proprie ⇒ suma de finanțat. */
 async function setDevizAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const slug = t(formData, "slug");
   const deviz = Number(t(formData, "devizLei").replace(",", "."));
   const own = Number(t(formData, "ownLei").replace(",", ".") || "0");
@@ -156,7 +156,7 @@ async function setDevizAction__impl(formData: FormData) {
 
 /** Finanțare · pasul 2 (admin): contribuția unui investitor, primită și reconciliată (rezervare + confirmare). */
 async function confirmContributionAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const slug = t(formData, "slug");
   const inv = await investmentRepository.get(t(formData, "investmentId"));
   const lei = Number(t(formData, "amountLei").replace(",", "."));
@@ -177,7 +177,7 @@ async function confirmContributionAction__impl(formData: FormData) {
 
 /** Finanțare · pasul final (admin): activarea, doar după verificarea din teren a managerului local. */
 async function activateFundingAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const slug = t(formData, "slug");
   const error = await applyFunding(slug, `${admin.name} (admin)`, `Modernizare: ${fundingLabels.activat}`, (f) => {
     if (!f) return { ok: false, f: newFunding(slug, 0, 0), error: "Gospodăria nu are program de modernizare." };

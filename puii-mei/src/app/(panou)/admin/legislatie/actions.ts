@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { legalKindLabels, type LegalKind } from "@/lib/legal";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { legalRepository } from "@/server/repositories/legal";
 import { userRepository } from "@/server/repositories/users";
 import { sendEmail } from "@/server/email";
@@ -32,7 +32,7 @@ const done = (q: string) => {
 };
 
 async function createLegalAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.documente.scriere");
   const d = read(formData);
   if ("error" in d) done(`eroare=${encodeURIComponent(d.error!)}`);
   else {
@@ -48,7 +48,7 @@ async function createLegalAction__impl(formData: FormData) {
 }
 
 async function updateLegalAction__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.documente.scriere");
   const id = t(formData, "id");
   if (formData.get("archive") === "1" || formData.get("archive") === "0") {
     await legalRepository.update(id, { archived: formData.get("archive") === "1" });

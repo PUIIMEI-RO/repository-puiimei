@@ -39,3 +39,6 @@ Admin gestionează toate operațiunile, inclusiv proprii; Master exclusiv struct
 
 ## CP-ADMIN-DESKTOP-20261212 — surse, mandat și verificare
 AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12: 481; MZ01–MZ12: 915. Aprobările nu echivalează cu implementare. Inventarele literale pe sub-ID nu sunt integral recuperate; nu le reconstrui/renumerota, păstrează ML10 excluderile originale. Aplică prospectiv deciziile CP-PROD-APR și ECO-MORT: ciclu 60 zile, aprovizionare integrală per țarc, depozite temporare numai furaje, rezervă mortalitate 11% versionată doar în avans. Admin operațional integral; Master exclusiv configurație structurală; VAMA server-side. [Checkpoint verificat](../../architecture/CP-VERIFICARE-20261212.md) · [ML/MZ original](../../architecture/CHECKPOINT-ML-MZ-2026-12-10.md) · [Mandat Admin Desktop original](../../architecture/CP-ADMIN-DESKTOP-20261212.md). Următoarea etapă: Admin Mobile. Fără merge/deploy din mandatul documentar.
+
+## Profiluri de acces Admin (13.12.2026)
+Fiecare cont de admin are un profil de acces: complet, operațional, financiar sau doar citire. Profilul stabilește ce pagini și ce acțiuni vede și poate folosi. Îl schimbă doar fondatorul, din MASTER › VAMA › Profiluri Admin. Dacă deschizi o pagină care nu e în profilul tău, apare „Acces refuzat”. Detalii tehnice: D12.

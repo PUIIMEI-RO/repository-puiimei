@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { adminToday } from "@/server/admin-today";
 import { TodayQueue } from "@/components/panel/TodayQueue";
-import { requireUser } from "@/server/session";
+import { adminCapsFor, requireAdminPage } from "@/server/session";
+import type { AdminCap } from "@/lib/ica/admin-caps";
 import { formatLei } from "@/lib/format";
 import { statusLabels } from "@/lib/lots";
 import { cn } from "@/lib/cn";
@@ -20,8 +21,12 @@ const Label = ({ children, className }: { children: React.ReactNode; className?:
  * carduri mari, acțiunea la îndemâna degetului, bara de navigare jos (PanelShell).
  */
 export default async function AdminTodayPage() {
-  await requireUser(["admin"], "/admin/azi");
-  const t = await adminToday();
+  const user = await requireAdminPage("admin.comanda.citire", "/admin/azi");
+  const all = await adminToday();
+  // VAMA: coada arată doar ce poate decide / vedea profilul (tipurile necunoscute rămân, au link spre pagini păzite).
+  const caps = adminCapsFor(user);
+  const capOf: Record<string, AdminCap> = { locuri: "admin.loturi.citire", lot: "admin.loturi.citire", crestere: "admin.loturi.citire", iban: "admin.financiar.iban", precomanda: "admin.comenzi.citire", prelungire: "admin.livrari.citire", document: "admin.documente.citire", mesaj: "admin.comunicare.citire" };
+  const t = { ...all, items: all.items.filter((i) => !capOf[i.kind] || caps.has(capOf[i.kind])) };
   const date = new Date().toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Bucharest" });
 
   return (

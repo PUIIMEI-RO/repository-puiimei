@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { auditedAction } from "@/server/audit";
 import { decideMeasurement } from "@/server/measurements";
 import { processWaitingPreorders } from "@/server/allocation";
@@ -12,7 +12,7 @@ import { processWaitingPreorders } from "@/server/allocation";
  * centrul parcelei (sursa exactă GEO-80) și reia comenzile în așteptare, care pot deveni eligibile.
  */
 async function decideMeasurementAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.gospodarii.scriere");
   const slug = String(formData.get("farmSlug") ?? "");
   const version = Number(formData.get("version"));
   const approve = formData.get("decision") === "aproba";

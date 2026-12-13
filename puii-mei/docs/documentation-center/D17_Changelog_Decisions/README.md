@@ -288,3 +288,8 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   4.669 fără componentă, 50 absente confirmat, 67 retrase (AD08).
 - Sumarul, evaluarea manuală pe module și ordinea propusă de implementare sunt în
   `architecture/admin-inventory/reconciliere/README.md`. `IMPLEMENTED` se acordă numai la verificarea manuală.
+
+## VAMA Admin: capabilități pe funcție (13.12.2026, Claude)
+- Fondatorul: „începe cu capabilitățile VAMA”, primul pas din ordinea propusă după reconcilierea AD01–AD18.
+- Paginile și acțiunile Admin cer acum o capabilitate, nu doar rolul. Profilurile se atribuie doar din MASTER. Fără
+  profil, contul păstrează accesul complet (compatibilitate). Detalii în D12.

@@ -138,3 +138,6 @@ Loturile deja începute nu se schimbă.
 - verifici spațiul de depozitare declarat de gospodării, scriind capacitatea verificată în teren;
 - documentezi o excepție pentru un țarc (cu motiv), ca să poată porni fără recepția integrală. Excepția rămâne în
   evidență.
+
+## Profilul tău de acces (13.12.2026)
+Meniul îți arată doar secțiunile incluse în profilul tău de administrator (complet, operațional, financiar sau doar citire). Dacă ai nevoie de o secțiune care nu apare, cere-o fondatorului: profilul se schimbă din consola MASTER, nu din Admin.

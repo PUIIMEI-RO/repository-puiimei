@@ -78,3 +78,32 @@ C08 autentificare la fiecare sesiune, nu la fiecare pagină; fără remember-me 
 
 ## CP-ADMIN-DESKTOP-20261212 — surse, mandat și verificare
 AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12: 481; MZ01–MZ12: 915. Aprobările nu echivalează cu implementare. Inventarele literale pe sub-ID nu sunt integral recuperate; nu le reconstrui/renumerota, păstrează ML10 excluderile originale. Aplică prospectiv deciziile CP-PROD-APR și ECO-MORT: ciclu 60 zile, aprovizionare integrală per țarc, depozite temporare numai furaje, rezervă mortalitate 11% versionată doar în avans. Admin operațional integral; Master exclusiv configurație structurală; VAMA server-side. [Checkpoint verificat](../../architecture/CP-VERIFICARE-20261212.md) · [ML/MZ original](../../architecture/CHECKPOINT-ML-MZ-2026-12-10.md) · [Mandat Admin Desktop original](../../architecture/CP-ADMIN-DESKTOP-20261212.md). Următoarea etapă: Admin Mobile. Fără merge/deploy din mandatul documentar.
+
+## VAMA Admin: capabilități pe funcție (as-built, 13.12.2026, R1 din reconcilierea AD01–AD18)
+- **Ce s-a schimbat:** fiecare pagină și fiecare server action din Admin cer o **capabilitate**, nu doar rolul `admin`.
+  - Catalogul are 30 de capabilități, grupate pe AD01–AD18: citire, scriere și aprobare.
+  - Catalogul și profilurile sunt în `src/lib/ica/admin-caps.ts`.
+- **Cum se decide:** Librarian decide prin `decideAdminCap`, cu refuz implicit.
+  - Pagini: `requireAdminPage(cap)` (`server/session.ts`).
+  - Acțiuni: `requireAdminCap(cap)` (`server/auth.ts`).
+  - Cele trei acțiuni de admin din spațiul gospodarului (prelungiri, decizia pe lot, verificarea documentului) au trecut și ele pe capabilități.
+- **Profiluri:**
+  - `complet`: toate capabilitățile;
+  - `operational`: fără financiar, investiții și utilizatori;
+  - `financiar`;
+  - `citire`: fără nicio scriere.
+- **Atribuirea:** profilul se atribuie **doar din MASTER › VAMA › Profiluri Admin** (`requireMaster`, cu audit `master.vama.setAdminProfile`). Adminul nu își poate schimba singur drepturile.
+- **Compatibilitate:**
+  - contul de admin fără profil primește `complet`;
+  - un profil necunoscut primește **nicio** capabilitate;
+  - MASTER are întotdeauna toate capabilitățile.
+- **Ce vede utilizatorul:**
+  - meniul Admin și coada „Astăzi” ascund ce nu e în profil;
+  - secțiunea IBAN de pe pagina de comenzi apare doar cu `admin.financiar.iban`;
+  - accesul direct la o pagină fără capabilitate duce la `/admin/acces-refuzat`.
+- **Teste:**
+  - `src/lib/ica/admin-caps.test.ts` verifică toate cele 57 de acțiuni și toate paginile Admin: fiecare are gardă, fiecare capabilitate e folosită, iar meniul cere aceeași capabilitate ca pagina;
+  - E2E `vama-admin.spec.ts`: MASTER atribuie profilul, adminul operațional e refuzat pe server, iar adminul nu-și poate schimba singur profilul.
+- **Încă deschis:**
+  - `requireRole` lasă în continuare adminul să treacă prin gărzile altor roluri (ex. acțiunile gospodarului). Pasul următor este să cerem capabilitate și acolo.
+  - Capabilitățile per ID AD (granularitate mai fină) vin odată cu implementarea fiecărui modul.

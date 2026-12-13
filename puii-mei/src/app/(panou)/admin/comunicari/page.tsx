@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { CATALOG, categoryLabels, deliveryLabel } from "@/lib/notify";
 import { notifyLog } from "@/server/notify";
 import { outboxStatuses } from "@/server/outbox";
@@ -16,7 +16,7 @@ const when = (iso: string) => new Date(iso).toLocaleString("ro-RO", { timeZone: 
  * anunțurile de sezon (doar cu acord). Fără adrese sau telefoane: destinatarul e doar o cheie.
  */
 export default async function AdminCommunicationsPage({ searchParams }: PageProps<"/admin/comunicari">) {
-  await requireUser(["admin"], "/admin/comunicari");
+  await requireAdminPage("admin.comunicare.citire", "/admin/comunicari");
   const sp = await searchParams;
   const records = await notifyLog.recent(100);
   const statuses = await outboxStatuses(records.flatMap((r) => r.channels.map((c) => c.outboxId).filter((x): x is string => Boolean(x))));

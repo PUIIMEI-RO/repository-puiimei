@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FarmApplicationStatus } from "@/lib/domain";
 import { farmEditSchema } from "@/lib/validation/partner";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { applicationRepository, investorRepository } from "@/server/repositories/applications";
 import { farmRepository } from "@/server/repositories/catalog";
 import { localityPoint } from "@/server/geo";
@@ -13,7 +13,7 @@ import { auditNote, auditedAction } from "@/server/audit";
 const statuses: FarmApplicationStatus[] = ["noua", "in-evaluare", "vizita-programata", "aprobata", "respinsa"];
 
 async function updateApplication__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.inrolare.scriere");
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "") as FarmApplicationStatus;
   const internalNote = String(formData.get("internalNote") ?? "").slice(0, 2000);
@@ -24,7 +24,7 @@ async function updateApplication__impl(formData: FormData) {
 
 /** Creează profilul public al gospodăriei dintr-o solicitare aprobată. */
 async function createFarmFromApplication__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.inrolare.scriere");
   const app = await applicationRepository.byId(String(formData.get("id") ?? ""));
   if (!app) throw new Error("Solicitarea nu există");
   if (app.farmSlug) redirect(`/admin/gospodarii/${app.farmSlug}`);
@@ -58,7 +58,7 @@ async function createFarmFromApplication__impl(formData: FormData) {
 }
 
 async function saveFarm__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.gospodarii.scriere");
   const slug = String(formData.get("slug") ?? "");
   const farm = await farmRepository.bySlug(slug, { includeInactive: true });
   if (!farm) throw new Error("Gospodăria nu există");
@@ -73,7 +73,7 @@ async function saveFarm__impl(formData: FormData) {
 }
 
 async function toggleFarmActive__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.gospodarii.scriere");
   const farm = await farmRepository.bySlug(String(formData.get("slug") ?? ""), { includeInactive: true });
   if (!farm) throw new Error("Gospodăria nu există");
   await farmRepository.setActive(farm, !farm.active);
@@ -81,7 +81,7 @@ async function toggleFarmActive__impl(formData: FormData) {
 }
 
 async function updateInvestorApplication__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.inrolare.scriere");
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "") as FarmApplicationStatus;
   const internalNote = String(formData.get("internalNote") ?? "").slice(0, 2000);

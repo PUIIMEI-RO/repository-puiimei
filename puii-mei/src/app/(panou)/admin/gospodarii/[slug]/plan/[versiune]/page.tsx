@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { farmRepository } from "@/server/repositories/catalog";
 import { landRepository } from "@/server/repositories/land";
 import { MeasurementPlan, MeasurementTable, circuitIssues, measurementStatus } from "@/components/gis/MeasurementPlan";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Anexă – plan măsurat", robots: {
  */
 export default async function MeasurementAnnexPage({ params }: PageProps<"/admin/gospodarii/[slug]/plan/[versiune]">) {
   const { slug, versiune } = await params;
-  await requireUser(["admin"], `/admin/gospodarii/${slug}/plan/${versiune}`);
+  await requireAdminPage("admin.gospodarii.citire", `/admin/gospodarii/${slug}/plan/${versiune}`);
   const [farm, land] = await Promise.all([farmRepository.bySlug(slug, { includeInactive: true }), landRepository.bySlug(slug)]);
   const m = land?.measurements?.find((x) => x.version === Number(versiune));
   if (!farm || !m) notFound();

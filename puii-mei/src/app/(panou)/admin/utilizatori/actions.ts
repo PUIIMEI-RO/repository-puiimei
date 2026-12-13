@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { UserRole } from "@/lib/domain";
 import { emailSchema, nameSchema } from "@/lib/validation/common";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { getCurrentUser, isMaster } from "@/server/session";
 import { farmRepository } from "@/server/repositories/catalog";
 import { newSetupLink, userRepository } from "@/server/repositories/users";
@@ -40,7 +40,7 @@ async function assertMayManage(target: { role: UserRole }) {
 }
 
 async function createUser__impl(_prev: UserFormState, formData: FormData): Promise<UserFormState> {
-  await requireAdmin();
+  await requireAdminCap("admin.utilizatori.scriere");
   const raw = Object.fromEntries(
     [...formData.entries()].filter(([k]) => !k.startsWith("$ACTION")),
   ) as Record<string, string>;
@@ -72,7 +72,7 @@ async function createUser__impl(_prev: UserFormState, formData: FormData): Promi
 
 /** Link nou de setare a parolei (invitație retrimisă sau parolă uitată). */
 async function regenerateLink__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.utilizatori.scriere");
   const user = await userRepository.byId(String(formData.get("id") ?? ""));
   if (!user) throw new Error("Contul nu există");
   await assertMayManage(user);
@@ -82,7 +82,7 @@ async function regenerateLink__impl(formData: FormData) {
 
 /** Dezactivare / reactivare. Dezactivarea închide imediat toate sesiunile contului. */
 async function toggleUserStatus__impl(formData: FormData) {
-  const me = await requireAdmin();
+  const me = await requireAdminCap("admin.utilizatori.scriere");
   const user = await userRepository.byId(String(formData.get("id") ?? ""));
   if (!user) throw new Error("Contul nu există");
   await assertMayManage(user);
@@ -100,7 +100,7 @@ async function toggleUserStatus__impl(formData: FormData) {
  * sesiunile contului; utilizatorul activează din nou codul din pagina Securitate.
  */
 async function resetUserMfa__impl(formData: FormData) {
-  await requireAdmin();
+  await requireAdminCap("admin.utilizatori.scriere");
   const user = await userRepository.byId(String(formData.get("id") ?? ""));
   if (!user) throw new Error("Contul nu există");
   await assertMayManage(user);
@@ -110,7 +110,7 @@ async function resetUserMfa__impl(formData: FormData) {
 
 /** Ștergerea definitivă a unui cont (nu și a propriului cont). */
 async function deleteUser__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.utilizatori.scriere");
   const id = String(formData.get("id") ?? "");
   if (id === admin.id) throw new Error("Nu îți poți șterge propriul cont.");
   const user = await userRepository.byId(id);

@@ -14,9 +14,9 @@ const pages = (dir: string): string[] =>
     return statSync(p).isDirectory() ? pages(p) : n === "page.tsx" ? [p] : [];
   });
 
-test("toate paginile Admin au gardă proprie de rol", () => {
+test("toate paginile Admin au gardă proprie (rol admin + capabilitate VAMA, admin-caps.test.ts)", () => {
   const all = pages(ADMIN);
   assert.ok(all.length >= 20, `prea puține pagini găsite (${all.length})`);
-  const missing = all.filter((p) => !/require(User|Admin|Role)\(\s*\[\s*"admin"/.test(readFileSync(p, "utf8")));
+  const missing = all.filter((p) => !/requireAdminPage\(\s*"admin\./.test(readFileSync(p, "utf8")));
   assert.deepEqual(missing.map((p) => p.slice(ADMIN.length)), []);
 });

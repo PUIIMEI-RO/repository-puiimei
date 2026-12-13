@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 import { supportRepository } from "@/server/support";
 import { canTransition, categoryLabels, priorityLabels, slaState, statusLabels, type CaseStatus } from "@/lib/support";
 import { adminPriorityAction, adminReplyAction, adminStepAction } from "../actions";
@@ -16,7 +16,7 @@ const STEPS: CaseStatus[] = ["in-analiza", "solutie-propusa", "inchisa"];
 /** C06: cazul complet pentru Admin — conversația publică și notele interne (marcate), pașii permişi, P1 cu coletele blocate. */
 export default async function AdminCasePage({ params, searchParams }: PageProps<"/admin/sesizari/[id]">) {
   const { id } = await params;
-  await requireUser(["admin"], `/admin/sesizari/${id}`);
+  await requireAdminPage("admin.incidente.citire", `/admin/sesizari/${id}`);
   const sp = await searchParams;
   const c = await supportRepository.byId(id);
   if (!c) notFound();

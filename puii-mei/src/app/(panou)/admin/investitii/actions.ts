@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import type { DocumentCategory, InvestmentStatus } from "@/lib/domain";
 import { documentCategoryLabels, investmentStatusLabels } from "@/lib/documents";
 import { site } from "@/lib/site";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { sendEmail } from "@/server/email";
 import { documentRepository, investmentRepository, saveUpload } from "@/server/repositories/documents";
 import { userRepository } from "@/server/repositories/users";
@@ -24,7 +24,7 @@ async function notifyInvestor(investorId: string, subject: string, text: string)
 }
 
 async function createInvestmentAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const investorId = t(formData, "investorId");
   const investor = await userRepository.byId(investorId);
   const amount = Math.round(Number(t(formData, "amount").replace(",", ".")) * 100) / 100;
@@ -56,7 +56,7 @@ async function createInvestmentAction__impl(formData: FormData) {
 }
 
 async function updateInvestmentAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const inv = await investmentRepository.get(t(formData, "id"));
   if (!inv) redirect("/admin/investitii");
   const status = t(formData, "status") as InvestmentStatus;
@@ -81,7 +81,7 @@ async function updateInvestmentAction__impl(formData: FormData) {
 
 /** Eveniment în cronologia investiției (ex. „Adăpost finalizat”, „Raport trimestrial”). */
 async function addInvestmentEventAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const inv = await investmentRepository.get(t(formData, "id"));
   if (!inv) redirect("/admin/investitii");
   const title = t(formData, "title");
@@ -98,7 +98,7 @@ async function addInvestmentEventAction__impl(formData: FormData) {
 
 /** Contract, act adițional, raport: atașat investiției, vizibil investitorului. */
 async function uploadInvestmentDocumentAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const inv = await investmentRepository.get(t(formData, "id"));
   if (!inv) redirect("/admin/investitii");
   let error = "";
@@ -133,7 +133,7 @@ async function uploadInvestmentDocumentAction__impl(formData: FormData) {
 
 /** Suma reținută pe pui livrat (gol = încă de stabilit). */
 async function setRepaymentRateAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const inv = await investmentRepository.get(t(formData, "id"));
   if (!inv) redirect("/admin/investitii");
   const raw = t(formData, "perBird").replace(",", ".");
@@ -149,7 +149,7 @@ async function setRepaymentRateAction__impl(formData: FormData) {
 
 /** Rata plătită de gospodar dintr-un lot vândut. Suma goală = pui livrați × suma pe pui. */
 async function addRepaymentAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.investitii.scriere");
   const inv = await investmentRepository.get(t(formData, "id"));
   if (!inv) redirect("/admin/investitii");
   const date = t(formData, "date");

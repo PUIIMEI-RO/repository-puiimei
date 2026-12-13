@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/server/auth";
+import { requireAdminCap } from "@/server/auth";
 import { auditedAction } from "@/server/audit";
 import { setFeedReceived } from "@/server/orders";
 
@@ -10,7 +10,7 @@ import { setFeedReceived } from "@/server/orders";
  * (decizia fondatorului, 29.11.2026); gospodarul vede starea, fără să o schimbe.
  */
 async function setFeedReceivedAction__impl(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdminCap("admin.comenzi.scriere");
   await setFeedReceived(String(formData.get("id") ?? ""), admin, formData.get("received") === "1");
   revalidatePath("/admin");
   revalidatePath("/cont/gospodar");

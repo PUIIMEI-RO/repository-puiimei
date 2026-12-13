@@ -6,7 +6,7 @@ import { expenseCategoryLabels, isIncomeCategory } from "@/lib/documents";
 import { formatDate, formatLei } from "@/lib/format";
 import { farmRepository } from "@/server/repositories/catalog";
 import { documentRepository, expenseRepository, expenseTotals } from "@/server/repositories/documents";
-import { requireUser } from "@/server/session";
+import { requireAdminPage } from "@/server/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Documentele gospodăriei (admin)", robots: { index: false, follow: false } };
@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Documentele gospodăriei (admin)", r
  */
 export default async function AdminFarmDocumentsPage({ params }: PageProps<"/admin/gospodarii/[slug]/documente">) {
   const { slug } = await params;
-  await requireUser(["admin"], `/admin/gospodarii/${slug}/documente`);
+  await requireAdminPage("admin.documente.citire", `/admin/gospodarii/${slug}/documente`);
   const farm = await farmRepository.bySlug(slug, { includeInactive: true });
   if (!farm) notFound();
   const [docs, expenses] = await Promise.all([documentRepository.byFarm(slug), expenseRepository.byFarm(slug)]);

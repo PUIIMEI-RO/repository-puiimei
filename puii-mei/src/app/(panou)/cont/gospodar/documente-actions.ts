@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import type { DocumentCategory, ExpenseCategory, User } from "@/lib/domain";
 import { documentCategoryLabels, expenseCategoryLabels, isIncomeCategory } from "@/lib/documents";
-import { requireRole } from "@/server/auth";
+import { requireRole, requireAdminCap } from "@/server/auth";
 import { canManageFarm } from "@/server/delivery";
 import { lotRepository } from "@/server/repositories/catalog";
 import { preorderRepository } from "@/server/repositories/preorders";
@@ -225,7 +225,7 @@ async function voidExpenseAction__impl(formData: FormData) {
 
 /** Adminul confirmă că a verificat documentul (original, sumă, dată). */
 async function verifyDocumentAction__impl(formData: FormData) {
-  const user = await requireRole(["admin"]);
+  const user = await requireAdminCap("admin.documente.scriere");
   const doc = await documentRepository.get(t(formData, "id"));
   if (doc && !doc.verifiedAt) await documentRepository.verify(doc.id, actor(user));
   refresh();
