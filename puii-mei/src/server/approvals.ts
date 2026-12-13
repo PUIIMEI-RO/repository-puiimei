@@ -9,10 +9,11 @@ import { farmPaymentRepository } from "@/server/repositories/farm-payments";
 import type { AdminCap } from "@/lib/ica/admin-caps";
 import type { FeeInvoice } from "@/lib/fee-invoice";
 import type { Task } from "@/lib/tasks";
+import { INCIDENT_CATEGORIES, SEVERITY_LABEL, type Incident } from "@/lib/incidents";
 
 export interface ApprovalItem {
   id: string;
-  kind: "lot" | "iban" | "prelungire" | "cont" | "gospodarie" | "document" | "onorariu" | "sarcina";
+  kind: "lot" | "iban" | "prelungire" | "cont" | "gospodarie" | "document" | "onorariu" | "sarcina" | "incident";
   title: string;
   detail: string;
   /** Unde se ia decizia (fluxul existent, cu garda și auditul lui). */
@@ -32,6 +33,7 @@ export const APPROVAL_KIND_LABEL: Record<ApprovalItem["kind"], string> = {
   document: "Document",
   onorariu: "Factură de onorariu",
   sarcina: "Sarcină de verificat",
+  incident: "Incident nou",
 };
 
 /**
@@ -50,6 +52,7 @@ export async function pendingApprovals(): Promise<ApprovalItem[]> {
     store.findBy<FeeInvoice>("fee-invoices", "status", "ciorna"),
     store.findBy<Task>("tasks", "status", "in-verificare"),
   ]);
+  const incidents = await store.findBy<Incident>("farm-incidents", "status", "raportat");
   const farmName = new Map(farms.map((f) => [f.slug, f.name]));
   const name = (slug?: string) => (slug ? (farmName.get(slug) ?? slug) : "");
   const items: ApprovalItem[] = [];
@@ -80,6 +83,9 @@ export async function pendingApprovals(): Promise<ApprovalItem[]> {
   for (const t of tasks) {
     const sent = [...t.history].reverse().find((e) => e.to === "in-verificare");
     items.push({ id: `task-${t.id}`, kind: "sarcina", title: t.title, detail: `${t.assigneeName ?? t.assigneeRole}${t.farmSlug ? ` · ${name(t.farmSlug)}` : ""}: finalizată, de verificat.`, href: `/admin/sarcini/${t.id}`, since: sent?.at ?? t.createdAt, cap: "admin.sarcini.scriere" });
+  }
+  for (const i of incidents) {
+    items.push({ id: `inc-${i.id}`, kind: "incident", title: `${i.number} · ${i.title}`, detail: `${name(i.farmSlug)}: ${INCIDENT_CATEGORIES[i.category]}, gravitate ${SEVERITY_LABEL[i.severity]}. De preluat în analiză.`, href: `/admin/incidente/${i.id}`, since: i.reportedAt, cap: "admin.incidente.scriere" });
   }
   return items.sort((a, b) => a.since.localeCompare(b.since));
 }

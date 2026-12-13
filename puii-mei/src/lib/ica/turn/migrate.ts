@@ -24,7 +24,7 @@ export interface Queryable {
  * Versiunea turnului. O versiune nouă (tabele noi, ex. 2 = decontul lei/kg) reia pașii idempotenți: tabelele și
  * constrângerile lipsă se creează, cele existente rămân; raportul trecerii inițiale (`turn-migrare`) rămâne neatins.
  */
-export const TURN_VERSION = 10;
+export const TURN_VERSION = 11;
 export type TurnReport = {
   version: number;
   at: string;
@@ -193,4 +193,6 @@ export const SEARCH: [string, string[]][] = [
   ["account-requests", ["userId", "status"]],
   ["fee-invoices", ["farmSlug", "lotCode", "status"]],
   ["tasks", ["assigneeUserId", "assigneeRole", "farmSlug", "status"]],
+  ["farm-incidents", ["farmSlug", "status"]],
+  ["vet-restrictions", ["farmSlug"]],
 ];

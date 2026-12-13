@@ -13,6 +13,7 @@ import { documentRepository } from "./repositories/documents";
 import { growthLogRepository } from "./repositories/growth-log";
 import { store } from "./db/store";
 import { PRIORITY_LABEL, escalationLevel, isOpen, sortTasks, type Task } from "@/lib/tasks";
+import { EFFECT_LABEL, RESTRICTIONS, isActive, type VetRestriction } from "@/lib/incidents";
 
 /** Ziua de azi în calendarul din România (AAAA-LL-ZZ). */
 
@@ -45,6 +46,8 @@ export async function farmerDayBatch(farmSlugs: string[], { q = "", now = new Da
     growthLogRepository.byFarm(farmSlugs),
   ]);
   // Sarcinile gospodăriei (AD11), deschise, în ordinea de lucru: intră în „De făcut azi”, cu legătura spre ele.
+  // Restricțiile sanitar-veterinare active (pasul 4): primele în listă, ca să se știe de ce o acțiune e oprită.
+  const restrictions = (await store.findBy<VetRestriction>("vet-restrictions", "farmSlug", farmSlugs)).filter((r) => isActive(r, todayRo(now)));
   const tasks = (await store.findBy<Task>("tasks", "farmSlug", farmSlugs)).filter((t) => t.assigneeRole === "gospodar" && !t.assigneeUserId && isOpen(t.status));
   const today = todayRo(now);
   for (const farmSlug of farmSlugs) {
@@ -78,6 +81,15 @@ export async function farmerDayBatch(farmSlugs: string[], { q = "", now = new Da
         tours: farmTours.map((t) => ({ id: t.id, code: t.code, date: t.date, status: t.status, parcels: t.parcelIds.length })),
         readyParcels: ready.length,
       }).concat(
+        restrictions.filter((r) => r.farmSlug === farmSlug).map((r) => ({
+          id: `restrictie-${r.id}`,
+          kind: "restrictie",
+          severity: "urgent" as const,
+          title: `Restricție sanitar-veterinară: ${RESTRICTIONS[r.kind].label}${r.lotCode ? ` · lotul ${r.lotCode}` : ""}`,
+          detail: `Oprită: ${RESTRICTIONS[r.kind].effects.map((e) => EFFECT_LABEL[e]).join(", ")}${r.validUntil ? ` până la ${r.validUntil}` : ""}. ${r.reason}`,
+          href: "/cont/gospodar/incidente",
+          action: "Vezi",
+        })),
         sortTasks(tasks.filter((t) => t.farmSlug === farmSlug), now).map((t) => ({
           id: `sarcina-${t.id}`,
           kind: "sarcina",

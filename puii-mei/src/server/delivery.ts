@@ -1,4 +1,5 @@
 import "server-only";
+import { assertNotRestricted } from "./incidents";
 import { canManageFarmVia } from "./corridor";
 import { todayRo } from "@/lib/today-ro";
 import { randomUUID } from "node:crypto";
@@ -169,6 +170,8 @@ export async function createTour(
   const parcels = await Promise.all(input.parcelIds.map((id) => parcelRepository.byId(id)));
   for (const p of parcels) {
     if (!p || p.farmSlug !== input.farmSlug) throw new Error("Colet invalid");
+    // Pasul 4 (AD10): o restricție sanitar-veterinară activă pe gospodărie / lot oprește livrarea.
+    await assertNotRestricted({ farmSlug: p.farmSlug, lotCode: p.lotCode ?? undefined }, "livrare");
     if (p.tourId) {
       const t = await tourRepository.byId(p.tourId);
       if (t && t.status !== "anulata") throw new Error(`Coletul ${p.preorderNumber} e deja într-o tură`);
@@ -404,6 +407,7 @@ export async function loadParcel(tour: Tour, parcel: Parcel, data: StopData & { 
   if (tour.status !== "in-curs") throw new Error("Pornește întâi tura");
   if (parcel.tourId !== tour.id) throw new Error("Coletul nu face parte din această tură");
   if (parcel.loaded) throw new Error("Coletul a fost deja încărcat");
+  await assertNotRestricted({ farmSlug: parcel.farmSlug, lotCode: parcel.lotCode ?? undefined }, "livrare");
   const d = checkStop("ridicare", data, data.photoIds.length, PHOTO_SIDES.length);
   const fix = d.evidence.gps === "valid" ? { lat: data.lat, lng: data.lng, accuracy: data.accuracy } : {};
   await parcelRepository.update(parcel.id, {

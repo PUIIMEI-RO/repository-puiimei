@@ -176,3 +176,26 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
   - cereri de cont, gospodării noi, documente;
   - facturi de onorariu, sarcini de verificat.
   - „Decide” te duce în fluxul în care se ia decizia.
+
+## Incidente și restricții sanitar-veterinare (13.12.2026)
+- **Registrul central** (`/admin/incidente`) adună într-o listă:
+  - incidentele raportate de gospodării sau înregistrate de tine;
+  - sesizările clienților (P1 = critică);
+  - incidentele echipamentelor;
+  - incidentele din livrări (colete).
+  Filtrezi pe sursă; implicit vezi doar ce e deschis („Include închise” arată tot). „Deschide” te duce în fluxul în care
+  se tratează.
+- **Un incident** (`/admin/incidente/[id]`) trece prin: raportat → în analiză → măsuri în curs → închis.
+  - Nu treci la măsuri fără cauză (cel puțin 5 caractere).
+  - Fiecare măsură devine sarcină cu responsabil și termen (vezi „Sarcini”).
+  - Nu închizi fără cel puțin o măsură și fără rezultat scris. Redeschiderea cere motiv.
+  - Incidentele noi apar și în „Aprobări”, până le preiei în analiză.
+- **Restricțiile** (`/admin/incidente/restrictii`): carantină, suspiciune de boală, perioadă de așteptare după tratament,
+  interdicție de livrare, interdicție de populare.
+  - Fiecare oprește pe server ce scrie în dreptul ei: livrarea (ture și ridicarea coletelor), pornirea țarcurilor,
+    precomenzile noi pe lot.
+  - Se pune pe toată gospodăria sau pe un lot; pentru populare, și doar pe anumite țarcuri.
+  - Perioada de așteptare cere data de sfârșit și expiră singură.
+  - O ridici doar cu motiv și cu actul veterinar (număr, dată, emitent).
+- **Automat:** o suspiciune de boală raportată pune, preventiv, restricția „suspiciune de boală” pe lot (sau pe
+  gospodărie). Adminii primesc mesaj. Restricția rămâne până o ridici cu actul medicului veterinar.

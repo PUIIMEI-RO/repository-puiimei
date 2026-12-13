@@ -1,5 +1,6 @@
 "use server";
 
+import { assertNotRestricted } from "@/server/incidents";
 import { fundingBlocksLots } from "@/lib/funding";
 import { todayRo } from "@/lib/today-ro";
 import { redirect } from "next/navigation";
@@ -179,6 +180,14 @@ async function startPenAction__impl(formData: FormData) {
     // Primul țarc fixează data reală a lotului: tot un lot pe rând în gospodărie.
     const [farmLots, gov] = await Promise.all([lotRepository.byFarm(lot.farmSlug, { all: true }), governanceRepository.bySlug(lot.farmSlug)]);
     if (!gov?.allowConcurrentLots) error = overlapError(farmLots, date, lot.code);
+  }
+  if (!error) {
+    // Pasul 4 (AD10): restricția sanitar-veterinară activă (carantină, suspiciune, interdicție de populare) oprește pornirea.
+    try {
+      await assertNotRestricted({ farmSlug: lot.farmSlug, lotCode: lot.code, pen: n }, "populare");
+    } catch (e) {
+      error = e instanceof Error ? e.message : "Restricție sanitar-veterinară activă.";
+    }
   }
   if (!error) {
     // CP-PROD-APR (GL-APR-001): furajele țarcului recepționate integral și spațiul verificat, cu schema aprobată.

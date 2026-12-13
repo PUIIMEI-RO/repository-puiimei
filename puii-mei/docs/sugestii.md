@@ -7,6 +7,13 @@ _Ultima actualizare: 12 decembrie 2026_
 
 ## De construit (etapele următoare)
 
+- [ ] Incidente și restricții (13.12.2026), după pasul 4:
+  - raportarea incidentelor de către managerul local, din teren;
+  - registrul veterinar complet: tratamente, medicamente, perioade de așteptare legate automat de tratament;
+  - lista de verificare a biosecurității (AD10) și contul medicului veterinar;
+  - politica restricției automate la suspiciune de boală (ce oprește, cât durează) — de validat cu medicul veterinar;
+  - identificarea comenzilor afectate de un incident și anunțarea clienților.
+
 - [ ] Sarcini (13.12.2026), după pasul 3:
   - generarea automată din reguli, de exemplu documentul care expiră → sarcină pentru gospodar, sau jurnalul întârziat →
     sarcină pentru managerul local;
@@ -16,7 +23,7 @@ _Ultima actualizare: 12 decembrie 2026_
 
 - [ ] (13.12.2026) VAMA: `requireRole` lasă încă adminul prin gărzile altor roluri (acțiunile gospodarului); de trecut pe capabilități. Capabilități mai fine (per ID AD) odată cu fiecare modul.
 
-- [ ] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. ✅ capabilități VAMA per funcție (13.12.2026); 2. facturarea onorariului ECORATE către gospodărie (SC-041); 3. sarcini și aprobări unificate; 4. registrul de incidente + restricții veterinare; 5. aprovizionare reală; 6. hartă reală în Admin; 7. analize și continuitate — aprobat de fondator (13.12.2026), în lucru în această ordine.
+- [ ] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. ✅ capabilități VAMA per funcție (13.12.2026); 2. ✅ facturarea onorariului ECORATE către gospodărie (SC-041); 3. ✅ sarcini și aprobări unificate; 4. ✅ registrul de incidente + restricții veterinare; 5. aprovizionare reală; 6. hartă reală în Admin; 7. analize și continuitate — aprobat de fondator (13.12.2026), în lucru în această ordine.
 
 - [ ] (09.12.2026) C06: termenele sesizărilor (P1 4 h, P2 24 h, P3 72 h, P4 7 zile) — de validat de fondator; asistent AI cu transfer către om; atașamente; coada managerului local; roluri medic veterinar / financiar (ADR-025).
 - [x] (10.12.2026) C07: momentul rezumatului săptămânal — decis: automat după ultima îngrijire a săptămânii, parțial la cerere.
@@ -167,7 +174,7 @@ _Ultima actualizare: 12 decembrie 2026_
 
 ## De configurat (Vercel / servicii)
 
-- [ ] Deploy-urile de previzualizare Vercel eșuează la #196 și #197 (13.12.2026), deși CI-ul și producția trec cu același
+- [ ] Deploy-urile de previzualizare Vercel eșuează la #196, #197 și #198 (13.12.2026), deși CI-ul și producția trec cu același
       cod. Cauza e în jurnalul Vercel (`vercel inspect … --logs`), pe care Claude nu îl poate citi din sesiune; de verificat
       variabilele de mediu Preview.
 - [x] **GitHub Actions blocat de facturare** (13 dec. 2026, rezolvat de fondator în aceeași zi): după mutarea în PUIIMEI-RO, job-urile nu pornesc („payments

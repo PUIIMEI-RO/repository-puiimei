@@ -13,7 +13,7 @@
  * Fișier pur, fără importuri la rulare (folosit în teste, pe server și în MASTER).
  */
 
-export type AdminModule = "AD01" | "AD02" | "AD03" | "AD04" | "AD05" | "AD06" | "AD07" | "AD08" | "AD09" | "AD11" | "AD12" | "AD13" | "AD14" | "AD16" | "AD17" | "AD18";
+export type AdminModule = "AD01" | "AD02" | "AD03" | "AD04" | "AD05" | "AD06" | "AD07" | "AD08" | "AD09" | "AD10" | "AD11" | "AD12" | "AD13" | "AD14" | "AD16" | "AD17" | "AD18";
 
 export const ADMIN_CAPS = {
   "admin.panou": { module: "AD01", label: "Intrarea în panoul Admin și notificările proprii", ops: "citire" },
@@ -37,6 +37,8 @@ export const ADMIN_CAPS = {
   "admin.livrari.scriere": { module: "AD08", label: "Livrări: prelungiri, ture, zone de livrare", ops: "scriere" },
   "admin.aprovizionare.citire": { module: "AD09", label: "Furaje: necesar pe lot, spații de depozitare", ops: "citire" },
   "admin.aprovizionare.scriere": { module: "AD09", label: "Furaje: spații de depozitare, aprovizionare", ops: "scriere" },
+  "admin.sanitar.citire": { module: "AD10", label: "Sanitar-veterinar: restricțiile active și istoricul lor", ops: "citire" },
+  "admin.sanitar.scriere": { module: "AD10", label: "Sanitar-veterinar: impunerea și ridicarea restricțiilor (cu actul veterinar)", ops: "scriere" },
   "admin.sarcini.citire": { module: "AD11", label: "Sarcini și aprobări: panoul sarcinilor, coada unificată de aprobări", ops: "citire" },
   "admin.sarcini.scriere": { module: "AD11", label: "Sarcini: creare, atribuire, verificare, anulare", ops: "scriere" },
   "admin.incidente.citire": { module: "AD12", label: "Sesizări, reclamații, calitate", ops: "citire" },
@@ -105,6 +107,7 @@ export const ADMIN_NAV_CAPS: Record<string, AdminCap> = {
   "/admin/preturi": "admin.financiar.citire",
   "/admin/onorarii": "admin.financiar.citire",
   "/admin/sarcini": "admin.sarcini.citire",
+  "/admin/incidente": "admin.incidente.citire",
   "/admin/aprobari": "admin.sarcini.citire",
   "/admin/zone": "admin.livrari.citire",
   "/admin/interes": "admin.inrolare.citire",

@@ -120,3 +120,13 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 - Responsabilul (gospodar, manager) acționează doar pe sarcinile atribuite lui. Serverul verifică atribuirea.
 - Doar supervizorul (adminul) poate face aceste acțiuni: acceptă, respinge, anulează, redeschide.
 - Respingerea, blocarea și anularea cer motiv.
+
+## Incidente și restricții (13.12.2026, pasul 4)
+- Două capabilități noi (AD10), deci catalogul are acum 34:
+  - `admin.sanitar.citire`: restricțiile active și istoricul lor (`/admin/incidente/restrictii`);
+  - `admin.sanitar.scriere`: impunerea și ridicarea restricțiilor (ridicarea cere actul veterinar).
+- Registrul central de incidente folosește capabilitățile existente `admin.incidente.citire/scriere`.
+- Profilurile: `operational` le are pe amândouă; `financiar` și `citire` au doar citirea.
+- Gărzile restricțiilor sunt pe server, nu în interfață: crearea turei și ridicarea coletului (livrare), pornirea
+  țarcului (populare), rezervarea locurilor și coșul (precomenzi).
+- Gospodarul raportează doar pentru gospodăria lui; lotul trebuie să fie al gospodăriei (verificat pe server).

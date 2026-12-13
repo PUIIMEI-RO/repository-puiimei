@@ -324,3 +324,16 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Paginile responsabililor: `/cont/manager/sarcini` și `/cont/gospodar/sarcini`. Primesc și notificare în aplicație.
 - MASTER nu primește sarcini operaționale: Adminul operează integral, iar MASTER rămâne la structură.
 - Turnul ICA v10 adaugă tabelul `control.tasks`, aditiv.
+
+## Registrul de incidente și restricții sanitar-veterinare (13.12.2026, Claude)
+- Pasul 4 din ordinea aprobată (AD12 + AD10).
+- Incidentele gospodăriei (`lib/incidents.ts`): 10 categorii, gravitate (critică / majoră / minoră), număr anual
+  `INC-AAAA-NNNNN`, stări raportat → în analiză → măsuri → închis, cu istoric. Cauza e obligatorie înainte de măsuri;
+  închiderea cere măsură și rezultat. Măsurile devin sarcini (`regula:incident:…`).
+- Registrul central normalizează patru surse: incidentele gospodăriilor, sesizările, incidentele echipamentelor și
+  cele din livrări. Nu le copiază: citește fiecare colecție.
+- Restricțiile: 5 tipuri, fiecare cu efectele lui (livrare, populare, rezervări). Pe gospodărie, lot sau țarcuri.
+  Ridicarea cere motiv și actul veterinar; perioada de așteptare expiră singură.
+- Decizie de precauție (de validat cu medicul veterinar): suspiciunea de boală pune automat restricția preventivă.
+- Gărzi pe server în livrare, pornirea țarcurilor și rezervări; restricțiile active apar urgent în „De făcut azi”.
+- Turnul ICA v11 adaugă `productie.farm_incidents` și `productie.vet_restrictions`, aditiv.

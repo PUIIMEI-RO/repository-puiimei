@@ -205,6 +205,7 @@ export default async function FarmerDashboard({ searchParams }: PageProps<"/cont
             { label: "Livrări", href: `/cont/gospodar${q}#ture`, note: nextTour ? `tura ${nextTour.code}` : "ture și colete" },
             { label: "Legislație", href: "/cont/gospodar/legislatie", note: "reguli și noutăți" },
             { label: "Sarcini", href: "/cont/gospodar/sarcini", note: "de la companie" },
+            { label: "Incident", href: "/cont/gospodar/incidente", note: "raportează o problemă" },
           ]}
         />
         <CareToday lots={care} journalHref={`/cont/gospodar/jurnal${user.role === "admin" ? `?gospodarie=${farm.slug}` : ""}`} readOnly={user.role === "admin"} />
