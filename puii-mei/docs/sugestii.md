@@ -27,7 +27,7 @@ _Ultima actualizare: 12 decembrie 2026_
   - depozitele temporare de furaje ca locații de stoc și transportul grupat;
   - harta furnizorilor și a gospodăriilor de aprovizionat (cu pasul 6);
   - trimiterea comenzii către furnizor (e-mail / PDF) și încărcarea facturii furnizorului;
-  - termenele de valabilitate ale loturilor de furaj (ML08.04).
+  - ~~termenele de valabilitate ale loturilor de furaj (ML08.04)~~ — nu se aplică (decizia fondatorului, 13.12.2026: furajul e necesarul exact al unui ciclu, adus pe fiecare țarc la începutul ciclului; nu are cum să expire).
 
 - [ ] Incidente și restricții (13.12.2026), după pasul 4:
   - ✅ raportarea incidentelor de către managerul local, din teren (13.12.2026);
@@ -69,7 +69,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] (12.12.2026) Chatul ChatGPT cu linkurile `6b1da0d4…` și `6b1db035…` dă eroare 503 — necopiat (probabil chatul 04).
 - [ ] (12.12.2026) Dashboard Master: M04 (574 funcționalități) prezentat de ChatGPT, așteaptă validarea fondatorului.
 - [ ] (12.12.2026) Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
-- [ ] (12.12.2026) Furaj cumpărat integral la start, livrat în 2 tranșe prin depozitul temporar (pornire + ~ziua 35): spațiu în gospodărie ~480 kg în loc de ~900 kg / 120 pui.
+- [x] (12.12.2026) ~~Furaj livrat în 2 tranșe prin depozitul temporar~~ — decis de fondator (13.12.2026): aprovizionarea se face pe fiecare țarc, la începutul ciclului, cu tot necesarul.
 - [ ] (12.12.2026) Curățarea branch-urilor (140, regula „sub 10”) — doar cu aprobarea fondatorului.
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).

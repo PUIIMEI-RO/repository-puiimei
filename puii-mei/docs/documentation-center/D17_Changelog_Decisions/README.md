@@ -396,3 +396,9 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Comenzile au un tip nou de linie: „Așternut” (kg).
 - Turn ICA v14: tabelul `productie.supply_movements`.
 - Decizie: furajele rămân în stocul lor pe țarc. Stocul nou e la nivel de gospodărie, nu de țarc.
+
+## Furajele: o aprovizionare pe țarc, fără expirare; puii ies din stoc la pornire (13.12.2026)
+- **Decizia fondatorului:** „Furajele sunt cantitatea necesară pentru un ciclu de creștere și nu au cum să expire. Aprovizionarea se face pe fiecare țarc în parte la începutul ciclului.”
+  - ML08.04 (termene de valabilitate) nu se implementează.
+  - Varianta livrării în două tranșe prin depozitul temporar e abandonată.
+- Pornirea țarcului scade automat din stocul gospodăriei puii așezați (`penStartUsage`), doar dacă stocul îi acoperă integral. Altfel nu scade nimic, iar țarcul pornește oricum.
