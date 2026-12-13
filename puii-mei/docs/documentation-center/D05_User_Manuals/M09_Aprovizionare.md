@@ -49,3 +49,8 @@ Rutele: `/cont/gospodar/furaje`, `/admin/furaje`, `/master/furaje`.
   în stocul țarcului (trasabilitate comandă → lot furaj → țarc → lot pui); neconformități notate.
 - Situația centralizată: planificate, confirmate, în transport, recepționate, restante, neconforme, valoare estimată;
   stocul live pe lot și pierderile pe motiv.
+
+## Stocul de pui, așternut și materiale (13.12.2026)
+- Comenzile pot avea acum și linii de **așternut** (în kg), pe lângă furaje, pui de o zi și materiale.
+- La recepție, liniile care nu sunt furaje intră în stocul gospodăriei. Furajele intră, ca până acum, în stocul țarcului.
+- Admin › Aprovizionare arată stocul și pierderile pe fiecare gospodărie. Ieșirile le declară gospodarul.

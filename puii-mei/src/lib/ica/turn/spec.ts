@@ -118,6 +118,8 @@ export const TABLES: TableSpec[] = [
   { collection: "feed-storage", table: "productie.feed_storage", cols: [] },
   { collection: "feed-exceptions", table: "productie.feed_exceptions", cols: [t("lotCode")] },
   { collection: "suppliers", table: "productie.suppliers", cols: [uq(t("code")), t("name"), t("cui"), b("active"), ts("createdAt")] },
+  // v14: stocul gospodăriei pentru pui de o zi, așternut și materiale (intrări din recepție, ieșiri declarate).
+  { collection: "supply-movements", table: "productie.supply_movements", cols: [FARM(), t("item"), t("kind"), n("quantity"), LOT(), t("poNumber"), ts("at")] },
   { collection: "purchase-orders", table: "productie.purchase_orders", cols: [uq(t("number")), FARM(), LOT(), fk(t("supplierId"), "productie.suppliers"), t("status"), d("expectedOn"), ts("createdAt"), t("createdBy")] },
   { collection: "auth-sessions", table: "control.auth_sessions", cols: [t("userId"), ts("expiresAt")] },
   { collection: "auth-challenges", table: "control.auth_challenges", cols: [t("userId"), ts("expiresAt")] },

@@ -21,7 +21,8 @@ _Ultima actualizare: 12 decembrie 2026_
   - poziția turelor în curs (fără adresele clienților).
 
 - [ ] Aprovizionare (13.12.2026), după pasul 5:
-  - stoc separat pentru pui de o zi, așternut și materiale (acum doar furajele au stoc pe țarc);
+  - ✅ stoc separat pentru pui de o zi, așternut și materiale (13.12.2026, la nivel de gospodărie);
+  - legarea automată a ieșirii de pui de pornirea țarcului (acum gospodarul o notează);
   - scăderea automată a furajului din jurnalul zilnic (ML08.09) și detectarea consumurilor neobișnuite;
   - depozitele temporare de furaje ca locații de stoc și transportul grupat;
   - harta furnizorilor și a gospodăriilor de aprovizionat (cu pasul 6);

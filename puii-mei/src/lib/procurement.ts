@@ -39,9 +39,9 @@ export function validateSupplier(s: { name: string; kinds: string[]; email?: str
   if (s.phone && !/^[+\d][\d\s.-]{5,}$/.test(s.phone)) throw new Error("Telefonul nu e valid.");
 }
 
-export const LINE_KINDS = { furaje: "Furaje", pui: "Pui de o zi", materiale: "Materiale" } as const;
+export const LINE_KINDS = { furaje: "Furaje", pui: "Pui de o zi", asternut: "Așternut", materiale: "Materiale" } as const;
 export type LineKind = keyof typeof LINE_KINDS;
-export const LINE_UNIT: Record<LineKind, "kg" | "buc"> = { furaje: "kg", pui: "buc", materiale: "buc" };
+export const LINE_UNIT: Record<LineKind, "kg" | "buc"> = { furaje: "kg", pui: "buc", asternut: "kg", materiale: "buc" };
 
 export interface PoLine {
   id: string;

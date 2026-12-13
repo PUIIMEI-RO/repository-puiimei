@@ -389,3 +389,10 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Teritoriul e verificat pe server (`farmsInScope`), iar lotul trebuie să fie al gospodăriei. Gospodarul primește o notificare.
 - Formularul e comun (`components/incidents/IncidentReportForm.tsx`), folosit de gospodar și de manager.
 - Fără tabele noi.
+
+## Stocul de pui, așternut și materiale (13.12.2026, Claude)
+- `lib/supplies.ts` (pur): articolele (pui de o zi în bucăți, așternut în kg, materiale în bucăți), stocul calculat și validarea ieșirilor (fără stoc negativ, motiv obligatoriu la pierdere).
+- Intrările se scriu în tranzacția recepției comenzii (`receivePo`), cu comanda și lotul furnizorului. Ieșirile le declară gospodarul, sub un zăvor pe gospodărie.
+- Comenzile au un tip nou de linie: „Așternut” (kg).
+- Turn ICA v14: tabelul `productie.supply_movements`.
+- Decizie: furajele rămân în stocul lor pe țarc. Stocul nou e la nivel de gospodărie, nu de țarc.

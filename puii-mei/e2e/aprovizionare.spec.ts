@@ -129,6 +129,22 @@ test("comandă pe mandat: aprobată de gospodărie, pe numele ei, recepție în 
   await rf2.getByRole("button", { name: "Înregistrează recepția" }).click();
   await expect(g.locator(`[data-po="${number}"]`)).toHaveAttribute("data-po-status", "receptionata");
 
+  // Materialele recepționate intră în stocul gospodăriei; ieșirile nu pot trece sub zero.
+  await g.goto("/cont/gospodar/furaje#stoc");
+  await expect(g.locator("[data-supply-stock] [data-supply=materiale]")).toHaveAttribute("data-stock", "4");
+  const sfm = g.locator("[data-supply-form]");
+  await sfm.locator("select[name=item]").selectOption("materiale");
+  await sfm.locator("input[name=quantity]").fill("5");
+  await sfm.getByRole("button", { name: "Notează" }).click();
+  await expect(g.getByText(/În stoc sunt doar 4 buc/)).toBeVisible();
+  await g.locator("[data-supply-form] select[name=item]").selectOption("materiale");
+  await g.locator("[data-supply-form] input[name=quantity]").fill("3");
+  await g.locator("[data-supply-form]").getByRole("button", { name: "Notează" }).click();
+  await expect(g.getByText("Mișcarea a fost înregistrată.")).toBeVisible();
+  await expect(g.locator("[data-supply-stock] [data-supply=materiale]")).toHaveAttribute("data-stock", "1");
+  await a.goto("/admin/aprovizionare");
+  await expect(a.locator(`[data-supply-farm="${FARM}"] [data-supply=materiale]`)).toHaveAttribute("data-stock", "1");
+
   // Plata o face gospodăria, din contul ei; se notează doar referința.
   const pay = g.locator(`[data-po="${number}"] [data-po-paid-form]`);
   await pay.locator("input[name=date]").fill(inDays(0));

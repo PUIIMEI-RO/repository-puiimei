@@ -10,7 +10,9 @@ import { requireUser } from "@/server/session";
 import { PoView } from "@/components/procurement/PoView";
 import { lotPens } from "@/lib/growth";
 import { posOfFarm } from "@/server/procurement";
-import { movePoFarmerAction, movementAction, paidPoFarmerAction, receivePoFarmerAction, receptionAction, storageAction } from "./actions";
+import { movePoFarmerAction, movementAction, paidPoFarmerAction, receivePoFarmerAction, receptionAction, storageAction, supplyOutflowAction } from "./actions";
+import { farmSupplyStock, supplyMovesOf } from "@/server/supplies";
+import { SUPPLY_ITEMS, SUPPLY_LOSS_KINDS, SUPPLY_MOVE_LABEL } from "@/lib/supplies";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Furaje", robots: { index: false, follow: false } };
@@ -25,7 +27,7 @@ export default async function FeedPage({ searchParams }: PageProps<"/cont/gospod
   if (!farm) return <Container className="py-8"><p>Contul nu e legat de o gospodărie.</p></Container>;
   const lots = (await lotRepository.byFarm(farm.slug, { all: true })).filter((l) => ["precomenzi-deschise", "in-crestere"].includes(lotStatus(l)) || (l.closed && lotStatus(l) !== "livrat"));
   const views = await Promise.all(lots.map(async (l) => ({ lot: l, view: await lotFeedView(l) })));
-  const [storage, pos] = await Promise.all([storageOf(farm.slug), posOfFarm(farm.slug)]);
+  const [storage, pos, supplies, supplyMoves] = await Promise.all([storageOf(farm.slug), posOfFarm(farm.slug), farmSupplyStock(farm.slug), supplyMovesOf(farm.slug)]);
   const openPos = pos.filter((p) => p.status !== "anulata" && (p.status !== "receptionata" || !p.paidByFarm));
   const pensOf = new Map(lots.map((l) => [l.code, Array.from({ length: lotPens(l) }, (_, i) => i + 1)]));
   return (
@@ -47,6 +49,40 @@ export default async function FeedPage({ searchParams }: PageProps<"/cont/gospod
         </p>
         {openPos.map((p) => <PoView key={p.id} po={p} role="gospodar" pens={p.lotCode ? (pensOf.get(p.lotCode) ?? []) : []} actions={{ move: movePoFarmerAction, receive: receivePoFarmerAction, paid: paidPoFarmerAction }} />)}
         {!openPos.length && <p className="text-sm text-slate-500" data-no-pos>Nicio comandă în curs.</p>}
+      </section>
+
+      <section id="stoc" className="scroll-mt-6 rounded-xl bg-white p-4 ring-1 ring-slate-200" data-supply-stock>
+        <h2 className="font-semibold">Pui, așternut și materiale</h2>
+        <p className="text-sm text-slate-600">Intră în stoc la recepția comenzii. Când le folosiți (sau se pierd), notați aici; stocul nu poate scădea sub zero.</p>
+        <table className="mt-2 w-full text-sm">
+          <thead><tr className="text-left text-xs text-slate-500"><th>Articol</th><th>Intrat</th><th>Folosit</th><th>Pierdut</th><th>În stoc</th></tr></thead>
+          <tbody>
+            {supplies.map((s) => (
+              <tr key={s.item} data-supply={s.item} data-stock={s.stock}>
+                <td>{SUPPLY_ITEMS[s.item].label}</td><td>{s.received} {SUPPLY_ITEMS[s.item].unit}</td><td>{s.used}</td><td>{s.lost}</td><td className="font-semibold">{s.stock} {SUPPLY_ITEMS[s.item].unit}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <form action={supplyOutflowAction} className="mt-3 flex flex-wrap items-end gap-2 text-sm" data-supply-form>
+          <label>Articol<select name="item" className={`${input} ml-1`}>{Object.entries(SUPPLY_ITEMS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></label>
+          <label>Ce<select name="kind" className={`${input} ml-1`}><option value="folosire">Folosire</option><option value="pierdere">Pierdere</option></select></label>
+          <label>Cantitate<input name="quantity" inputMode="decimal" required className={`${input} ml-1 w-20`} /></label>
+          <label>Motivul pierderii<select name="lossKind" className={`${input} ml-1`} defaultValue=""><option value="">—</option>{Object.entries(SUPPLY_LOSS_KINDS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+          <label>Lotul<select name="lotCode" className={`${input} ml-1`} defaultValue=""><option value="">—</option>{lots.map((l) => <option key={l.code} value={l.code}>{l.code}</option>)}</select></label>
+          <input name="note" placeholder="Observații (opțional)" className={input} />
+          <button className="rounded-lg bg-slate-900 px-3 py-1.5 text-white">Notează</button>
+        </form>
+        {supplyMoves.length > 0 && (
+          <details className="mt-3 text-sm">
+            <summary className="cursor-pointer text-slate-600">Ultimele mișcări</summary>
+            <ul className="mt-1 space-y-1">
+              {supplyMoves.slice(0, 20).map((m) => (
+                <li key={m.id} data-supply-move={m.kind}>{new Date(m.at).toLocaleDateString("ro-RO", { timeZone: "Europe/Bucharest" })} · {SUPPLY_ITEMS[m.item].label}: {SUPPLY_MOVE_LABEL[m.kind].toLowerCase()} {m.quantity} {SUPPLY_ITEMS[m.item].unit}{m.poNumber ? ` · ${m.poNumber}` : ""}{m.lossKind ? ` · ${SUPPLY_LOSS_KINDS[m.lossKind]}` : ""}{m.note ? ` · ${m.note}` : ""}</li>
+              ))}
+            </ul>
+          </details>
+        )}
       </section>
 
       <section className="rounded-xl bg-white p-4 ring-1 ring-slate-200" data-feed-storage>
