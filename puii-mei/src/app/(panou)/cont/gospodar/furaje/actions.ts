@@ -18,7 +18,7 @@ const PAGE = "/cont/gospodar/furaje";
 const kgToGrams = (v: FormDataEntryValue | null) => Math.round(Number(String(v ?? "").replace(",", ".")) * 1000);
 
 async function lotFor(fd: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.aprovizionare.scriere" });
   const lot = await lotRepository.byCode(String(fd.get("lotCode") ?? ""), { all: true });
   if (!lot || !canManageFarm(user, lot.farmSlug)) throw new Error("Neautorizat");
   return { user, lot };

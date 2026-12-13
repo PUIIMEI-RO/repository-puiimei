@@ -11,7 +11,7 @@ const BACK = "/cont/gospodar/securitate";
 const go = (q: string) => redirect(`${BACK}?${q}`);
 
 async function account() {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.panou" });
   if (user.id === ENV_ADMIN_ID) go(`eroare=${encodeURIComponent("Contul de administrator din variabilele de mediu nu poate avea cod de confirmare.")}`);
   return user;
 }

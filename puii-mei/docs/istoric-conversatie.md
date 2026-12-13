@@ -166,3 +166,8 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - #201 unit.
 - Pasul 7: `/admin/analize` (indicatori din date reale, filtre, comparație, CSV) și `/admin/pregatire` (11 criterii pe
   gospodărie, blocaje critice, intervenții prioritare). Ordinea aprobată de fondator (pașii 1–7) e completă.
+
+### 13.12.2026 — #202 unit; VAMA: adminul fără trecere implicită
+- #202 unit („Uneste unde e nevoie si continua”). Celelalte PR-uri deschise sunt documente de coordonare mai vechi (#49–#63), lăsate neatinse.
+- `requireRole` nu mai lasă adminul prin gărzile gospodarului / managerului. Trecerile permise cer capabilitate și sunt
+  fixate în test (D12). Declarațiile gospodarului și constatările managerului rămân ale lor.

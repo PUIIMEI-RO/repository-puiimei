@@ -15,7 +15,7 @@ function walk(dir: string): string[] {
   });
 }
 const files = walk(ADMIN_DIR).filter((f) => /\.(ts|tsx)$/.test(f));
-const capsIn = (src: string) => [...src.matchAll(/requireAdmin(?:Page|Cap)\("([^"]+)"/g)].map((m) => m[1]);
+const capsIn = (src: string) => [...src.matchAll(/(?:requireAdmin(?:Page|Cap)\(|\{ admin: )"([^"]+)"/g)].map((m) => m[1]);
 
 test("MASTER are toate capabilitățile; alte roluri niciuna", () => {
   assert.equal(adminCapsOf({ role: "admin", master: true, adminProfile: "citire" }).size, ALL_ADMIN_CAPS.length);
@@ -72,6 +72,25 @@ test("fiecare server action Admin cere o capabilitate (fără requireAdmin() / r
     }
   }
   assert.ok(guarded >= 57, `acțiuni păzite: ${guarded}`);
+});
+
+test("adminul intră în acțiunile altor roluri doar cu capabilitate declarată (lista aprobată)", () => {
+  const CONT_DIR = join(GOSP_DIR, "..");
+  const crossings: Record<string, string[]> = {};
+  for (const f of walk(CONT_DIR).filter((x) => /actions\.ts$/.test(x))) {
+    const src = readFileSync(f, "utf8");
+    // Nicio gardă nu mai trece adminul implicit: requireRole fără { admin } îl refuză.
+    for (const m of src.matchAll(/requireRole\(\[[^\]]*\](?:, \{ admin: "([^"]+)" \})?\)/g)) if (m[1]) (crossings[relative(CONT_DIR, f)] ??= []).push(m[1]);
+  }
+  const uniq = Object.fromEntries(Object.entries(crossings).map(([k, v]) => [k, [...new Set(v)].sort()]));
+  assert.deepEqual(uniq, {
+    "gospodar/documente-actions.ts": ["admin.documente.scriere", "admin.financiar.scriere"],
+    "gospodar/furaje/actions.ts": ["admin.aprovizionare.scriere"],
+    "gospodar/livrari-actions.ts": ["admin.livrari.scriere"],
+    "gospodar/loturi-actions.ts": ["admin.loturi.scriere"],
+    "gospodar/securitate-actions.ts": ["admin.panou"],
+    "gospodar/teren-actions.ts": ["admin.gospodarii.scriere"],
+  });
 });
 
 test("toate capabilitățile folosite există și fiecare capabilitate e folosită de cel puțin o gardă", () => {

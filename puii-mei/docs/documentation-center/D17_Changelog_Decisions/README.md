@@ -367,3 +367,10 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Decizie: metodologia de pregătire e propusă de Claude și marcată ca atare; MASTER o aprobă (nu există încă ecranul de
   aprobare — în sugestii).
 - Fără tabele noi.
+
+## VAMA: adminul nu mai trece implicit prin gărzile altor roluri (13.12.2026, Claude)
+- `requireRole` cere acum capabilitatea de admin declarată pe fiecare acțiune; fără ea, adminul e refuzat.
+- Decizie: declarațiile gospodarului (îngrijire, jurnal, spațiu de furaje, decizia de cumpărare, predarea coletului) și
+  constatările managerului nu mai pot fi făcute de admin în locul lor. Separarea sarcinilor se aplică și regula „ECORATE nu e intermediar”.
+- Fără tabele noi; lista trecerilor permise e fixată în `admin-caps.test.ts`.
+

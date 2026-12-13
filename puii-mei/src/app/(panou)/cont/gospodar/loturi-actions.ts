@@ -64,7 +64,7 @@ function validate(d: ReturnType<typeof readLot>) {
 
 /** Lot nou (gospodarul pentru gospodăria lui, adminul pentru oricare). */
 async function createLotAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.loturi.scriere" });
   const farmSlug = String(formData.get("farmSlug") ?? "");
   if (!canManageFarm(user, farmSlug)) throw new Error("Neautorizat");
   const data = readLot(formData);
@@ -92,7 +92,7 @@ async function createLotAction__impl(formData: FormData) {
 
 /** Modificarea unui lot: număr de păsări, date, închidere / redeschidere pentru precomenzi. */
 async function updateLotAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.loturi.scriere" });
   const code = String(formData.get("code") ?? "");
   const lot = await lotRepository.byCode(code, { all: true });
   if (!lot || !canManageFarm(user, lot.farmSlug)) throw new Error("Neautorizat");
@@ -164,7 +164,7 @@ async function decideLotAction__impl(formData: FormData) {
  * (40 de precomenzi) și în fereastra de 7 zile de la primul țarc al lotului.
  */
 async function startPenAction__impl(formData: FormData) {
-  const user = await requireRole(["gospodar"]);
+  const user = await requireRole(["gospodar"], { admin: "admin.loturi.scriere" });
   const lot = await lotRepository.byCode(String(formData.get("code") ?? ""), { all: true });
   if (!lot || !canManageFarm(user, lot.farmSlug)) throw new Error("Neautorizat");
   const n = Number(formData.get("pen"));
