@@ -7,6 +7,8 @@ _Ultima actualizare: 12 decembrie 2026_
 
 ## De construit (etapele următoare)
 
+- [ ] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. capabilități VAMA per funcție; 2. facturarea onorariului ECORATE către gospodărie (SC-041); 3. sarcini și aprobări unificate; 4. registrul de incidente + restricții veterinare; 5. aprovizionare reală; 6. hartă reală în Admin; 7. analize și continuitate — de aprobat de fondator.
+
 - [ ] (09.12.2026) C06: termenele sesizărilor (P1 4 h, P2 24 h, P3 72 h, P4 7 zile) — de validat de fondator; asistent AI cu transfer către om; atașamente; coada managerului local; roluri medic veterinar / financiar (ADR-025).
 - [x] (10.12.2026) C07: momentul rezumatului săptămânal — decis: automat după ultima îngrijire a săptămânii, parțial la cerere.
 - [ ] (10.12.2026) C07: pragul de escaladare a mesajelor critice necitite; momentul preanunțului; validarea juridică a acordului comercial și a canalelor esențiale; notificările push (VAPID) (ADR-026).
