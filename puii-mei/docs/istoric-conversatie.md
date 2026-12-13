@@ -123,3 +123,14 @@ CP-GC01-20261208: G 9/9, C01 31/31; clarificări G05 14 circuit/fără GPS zilni
 ## Actualizare CP-GC08 — 09.12.2026
 G01–G09 și C01–C08 validate; baseline-ul nou prevalează prospectiv. G05 rotație numerică 14→1, C04 avans proporțional și sold per livrare; C05 GPS/temperatură fiecare stop, C06–C08 conform baseline.
 [Baseline integral](architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](documentation-center/D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## Checkpoint Claude — 12.12.2026
+Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint, 326/326 unitare). Blocaj: inventarul AD01–AD18 / REC 36/36 lipsește. Propuneri deschise: fereastră de sacrificare 60–65, furaj în 2 tranșe, curățare branch-uri. Vezi [recepția](architecture/CP-CLAUDE-RECEPTIE-ADMIN-DESKTOP-20261212.md).
+
+### 12.12.2026 (seara) — Copie integrală chat ChatGPT Admin
+- Transcriere 99 mesaje + inventare AD02–AD18, REC, ICA, VAMA, CON, AD-D în `docs/architecture/admin-inventory/`, verificate SHA-256 (`chat-chatgpt-admin-20261212/VERIFICARE.md`). AD01 lipsește (alt chat). PR #186, fără merge.
+
+### 12.12.2026 (noaptea) — Toate chaturile ChatGPT copiate
+- 10 din 11 chaturi extrase integral în `docs/architecture/chatgpt-chats/` (+ `DECIZII-FONDATOR.md`); ML01–ML12 (481), MZ01–MZ12 (915), AD01 (80) în inventare. Chatul `6b1da0d4…` dă 503. Lipsesc listele ID cu ID pentru Client și Gospodar. PR #186, fără merge.
+- 12.12.2026 22:xx: încă 7 chaturi copiate (d01–d07), inclusiv „Panou client Puii Mei” cu Gospodar G01–G09 și Client C01–C08 validate. 17/18 linkuri copiate; `6b1da0d4…` dă 503.
+- 12.12.2026 23:xx: copiat chatul „Dashboard Master” (M01 100, M02 186, M03 335 validate; M04 574 propus) în `docs/architecture/master-inventory/`. Al doilea link al chatului 04 dă tot 503.

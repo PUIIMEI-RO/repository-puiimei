@@ -262,3 +262,9 @@ CP-GC08-20261209: C02 38, C03 33, C04 34, C05 44, C06 42, C07 38, C08 38; G05 ge
 
 ## E2E în 3 job-uri paralele (13.12.2026, Claude)
 - La cererea fondatorului: durata CI scade de la ~25 la ~10 minute, cu rezervă față de limita de timp (detalii în D14).
+
+## CP-ADMIN-DESKTOP-20261212 — surse, mandat și verificare
+AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12: 481; MZ01–MZ12: 915. Aprobările nu echivalează cu implementare. Inventarele literale pe sub-ID nu sunt integral recuperate; nu le reconstrui/renumerota, păstrează ML10 excluderile originale. Aplică prospectiv deciziile CP-PROD-APR și ECO-MORT: ciclu 60 zile, aprovizionare integrală per țarc, depozite temporare numai furaje, rezervă mortalitate 11% versionată doar în avans. Admin operațional integral; Master exclusiv configurație structurală; VAMA server-side. [Checkpoint verificat](../../architecture/CP-VERIFICARE-20261212.md) · [ML/MZ original](../../architecture/CHECKPOINT-ML-MZ-2026-12-10.md) · [Mandat Admin Desktop original](../../architecture/CP-ADMIN-DESKTOP-20261212.md). Următoarea etapă: Admin Mobile. Fără merge/deploy din mandatul documentar.
+
+## 13.12.2026 — inventare originale recuperate
+Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Admin AD01–AD18, REC, ICA, VAMA, CON, AD-D (`docs/architecture/admin-inventory/`), ML/MZ/G/C (`role-inventory/`), Master M01–M03 (`master-inventory/`), cu transcrierile chaturilor ca sursă. Decizie fondator 13.12.2026: carnea e livrată direct, nu trece prin depozit; AD08 are 67 de cartonașe retrase (389/456 active). [Index Admin](../../architecture/admin-inventory/README.md)
