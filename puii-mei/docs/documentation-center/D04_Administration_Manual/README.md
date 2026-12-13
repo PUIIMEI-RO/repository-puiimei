@@ -66,3 +66,8 @@ Admin › Onorarii ECORATE: facturile de consultanță și administrare către g
 ## Harta operațională (13.12.2026)
 - Admin › Harta operațională (`/admin/harta`): harta rețelei din datele reale ale gospodăriilor, pe straturi și județe.
 - Capabilitatea `admin.comanda.citire` (centrul de comandă, D12). Pașii sunt în M02.
+
+## Analize și pregătire (13.12.2026)
+- Admin › Analize (`/admin/analize`): indicatorii rețelei din date reale, filtre, comparația pe județe / gospodării, raportul CSV.
+- Admin › Pregătire (`/admin/pregatire`): criteriile de pregătire pe gospodărie, blocajele critice, intervențiile prioritare.
+- Capabilitățile noi `admin.analize.citire` (AD15) și `admin.pregatire.citire` (AD18) (D12). Pașii sunt în M02.

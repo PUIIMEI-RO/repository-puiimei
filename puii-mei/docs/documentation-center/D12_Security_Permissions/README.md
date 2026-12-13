@@ -139,3 +139,11 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
 ## Harta operațională (13.12.2026, pasul 6)
 - Fără capabilități noi: `/admin/harta` cere `admin.comanda.citire` (catalogul rămâne 34).
 - Pe hartă apar doar numele publice ale gospodăriilor și localitatea; fără adresele sau pozițiile clienților.
+
+## Analize și pregătire (13.12.2026, pasul 7)
+- Două capabilități noi, deci catalogul are acum 36:
+  - `admin.analize.citire` (AD15): `/admin/analize` și raportul CSV `/admin/analize/raport`;
+  - `admin.pregatire.citire` (AD18): `/admin/pregatire`.
+- Profilurile `operational`, `financiar` și `citire` le au pe amândouă (sunt de citire).
+- Valorile în lei din analize (pagină și CSV) apar doar cu `admin.financiar.citire`.
+- Raportul CSV nu conține date ale clienților; textele care încep cu `=`, `+`, `-` sau `@` sunt neutralizate (fără formule în Excel).

@@ -161,3 +161,8 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - #200 unit.
 - Pasul 6: `/admin/harta`, din date reale, cu straturi (stare, producție, incidente, aprovizionare, livrări), filtru pe
   județ, legendă, listă cu motive și pozițiile de completat.
+
+### 13.12.2026 — Pasul 6 unit (#201), pasul 7: analize și pregătire
+- #201 unit.
+- Pasul 7: `/admin/analize` (indicatori din date reale, filtre, comparație, CSV) și `/admin/pregatire` (11 criterii pe
+  gospodărie, blocaje critice, intervenții prioritare). Ordinea aprobată de fondator (pașii 1–7) e completă.
