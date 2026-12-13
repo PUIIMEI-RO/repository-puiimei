@@ -37,4 +37,4 @@ Audit după migrare (verificat prin API):
 | Neon | OK (13.12) | cheie API nouă în secretul `NEON_API_KEY`; workflow-ul „Verificări infrastructură” (rularea 49093957570) trece |
 | Referințe în cod / documente | actualizate | `scripts/neon/branch-lifecycle.ts` (din `GITHUB_REPOSITORY`), TEAM-WORKFLOW, INFRA-AUTORIZARI, D10, README din rădăcină |
 | Notion | OK (13.12) | linkurile spre GitHub actualizate pe 18 pagini |
-| ChatGPT | la fondator | autorizarea organizației PUIIMEI-RO în conectorul GitHub |
+| ChatGPT | OK (13.12) | fondatorul a autorizat organizația PUIIMEI-RO în conectorul GitHub |
