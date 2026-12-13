@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
-import { randomBytes, randomUUID, scryptSync } from "node:crypto";
+import { createHmac, randomBytes, randomUUID, scryptSync } from "node:crypto";
 import pg from "pg";
 import { completeOtp, latestCode } from "./otp";
 
@@ -7,8 +7,9 @@ import { completeOtp, latestCode } from "./otp";
  * C08 / GC08-18: agenda de adrese versionată și schimbarea e-mailului prin verificare.
  * - o modificare adaugă o versiune (cea veche rămâne); arhivarea nu șterge; comanda își păstrează adresa din contract;
  * - fiecare versiune se reevaluează GEO-80 față de gospodăria comenzii active (în limită / peste limită);
- * - e-mailul se schimbă doar cu parola + codul de pe adresa nouă; adresa altui cont e refuzată; celelalte sesiuni se
- *   închid; intrarea se face apoi cu e-mailul nou. Date sintetice.
+ * - e-mailul se schimbă din cont: parola + codul de pe adresa VECHE, apoi linkul de activare de pe adresa nouă (decizia
+ *   fondatorului, 13.12.2026); adresa altui cont e refuzată; celelalte sesiuni se închid; intrarea se face apoi cu
+ *   e-mailul nou. Date sintetice.
  */
 const url = process.env.DATABASE_URL;
 test.describe.configure({ mode: "serial" });
@@ -88,38 +89,64 @@ test("GC08-18: adresă nouă, versiune nouă cu reevaluare GEO-80, arhivare făr
   expect((await userDoc()).addresses[0].archivedAt, "arhivată, nu ștearsă").toBeTruthy();
 });
 
-test("GC08-18: e-mailul se schimbă doar cu parola + codul de pe adresa nouă; adresa altui cont e refuzată", async ({ browser }) => {
+test("GC08-18: e-mailul se schimbă cu parola + codul de pe adresa veche + linkul de pe adresa nouă", async ({ browser }) => {
   const other = await login(browser, users.me.email); // a doua sesiune, se închide la schimbare
   const box = page.locator("[data-email-change]");
+  const send = () => page.locator("[data-email-change]").getByRole("button", { name: "Trimite codul pe adresa de acum" }).click();
   await box.locator("input[name=email]").fill(users.other.email);
   await box.locator("input[name=password]").fill(PW);
-  await box.getByRole("button", { name: "Trimite codul pe adresa nouă" }).click();
+  await send();
   await expect(page.getByText("Adresa e folosită de alt cont.")).toBeVisible();
 
   await page.locator("[data-email-change] input[name=email]").fill(NEW_EMAIL);
   await page.locator("[data-email-change] input[name=password]").fill("gresita");
-  await page.locator("[data-email-change]").getByRole("button", { name: "Trimite codul pe adresa nouă" }).click();
+  await send();
   await expect(page.getByText("Parola nu e corectă.")).toBeVisible();
   expect((await userDoc()).pendingEmail ?? null).toBeNull();
 
   await page.locator("[data-email-change] input[name=email]").fill(NEW_EMAIL);
   await page.locator("[data-email-change] input[name=password]").fill(PW);
-  await page.locator("[data-email-change]").getByRole("button", { name: "Trimite codul pe adresa nouă" }).click();
-  await expect(page.getByText("Ți-am trimis un cod pe adresa nouă.")).toBeVisible();
-  expect((await userDoc()).email, "până la confirmare rămâne adresa veche").toBe(users.me.email);
+  await send();
+  await expect(page.getByText("Ți-am trimis un cod pe adresa de acum.")).toBeVisible();
+  expect((await userDoc()).pendingEmail).toMatchObject({ email: NEW_EMAIL, stage: "cod" });
 
   await page.locator("[data-email-change] input[name=code]").fill("000000");
-  await page.getByRole("button", { name: "Confirmă adresa nouă" }).click();
+  await page.getByRole("button", { name: "Confirmă codul" }).click();
   await expect(page.getByText(/Cod greșit|expirat/)).toBeVisible();
   await page.locator("[data-email-change] input[name=code]").fill(await latestCode(users.me.id));
-  await page.getByRole("button", { name: "Confirmă adresa nouă" }).click();
-  await expect(page.getByText("E-mailul contului a fost schimbat.")).toBeVisible();
+  await page.getByRole("button", { name: "Confirmă codul" }).click();
+  await expect(page.getByText("Ți-am trimis un link de activare pe adresa nouă.")).toBeVisible();
+  await expect(page.locator("[data-email-stage=link]")).toBeVisible();
+  const pending = (await userDoc()).pendingEmail;
+  expect(pending).toMatchObject({ email: NEW_EMAIL, stage: "link" });
+  expect(JSON.stringify(pending), "doar amprenta linkului se păstrează").not.toMatch(/email-nou\?t=/);
+  expect((await userDoc()).email, "până la activare rămâne adresa veche").toBe(users.me.email);
+
+  // Linkul din e-mail nu se poate citi (outbox-ul păstrează doar trimiterea). Testul pune un link cunoscut, semnat cu
+  // SESSION_SECRET-ul serverului de test, exact cum îl semnează aplicația.
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) throw new Error("SESSION_SECRET lipsește în mediul testelor E2E.");
+  const linkSecret = randomBytes(24).toString("base64url");
+  const linkHash = createHmac("sha256", secret).update(`email-link:${users.me.id}:${linkSecret}`).digest("hex");
+  await db.query(`update documents set data = jsonb_set(data, '{pendingEmail,linkHash}', to_jsonb($2::text)) where collection = 'users' and id = $1`, [users.me.id, linkHash]);
+
+  const anon = await (await browser.newContext()).newPage();
+  await anon.goto(`/cont/email-nou?t=${users.me.id}.gresit`);
+  await expect(anon.locator("[data-email-link-invalid]")).toBeVisible();
+  await anon.goto(`/cont/email-nou?t=${encodeURIComponent(`${users.me.id}.${linkSecret}`)}`);
+  await expect(anon.locator("[data-email-activate]")).toContainText(NEW_EMAIL);
+  expect((await userDoc()).email, "deschiderea linkului nu activează singură adresa").toBe(users.me.email);
+  await anon.getByRole("button", { name: "Activează adresa nouă" }).click();
+  await expect(anon.locator("[data-email-activated]")).toBeVisible();
 
   const u = await userDoc();
   expect(u.email).toBe(NEW_EMAIL);
+  expect(u.pendingEmail ?? null).toBeNull();
   expect(u.contactHistory.at(-1)).toMatchObject({ field: "email", from: users.me.email, to: NEW_EMAIL });
+  await anon.goto(`/cont/email-nou?t=${encodeURIComponent(`${users.me.id}.${linkSecret}`)}`);
+  await expect(anon.locator("[data-email-link-invalid]"), "linkul se folosește o singură dată").toBeVisible();
   await other.goto("/cont/client");
-  await expect(other).toHaveURL(/autentificare/, { timeout: 15_000 }); // cealaltă sesiune s-a închis
+  await expect(other).toHaveURL(/autentificare/, { timeout: 15_000 }); // celelalte sesiuni s-au închis
   const fresh = await login(browser, NEW_EMAIL);
   expect(new URL(fresh.url()).pathname).toBe("/cont/client/setari");
 });

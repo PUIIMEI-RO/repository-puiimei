@@ -423,3 +423,8 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
    ține de proiect. → **Implementat:** `PriceSettings.pricePerKg` (implicit `DEFAULT_PRICE_PER_KG = 36`). Câmpurile
    vechi `marketPricePerKg` / `markupPct` se citesc doar pentru istoric (`priceOf`).
 8–9 (veterinar): încă nedecise. Restul: aproape de lansare.
+
+## Schimbarea e-mailului: cod pe adresa veche, link pe adresa nouă (13.12.2026, Claude)
+- Implementează decizia 4 a fondatorului. Pașii: parola + adresa nouă → cod pe adresa veche → link de activare pe
+  adresa nouă → buton „Activează adresa nouă” (`/cont/email-nou`).
+- `pendingEmail.stage` („cod” / „link”), `linkHash`, `linkExpiresAt`. Fără tabele noi. Detalii de securitate în D12.

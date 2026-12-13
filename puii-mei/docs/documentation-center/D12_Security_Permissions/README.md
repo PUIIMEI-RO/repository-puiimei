@@ -174,3 +174,11 @@ AD01–AD18, REC 36/36, ICA și Admin Desktop aprobate funcțional. ML01–ML12:
   - pagina coletului îi spune adminului că predarea o confirmă gospodarul;
   - paginile de furaje, echipamente și incidente ale gospodarului cer contul legat de gospodărie.
 - Managerul local raportează incidente doar în gospodăriile din comunele lui (verificat pe server). Analiza, măsurile, restricțiile și închiderea rămân la Admin (`admin.incidente.scriere`, `admin.sanitar.scriere`).
+
+## Schimbarea e-mailului clientului (13.12.2026)
+- Decizia fondatorului: cod pe adresa veche, apoi link de activare pe adresa nouă.
+- Pasul 1 cere parola (`reverify`, limită de încercări). Codul de pe adresa veche e o provocare OTP obișnuită.
+- Linkul are forma `/cont/email-nou?t=<userId>.<secret>`. Pe server se păstrează doar amprenta HMAC (`keyedHash("email-link")`),
+  cu expirare la 24 h. La activare amprenta se șterge, deci linkul nu se poate refolosi.
+- Activarea se face cu un buton (POST), nu la deschiderea linkului, ca previzualizarea automată din căsuța de e-mail să nu o declanșeze.
+- La activare: istoric de contact, toate sesiunile închise (rămâne doar cea din care s-a deschis linkul, dacă e a contului), alertă pe adresa veche.

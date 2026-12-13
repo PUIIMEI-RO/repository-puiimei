@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auditNote, auditedAction } from "@/server/audit";
 import { currentSession } from "@/server/session";
 import { revokeAllSessions, revokeSession } from "@/server/auth-sessions";
-import { archiveAddressFor, cancelEmailChange, confirmEmailChange, rectifyContact, requestDeactivation, reverify, saveAddressFor, startEmailChange } from "@/server/account";
+import { archiveAddressFor, cancelEmailChange, confirmOldEmailCode, rectifyContact, requestDeactivation, reverify, saveAddressFor, startEmailChange } from "@/server/account";
 
 const PAGE = "/cont/client/setari";
 const back = (q: string) => redirect(`${PAGE}?${q}`);
@@ -83,13 +83,13 @@ async function archiveAddressAction__impl(fd: FormData) {
   back("adresa=arhivata");
 }
 
-/** C08: schimbarea e-mailului, pasul 1 — parola + codul trimis pe adresa nouă. */
+/** C08: schimbarea e-mailului, pasul 1 — parola + codul trimis pe adresa veche (decizia fondatorului, 13.12.2026). */
 async function startEmailAction__impl(fd: FormData) {
   const { user } = await me();
   if (!(await reverify(user, String(fd.get("password") ?? "")))) back("eroare=parola");
   try {
     await startEmailChange(user, String(fd.get("email") ?? ""));
-    auditNote({ resourceId: user.id, changes: { email: "cod trimis pe adresa nouă" } });
+    auditNote({ resourceId: user.id, changes: { email: "cod trimis pe adresa veche" } });
   } catch (e) {
     back(`eroare=${encodeURIComponent(e instanceof Error ? e.message : "email")}`);
   }
@@ -97,22 +97,22 @@ async function startEmailAction__impl(fd: FormData) {
   back("email=cod");
 }
 
-/** C08: schimbarea e-mailului, pasul 2 — codul primit pe adresa nouă. */
+/** C08: schimbarea e-mailului, pasul 2 — codul de pe adresa veche; pe adresa nouă pleacă linkul de activare. */
 async function confirmEmailAction__impl(fd: FormData) {
-  const { user, session } = await me();
+  const { user } = await me();
   if (fd.get("cancel")) {
     await cancelEmailChange(user);
     revalidatePath(PAGE);
     back("email=anulat");
   }
   try {
-    await confirmEmailChange(user, String(fd.get("code") ?? ""), session.id);
-    auditNote({ resourceId: user.id, changes: { email: "schimbat" } });
+    await confirmOldEmailCode(user, String(fd.get("code") ?? ""));
+    auditNote({ resourceId: user.id, changes: { email: "link de activare trimis pe adresa nouă" } });
   } catch (e) {
     back(`eroare=${encodeURIComponent(e instanceof Error ? e.message : "cod")}`);
   }
   revalidatePath(PAGE);
-  back("email=schimbat");
+  back("email=link");
 }
 
 export const saveAddressAction = auditedAction({ action: "customer.adrese.save", workspace: "customer", resourceType: "adresa", fields: ["label"] }, saveAddressAction__impl);

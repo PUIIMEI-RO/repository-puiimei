@@ -56,7 +56,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] (10.12.2026) C08: valorile sesiunii clientului (12 h / 2 h) — aprobate de fondator (13.12.2026). Rămân deschise: se aplică regula „autentificare la fiecare sesiune” și gospodarilor / managerilor / investitorilor / Adminului? (acum: 14 zile, revocabile); e-mailul platformei trebuie configurat înainte ca clienții să intre (OTP); favorite, temă (ADR-027). Adresele multiple și schimbarea e-mailului: făcute (10.12).
 - [x] (10.12.2026) P8: GC08-07 „refund aprobat” — decis: nu există rambursare; diferențele se scad din restul de plată.
 - [ ] (10.12.2026) P8: GC08-08 integrarea plăților (furnizor, fiscal); GC08-12 asistentul AI pentru sesizări (cost AI, de aprobat).
-- [ ] (11.12.2026) C08: schimbarea e-mailului — decis (13.12.2026): din cont, cod pe adresa veche, apoi link de activare pe adresa nouă. De implementat (acum: cod pe cea nouă + alertă pe cea veche).
+- [x] (11.12.2026) C08: schimbarea e-mailului — decis și implementat (13.12.2026): din cont, cod pe adresa veche, apoi link de activare pe adresa nouă.
 - [ ] (11.12.2026) C08: adresa de livrare — decis (13.12.2026): una singură, cea din precomandă; se poate schimba înainte de sacrificare, în aceleași condiții de km. De implementat (acum: agendă de adrese).
 - [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
 - [ ] (11.12.2026) CP-PROD-APR: verificarea spațiului de furaje și de managerul local (acum doar Adminul); furnizori și prețuri de furaj (A09).

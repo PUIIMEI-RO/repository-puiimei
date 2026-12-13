@@ -25,7 +25,8 @@ const messages: Record<string, string> = {
   "dezactivare=de-procesat": "Cererea a fost înregistrată. O procesăm și te anunțăm.",
   "adresa=salvata": "Adresa a fost salvată.",
   "adresa=arhivata": "Adresa a fost arhivată (nu ștearsă).",
-  "email=cod": "Ți-am trimis un cod pe adresa nouă. Scrie-l mai jos ca să confirmi.",
+  "email=cod": "Ți-am trimis un cod pe adresa de acum. Scrie-l mai jos ca să continui.",
+  "email=link": "Ți-am trimis un link de activare pe adresa nouă. Deschide-l ca să termini schimbarea.",
   "email=schimbat": "E-mailul contului a fost schimbat. Celelalte sesiuni au fost închise.",
   "email=anulat": "Schimbarea e-mailului a fost anulată.",
 };
@@ -91,20 +92,31 @@ export default async function ClientSettingsPage({ searchParams }: PageProps<"/c
 
       <section className={box} data-email-change>
         <h2 className="font-semibold">Schimbă e-mailul</h2>
-        {user.pendingEmail ? (
-          <form action={confirmEmailAction} className="mt-3 space-y-2">
-            <p className="text-sm">Am trimis un cod pe <strong>{user.pendingEmail.email}</strong>. Până la confirmare, contul folosește adresa de acum.</p>
-            <label className="block text-sm">Codul de pe adresa nouă<input name="code" inputMode="numeric" autoComplete="one-time-code" className={input} /></label>
+        {user.pendingEmail?.stage === "link" ? (
+          <form action={confirmEmailAction} className="mt-3 space-y-2" data-email-stage="link">
+            <p className="text-sm">
+              Am trimis un link de activare pe <strong>{user.pendingEmail.email}</strong>. Deschide-l din căsuța nouă de e-mail ca să termini schimbarea.
+              Până atunci, contul folosește adresa de acum.
+            </p>
+            <button name="cancel" value="1" className="rounded-lg px-3 py-2 text-sm ring-1 ring-slate-300">Anulează schimbarea</button>
+          </form>
+        ) : user.pendingEmail ? (
+          <form action={confirmEmailAction} className="mt-3 space-y-2" data-email-stage="cod">
+            <p className="text-sm">
+              Am trimis un cod pe adresa de acum, <strong>{user.email}</strong>. După cod, pe <strong>{user.pendingEmail.email}</strong> primești un link de activare.
+            </p>
+            <label className="block text-sm">Codul de pe adresa de acum<input name="code" inputMode="numeric" autoComplete="one-time-code" className={input} /></label>
             <div className="flex gap-2">
-              <button className={btn}>Confirmă adresa nouă</button>
+              <button className={btn}>Confirmă codul</button>
               <button name="cancel" value="1" className="rounded-lg px-3 py-2 text-sm ring-1 ring-slate-300">Anulează</button>
             </div>
           </form>
         ) : (
           <form action={startEmailAction} className="mt-3 space-y-2">
+            <p className="text-sm text-slate-500">Pașii: cod pe adresa de acum, apoi link de activare pe adresa nouă.</p>
             <label className="block text-sm">Adresa nouă<input name="email" type="email" required className={input} /></label>
             <label className="block text-sm">Parola, pentru confirmare<input name="password" type="password" autoComplete="current-password" required className={input} /></label>
-            <button className={btn}>Trimite codul pe adresa nouă</button>
+            <button className={btn}>Trimite codul pe adresa de acum</button>
           </form>
         )}
       </section>
