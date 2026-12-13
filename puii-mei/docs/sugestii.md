@@ -36,8 +36,8 @@ _Ultima actualizare: 12 decembrie 2026_
   - identificarea comenzilor afectate de un incident și anunțarea clienților.
 
 - [ ] Sarcini (13.12.2026), după pasul 3:
-  - generarea automată din reguli, de exemplu documentul care expiră → sarcină pentru gospodar, sau jurnalul întârziat →
-    sarcină pentru managerul local;
+  - ✅ generarea automată din reguli: documentul care expiră → gospodar; jurnalul întârziat → managerul local (13.12.2026);
+  - alte reguli posibile: comanda de aprovizionare restantă, restricția veterinară care expiră, incidentul fără măsuri;
   - notificări pe e-mail / SMS la atribuire și la escaladare (acum doar în aplicație);
   - calendarul și harta sarcinilor (AD11.006, AD11.021);
   - motivul obligatoriu la respingere în toate fluxurile vechi (AD01.70).

@@ -374,3 +374,12 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   constatările managerului nu mai pot fi făcute de admin în locul lor. Separarea sarcinilor se aplică și regula „ECORATE nu e intermediar”.
 - Fără tabele noi; lista trecerilor permise e fixată în `admin-caps.test.ts`.
 
+## Sarcini generate din reguli (13.12.2026, Claude)
+- `lib/task-rules.ts` (pur) și `server/task-rules.ts`: regulile `doc-expira` și `jurnal-intarziat`.
+- Rulează în jobul zilnic `/api/cron/alerte-documente` și din butonul din Admin › Sarcini.
+- Decizie:
+  - o situație are cel mult o sarcină deschisă (`source = regula:<cod>:<cheie>`);
+  - sarcina se închide automat când situația dispare;
+  - sarcinile manuale nu sunt atinse;
+  - gospodăriile din simulare sunt ignorate.
+- Turn ICA v13: tabelul `control.task_rule_claims` (rezervare atomică: o sarcină nouă pe situație și zi).

@@ -172,3 +172,5 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - `requireRole` nu mai lasă adminul prin gărzile gospodarului / managerului. Trecerile permise cer capabilitate și sunt
   fixate în test (D12). Declarațiile gospodarului și constatările managerului rămân ale lor.
 - #203 unit. Vederea de admin a gospodăriei nu mai arată formularele gospodarului: jurnalul e doar pentru citire, iar coletul are un mesaj în loc de confirmare.
+- #204 unit. Sarcini generate din reguli: documentul care expiră → sarcină pentru gospodar; jurnalul întârziat →
+  sarcină pentru managerul local (sau Admin). Închidere automată; rulare zilnică + buton în Admin › Sarcini. Turn v13.

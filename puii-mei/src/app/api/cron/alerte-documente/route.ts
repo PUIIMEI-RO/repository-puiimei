@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { sendDocumentReminders } from "@/server/document-alerts";
+import { runTaskRules } from "@/server/task-rules";
 import { drain } from "@/server/outbox";
 
 /**
@@ -18,5 +19,7 @@ export async function GET(req: NextRequest) {
   }
   const reminders = await sendDocumentReminders();
   // Mesajele rămase netrimise (eșec temporar al furnizorului) se reiau zilnic, pe lângă reluarea la fiecare trimitere.
-  return NextResponse.json({ ...reminders, outbox: await drain([], { all: true }) });
+  // Sarcinile generate din reguli (documente care expiră, jurnal întârziat), în același job zilnic.
+  const tasks = await runTaskRules();
+  return NextResponse.json({ ...reminders, tasks, outbox: await drain([], { all: true }) });
 }

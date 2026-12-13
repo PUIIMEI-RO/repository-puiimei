@@ -509,6 +509,12 @@ Fiecare colecție e un tabel tipizat într-un compartiment (schemă). Cheile nem
 | lotCode | lot_code | text | productie.lots |
 | requiresVerification | requires_verification | bool |  |
 
+## control.task_rule_claims — colecția `task-rule-claims`
+
+| Cheie JSON | Coloană | Tip | Legătură |
+|---|---|---|---|
+| id | id | text | cheie primară |
+
 ## control.delivery_settings — colecția `livrare`
 
 | Cheie JSON | Coloană | Tip | Legătură |
