@@ -17,7 +17,7 @@ export type AdminModule = "AD01" | "AD02" | "AD03" | "AD04" | "AD05" | "AD06" | 
 
 export const ADMIN_CAPS = {
   "admin.panou": { module: "AD01", label: "Intrarea în panoul Admin și notificările proprii", ops: "citire" },
-  "admin.comanda.citire": { module: "AD01", label: "Centrul de comandă: Astăzi, cifrele zilei, cozile de atenție", ops: "citire" },
+  "admin.comanda.citire": { module: "AD01", label: "Centrul de comandă: Astăzi, cifrele zilei, cozile de atenție, harta operațională", ops: "citire" },
   "admin.gospodarii.citire": { module: "AD02", label: "Gospodării: registru, profil, jurnal, plan măsurat, regim", ops: "citire" },
   "admin.gospodarii.scriere": { module: "AD02", label: "Gospodării: editare, activare, regim, limite, teren verificat", ops: "scriere" },
   "admin.inrolare.citire": { module: "AD02", label: "Înrolare: cereri de parteneriat, cereri de cont, interes", ops: "citire" },
@@ -91,6 +91,7 @@ export function adminCapsOf(actor: { role: string; adminProfile?: string | null;
  */
 export const ADMIN_NAV_CAPS: Record<string, AdminCap> = {
   "/admin/azi": "admin.comanda.citire",
+  "/admin/harta": "admin.comanda.citire",
   "/admin": "admin.comenzi.citire",
   "/admin/loturi": "admin.loturi.citire",
   "/admin/livrari": "admin.livrari.citire",

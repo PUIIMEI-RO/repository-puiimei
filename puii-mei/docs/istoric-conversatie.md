@@ -156,3 +156,8 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - #199 unit.
 - Pasul 5: furnizori, comenzi pe mandat aprobate de gospodărie (cumpărătorul), recepție pe comandă în stocul țarcului,
   plata gospodăriei, stoc live și pierderi pe motiv; turn ICA v12.
+
+### 13.12.2026 — Pasul 5 unit (#200), pasul 6: harta reală în Admin
+- #200 unit.
+- Pasul 6: `/admin/harta`, din date reale, cu straturi (stare, producție, incidente, aprovizionare, livrări), filtru pe
+  județ, legendă, listă cu motive și pozițiile de completat.

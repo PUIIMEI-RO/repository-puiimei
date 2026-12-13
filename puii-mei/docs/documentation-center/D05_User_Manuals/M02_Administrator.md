@@ -214,3 +214,16 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
 - **Stocul** pe lot: necesar, primit, consumat, pierdut, stoc. **Pierderile** apar pe motiv (deteriorat, expirat,
   vărsat, rozătoare).
 - ECORATE nu plătește și nu încasează nimic din aprovizionare.
+
+## Harta operațională (13.12.2026)
+- `/admin/harta` arată fiecare gospodărie pe hartă, colorată după starea ei:
+  - **roșu (critic):** restricție sanitar-veterinară activă sau incident critic deschis;
+  - **portocaliu (atenție):** incident deschis, comandă de aprovizionare restantă sau sarcină restantă;
+  - **verde (în producție):** lot în creștere;
+  - **gri:** activă, fără lot în creștere; **maro:** inactivă sau în integrare.
+- Straturile schimbă ce se vede și cifra de pe punct: starea (numărul de probleme), producția (puii în creștere),
+  incidente și restricții, aprovizionare (comenzi deschise), livrări (colete în ture).
+- Filtrezi pe județ. Sub hartă e aceeași listă, cu motivele fiecărei culori și legătura spre fișa gospodăriei.
+- „Poziții de completat”: gospodăriile care apar doar aproximativ (reședința județului). Poziția exactă vine din
+  planul măsurat aprobat.
+- Harta arată doar gospodăriile, niciodată adresele clienților.
