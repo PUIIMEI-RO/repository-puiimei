@@ -276,3 +276,8 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Consemnată în SC-041 (constituția sistemului), D01, `CLAUDE.md`, planul platformei și istoric; DEC-002 decis,
   DEC-006 și SC-018 parțial decise. Contractul cu clientul (Art. 2) spune explicit cum e plătit consultantul.
 - Verificat: niciun flux din cod nu direcționează plăți către ECORATE (avansul și restul merg în IBAN-ul gospodăriei).
+
+## Inventare validate în main + reconcilierea AD01 (13.12.2026, Claude)
+- #187 unit prin #193, iar #186 închis ca înlocuit. Inventarele validate sunt acum în `main`: AD01–AD18, ML, MZ, G, C, M01–M03.
+- Mandatul CP-ADMIN-DESKTOP, pasul 1: matricea AD01 (`architecture/admin-inventory/reconciliere/AD01-MATRICE.md`):
+  16 IMPLEMENTED, 41 PARTIAL, 23 MISSING din 80. Urmează AD02–AD18 în același format.
