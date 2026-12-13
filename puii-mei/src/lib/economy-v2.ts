@@ -1,7 +1,7 @@
 /**
  * Economia PUII MEI (decizia fondatorului, 29.11.2026; #62 7260494623, specificația din #127; ADR-002):
  * **unitatea universală e lei/kg.** A înlocuit complet formulele procentuale de remunerare (ADR-001, retras).
- * Prețul la client: fix pe sezon = prețul pieței la începutul sezonului + adaos (Admin › Prețuri).
+ * Prețul la client: fix pe sezon, setat direct în Admin › Prețuri (lei / kg).
  *
  * - Participanții sunt plătiți cu un tarif × kg efectiv livrate (compania 3 lei/kg, managerul local 1 leu/kg; restul
  *   rolurilor: tarife de stabilit = `null` ⇒ blochează decontul care depinde de ele, fail closed).

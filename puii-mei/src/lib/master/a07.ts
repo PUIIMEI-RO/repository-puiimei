@@ -11,7 +11,7 @@ export interface A07Lot {
   farm: string;
   season: Season;
   kg: number;
-  /** Prețul fix al sezonului, lei/kg (piața la începutul sezonului + adaos). */
+  /** Prețul fix al sezonului, lei/kg (setat direct în Admin › Prețuri). */
   priceLeiPerKg: number;
   repaymentLeiPerKg: number;
   status: LotStatus;
