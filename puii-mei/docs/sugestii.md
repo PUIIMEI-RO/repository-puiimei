@@ -306,3 +306,10 @@ _Ultima actualizare: 12 decembrie 2026_
 
 ## Actualizare CP-GC01 — 08.12.2026
 Decizii neînchise, vezi §11 [baseline](architecture/CHECKPOINT-G01-G09-C01-2026-12-08.md): legal 100 km/PJ/contract, veterinar rotație/repaus, rată rezervă și refund/decont fracționat, SLA, GIS și GPS/temperatură, retenție. Nu le marca validate.
+
+- [ ] (14.12.2026) Reconcilierea pe toate listele (`docs/architecture/reconciliere/README.md`) propune ordinea următoarelor module:
+  1. panoul managerilor: calendarul sacrificărilor și livrărilor (ML09 / MZ09), analize zonale (MZ10), echipa ML sub MZ (MZ02), activitate și remunerație proprie (ML11 / MZ11), controale programate (MZ04);
+  2. configurările mutate din cod în MASTER (M02 / M03): rezerva de mortalitate, GEO-80, politica de sacrificare, regulile de alocare;
+  3. Admin: registrul bunurilor și mentenanța (AD17), registrul riscurilor și continuitatea (AD18).
+
+  Fără răspuns încă; de stabilit cu fondatorul.

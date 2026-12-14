@@ -40,3 +40,6 @@ Sursă normativă: [Baseline G/C01](../../architecture/CHECKPOINT-G01-G09-C01-20
 ## Actualizare CP-GC08 — 09.12.2026
 C06 P1 siguranță, toate comenzile afectate și blocaj conform procedurii; control autorizat, audit, evaluări G08; C05 temperatură la fiecare stop.
 [Baseline integral](../../architecture/CHECKPOINT-G01-G09-C01-C08-2026-12-09.md) · [Manual](../D03_Operational_Manual/CP-GC08-MANUAL.md) · [Mandat Claude](../../architecture/CLAUDE-MANDAT-G01-G09-C01-C08-2026-12-09.md). Aprobarea funcțională nu este dovadă de implementare/testare/lansare. Fără merge sau deploy.
+
+## Reconcilierea inventarelor validate cu codul (14.12.2026)
+Toate listele validate (Admin AD01–AD18, ML01–ML12, MZ01–MZ12, G01–G09, C01–C08, MASTER M01–M03) sunt legate pe fiecare ID de componentele din cod, pe suprafața rolului: [`architecture/reconciliere/README.md`](../../architecture/reconciliere/README.md). Se regenerează cu `node scripts/docs/reconciliere.mjs` după fiecare modul nou.

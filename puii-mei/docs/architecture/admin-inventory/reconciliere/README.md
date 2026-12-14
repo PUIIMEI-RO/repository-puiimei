@@ -1,3 +1,5 @@
+> **Actualizat 14.12.2026:** pre-clasificarea AD02–AD18 a fost înlocuită de reconcilierea pe toate listele (Admin, manageri, gospodar, client, MASTER): [`../../reconciliere/README.md`](../../reconciliere/README.md), script `scripts/docs/reconciliere.mjs`. Aici rămân matricea manuală AD01 și istoricul de mai jos (13.12.2026); linkurile către matricile AD02–AD18 duc acum în `../../reconciliere/`.
+
 # Reconcilierea Admin Desktop AD01–AD18 cu codul
 
 13.12.2026, Claude Code. Mandatul CP-ADMIN-DESKTOP-20261212: fiecare ID validat e legat de cod, cu status. Este un audit, nu o implementare. Aprobarea funcțională nu dovedește implementarea.
@@ -19,23 +21,23 @@
 | Modul | ID-uri | Atinse în cod | Fără componentă | Absente confirmat | Retrase | Evaluare manuală |
 |---|---:|---:|---:|---:|---:|---|
 | AD01 Centrul de comandă | 80 | 57 (16 impl. + 41 parț.) | 23 | – | – | Parțială |
-| [AD02](AD02-MATRICE.md) Gospodării | 80 | 47 (59%) | 33 | 0 | – | Bună |
-| [AD03](AD03-MATRICE.md) Manageri zonali și locali | 106 | 48 (45%) | 58 | 0 | – | Slabă |
-| [AD04](AD04-MATRICE.md) Țarcuri, loturi și cicluri | 154 | 91 (59%) | 63 | 0 | – | Bună |
-| [AD05](AD05-MATRICE.md) Precomenzi, comenzi și clienți | 210 | 125 (60%) | 85 | 0 | – | Foarte bună |
-| [AD06](AD06-MATRICE.md) Financiar, plăți și decontări | 356 | 202 (57%) | 154 | 0 | – | Parțială |
-| [AD07](AD07-MATRICE.md) Investiții și investitori | 314 | 223 (71%) | 91 | 0 | – | Parțială |
-| [AD08](AD08-MATRICE.md) Logistică și distribuție | 456 | 236 (61%) | 153 | 0 | 67 | Bună (curier) |
-| [AD09](AD09-MATRICE.md) Aprovizionare și stocuri | 536 | 330 (62%) | 206 | 0 | – | Parțială |
-| [AD10](AD10-MATRICE.md) Sanitar-veterinar și biosecuritate | 711 | 330 (46%) | 380 | 1 | – | Slabă |
-| [AD11](AD11-MATRICE.md) Sarcini și automatizări | 712 | 289 (41%) | 422 | 1 | – | Slabă |
-| [AD12](AD12-MATRICE.md) Incidente și sesizări | 755 | 415 (55%) | 338 | 2 | – | Parțială |
-| [AD13](AD13-MATRICE.md) Documente și contracte | 896 | 674 (75%) | 217 | 5 | – | Parțială |
-| [AD14](AD14-MATRICE.md) Comunicare și notificări | 993 | 644 (65%) | 321 | 28 | – | Parțială |
-| [AD15](AD15-MATRICE.md) Analiză și rapoarte | 1149 | 541 (47%) | 601 | 7 | – | Slabă |
-| [AD16](AD16-MATRICE.md) Utilizatori, acces, securitate | 594 | 278 (47%) | 314 | 2 | – | Bună |
-| [AD17](AD17-MATRICE.md) Infrastructură și mentenanță | 1078 | 508 (47%) | 569 | 1 | – | Slabă |
-| [AD18](AD18-MATRICE.md) Pregătire și continuitate | 1228 | 561 (46%) | 664 | 3 | – | Slabă |
+| [AD02](../../reconciliere/AD02-MATRICE.md) Gospodării | 80 | 47 (59%) | 33 | 0 | – | Bună |
+| [AD03](../../reconciliere/AD03-MATRICE.md) Manageri zonali și locali | 106 | 48 (45%) | 58 | 0 | – | Slabă |
+| [AD04](../../reconciliere/AD04-MATRICE.md) Țarcuri, loturi și cicluri | 154 | 91 (59%) | 63 | 0 | – | Bună |
+| [AD05](../../reconciliere/AD05-MATRICE.md) Precomenzi, comenzi și clienți | 210 | 125 (60%) | 85 | 0 | – | Foarte bună |
+| [AD06](../../reconciliere/AD06-MATRICE.md) Financiar, plăți și decontări | 356 | 202 (57%) | 154 | 0 | – | Parțială |
+| [AD07](../../reconciliere/AD07-MATRICE.md) Investiții și investitori | 314 | 223 (71%) | 91 | 0 | – | Parțială |
+| [AD08](../../reconciliere/AD08-MATRICE.md) Logistică și distribuție | 456 | 236 (61%) | 153 | 0 | 67 | Bună (curier) |
+| [AD09](../../reconciliere/AD09-MATRICE.md) Aprovizionare și stocuri | 536 | 330 (62%) | 206 | 0 | – | Parțială |
+| [AD10](../../reconciliere/AD10-MATRICE.md) Sanitar-veterinar și biosecuritate | 711 | 330 (46%) | 380 | 1 | – | Slabă |
+| [AD11](../../reconciliere/AD11-MATRICE.md) Sarcini și automatizări | 712 | 289 (41%) | 422 | 1 | – | Slabă |
+| [AD12](../../reconciliere/AD12-MATRICE.md) Incidente și sesizări | 755 | 415 (55%) | 338 | 2 | – | Parțială |
+| [AD13](../../reconciliere/AD13-MATRICE.md) Documente și contracte | 896 | 674 (75%) | 217 | 5 | – | Parțială |
+| [AD14](../../reconciliere/AD14-MATRICE.md) Comunicare și notificări | 993 | 644 (65%) | 321 | 28 | – | Parțială |
+| [AD15](../../reconciliere/AD15-MATRICE.md) Analiză și rapoarte | 1149 | 541 (47%) | 601 | 7 | – | Slabă |
+| [AD16](../../reconciliere/AD16-MATRICE.md) Utilizatori, acces, securitate | 594 | 278 (47%) | 314 | 2 | – | Bună |
+| [AD17](../../reconciliere/AD17-MATRICE.md) Infrastructură și mentenanță | 1078 | 508 (47%) | 569 | 1 | – | Slabă |
+| [AD18](../../reconciliere/AD18-MATRICE.md) Pregătire și continuitate | 1228 | 561 (46%) | 664 | 3 | – | Slabă |
 | **Total AD02–AD18** | **10328** | **5542** | **4669** | **50** | **67** | |
 
 ## Observații pe module

@@ -1,0 +1,620 @@
+{
+  "generat": "scripts/docs/reconciliere.mjs",
+  "data": "14.12.2026",
+  "grupuri": [
+    {
+      "group": "Admin",
+      "cards": 17,
+      "total": 10328,
+      "partial": 6226,
+      "missingAuto": 3985,
+      "missing": 50,
+      "retras": 67,
+      "noList": []
+    },
+    {
+      "group": "Manager local",
+      "cards": 12,
+      "total": 481,
+      "partial": 246,
+      "missingAuto": 222,
+      "missing": 13,
+      "retras": 0,
+      "noList": []
+    },
+    {
+      "group": "Manager zonal",
+      "cards": 12,
+      "total": 915,
+      "partial": 409,
+      "missingAuto": 485,
+      "missing": 21,
+      "retras": 0,
+      "noList": []
+    },
+    {
+      "group": "Gospodar",
+      "cards": 9,
+      "total": 176,
+      "partial": 97,
+      "missingAuto": 79,
+      "missing": 0,
+      "retras": 0,
+      "noList": [
+        "G01"
+      ]
+    },
+    {
+      "group": "Client",
+      "cards": 8,
+      "total": 298,
+      "partial": 171,
+      "missingAuto": 127,
+      "missing": 0,
+      "retras": 0,
+      "noList": []
+    },
+    {
+      "group": "MASTER",
+      "cards": 3,
+      "total": 621,
+      "partial": 236,
+      "missingAuto": 371,
+      "missing": 14,
+      "retras": 0,
+      "noList": []
+    }
+  ],
+  "cartonase": [
+    {
+      "code": "AD02",
+      "group": "Admin",
+      "total": 80,
+      "partial": 54,
+      "missingAuto": 26,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "AD03",
+      "group": "Admin",
+      "total": 106,
+      "partial": 57,
+      "missingAuto": 49,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "AD04",
+      "group": "Admin",
+      "total": 154,
+      "partial": 93,
+      "missingAuto": 61,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "AD05",
+      "group": "Admin",
+      "total": 210,
+      "partial": 134,
+      "missingAuto": 76,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "AD06",
+      "group": "Admin",
+      "total": 356,
+      "partial": 233,
+      "missingAuto": 123,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "AD07",
+      "group": "Admin",
+      "total": 314,
+      "partial": 232,
+      "missingAuto": 82,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "AD08",
+      "group": "Admin",
+      "total": 456,
+      "partial": 244,
+      "missingAuto": 145,
+      "missing": 0,
+      "retras": 67
+    },
+    {
+      "code": "AD09",
+      "group": "Admin",
+      "total": 536,
+      "partial": 358,
+      "missingAuto": 178,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "AD10",
+      "group": "Admin",
+      "total": 711,
+      "partial": 367,
+      "missingAuto": 343,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "AD11",
+      "group": "Admin",
+      "total": 712,
+      "partial": 419,
+      "missingAuto": 292,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "AD12",
+      "group": "Admin",
+      "total": 755,
+      "partial": 476,
+      "missingAuto": 277,
+      "missing": 2,
+      "retras": 0
+    },
+    {
+      "code": "AD13",
+      "group": "Admin",
+      "total": 896,
+      "partial": 702,
+      "missingAuto": 189,
+      "missing": 5,
+      "retras": 0
+    },
+    {
+      "code": "AD14",
+      "group": "Admin",
+      "total": 993,
+      "partial": 698,
+      "missingAuto": 267,
+      "missing": 28,
+      "retras": 0
+    },
+    {
+      "code": "AD15",
+      "group": "Admin",
+      "total": 1149,
+      "partial": 659,
+      "missingAuto": 483,
+      "missing": 7,
+      "retras": 0
+    },
+    {
+      "code": "AD16",
+      "group": "Admin",
+      "total": 594,
+      "partial": 341,
+      "missingAuto": 251,
+      "missing": 2,
+      "retras": 0
+    },
+    {
+      "code": "AD17",
+      "group": "Admin",
+      "total": 1078,
+      "partial": 546,
+      "missingAuto": 531,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "AD18",
+      "group": "Admin",
+      "total": 1228,
+      "partial": 613,
+      "missingAuto": 612,
+      "missing": 3,
+      "retras": 0
+    },
+    {
+      "code": "ML01",
+      "group": "Manager local",
+      "total": 24,
+      "partial": 15,
+      "missingAuto": 8,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML02",
+      "group": "Manager local",
+      "total": 28,
+      "partial": 17,
+      "missingAuto": 10,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML03",
+      "group": "Manager local",
+      "total": 32,
+      "partial": 13,
+      "missingAuto": 18,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML04",
+      "group": "Manager local",
+      "total": 36,
+      "partial": 14,
+      "missingAuto": 21,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML05",
+      "group": "Manager local",
+      "total": 32,
+      "partial": 21,
+      "missingAuto": 10,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML06",
+      "group": "Manager local",
+      "total": 40,
+      "partial": 26,
+      "missingAuto": 13,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML07",
+      "group": "Manager local",
+      "total": 40,
+      "partial": 25,
+      "missingAuto": 14,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML08",
+      "group": "Manager local",
+      "total": 50,
+      "partial": 31,
+      "missingAuto": 18,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML09",
+      "group": "Manager local",
+      "total": 54,
+      "partial": 15,
+      "missingAuto": 38,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML10",
+      "group": "Manager local",
+      "total": 43,
+      "partial": 22,
+      "missingAuto": 20,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML11",
+      "group": "Manager local",
+      "total": 48,
+      "partial": 10,
+      "missingAuto": 37,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "ML12",
+      "group": "Manager local",
+      "total": 54,
+      "partial": 37,
+      "missingAuto": 15,
+      "missing": 2,
+      "retras": 0
+    },
+    {
+      "code": "MZ01",
+      "group": "Manager zonal",
+      "total": 46,
+      "partial": 21,
+      "missingAuto": 24,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ02",
+      "group": "Manager zonal",
+      "total": 58,
+      "partial": 17,
+      "missingAuto": 39,
+      "missing": 2,
+      "retras": 0
+    },
+    {
+      "code": "MZ03",
+      "group": "Manager zonal",
+      "total": 59,
+      "partial": 35,
+      "missingAuto": 23,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ04",
+      "group": "Manager zonal",
+      "total": 74,
+      "partial": 30,
+      "missingAuto": 43,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ05",
+      "group": "Manager zonal",
+      "total": 78,
+      "partial": 35,
+      "missingAuto": 42,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ06",
+      "group": "Manager zonal",
+      "total": 66,
+      "partial": 42,
+      "missingAuto": 23,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ07",
+      "group": "Manager zonal",
+      "total": 76,
+      "partial": 51,
+      "missingAuto": 24,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ08",
+      "group": "Manager zonal",
+      "total": 88,
+      "partial": 50,
+      "missingAuto": 37,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ09",
+      "group": "Manager zonal",
+      "total": 94,
+      "partial": 31,
+      "missingAuto": 61,
+      "missing": 2,
+      "retras": 0
+    },
+    {
+      "code": "MZ10",
+      "group": "Manager zonal",
+      "total": 106,
+      "partial": 31,
+      "missingAuto": 70,
+      "missing": 5,
+      "retras": 0
+    },
+    {
+      "code": "MZ11",
+      "group": "Manager zonal",
+      "total": 78,
+      "partial": 20,
+      "missingAuto": 57,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "MZ12",
+      "group": "Manager zonal",
+      "total": 92,
+      "partial": 46,
+      "missingAuto": 42,
+      "missing": 4,
+      "retras": 0
+    },
+    {
+      "code": "G01",
+      "group": "Gospodar",
+      "total": 0,
+      "partial": 0,
+      "missingAuto": 0,
+      "missing": 0,
+      "retras": 0,
+      "noList": true
+    },
+    {
+      "code": "G02",
+      "group": "Gospodar",
+      "total": 12,
+      "partial": 9,
+      "missingAuto": 3,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "G03",
+      "group": "Gospodar",
+      "total": 14,
+      "partial": 7,
+      "missingAuto": 7,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "G04",
+      "group": "Gospodar",
+      "total": 16,
+      "partial": 9,
+      "missingAuto": 7,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "G05",
+      "group": "Gospodar",
+      "total": 33,
+      "partial": 20,
+      "missingAuto": 13,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "G06",
+      "group": "Gospodar",
+      "total": 33,
+      "partial": 22,
+      "missingAuto": 11,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "G07",
+      "group": "Gospodar",
+      "total": 20,
+      "partial": 10,
+      "missingAuto": 10,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "G08",
+      "group": "Gospodar",
+      "total": 24,
+      "partial": 11,
+      "missingAuto": 13,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "G09",
+      "group": "Gospodar",
+      "total": 24,
+      "partial": 9,
+      "missingAuto": 15,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C01",
+      "group": "Client",
+      "total": 31,
+      "partial": 15,
+      "missingAuto": 16,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C02",
+      "group": "Client",
+      "total": 38,
+      "partial": 24,
+      "missingAuto": 14,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C03",
+      "group": "Client",
+      "total": 33,
+      "partial": 18,
+      "missingAuto": 15,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C04",
+      "group": "Client",
+      "total": 34,
+      "partial": 20,
+      "missingAuto": 14,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C05",
+      "group": "Client",
+      "total": 44,
+      "partial": 29,
+      "missingAuto": 15,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C06",
+      "group": "Client",
+      "total": 42,
+      "partial": 19,
+      "missingAuto": 23,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C07",
+      "group": "Client",
+      "total": 38,
+      "partial": 26,
+      "missingAuto": 12,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "C08",
+      "group": "Client",
+      "total": 38,
+      "partial": 20,
+      "missingAuto": 18,
+      "missing": 0,
+      "retras": 0
+    },
+    {
+      "code": "M01",
+      "group": "MASTER",
+      "total": 100,
+      "partial": 32,
+      "missingAuto": 62,
+      "missing": 6,
+      "retras": 0
+    },
+    {
+      "code": "M02",
+      "group": "MASTER",
+      "total": 186,
+      "partial": 60,
+      "missingAuto": 125,
+      "missing": 1,
+      "retras": 0
+    },
+    {
+      "code": "M03",
+      "group": "MASTER",
+      "total": 335,
+      "partial": 144,
+      "missingAuto": 184,
+      "missing": 7,
+      "retras": 0
+    }
+  ]
+}
