@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { requireAdminPage } from "@/server/session";
 import { CATALOG, categoryLabels, deliveryLabel } from "@/lib/notify";
-import { notifyLog } from "@/server/notify";
+import { escalateCriticalUnread, notifyLog } from "@/server/notify";
 import { outboxStatuses } from "@/server/outbox";
 import { announceAction, digestAction } from "./actions";
 
@@ -18,6 +18,8 @@ const when = (iso: string) => new Date(iso).toLocaleString("ro-RO", { timeZone: 
 export default async function AdminCommunicationsPage({ searchParams }: PageProps<"/admin/comunicari">) {
   await requireAdminPage("admin.comunicare.citire", "/admin/comunicari");
   const sp = await searchParams;
+  // Escaladarea criticelor necitite (4 h) rulează și aici, nu doar în jobul zilnic.
+  await escalateCriticalUnread().catch((err) => console.error("[puii-mei] escaladarea criticelor a eșuat", err));
   const records = await notifyLog.recent(100);
   const statuses = await outboxStatuses(records.flatMap((r) => r.channels.map((c) => c.outboxId).filter((x): x is string => Boolean(x))));
   const note = [sp.anunt, sp.rezumat, sp.eroare].find((x) => typeof x === "string");
@@ -55,7 +57,7 @@ export default async function AdminCommunicationsPage({ searchParams }: PageProp
         <ul className="mt-3 divide-y divide-slate-100 rounded-2xl bg-white ring-1 ring-slate-200" data-notify-log>
           {records.map((r) => (
             <li key={r.id} className="p-3 text-sm" data-notify-event={r.event}>
-              <p className="font-medium">{r.title}{CATALOG[r.event].critical ? " · CRITIC" : ""}</p>
+              <p className="font-medium">{r.title}{CATALOG[r.event].critical ? " · CRITIC" : ""}{r.escalatedAt ? <span className="text-red-700" data-escalated> · escaladat la Admin ({when(r.escalatedAt)}): necitit după 4 ore</span> : null}</p>
               <p className="text-slate-500">{when(r.at)} · {categoryLabels[r.category]} · {r.importance} · {r.lang.toUpperCase()}</p>
               <p>{r.blocked ? `Netrimis: ${r.blocked}` : r.channels.map((c) => `${c.channel}: ${deliveryLabel(c, c.outboxId ? statuses.get(c.outboxId) : undefined)}`).join(" · ") || "—"}</p>
             </li>

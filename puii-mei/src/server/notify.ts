@@ -215,3 +215,36 @@ export async function announceSeason(event: "preanunt-precomenzi" | "deschidere-
   }
   return out;
 }
+
+/* ------------------------------------------------------------------ */
+/* Escaladarea mesajelor critice necitite (fondator, 14.12.2026: 4 ore)   */
+/* ------------------------------------------------------------------ */
+
+/** Evenimentele critice din catalog (siguranța alimentară, securitatea contului). */
+const CRITICAL_EVENTS = (Object.keys(CATALOG) as NotifyEvent[]).filter((e) => CATALOG[e].critical);
+
+/**
+ * Mesajele critice rămase necitite de la `NOTIFY_POLICY.criticalUnreadHours` încolo ajung la Admin (în aplicație și pe
+ * e-mailul de alertă), o singură dată pe mesaj (`escalatedAt`, rezervat atomic). „Citit” = citit în cutia din aplicație;
+ * fără cont (doar e-mail / SMS), citirea nu se poate confirma, deci mesajul se escaladează la termen.
+ * Rulează în jobul zilnic și la deschiderea Admin › Comunicări (cronul Vercel gratuit e doar zilnic).
+ */
+export async function escalateCriticalUnread(now = new Date()) {
+  const { escalationDue } = await import("@/lib/notify");
+  const { inboxOf } = await import("./inbox");
+  const { notifyAdmins } = await import("./notifications");
+  const records = await store.findBy<NotifyRecord>(LOG, "event", CRITICAL_EVENTS);
+  let escalated = 0;
+  for (const r of records) {
+    if (r.escalatedAt) continue;
+    const inApp = r.channels.find((c) => c.channel === "in-app" && c.inboxId);
+    let readAt: string | undefined;
+    if (inApp && r.recipient.startsWith("u:")) readAt = (await inboxOf(r.recipient.slice(2))).find((i) => i.id === inApp.inboxId)?.readAt;
+    if (!escalationDue({ event: r.event, at: r.at, readAt }, now)) continue;
+    const claimed = await store.transact<NotifyRecord, boolean>(LOG, r.id, (cur) => (cur && !cur.escalatedAt ? { patch: { escalatedAt: now.toISOString() }, result: true } : { result: false }));
+    if (!claimed) continue;
+    escalated++;
+    await notifyAdmins(`Mesaj critic necitit: ${r.title}`, `Mesajul critic „${r.title}” (${CATALOG[r.event].category}) e necitit de la ${r.at}. Contactează clientul direct.\n${site.url}/admin/comunicari`);
+  }
+  return { checked: records.length, escalated };
+}

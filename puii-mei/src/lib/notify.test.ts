@@ -7,6 +7,7 @@ import {
   dedupKey,
   defaultPrefs,
   escalationDue,
+  NOTIFY_POLICY,
   externalSafe,
   isoWeek,
   plan,
@@ -82,10 +83,13 @@ test("C07: săptămâna ISO în ora României și rezumatul sortat", () => {
   assert.match(d.text, /• A\n• B/);
 });
 
-test("C07: escaladarea criticelor necitite e oprită până la o decizie de politică", () => {
+test("C07: escaladarea criticelor necitite — pragul aprobat e 4 ore (fondator, 14.12.2026); fără prag, oprită", () => {
   const item = { event: "siguranta-alimentara" as const, at };
   const later = new Date("2026-12-12T08:00:00Z");
-  assert.equal(escalationDue(item, later), false, "fără prag aprobat nu escaladează");
+  assert.equal(NOTIFY_POLICY.criticalUnreadHours, 4);
+  assert.equal(escalationDue(item, later), true, "cu pragul aprobat escaladează");
+  assert.equal(escalationDue(item, new Date(Date.parse(at) + 3 * 3_600_000)), false, "sub 4 ore nu");
+  assert.equal(escalationDue(item, later, { criticalUnreadHours: null }), false, "fără prag nu escaladează");
   assert.equal(escalationDue(item, later, { criticalUnreadHours: 4 }), true);
   assert.equal(escalationDue({ ...item, readAt: at }, later, { criticalUnreadHours: 4 }), false);
   assert.equal(escalationDue({ event: "avans-primit", at }, later, { criticalUnreadHours: 4 }), false, "doar criticele");

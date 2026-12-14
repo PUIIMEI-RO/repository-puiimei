@@ -51,13 +51,13 @@ _Ultima actualizare: 12 decembrie 2026_
 
 - [x] (09.12.2026) C06: termenele sesizărilor (P1 4 h, P2 24 h, P3 72 h, P4 7 zile) — aprobate de fondator (13.12.2026). Rămân deschise: asistent AI cu transfer către om; atașamente; coada managerului local; roluri medic veterinar / financiar (ADR-025).
 - [x] (10.12.2026) C07: momentul rezumatului săptămânal — decis: automat după ultima îngrijire a săptămânii, parțial la cerere.
-- [ ] (10.12.2026) C07: pragul de escaladare a mesajelor critice necitite (13.12.2026: fondatorul a aprobat „cum ai propus”, dar nu fusese propus un număr — de cerut); momentul preanunțului; validarea juridică a acordului comercial și a canalelor esențiale; notificările push (VAPID) (ADR-026).
+- [ ] (10.12.2026) C07: ~~pragul de escaladare a mesajelor critice necitite~~ — decis 4 ore (14.12.2026) și implementat. Rămân deschise: momentul preanunțului; validarea juridică a acordului comercial și a canalelor esențiale; notificările push (VAPID) (ADR-026).
 - [ ] (10.12.2026) C07: dacă îngrijirea de duminică nu e confirmată complet, rezumatul să plece automat luni dimineață? (acum: Admin › Comunicări › „Rezumate restante”).
 - [ ] (10.12.2026) C08: valorile sesiunii clientului (12 h / 2 h) — aprobate de fondator (13.12.2026). Rămân deschise: se aplică regula „autentificare la fiecare sesiune” și gospodarilor / managerilor / investitorilor / Adminului? (acum: 14 zile, revocabile); e-mailul platformei trebuie configurat înainte ca clienții să intre (OTP); favorite, temă (ADR-027). Adresele multiple și schimbarea e-mailului: făcute (10.12).
 - [x] (10.12.2026) P8: GC08-07 „refund aprobat” — decis: nu există rambursare; diferențele se scad din restul de plată.
 - [ ] (10.12.2026) P8: GC08-08 integrarea plăților (furnizor, fiscal); GC08-12 asistentul AI pentru sesizări (cost AI, de aprobat).
 - [x] (11.12.2026) C08: schimbarea e-mailului — decis și implementat (13.12.2026): din cont, cod pe adresa veche, apoi link de activare pe adresa nouă.
-- [ ] (11.12.2026) C08: adresa de livrare — decis (13.12.2026): una singură, cea din precomandă; se poate schimba înainte de sacrificare, în aceleași condiții de km. De implementat (acum: agendă de adrese).
+- [x] (11.12.2026) C08: adresa de livrare — decis și implementat (14.12.2026): una singură, cea din precomandă; se schimbă din pagina comenzii înainte de sacrificare, în aceeași limită de km.
 - [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
 - [ ] (11.12.2026) CP-PROD-APR: verificarea spațiului de furaje și de managerul local (acum doar Adminul); furnizori și prețuri de furaj (A09).
 - [x] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026) — decis: rezerva din avans acoperă 11% (ECO-MORT 2026-12-12).
@@ -71,6 +71,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] (12.12.2026) [decis 13.12.2026: fereastra de sacrificare e bine să existe — de implementat] Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
 - [x] (12.12.2026) ~~Furaj livrat în 2 tranșe prin depozitul temporar~~ — decis de fondator (13.12.2026): aprovizionarea se face pe fiecare țarc, la începutul ciclului, cu tot necesarul.
 - [x] (13.12.2026) Rotația celor 14 amplasamente — decis și implementat: doar pentru țarcul afară, după ziua 21; când vremea nu permite, gospodarul notează „rămâne la interior”.
+- [ ] (14.12.2026) Escaladarea criticelor la ora exactă (4 h) cere un cron orar (Vercel Pro, cu plată); acum rulează zilnic și la deschiderea Admin › Comunicări.
 - [ ] (12.12.2026) Curățarea branch-urilor (140, regula „sub 10”) — doar cu aprobarea fondatorului.
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).

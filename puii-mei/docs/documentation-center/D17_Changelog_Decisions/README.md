@@ -435,3 +435,13 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Tip nou de notare în jurnal: `interior-vreme` („Rămâne la interior (vremea nu permite)”), pe țarc și zi. Ține locul
   mutării în sarcina zilei, în alerte și în calculul restanțelor (`expectedMoves`); nu avansează circuitul.
 - O singură notare pe țarc și zi: mutare sau interior. Fără tabele noi.
+
+## Adresa de livrare unică; escaladarea criticelor la 4 ore (14.12.2026, Claude)
+- **Adresa unică** (decizia 4 a fondatorului): adresa e a comenzii. Pagina nouă `/comanda/<token>/adresa`, doar pentru
+  titular (PIN sau contul lui). Schimbarea e permisă înainte de sacrificare (pornire + durata creșterii), dacă comanda
+  nu e livrată, anulată sau în livrare, și doar în limita GEO-80 față de gospodăria lotului
+  (`lib/delivery-address.ts`). Se păstrează `addressHistory`, se actualizează `geo`, contractul primește o versiune nouă
+  („modificare”), gospodăria e anunțată. Agenda de adrese din Setări a fost scoasă; datele vechi rămân în export.
+- **Escaladarea criticelor:** fondatorul (14.12.2026): „4 ore e bine”. `NOTIFY_POLICY.criticalUnreadHours = 4`.
+  `escalateCriticalUnread` rulează în cronul zilnic și la deschiderea Admin › Comunicări; rezervare atomică
+  (`escalatedAt`), o singură escaladare pe mesaj. Turn ICA v15: index pe `notify-log.event`.

@@ -154,6 +154,8 @@ export interface Preorder {
   location?: GeoPoint;
   /** Repere pentru curier (ex. „poarta verde, după pod”). */
   addressNote?: string;
+  /** Schimbările adresei de livrare (doar înainte de sacrificare, în limita de km; fondator, 13.12.2026). */
+  addressHistory?: import("./delivery-address").AddressChange[];
   /** Când a fost predată clientului. */
   deliveredAt?: string;
   /** Codul secret al linkului „Comanda mea” (/comanda/<cod>), fără cont. */

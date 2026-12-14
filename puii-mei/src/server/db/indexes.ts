@@ -22,7 +22,7 @@ export const INDEXED_FIELDS = {
   "equipment-incidents": ["farmSlug"],
   "support-cases": ["preorderId", "farmSlug", "status"],
   "case-events": ["caseId"],
-  "notify-log": ["recipient", "preorderId", "digestWeek"],
+  "notify-log": ["recipient", "preorderId", "digestWeek", "event"],
   "auth-sessions": ["userId"],
   "feed-receptions": ["lotCode"],
   "feed-movements": ["lotCode"],

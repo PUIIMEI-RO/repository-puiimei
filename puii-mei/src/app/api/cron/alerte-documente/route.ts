@@ -3,6 +3,7 @@ import { timingSafeEqual } from "node:crypto";
 import { sendDocumentReminders } from "@/server/document-alerts";
 import { runTaskRules } from "@/server/task-rules";
 import { drain } from "@/server/outbox";
+import { escalateCriticalUnread } from "@/server/notify";
 
 /**
  * Jobul zilnic al alertelor de expirare (Vercel Cron, vezi vercel.json). Vercel trimite `Authorization: Bearer
@@ -21,5 +22,7 @@ export async function GET(req: NextRequest) {
   // Mesajele rămase netrimise (eșec temporar al furnizorului) se reiau zilnic, pe lângă reluarea la fiecare trimitere.
   // Sarcinile generate din reguli (documente care expiră, jurnal întârziat), în același job zilnic.
   const tasks = await runTaskRules();
-  return NextResponse.json({ ...reminders, tasks, outbox: await drain([], { all: true }) });
+  // Mesajele critice necitite de 4 ore ajung la Admin (fondator, 14.12.2026).
+  const critical = await escalateCriticalUnread();
+  return NextResponse.json({ ...reminders, tasks, critical, outbox: await drain([], { all: true }) });
 }

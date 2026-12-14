@@ -3,9 +3,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { site } from "@/lib/site";
 import { keyedHash, safeEqual } from "./session-token";
 import { activeObligations, exportBundle, normalizePhone, type AccountRequest } from "@/lib/account-security";
-import { archiveAddress, geoReview, saveAddress, validNewEmail, type AddressInput } from "@/lib/address-book";
-import { pickupZoneId } from "./geo-eligibility";
-import { farmRepository, lotRepository } from "./repositories/catalog";
+import { validNewEmail } from "@/lib/address-book";
 import { newChallenge, revokeAllSessions as revokeAll, verifyChallenge } from "./auth-sessions";
 import { sendEmail } from "./email";
 import type { User } from "@/lib/domain";
@@ -112,37 +110,6 @@ export async function exportFor(user: User) {
     requests: await requestsOf(user.id),
     at: new Date().toISOString(),
   });
-}
-
-/* ------------------------------------------------------------------ */
-/* Agenda de adrese (versionată) și reevaluarea GEO-80                  */
-/* ------------------------------------------------------------------ */
-
-export async function saveAddressFor(user: User, id: string | null, input: AddressInput, makeDefault: boolean) {
-  const fresh = (await userRepository.byId(user.id)) ?? user;
-  const book = saveAddress(fresh.addresses ?? [], id || randomUUID(), input, new Date().toISOString(), makeDefault);
-  await userRepository.update(user.id, { addresses: book });
-  return book;
-}
-
-export async function archiveAddressFor(user: User, id: string) {
-  const fresh = (await userRepository.byId(user.id)) ?? user;
-  const book = archiveAddress(fresh.addresses ?? [], id, new Date().toISOString());
-  await userRepository.update(user.id, { addresses: book });
-  return book;
-}
-
-/** Reevaluarea fiecărei adrese active față de gospodăriile comenzilor în curs (informativ; comenzile nu se mută). */
-export async function addressReviews(user: User) {
-  const { orders } = await ordersAndCases(user);
-  const active = orders.filter((o) => o.status !== "livrata" && o.status !== "anulata" && o.lotCode);
-  const targets: import("@/lib/address-book").ActiveOrderGeo[] = [];
-  for (const o of active) {
-    const lot = await lotRepository.byCode(o.lotCode!, { all: true });
-    const farm = lot ? await farmRepository.bySlug(lot.farmSlug, { includeInactive: true }) : null;
-    targets.push({ number: o.number, pickup: o.zoneId === pickupZoneId, farmName: farm?.name ?? "gospodăria comenzii", farm: farm?.coordinates ?? null });
-  }
-  return new Map((user.addresses ?? []).filter((a) => !a.archivedAt).map((a) => [a.id, geoReview(a, targets)]));
 }
 
 /* ------------------------------------------------------------------ */
