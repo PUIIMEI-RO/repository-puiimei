@@ -75,3 +75,22 @@ test("managerul raportează din teren un incident; gospodarul și Adminul îl v�
   const res = await m.goto(`/cont/manager/gospodarii/${OTHER}`);
   expect(res?.status()).toBe(404);
 });
+
+test("managerul verifică în teren spațiul pentru furaje; capacitatea verificată ajunge la gospodărie, cu auditul", async ({ browser }) => {
+  await db.query(`insert into documents (collection, id, data) values ('feed-storage', $1, $2)`, [FARM, JSON.stringify({ id: FARM, farmSlug: FARM, declaredKg: 500, shared: false })]);
+  const m = await login(browser, MANAGER.email, PW, "/cont/manager");
+  await m.goto(`/cont/manager/gospodarii/${FARM}#furaje`);
+  const box = m.locator("[data-manager-furaje]");
+  await expect(box).toContainText("500 kg");
+  await expect(box.locator("[data-storage-verified]")).toHaveText("nu încă");
+  await box.locator("input[name=kg]").fill("450");
+  await box.getByRole("button", { name: "Confirmă verificarea" }).click();
+  await expect(m.locator("[data-ok]")).toContainText("Spațiul a fost verificat.");
+  await expect(m.locator("[data-storage-verified]")).toHaveAttribute("data-storage-verified", "450");
+  const st = (await db.query(`select data from documents where collection = 'feed-storage' and id = $1`, [FARM])).rows[0].data;
+  expect(st).toMatchObject({ declaredKg: 500, verifiedKg: 450 });
+  expect(st.verifiedBy).toContain("manager-local");
+  const audit = await db.query(`select 1 from audit_events where action = 'manager.furaje.verifyStorage' and result = 'ok'`);
+  expect(audit.rowCount).toBeGreaterThan(0);
+  await m.context().close();
+});

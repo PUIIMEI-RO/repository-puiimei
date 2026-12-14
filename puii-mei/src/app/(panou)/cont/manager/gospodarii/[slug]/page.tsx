@@ -1,4 +1,5 @@
 import { LocalityPreview } from "@/components/maps/LocalityPreview";
+import { lotFeedView, storageOf } from "@/server/feed-supply";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ import { ManagerFarmDetail } from "@/components/panel/ManagerFarm";
 import { landRepository } from "@/server/repositories/land";
 import { governanceRepository } from "@/server/repositories/governance";
 import { fundingLabels } from "@/lib/funding";
-import { addEquipmentAction, advanceFundingAction, advanceIncidentManagerAction, measureLandAction, reportFarmIncidentManagerAction, reportIncidentManagerAction, uploadMeasurementAction, verifyRouteAction } from "../../actions";
+import { addEquipmentAction, advanceFundingAction, advanceIncidentManagerAction, measureLandAction, reportFarmIncidentManagerAction, reportIncidentManagerAction, uploadMeasurementAction, verifyFeedStorageManagerAction, verifyRouteAction } from "../../actions";
 import { EquipmentPanel } from "@/components/equipment/EquipmentPanel";
 import { equipmentRepository, incidentRepository } from "@/server/repositories/equipment";
 import { MeasurementPlan, circuitIssues, measurementStatus } from "@/components/gis/MeasurementPlan";
@@ -50,7 +51,9 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
     equipmentRepository.byFarm(slug),
     incidentRepository.byFarm(slug),
   ]);
-  const farmIncidents = await incidentsOfFarm(slug);
+  const [farmIncidents, storage] = await Promise.all([incidentsOfFarm(slug), storageOf(slug)]);
+  const openLot = lots.find((l) => lotStatus(l) !== "livrat") ?? null;
+  const feedNeed = openLot ? (await lotFeedView(openLot)).lotRequirementGrams / 1000 : null;
   const funding = gov?.funding;
   const lei = (b: number) => `${(b / 100).toLocaleString("ro-RO")} lei`;
   const row = {
@@ -98,6 +101,24 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
           <label className="text-sm font-semibold">Observații<input name="note" defaultValue={land?.fieldNote} placeholder="Ex. pășune îngrădită, acces auto" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" /></label>
           <div className="self-end"><button className="w-full rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white">Trimite măsurătoarea</button></div>
         </form>
+      </section>
+      <section id="furaje" data-manager-furaje className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
+        <h2 className="text-lg font-semibold">Spațiul pentru furaje, verificat în teren</h2>
+        <p className="mt-1 text-sm text-slate-600">
+          Declarat de gospodar: <strong>{storage ? `${storage.declaredKg.toLocaleString("ro-RO")} kg` : "—"}</strong> · verificat:{" "}
+          <strong data-storage-verified={storage?.verifiedKg ?? ""}>{storage?.verifiedKg ? `${storage.verifiedKg.toLocaleString("ro-RO")} kg (${storage.verifiedBy})` : "nu încă"}</strong>
+          {feedNeed !== null && <> · necesarul integral al lotului {openLot!.code}: <strong>{feedNeed.toLocaleString("ro-RO")} kg</strong></>}
+        </p>
+        <p className="mt-1 text-xs text-slate-500">La pornirea țarcurilor contează doar capacitatea verificată; ea trebuie să încapă necesarul integral al lotului.</p>
+        {storage ? (
+          <form action={verifyFeedStorageManagerAction} className="mt-3 flex flex-wrap items-end gap-3">
+            <input type="hidden" name="farmSlug" value={slug} />
+            <label className="text-sm font-semibold">Capacitate verificată (kg)<input name="kg" type="number" min={1} required defaultValue={storage.verifiedKg ?? storage.declaredKg} className="mt-1 block w-40 rounded-lg border border-slate-300 px-3 py-2 text-sm" /></label>
+            <button className="rounded-xl bg-green-700 px-4 py-2.5 text-sm font-semibold text-white">Confirmă verificarea</button>
+          </form>
+        ) : (
+          <p className="mt-3 text-sm text-slate-500">Gospodarul n-a declarat încă spațiul (Contul meu › Furaje).</p>
+        )}
       </section>
       <section id="incidente" data-manager-incidente className="dash-glass mt-4 scroll-mt-6 p-4 sm:p-5">
         <h2 className="text-lg font-semibold">Incidente în gospodărie</h2>

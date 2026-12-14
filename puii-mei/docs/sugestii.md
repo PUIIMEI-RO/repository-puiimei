@@ -59,7 +59,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [x] (11.12.2026) C08: schimbarea e-mailului — decis și implementat (13.12.2026): din cont, cod pe adresa veche, apoi link de activare pe adresa nouă.
 - [x] (11.12.2026) C08: adresa de livrare — decis și implementat (14.12.2026): una singură, cea din precomandă; se schimbă din pagina comenzii înainte de sacrificare, în aceeași limită de km.
 - [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile + 1,15 kg în fereastra de sacrificare 61–65 = 8,65 kg, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
-- [ ] (11.12.2026) CP-PROD-APR: verificarea spațiului de furaje și de managerul local (acum doar Adminul); furnizori și prețuri de furaj (A09).
+- [ ] (11.12.2026) CP-PROD-APR: ~~verificarea spațiului de furaje și de managerul local~~ — făcut 14.12.2026 (fișa gospodăriei din panoul managerului). Rămân: furnizori și prețuri de furaj (A09).
 - [x] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026) — decis: rezerva din avans acoperă 11% (ECO-MORT 2026-12-12).
 - [ ] (12.12.2026) Seria de primăvară mănâncă mai mult: versiune separată a schemei de furaje? Scheme pentru Monaco (semigrei, ~8 kg / pui la 80 de zile) și alte rase?
 - [x] (12.12.2026) [implementat 14.12.2026: avansul și toate cantitățile de furaj se calculează din schema MASTER, `server/formulas.ts`] Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
@@ -111,7 +111,7 @@ _Ultima actualizare: 12 decembrie 2026_
       preluați; dacă nu o preia nimeni, de stabilit ce se întâmplă cu avansul (puii și furajul sunt deja cumpărați).
       De gândit: lista de așteptare care preia automat locurile, termenul până la care se poate anula, cine returnează
       banii (gospodăria, direct clientului) și cum apare în registru și în contract.
-- [ ] **Căutare în Admin → Precomenzi** după număr, nume sau telefon (propus pe 22 nov. 2026, fără răspuns).
+- [x] **Căutare în Admin → Precomenzi** după număr, nume sau telefon — există (câmpul „Caută” din Admin › Precomenzi, `preorderRepository.search`); verificat 14.12.2026.
 - [ ] **Comenzi pentru congelator** (cantități mari) pe lângă cele pentru consum imediat – anunțate pe „În curând” (PR #36).
 - [ ] **Alte produse din gospodărie** la precomandă: borcane, afumături, păstrăvi – anunțate pe „În curând”, cu înscriere
       de interes (PR #36); precomanda lor e de construit.
@@ -239,7 +239,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] **Coordonatele exacte ale fiecărei gospodării** (GEO-80): fără ele, comenzile cu livrare nu se alocă. Azi vin din
       localitate; sursa exactă va fi măsurătoarea DXF (P1b). (08.12.2026)
 
-- [ ] **Rotația de 14: de la ziua 1 sau de la ieșirea pe pășune (ziua 22)?** CP-GC01 spune ziua 1, modelul publicat spune
+- [x] **Rotația de 14: de la ziua 1 sau de la ieșirea pe pășune (ziua 22)?** Decis de fondator (13.12.2026): doar țarcul afară, după ziua 21 sau cum permite vremea; implementat în #211 (`rotationStartDay = 22`). CP-GC01 spune ziua 1, modelul publicat spune
       21 de zile în interior. Implicit ziua 1 (`CYCLE_POLICY.rotationStartDay`); de validat cu medicul veterinar. (09.12.2026)
 
 - [ ] **Datele de plată ale fiecărei gospodării** (titular, IBAN, bancă, preț furaj): Contul meu → Vedere gospodar →
