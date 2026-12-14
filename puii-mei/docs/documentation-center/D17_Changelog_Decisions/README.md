@@ -513,3 +513,4 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   - Verificări: restricție „livrare” pe gospodărie sau lot, documente expirate, incidente critice, acoperirea comenzilor, avans, etichete.
   - Stadiul coletelor și calendarul pe zile, cu zilele aglomerate marcate.
   - Doar vizualizare, în teritoriul managerului.
+  - Reconcilierea rerulată: ML09 de la 28% la 56%, MZ09 de la 33% la 56%. Total Manager local 266/481, Manager zonal 444/915.
