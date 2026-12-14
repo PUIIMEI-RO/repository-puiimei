@@ -181,3 +181,5 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - Schimbarea e-mailului clientului după decizia fondatorului: cod pe adresa veche, apoi link de activare (24 h, o folosire) pe adresa nouă, activat cu buton pe `/cont/email-nou`.
 - Rotația celor 14 amplasamente: calendarul începe în prima zi afară (ziua 22); gospodarul poate nota „rămâne la interior (vremea)”, care ține locul mutării.
 - 14.12.2026: #209–#211 unite. Fondatorul: pragul de escaladare a criticelor necitite = 4 ore (implementat). Adresa de livrare unică, a comenzii, schimbabilă înainte de sacrificare în limita de km (agenda din cont scoasă).
+
+- 14.12.2026: anularea comenzii (decizia 6): gratuită până pornește țarcul; apoi cerere + preluare de altă precomandă (avans de rambursat de gospodărie) sau, fără preluare, anulare la sacrificare cu avansul pierdut. Regula apare la precomandă și în contract (șablon 2026-12-14).

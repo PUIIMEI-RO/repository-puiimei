@@ -106,7 +106,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [x] **Investiții cu rambursare** de către gospodar, la fiecare lot vândut (PR #35): rata pe pui livrat se setează pe
       fiecare investiție; ratele se înregistrează pe lot; progresul îl văd adminul, investitorul și gospodarul.
 - [ ] **Suma reținută pe pui** la rambursare: **de stabilit** (22 nov. 2026).
-- [ ] **Anularea comenzii după plata avansului** – decis de fondator (13.12.2026): anulare liberă până la umplerea țarcului și cumpărarea puilor de o zi și a furajelor; după intrarea țarcului în producție clientul anunță dorința de anulare, care se face doar dacă altcineva preia precomanda (avansul se poate rambursa), altfel avansul se pierde; clientul e informat la precomandă și în contractul cu gospodăria. De implementat. Istoric (22 nov. 2026): dacă alt client preia comanda anulată
+- [x] **Anularea comenzii după plata avansului** – implementat 14.12.2026 (`lib/cancellation.ts`, `server/cancellation.ts`). Decis de fondator (13.12.2026): anulare liberă până la umplerea țarcului și cumpărarea puilor de o zi și a furajelor; după intrarea țarcului în producție clientul anunță dorința de anulare, care se face doar dacă altcineva preia precomanda (avansul se poate rambursa), altfel avansul se pierde; clientul e informat la precomandă și în contractul cu gospodăria. Istoric (22 nov. 2026): dacă alt client preia comanda anulată
       (integral sau parțial, aceiași pui din același țarc), avansul se poate rambursa integral sau proporțional cu puii
       preluați; dacă nu o preia nimeni, de stabilit ce se întâmplă cu avansul (puii și furajul sunt deja cumpărați).
       De gândit: lista de așteptare care preia automat locurile, termenul până la care se poate anula, cine returnează

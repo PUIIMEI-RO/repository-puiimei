@@ -34,6 +34,7 @@ import { OrderDashboard } from "@/components/orders/OrderDashboard";
 import { ClientShell } from "@/components/orders/ClientShell";
 import { canViewOrder, orderAccessUntil } from "@/server/order-access";
 import { orderPens } from "@/lib/order-pens";
+import { advancePaid, cancelPhase, CANCEL_DISCLOSURE } from "@/lib/cancellation";
 import { StepTrack } from "@/components/panel/Remote";
 import { seasonLabels, seasonOf, toBani } from "@/lib/economy-v2";
 import { lotDay } from "@/lib/lots";
@@ -84,6 +85,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
   const mortality = lot ? mortalityView(rawJournal, orderSeatRange(order, lot, lotOrders)) : null;
   const feedInfo = lot ? feedView(lot, rawJournal) : null;
   const myPens = lot ? orderPens(order, lot, lotOrders) : [];
+  const cancelPhaseNow = cancelPhase(order, lot, myPens);
   // G05: schița traseului simulat al țarcurilor tale (normalizată, fără hartă și fără coordonate) cu poziția de azi.
   const approvedPlan = lot ? [...((await landRepository.bySlug(lot.farmSlug))?.measurements ?? [])].reverse().find((m) => m.status === "aprobata") ?? null : null;
   const sketches = approvedPlan
@@ -490,13 +492,44 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
           </section>
         )}
 
-        {order.status === "noua" && feedStatus === "de-platit" && (
-          <form action={cancelOrderAction} className="rounded-3xl bg-cream-100 p-6 text-sm">
-            <input type="hidden" name="token" value={token} />
-            <p className="text-muted">Te-ai răzgândit? Poți anula gratuit precomanda până la confirmare.</p>
-            <button className="mt-3 font-semibold text-red-800 underline">Anulează precomanda</button>
-          </form>
-        )}
+        {/* Anularea (fondator, 13.12.2026): gratuită până intră țarcul în producție; apoi doar prin preluare. */}
+        <section id="anulare" className="scroll-mt-28 rounded-3xl bg-cream-100 p-6 text-sm" data-cancel={cancelPhaseNow}>
+          {sp.anulare === "ceruta" && <p role="status" className="mb-3 font-medium text-forest-900">Am primit cererea de anulare. Te anunțăm când o preia cineva.</p>}
+          {sp.anulare === "retrasa" && <p role="status" className="mb-3 font-medium text-forest-900">Ai retras cererea de anulare. Comanda continuă.</p>}
+          {typeof sp["anulare-eroare"] === "string" && <p className="mb-3 font-medium text-red-800" data-cancel-error>{sp["anulare-eroare"]}</p>}
+          {cancelled ? (
+            <p data-cancel-outcome={order.cancellation?.outcome ?? "anulata"}>
+              Comanda e anulată
+              {order.cancellation?.outcome === "preluata" ? ` (preluată de altă precomandă)` : order.cancellation?.outcome === "avans-pierdut" ? " fără preluare, după intrarea în producție" : ""}.
+              {order.cancellation?.advance === "de-rambursat" ? " Gospodăria îți rambursează avansul, direct în contul tău." : order.cancellation?.advance === "pierdut" ? " Avansul nu se rambursează." : ""}
+            </p>
+          ) : cancelPhaseNow === "libera" ? (
+            <form action={cancelOrderAction}>
+              <input type="hidden" name="token" value={token} />
+              <p className="text-muted">Te-ai răzgândit? Poți anula gratuit până când țarcul tău intră în producție (se umple cu pui de o zi și se cumpără furajele).{advancePaid(order) ? " Avansul plătit ți-l rambursează gospodăria." : ""}</p>
+              <button className="mt-3 font-semibold text-red-800 underline">Anulează comanda</button>
+            </form>
+          ) : cancelPhaseNow === "doar-preluare" ? (
+            order.cancelRequest?.status === "in-asteptare" ? (
+              <form action={cancelOrderAction} data-cancel-pending>
+                <input type="hidden" name="token" value={token} />
+                <input type="hidden" name="withdraw" value="1" />
+                <p>Ai cerut anularea pe {formatDate(order.cancelRequest.at)}. Comanda se anulează doar dacă o preia altcineva (atunci primești avansul înapoi); altfel, la sacrificare, comanda se anulează și avansul se pierde.</p>
+                <button className="mt-3 font-semibold underline">Retrage cererea de anulare</button>
+              </form>
+            ) : (
+              <form action={cancelOrderAction}>
+                <input type="hidden" name="token" value={token} />
+                <input type="hidden" name="request" value="1" />
+                <p className="text-muted">{CANCEL_DISCLOSURE}</p>
+                <label className="mt-3 block">Motivul (opțional)<textarea name="reason" rows={2} className="mt-1 w-full rounded-lg border border-forest-900/15 bg-white px-3 py-2" /></label>
+                <button className="mt-3 font-semibold text-red-800 underline">Cere anularea</button>
+              </form>
+            )
+          ) : (
+            <p className="text-muted">Comanda nu mai poate fi anulată.</p>
+          )}
+        </section>
 
         {/* Livrarea */}
         {!cancelled && (

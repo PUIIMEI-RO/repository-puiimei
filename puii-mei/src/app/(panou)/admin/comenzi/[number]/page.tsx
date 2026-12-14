@@ -19,6 +19,8 @@ import { passportFrom } from "@/server/passport";
 import { OrderPassport } from "@/components/orders/OrderPassport";
 import { zoneRepository } from "@/server/repositories/catalog";
 import { requireAdminPage } from "@/server/session";
+import { takeOverAction } from "./actions";
+import { takeoverCandidates } from "@/server/cancellation";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Comanda (admin)", robots: { index: false, follow: false } };
@@ -51,6 +53,9 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
   const lotOrders = lot ? await preorderRepository.byLots([lot.code]) : [];
   const tour = parcel?.tourId ? await tourRepository.byId(parcel.tourId) : null;
   const pens = lot ? orderPens(order, lot, lotOrders) : [];
+  // Candidații pentru preluare: precomenzi active fără lot, cu cel mult atâția pui (distanța se verifică la preluare).
+  // Doar cele în limita de km față de gospodăria lotului; cele mai mari întâi (ocupă cele mai multe locuri), apoi cele mai vechi.
+  const takers = order.cancelRequest?.status === "in-asteptare" && lot ? await takeoverCandidates(order, lot) : [];
   const advance = order.feedPayment?.amount ?? feedAdvance(order.birds, payment?.feedPricePerKg, payment?.chickPricePerBird).amount;
   const parts = family.filter((p) => p.id !== order.id);
   const settlement = orderSettlementView({
@@ -169,6 +174,37 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
       <div className="mt-4">
         <OrderPassport passport={passport} number={order.number} />
       </div>
+
+      {(order.cancelRequest || order.cancellation) && (
+        <section className={`${box} mt-4`} id="anulare" data-admin-cancel>
+          <h2 className="text-base font-semibold">Anulare</h2>
+          {typeof sp.preluata === "string" && <p role="status" className="mt-2 text-green-800" data-takeover-ok>Preluată de {sp.preluata}.</p>}
+          {typeof sp["preluare-eroare"] === "string" && <p className="mt-2 text-red-800" data-takeover-error>{sp["preluare-eroare"]}</p>}
+          {order.cancellation ? (
+            <p className="mt-2" data-cancel-outcome={order.cancellation.outcome}>
+              Anulată pe {formatDate(order.cancellation.at)} · {order.cancellation.outcome === "libera" ? "gratuit, înainte de producție" : order.cancellation.outcome === "preluata" ? `prin preluare (${order.cancellation.takenBy})` : "fără preluare, la sacrificare"} · avansul:{" "}
+              {order.cancellation.advance === "de-rambursat" ? "de rambursat de gospodărie" : order.cancellation.advance === "pierdut" ? "pierdut" : "nimic de returnat"} ({order.cancellation.policy}).
+            </p>
+          ) : order.cancelRequest?.status === "in-asteptare" ? (
+            <>
+              <p className="mt-2">
+                Clientul a cerut anularea pe {formatDate(order.cancelRequest.at)}{order.cancelRequest.reason ? ` („${order.cancelRequest.reason}”)` : ""}. Țarcul e în producție: comanda se anulează doar dacă
+                o preia altă precomandă (avansul se rambursează de gospodărie). Dacă nu o preia nimeni până la sacrificare, se anulează și avansul se pierde.
+              </p>
+              {takers.length > 0 && (
+                <p className="mt-2 text-slate-600" data-takeover-candidates>Precomenzi care pot prelua (fără lot, cel mult {order.birds} pui): {takers.map((t) => `${t.number} (${t.birds} pui)`).join(", ")}.</p>
+              )}
+              <form action={takeOverAction} className="mt-3 flex flex-wrap items-end gap-2" data-takeover-form>
+                <input type="hidden" name="id" value={order.id} />
+                <label className="text-sm">Numărul precomenzii care preia<input name="taker" required className="mt-1 block rounded-lg border border-slate-300 px-3 py-2 font-mono" /></label>
+                <button className="rounded-lg bg-slate-900 px-3 py-2 text-white">Preia comanda</button>
+              </form>
+            </>
+          ) : (
+            <p className="mt-2 text-slate-600">Cererea de anulare: {order.cancelRequest?.status}.</p>
+          )}
+        </section>
+      )}
 
       {parts.length > 0 && (
         <section className={`${box} mt-4`}>

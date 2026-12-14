@@ -156,6 +156,16 @@ export interface Preorder {
   addressNote?: string;
   /** Schimbările adresei de livrare (doar înainte de sacrificare, în limita de km; fondator, 13.12.2026). */
   addressHistory?: import("./delivery-address").AddressChange[];
+  /** Cererea clientului de anulare după intrarea țarcului în producție (se face doar prin preluare). Vezi lib/cancellation.ts. */
+  cancelRequest?: import("./cancellation").CancelRequest;
+  /** Cum s-a anulat comanda (liber, preluată de altcineva, avans pierdut). */
+  cancellation?: import("./cancellation").Cancellation;
+  /** Precomanda care a preluat-o pe aceasta (anulare prin preluare). */
+  takenOverBy?: string;
+  /** Preluare: numărul comenzii preluate; locurile (și țarcurile) rămân cele ale ei. */
+  takeoverOf?: string;
+  /** Momentul de la care se socotește locul în lot (la preluare: al comenzii preluate). */
+  seatAt?: string;
   /** Când a fost predată clientului. */
   deliveredAt?: string;
   /** Codul secret al linkului „Comanda mea” (/comanda/<cod>), fără cont. */

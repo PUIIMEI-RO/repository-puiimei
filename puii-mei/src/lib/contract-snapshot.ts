@@ -6,7 +6,8 @@ import type { DeliveryZone, FarmPaymentDetails, FarmRecord, Lot, Preorder } from
  * ce s-a convenit (gospodăria, lotul, prețul, avansul, adresa); versiunile vechi rămân neschimbate (fără suprascriere).
  * Schimbarea gospodăriei pe o comandă deja alocată e o SUBSTITUIRE: cere motiv scris și anunțarea clientului.
  */
-export const CONTRACT_TEMPLATE = { id: "CONTRACT-CRESTERE", version: "2026-12-09" } as const;
+/** 2026-12-14: Art. 6 — anularea după regula fondatorului (liberă până la producție, apoi doar prin preluare). */
+export const CONTRACT_TEMPLATE = { id: "CONTRACT-CRESTERE", version: "2026-12-14" } as const;
 
 /** Exact câmpurile pe care le folosește textul contractului (ContractDocument). */
 export interface ContractInputs {

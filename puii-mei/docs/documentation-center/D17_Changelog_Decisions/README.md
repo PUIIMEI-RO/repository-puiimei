@@ -418,7 +418,7 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 6. **Anularea comenzii.** Se poate anula simplu până la umplerea țarcului și cumpărarea puilor de o zi și a furajelor.
    După intrarea țarcului în producție, clientul anunță dorința de anulare. Comanda se anulează doar dacă altcineva preia
    precomanda; atunci avansul se poate rambursa. Altfel avansul se pierde. Clientul e informat la precomandă și în
-   contractul cu gospodăria. → De implementat.
+   contractul cu gospodăria. → **Implementat** (14.12.2026, vezi mai jos).
 7. **Prețul pe kg** se configurează direct, în același cont ca celelalte prețuri (Admin › Prețuri). Prețul pieței nu
    ține de proiect. → **Implementat:** `PriceSettings.pricePerKg` (implicit `DEFAULT_PRICE_PER_KG = 36`). Câmpurile
    vechi `marketPricePerKg` / `markupPct` se citesc doar pentru istoric (`priceOf`).
@@ -445,3 +445,22 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - **Escaladarea criticelor:** fondatorul (14.12.2026): „4 ore e bine”. `NOTIFY_POLICY.criticalUnreadHours = 4`.
   `escalateCriticalUnread` rulează în cronul zilnic și la deschiderea Admin › Comunicări; rezervare atomică
   (`escalatedAt`), o singură escaladare pe mesaj. Turn ICA v15: index pe `notify-log.event`.
+
+## Anularea comenzii (14.12.2026, Claude)
+- Implementează decizia 6 a fondatorului (`ANULARE-01`, versiunea 2026-12-14, `lib/cancellation.ts`).
+- **Faza comenzii** (`cancelPhase`):
+  - `libera` — niciun țarc al comenzii nu a pornit (puii de o zi și furajul se cumpără la pornirea țarcului). Clientul
+    anulează direct; locurile se eliberează. Dacă avansul fusese plătit, gospodăria îl returnează integral (nu s-a
+    cumpărat nimic pentru comandă).
+  - `doar-preluare` — un țarc al comenzii a pornit. Clientul **cere** anularea (motiv opțional) și o poate retrage.
+    Adminul vede cererea în fișa comenzii, cu precomenzile care o pot prelua (fără lot, cel mult atâția pui, în limita
+    GEO-80 față de gospodărie). La „Preia comanda”, într-o singură tranzacție: comanda inițială devine `anulata`
+    (`cancellation.outcome = "preluata"`), precomanda care preia primește lotul, locurile și locul în țarcuri
+    (`seatAt`), plus un contract nou. Avansul plătit devine „de rambursat”, din contul gospodăriei.
+  - `inchisa` — livrată, anulată sau în livrare.
+- **Fără preluare:** jobul zilnic (`expireCancelRequests`) anulează la data sacrificării comenzile cu cerere în
+  așteptare; avansul se pierde (`avans-pierdut`).
+- **Informarea clientului:** formularul de precomandă și contractul (`CONTRACT-CRESTERE@2026-12-14`, Art. 6). Contractele
+  înghețate pe șabloanele vechi își păstrează textul.
+- ECORATE nu mișcă bani: rambursarea o face gospodăria, din contul ei. Platforma doar înregistrează decizia.
+- Fără tabele noi. Câmpuri noi pe precomandă: `cancelRequest`, `cancellation`, `takenOverBy`, `takeoverOf`, `seatAt`.
