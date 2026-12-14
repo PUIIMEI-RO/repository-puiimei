@@ -1,5 +1,7 @@
 import "server-only";
-import { randomUUID } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
+import { site } from "@/lib/site";
+import { keyedHash, safeEqual } from "./session-token";
 import { activeObligations, exportBundle, normalizePhone, type AccountRequest } from "@/lib/account-security";
 import { archiveAddress, geoReview, saveAddress, validNewEmail, type AddressInput } from "@/lib/address-book";
 import { pickupZoneId } from "./geo-eligibility";
@@ -144,52 +146,90 @@ export async function addressReviews(user: User) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Schimbarea e-mailului prin verificarea adresei noi                   */
+/* Schimbarea e-mailului: cod pe adresa veche, link pe adresa nouă      */
 /* ------------------------------------------------------------------ */
 
-/** Pasul 1: codul pleacă pe adresa NOUĂ; contul continuă pe cea veche până la confirmare. */
+/** Linkul de activare de pe adresa nouă e valabil 24 de ore și se folosește o singură dată. */
+export const EMAIL_LINK_HOURS = 24;
+
+/**
+ * Pasul 1 (decizia fondatorului, 13.12.2026): din cont, cu parola, clientul scrie adresa nouă; codul pleacă pe adresa
+ * VECHE (dovada că titularul contului cere schimbarea). Contul continuă pe adresa veche până la activare.
+ */
 export async function startEmailChange(user: User, raw: string) {
   const email = validNewEmail(user.email, raw);
   const other = await userRepository.byEmail(email);
   if (other && other.id !== user.id) throw new Error("Adresa e folosită de alt cont.");
   const { id, code } = await newChallenge(user.id);
   await sendEmail({
-    to: email,
-    subject: "Confirmă adresa nouă de e-mail pentru contul Puii mei",
-    text: `Codul pentru confirmarea adresei noi este ${code}. E valabil 10 minute. Dacă nu ai cerut tu, ignoră mesajul.`,
-    html: `<p>Codul pentru confirmarea adresei noi este <strong>${code}</strong>.</p><p>E valabil 10 minute. Dacă nu ai cerut tu, ignoră mesajul.</p>`,
+    to: user.email,
+    subject: "Codul pentru schimbarea e-mailului contului Puii mei",
+    text: `Ai cerut schimbarea e-mailului contului pe ${email}. Codul este ${code}, valabil 10 minute. Dacă nu ai cerut tu, nu da codul nimănui și schimbă-ți parola.`,
+    html: `<p>Ai cerut schimbarea e-mailului contului pe <strong>${email}</strong>.</p><p>Codul este <strong>${code}</strong>, valabil 10 minute.</p><p>Dacă nu ai cerut tu, nu da codul nimănui și schimbă-ți parola.</p>`,
   });
-  await userRepository.update(user.id, { pendingEmail: { email, challengeId: id, at: new Date().toISOString() } });
+  await userRepository.update(user.id, { pendingEmail: { email, challengeId: id, at: new Date().toISOString(), stage: "cod" } });
   return email;
 }
 
-/**
- * Pasul 2: codul corect schimbă e-mailul (cu istoric). Celelalte sesiuni se închid. Adresa veche primește o alertă de
- * securitate.
- */
-export async function confirmEmailChange(user: User, code: string, keepSession?: string) {
+/** Pasul 2: codul de pe adresa veche e corect → pe adresa nouă pleacă linkul de activare (se păstrează doar amprenta). */
+export async function confirmOldEmailCode(user: User, code: string) {
   const fresh = (await userRepository.byId(user.id)) ?? user;
   const pending = fresh.pendingEmail;
-  if (!pending) throw new Error("Nu există o schimbare de e-mail în curs.");
+  if (!pending || (pending.stage ?? "cod") !== "cod") throw new Error("Nu există o schimbare de e-mail care să aștepte codul.");
   const r = await verifyChallenge(pending.challengeId, code.replace(/\s/g, ""));
   if (!r.ok) throw new Error(r.error);
   if (r.userId !== user.id) throw new Error("Codul nu e pentru acest cont.");
-  const other = await userRepository.byEmail(pending.email);
-  if (other && other.id !== user.id) throw new Error("Adresa e folosită de alt cont.");
-  const at = new Date().toISOString();
-  await userRepository.update(user.id, {
-    email: pending.email,
-    pendingEmail: undefined,
-    contactHistory: [...(fresh.contactHistory ?? []), { at, field: "email", from: fresh.email, to: pending.email }],
+  const secret = randomBytes(24).toString("base64url");
+  const linkExpiresAt = new Date(Date.now() + EMAIL_LINK_HOURS * 3600_000).toISOString();
+  await userRepository.update(user.id, { pendingEmail: { ...pending, stage: "link", linkHash: keyedHash("email-link", `${user.id}:${secret}`), linkExpiresAt } });
+  const link = `${site.url}/cont/email-nou?t=${encodeURIComponent(`${user.id}.${secret}`)}`;
+  await sendEmail({
+    to: pending.email,
+    subject: "Activează adresa nouă de e-mail pentru contul Puii mei",
+    text: `Deschide linkul ca să activezi această adresă pentru contul tău Puii mei: ${link}\nLinkul e valabil ${EMAIL_LINK_HOURS} de ore. Dacă nu ai cerut tu, ignoră mesajul.`,
+    html: `<p>Apasă pe link ca să activezi această adresă pentru contul tău Puii mei:</p><p><a href="${link}">Activează adresa nouă</a></p><p>Linkul e valabil ${EMAIL_LINK_HOURS} de ore. Dacă nu ai cerut tu, ignoră mesajul.</p>`,
   });
-  await revokeAll(user.id, "e-mail schimbat", keepSession);
+  return pending.email;
+}
+
+/** Contul și schimbarea în curs pentru un link de activare; `null` dacă linkul nu (mai) e valid. */
+export async function emailLinkTarget(token: string) {
+  const dot = token.indexOf(".");
+  if (dot < 1) return null;
+  const userId = token.slice(0, dot);
+  const secret = token.slice(dot + 1);
+  const user = await userRepository.byId(userId);
+  const p = user?.pendingEmail;
+  if (!user || !p || p.stage !== "link" || !p.linkHash || !p.linkExpiresAt) return null;
+  if (Date.now() >= Date.parse(p.linkExpiresAt)) return null;
+  if (!safeEqual(keyedHash("email-link", `${userId}:${secret}`), p.linkHash)) return null;
+  return { user, email: p.email };
+}
+
+/**
+ * Pasul 3: linkul de pe adresa nouă activează adresa (cu istoric). Toate sesiunile se închid (cu excepția celei din
+ * care s-a deschis linkul, dacă e a aceluiași cont). Adresa veche primește o alertă de securitate.
+ */
+export async function activateNewEmail(token: string, keepSession?: string) {
+  const target = await emailLinkTarget(token);
+  if (!target) throw new Error("Linkul nu mai este valid. Cere din nou schimbarea din contul tău.");
+  const { user: fresh, email } = target;
+  const other = await userRepository.byEmail(email);
+  if (other && other.id !== fresh.id) throw new Error("Adresa e folosită de alt cont.");
+  const at = new Date().toISOString();
+  await userRepository.update(fresh.id, {
+    email,
+    pendingEmail: undefined,
+    contactHistory: [...(fresh.contactHistory ?? []), { at, field: "email", from: fresh.email, to: email }],
+  });
+  await revokeAll(fresh.id, "e-mail schimbat", keepSession);
   await sendEmail({
     to: fresh.email,
     subject: "E-mailul contului tău Puii mei a fost schimbat",
     text: `Adresa de e-mail a contului tău a fost schimbată. Dacă nu ai fost tu, scrie-ne imediat.`,
     html: `<p>Adresa de e-mail a contului tău a fost schimbată. Dacă nu ai fost tu, scrie-ne imediat.</p>`,
   }).catch(() => undefined);
-  return pending.email;
+  return { userId: fresh.id, email };
 }
 
 export async function cancelEmailChange(user: User) {

@@ -592,7 +592,11 @@ export interface User {
   /** C08: agenda de adrese de livrare (versionate, arhivate, niciodată șterse). Vezi src/lib/address-book.ts. */
   addresses?: import("./address-book").SavedAddress[];
   /** C08: schimbarea e-mailului în curs: codul a plecat pe adresa nouă; contul o folosește doar după confirmare. */
-  pendingEmail?: { email: string; challengeId: string; at: string };
+  /**
+   * Schimbarea e-mailului (decizia fondatorului, 13.12.2026): pasul „cod” — codul a plecat pe adresa veche; pasul
+   * „link” — codul a fost confirmat, iar linkul de activare a plecat pe adresa nouă (doar amprenta lui se păstrează).
+   */
+  pendingEmail?: { email: string; challengeId: string; at: string; stage?: "cod" | "link"; linkHash?: string; linkExpiresAt?: string };
 }
 
 /* ------------------------------------------------------------------ */

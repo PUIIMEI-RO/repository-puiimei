@@ -149,5 +149,9 @@ așteaptă până se încheie. Contul nu se șterge: comenzile și actele se pă
   - Comenzile deja făcute își păstrează adresa din contract.
   - Îți arătăm dacă adresa nouă ar fi la cel mult 80 km de gospodăria fiecărei comenzi în curs.
   - O adresă de care nu mai ai nevoie o arhivezi; nu se șterge.
-- **Schimbarea e-mailului:** scrii adresa nouă și parola, apoi codul primit pe adresa nouă. Până confirmi, contul
-  rămâne pe adresa veche. După confirmare, celelalte sesiuni se închid, iar pe adresa veche primești o alertă.
+- **Schimbarea e-mailului** (din Setări, 13.12.2026):
+  1. scrii adresa nouă și parola; primești un cod pe adresa **de acum**;
+  2. scrii codul; pe adresa **nouă** primești un link de activare (valabil 24 de ore, o singură folosire);
+  3. deschizi linkul și apeși „Activează adresa nouă”.
+  Până la activare, contul rămâne pe adresa veche (poți anula oricând). După activare, celelalte sesiuni se închid,
+  iar pe adresa veche primești o alertă.
