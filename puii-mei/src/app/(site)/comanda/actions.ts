@@ -3,11 +3,11 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { declareFeedPayment } from "@/server/orders";
-import { claimOrder, requestOrderPin, requireOrderAccess, verifyOrderPin } from "@/server/order-access";
+import { claimOrder, orderAccessUntil, requestOrderPin, requireOrderAccess, verifyOrderPin } from "@/server/order-access";
+import { cancelFree, requestCancel, withdrawCancel } from "@/server/cancellation";
+import { getCurrentUser } from "@/server/session";
 import { preorderRepository } from "@/server/repositories/preorders";
-import { notifyOrderEvent } from "@/server/notifications";
-import { cancelCart, chooseWait, processWaitingPreorders, proposeSplit, splitPreorder } from "@/server/allocation";
-import { releaseSeats } from "@/server/seats";
+import { cancelCart, chooseWait, proposeSplit, splitPreorder } from "@/server/allocation";
 import { auditedAction } from "@/server/audit";
 
 export type FindOrderState =
@@ -48,19 +48,38 @@ async function declarePaymentAction__impl(formData: FormData) {
   redirect(`/comanda/${token}${error ? `?eroare=${encodeURIComponent(error)}` : "?platit=1"}#plata`);
 }
 
-/** Clientul își anulează precomanda, gratuit, cât timp nu e confirmată. */
+/**
+ * Anularea (fondator, 13.12.2026; lib/cancellation.ts): gratuită până intră țarcul comenzii în producție; după aceea
+ * clientul cere anularea, care se face doar prin preluare. Doar titularul (PIN sau contul lui), nu personalul.
+ */
+async function ownerOrder(token: string) {
+  const p = await preorderRepository.byTrackingToken(token);
+  if (!p) redirect("/comanda");
+  const user = await getCurrentUser();
+  const owner = (await orderAccessUntil(p)) || (user?.role === "client" && p.customerUserId === user.id);
+  if (!owner) redirect(`/comanda?nr=${encodeURIComponent(p.number)}`);
+  return { p, by: user?.role === "client" ? `client:${user.id}` : "client (PIN)" };
+}
+
 async function cancelOrderAction__impl(formData: FormData) {
   const token = String(formData.get("token") ?? "");
-  const p = await requireOrderAccess(token);
-  if (!p) redirect("/comanda");
-  if (p.status === "noua" && (p.feedPayment?.status ?? "de-platit") === "de-platit") {
-    await preorderRepository.updateStatus(p.id, "anulata");
-    if (p.lotCode) await releaseSeats(p.lotCode, p.id);
-    await notifyOrderEvent(p, "anulata");
-    if (p.lotCode) await processWaitingPreorders();
+  const { p, by } = await ownerOrder(token);
+  let q = "anulare=ok";
+  try {
+    if (formData.get("withdraw")) {
+      await withdrawCancel(p);
+      q = "anulare=retrasa";
+    } else if (formData.get("request")) {
+      await requestCancel(p, by, String(formData.get("reason") ?? ""));
+      q = "anulare=ceruta";
+    } else {
+      await cancelFree(p, by);
+    }
+  } catch (e) {
+    q = `anulare-eroare=${encodeURIComponent(e instanceof Error ? e.message : "anulare")}`;
   }
   revalidatePath("/", "layout");
-  redirect(`/comanda/${token}`);
+  redirect(`/comanda/${token}?${q}#anulare`);
 }
 
 /** Comanda nu încape într-o singură gospodărie: clientul alege împărțirea sau așteptarea. */

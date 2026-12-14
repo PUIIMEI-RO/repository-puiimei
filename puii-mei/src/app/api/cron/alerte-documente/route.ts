@@ -4,6 +4,7 @@ import { sendDocumentReminders } from "@/server/document-alerts";
 import { runTaskRules } from "@/server/task-rules";
 import { drain } from "@/server/outbox";
 import { escalateCriticalUnread } from "@/server/notify";
+import { expireCancelRequests } from "@/server/cancellation";
 
 /**
  * Jobul zilnic al alertelor de expirare (Vercel Cron, vezi vercel.json). Vercel trimite `Authorization: Bearer
@@ -24,5 +25,7 @@ export async function GET(req: NextRequest) {
   const tasks = await runTaskRules();
   // Mesajele critice necitite de 4 ore ajung la Admin (fondator, 14.12.2026).
   const critical = await escalateCriticalUnread();
-  return NextResponse.json({ ...reminders, tasks, critical, outbox: await drain([], { all: true }) });
+  // Cererile de anulare fără preluare se închid la sacrificare: comanda se anulează, avansul se pierde (fondator, 13.12.2026).
+  const cancellations = await expireCancelRequests();
+  return NextResponse.json({ ...reminders, tasks, critical, cancellations, outbox: await drain([], { all: true }) });
 }

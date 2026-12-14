@@ -11,7 +11,7 @@ Interfață mobilă și web responsive pentru urmărire, distinctă de website p
 ### C01 Acasă / Comanda mea
 Design cald, luminos, simplu; card principal cu stadiu, tip vară/iarnă, bucăți, termen estimat, ziua ciclului și countdown; sumar avans/sold, acțiune Urmărește, Ajutor, Comandă din nou. Etichete clare între estimări și confirmări; acces doar prin autentificare adecvată.
 ### C02 Comenzile mele
-Listă active/finalizate/anulate, filtre și detalii: ID, data, tip produs, bucăți, kg estimate/reale, preț/kg, valoare estimată/finală, avans, sold, termen și status. Acțiuni consultă, descarcă documentele proprii, solicită modificare/anulare prin Customer Care, comandă din nou prin M01; nicio modificare unilaterală a contractului.
+Listă active/finalizate/anulate, filtre și detalii: ID, data, tip produs, bucăți, kg estimate/reale, preț/kg, valoare estimată/finală, avans, sold, termen și status. Acțiuni consultă, descarcă documentele proprii, solicită modificare prin Customer Care, anulează sau cere anularea din pagina comenzii (vezi „Anularea comenzii”), comandă din nou prin M01; nicio modificare unilaterală a contractului.
 ### C03 Urmărire creștere și trasabilitate
 Timeline de la confirmare/alocare până la creștere, procesare, livrare; card gospodar și lot cu date aprobate pentru client, zi/interval planificat, progres, fotografii și actualizări selectate, tip vară/iarnă. Countdown bazat pe termenul lotului, nu promisiune garantată; întârzieri comunicate transparent. Hartă doar cu localitate sau locație publică autorizată, fără adrese private; nu sugerează urmărirea unui pui individual dacă trasabilitatea este pe lot.
 ### C04 Plăți și documente
@@ -156,3 +156,12 @@ așteaptă până se încheie. Contul nu se șterge: comenzile și actele se pă
   3. deschizi linkul și apeși „Activează adresa nouă”.
   Până la activare, contul rămâne pe adresa veche (poți anula oricând). După activare, celelalte sesiuni se închid,
   iar pe adresa veche primești o alertă.
+
+### Anularea comenzii (14.12.2026)
+Regula e afișată la precomandă și scrisă în contract (Art. 6). În pagina comenzii, secțiunea „Anularea comenzii” îți arată ce poți face acum:
+- **Înainte să intre țarcul comenzii în producție:** butonul „Anulează comanda”. Anularea e gratuită. Dacă ai plătit avansul, gospodăria ți-l returnează.
+- **După ce a pornit țarcul** (puii de o zi și furajul sunt deja cumpărați): butonul „Cere anularea”, cu un motiv opțional.
+  - Comanda se anulează doar dacă o altă precomandă îți preia locurile. Atunci avansul ți se rambursează, de către gospodărie.
+  - Până atunci poți retrage cererea.
+  - Dacă nimeni nu preia comanda până la sacrificare, ea se anulează și avansul se pierde.
+- **După livrare sau în timpul livrării** comanda nu se mai poate anula.

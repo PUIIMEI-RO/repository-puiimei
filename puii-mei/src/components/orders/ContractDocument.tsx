@@ -1,4 +1,5 @@
 import type { ContractInputs, ContractVersion } from "@/lib/contract-snapshot";
+import { CANCEL_DISCLOSURE } from "@/lib/cancellation";
 import { mortalityPolicyAt } from "@/lib/mortality-reserve";
 import { formatDate, formatLei, formatNumber } from "@/lib/format";
 import { GROWTH } from "@/lib/growth";
@@ -110,7 +111,12 @@ export function ContractDocument({ order, lot, farm, payment, zone, versions }: 
         <section>
           <h2 className="text-xl font-semibold">Art. 6. Anulare, pierderi și litigii</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Beneficiarul poate anula gratuit precomanda până la confirmare.</li>
+            {/* Versiunile înghețate pe șablonul vechi păstrează textul lor; cele noi (sau neînghețate) au regula din 14.12.2026. */}
+            {current && current.template < "CONTRACT-CRESTERE@2026-12-14" ? (
+              <li data-contract-cancel="vechi">Beneficiarul poate anula gratuit precomanda până la confirmare.</li>
+            ) : (
+              <li data-contract-cancel="anulare-01">{CANCEL_DISCLOSURE} Avansul e plătit în contul Crescătorului și tot el îl rambursează; Consultantul nu încasează și nu returnează sume.</li>
+            )}
             <li>Pierderile de pui în timpul creșterii: {blank} (de stabilit cu juristul).</li>
             <li>Neînțelegerile se rezolvă amiabil; în caz contrar, de instanțele competente. Drepturile consumatorului rămân neafectate (ANPC).</li>
           </ul>

@@ -8,7 +8,7 @@ import { GROWTH } from "./growth.ts";
 export function orderPens(order: Preorder, lot: Lot, lotOrders: Preorder[]): number[] {
   const live = lotOrders
     .filter((p) => p.lotCode === lot.code && p.status !== "anulata")
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    .sort((a, b) => (a.seatAt ?? a.createdAt).localeCompare(b.seatAt ?? b.createdAt)); // preluarea păstrează locul comenzii preluate
   let before = 0;
   for (const p of live) {
     if (p.id === order.id) break;

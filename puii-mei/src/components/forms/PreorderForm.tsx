@@ -8,6 +8,7 @@ import type { DeliveryZone, GeoPoint } from "@/lib/domain";
 import { MapPicker } from "@/components/maps/MapPicker";
 import { estimatePrice, feedAdvance, paymentSplit, pricing } from "@/lib/pricing";
 import { COMPENSATION_DISCLOSURE } from "@/lib/mortality-reserve";
+import { CANCEL_DISCLOSURE } from "@/lib/cancellation";
 import { formatDate, formatLei, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
@@ -307,6 +308,7 @@ export function PreorderForm({
               <Checkbox id="compensationConsent" defaultChecked={values.compensationConsent === "on"}>
                 {COMPENSATION_DISCLOSURE.text} Sunt de acord să fiu contactat pentru o astfel de completare.
               </Checkbox>
+              <p className="rounded-xl bg-cream-100 p-3 text-sm text-muted" data-cancel-disclosure><strong className="text-forest-900">Anularea.</strong> {CANCEL_DISCLOSURE}</p>
               <Checkbox id="marketingConsent" defaultChecked={values.marketingConsent === "on"}>
                 Vreau să primesc noutăți despre loturile noi și gospodăriile partenere.
               </Checkbox>
@@ -372,7 +374,7 @@ export function PreorderForm({
             <ul className="mt-6 space-y-2 text-xs text-cream-100/70">
               <li className="flex gap-2"><Icon name="check" className="h-4 w-4 shrink-0 text-grain-300" /> Fără plată pe site: avansul se plătește prin transfer, direct gospodăriei</li>
               <li className="flex gap-2"><Icon name="check" className="h-4 w-4 shrink-0 text-grain-300" /> Prețul final se stabilește la cântărire</li>
-              <li className="flex gap-2"><Icon name="check" className="h-4 w-4 shrink-0 text-grain-300" /> Poți anula gratuit până la confirmare</li>
+              <li className="flex gap-2"><Icon name="check" className="h-4 w-4 shrink-0 text-grain-300" /> Poți anula gratuit până intră țarcul în producție</li>
             </ul>
           </div>
         </aside>

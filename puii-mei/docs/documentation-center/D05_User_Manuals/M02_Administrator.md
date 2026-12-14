@@ -269,3 +269,12 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
 - Verificarea rulează în jobul zilnic și de fiecare dată când deschizi Admin › Comunicări. Cronul gratuit Vercel e doar
   zilnic; o verificare la fiecare oră cere planul plătit.
 - Fără cont de client, citirea nu se poate confirma, deci mesajul se escaladează la termen: sună clientul.
+
+## Cereri de anulare și preluări (14.12.2026)
+- Cererile de anulare vin pe e-mail / în aplicație („Cerere de anulare: <număr>”). Ele apar în fișa comenzii (Admin › Comenzi › <număr>), secțiunea „Anulare”.
+- Lista de candidați cuprinde precomenzile fără lot, cu cel mult atâția pui, aflate în limita GEO-80 față de gospodăria lotului.
+- Pentru preluare scrii numărul precomenzii și apeși „Preia comanda” (capabilitatea `admin.comenzi.scriere`). Apoi:
+  - comanda inițială se anulează;
+  - precomanda care preia primește lotul și același loc în țarcuri, plus un contract nou;
+  - gospodăria e anunțată că avansul inițial se rambursează, din contul ei.
+- Cererile fără preluare se închid automat la sacrificare, prin jobul zilnic, și avansul se pierde.
