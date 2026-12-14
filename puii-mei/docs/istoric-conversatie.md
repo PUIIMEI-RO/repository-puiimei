@@ -187,3 +187,5 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - 14.12.2026: #212 și #213 unite („Uneste in ordine si continua”). Formulele din MASTER (decizia 1): fereastra de sacrificare (zilele 61–65, 1,15 kg / pui) intră în schema de furaje (8,65 kg / pui); avansul și toate cantitățile de furaj se calculează din schema MASTER (`server/formulas.ts`), nu din vechiul ~9,8 kg.
 
 - 14.12.2026: #214 unit („Uneste si comtinua”). Managerul local verifică în teren spațiul pentru furaje (până acum doar Adminul). În sugestii am bifat căutarea din Admin › Precomenzi, care exista deja, și întrebarea despre rotație, decisă și implementată.
+
+- 14.12.2026: #215 unit. Reconcilierea actualizată pe toate listele (AD, ML, MZ, G, C, M01–M03) cu codul de pe main, pe suprafața fiecărui rol (`docs/architecture/reconciliere/`); înlocuiește pre-clasificarea AD din 13.12.

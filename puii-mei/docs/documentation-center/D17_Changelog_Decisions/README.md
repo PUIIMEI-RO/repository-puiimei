@@ -491,3 +491,18 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Acțiunea nouă `manager.furaje.verifyStorage` e în fișa gospodăriei din panoul managerului, doar pentru teritoriul lui
   (`farmsInScope`, verificat pe server). Folosește aceeași funcție ca Adminul (`verifyStorage`). Gospodăria e anunțată.
 - Fără date noi; `verifiedBy` arată numele și rolul celui care a verificat.
+
+## Reconcilierea actualizată pe toate listele (14.12.2026, Claude)
+- La cererea fondatorului. Audit, nu implementare. Raportul: [`architecture/reconciliere/README.md`](../../architecture/reconciliere/README.md). Scriptul: `scripts/docs/reconciliere.mjs`, care înlocuiește `reconciliere-ad.mjs`.
+- Funcționalități atinse în cod, evaluate pe suprafața rolului:
+  - Admin AD02–AD18: 6226/10261;
+  - Manager local: 246/481;
+  - Manager zonal: 409/915;
+  - Gospodar: 97/176 (G01 e text, fără listă);
+  - Client: 171/298;
+  - MASTER M01–M03: 236/621.
+- „Atins” nu înseamnă „implementat”. În AD01, verificat manual, doar 28% din funcțiile atinse erau complete.
+- Cele mai mari goluri:
+  - managerii: sacrificare și livrare (ML09, MZ09), profil și remunerație (ML11, MZ11), echipa (MZ02), analize zonale (MZ10);
+  - configurările din MASTER (M02, M03);
+  - Admin: AD17, AD18 și AD10.
