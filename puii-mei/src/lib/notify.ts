@@ -273,8 +273,8 @@ export interface NotifyPolicy {
   /** Escaladare la Admin dacă un mesaj critic rămâne necitit atâtea ore. `null` = nedecis ⇒ nu se escaladează automat. */
   criticalUnreadHours: number | null;
 }
-/** Valorile nu se setează fără decizie (mandat CP-GC08: SLA, momentul preanunțului rămân de validat). */
-export const NOTIFY_POLICY: NotifyPolicy = { criticalUnreadHours: null };
+/** Pragul de escaladare: 4 ore, ca termenul P1 al sesizărilor (decizia fondatorului, 14.12.2026). */
+export const NOTIFY_POLICY: NotifyPolicy = { criticalUnreadHours: 4 };
 
 export function escalationDue(item: { event: NotifyEvent; at: string; readAt?: string; escalatedAt?: string }, now: Date, policy: NotifyPolicy = NOTIFY_POLICY): boolean {
   if (!CATALOG[item.event].critical || item.readAt || item.escalatedAt || policy.criticalUnreadHours == null) return false;

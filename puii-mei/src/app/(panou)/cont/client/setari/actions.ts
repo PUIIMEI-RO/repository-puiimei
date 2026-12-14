@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auditNote, auditedAction } from "@/server/audit";
 import { currentSession } from "@/server/session";
 import { revokeAllSessions, revokeSession } from "@/server/auth-sessions";
-import { archiveAddressFor, cancelEmailChange, confirmOldEmailCode, rectifyContact, requestDeactivation, reverify, saveAddressFor, startEmailChange } from "@/server/account";
+import { cancelEmailChange, confirmOldEmailCode, rectifyContact, requestDeactivation, reverify, startEmailChange } from "@/server/account";
 
 const PAGE = "/cont/client/setari";
 const back = (q: string) => redirect(`${PAGE}?${q}`);
@@ -57,32 +57,6 @@ async function deactivateAction__impl(fd: FormData) {
   back(`dezactivare=${r.status}`);
 }
 
-/** C08: adresă nouă sau versiune nouă a uneia existente (versiunile vechi rămân). */
-async function saveAddressAction__impl(fd: FormData) {
-  const { user } = await me();
-  try {
-    const id = String(fd.get("id") ?? "") || null;
-    await saveAddressFor(user, id, { label: String(fd.get("label") ?? ""), text: String(fd.get("text") ?? ""), note: String(fd.get("note") ?? ""), lat: String(fd.get("lat") ?? ""), lng: String(fd.get("lng") ?? "") }, fd.get("default") === "on");
-    auditNote({ resourceId: user.id, changes: { adresa: id ? "versiune nouă" : "adăugată" } });
-  } catch (e) {
-    back(`eroare=${encodeURIComponent(e instanceof Error ? e.message : "adresa")}`);
-  }
-  revalidatePath(PAGE);
-  back("adresa=salvata");
-}
-
-/** C08: arhivează o adresă (nu o șterge). */
-async function archiveAddressAction__impl(fd: FormData) {
-  const { user } = await me();
-  try {
-    await archiveAddressFor(user, String(fd.get("id") ?? ""));
-  } catch (e) {
-    back(`eroare=${encodeURIComponent(e instanceof Error ? e.message : "adresa")}`);
-  }
-  revalidatePath(PAGE);
-  back("adresa=arhivata");
-}
-
 /** C08: schimbarea e-mailului, pasul 1 — parola + codul trimis pe adresa veche (decizia fondatorului, 13.12.2026). */
 async function startEmailAction__impl(fd: FormData) {
   const { user } = await me();
@@ -115,8 +89,6 @@ async function confirmEmailAction__impl(fd: FormData) {
   back("email=link");
 }
 
-export const saveAddressAction = auditedAction({ action: "customer.adrese.save", workspace: "customer", resourceType: "adresa", fields: ["label"] }, saveAddressAction__impl);
-export const archiveAddressAction = auditedAction({ action: "customer.adrese.archive", workspace: "customer", resourceType: "adresa", fields: [] }, archiveAddressAction__impl);
 export const startEmailAction = auditedAction({ action: "customer.email.start", workspace: "customer", resourceType: "cont", fields: [] }, startEmailAction__impl);
 export const confirmEmailAction = auditedAction({ action: "customer.email.confirm", workspace: "customer", resourceType: "cont", fields: [] }, confirmEmailAction__impl);
 export const revokeSessionAction = auditedAction({ action: "customer.securitate.revokeSession", workspace: "customer", resourceType: "sesiune", fields: [] }, revokeSessionAction__impl);

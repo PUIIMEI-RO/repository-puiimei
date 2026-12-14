@@ -262,3 +262,10 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
 - Admin › Prețuri: scrii direct **prețul pe kg** (5–500 lei) și, opțional, sezonul, apoi salvezi.
 - Prețul nu se mai calculează din „prețul pieței + adaos”. Istoricul păstrează și schimbările vechi, afișate cu prețul pe kg rezultat.
 - Prețul nou se aplică precomenzilor noi. Comenzile existente își păstrează prețul.
+
+## Mesajele critice necitite (14.12.2026)
+- Un mesaj critic către client (siguranță alimentară, securitatea contului) necitit de **4 ore** ajunge la Admin: în
+  aplicație și pe e-mailul de alertă, o singură dată pe mesaj. În Admin › Comunicări apare „escaladat la Admin”.
+- Verificarea rulează în jobul zilnic și de fiecare dată când deschizi Admin › Comunicări. Cronul gratuit Vercel e doar
+  zilnic; o verificare la fiecare oră cere planul plătit.
+- Fără cont de client, citirea nu se poate confirma, deci mesajul se escaladează la termen: sună clientul.

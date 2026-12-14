@@ -154,3 +154,23 @@ test("C07 (fondator 10.12): rezumatul pleacă automat după ultima îngrijire a 
   await client.locator("[data-week-summary-link]").click();
   await expect(client.locator("[data-week-summary]")).toContainText("n-a început");
 });
+
+test("C07 (fondator 14.12): mesajul critic necitit de 4 ore ajunge la Admin, o singură dată; cel recent nu", async ({ browser }) => {
+  const put = (id: string, hoursAgo: number) => db.query(`insert into documents (collection, id, data) values ('notify-log', $1, $2)`, [id, JSON.stringify({
+    id, event: "siguranta-alimentara", category: "siguranta-alimentara", importance: "importanta", recipient: `e:${id}`, preorderId: order.id,
+    at: new Date(Date.now() - hoursAgo * 3_600_000).toISOString(), title: `Retragere lot ${id}`, lang: "ro", channels: [],
+  })]);
+  const old = `crit-vechi-${S}`, fresh = `crit-nou-${S}`;
+  await put(old, 5);
+  await put(fresh, 1);
+  const a = await admin(browser);
+  await a.goto("/admin/comunicari");
+  const doc = async (id: string) => (await db.query(`select data from documents where collection = 'notify-log' and id = $1`, [id])).rows[0].data;
+  expect((await doc(old)).escalatedAt, "necitit de 5 ore → escaladat").toBeTruthy();
+  expect((await doc(fresh)).escalatedAt ?? null, "necitit de o oră → încă nu").toBeNull();
+  const first = (await doc(old)).escalatedAt;
+  await a.reload();
+  expect((await doc(old)).escalatedAt, "o singură escaladare").toBe(first);
+  await expect(a.locator(`[data-notify-event="siguranta-alimentara"]`).filter({ hasText: `Retragere lot ${old}` }).locator("[data-escalated]")).toBeVisible();
+  await a.context().close();
+});

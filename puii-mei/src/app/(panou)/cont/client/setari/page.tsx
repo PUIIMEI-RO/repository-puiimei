@@ -3,10 +3,8 @@ import { redirect } from "next/navigation";
 import { SESSION_POLICY } from "@/lib/account-security";
 import { currentSession } from "@/server/session";
 import { activeSessions } from "@/server/auth-sessions";
-import { addressReviews, obligationsOf, requestsOf } from "@/server/account";
-import { activeAddresses, currentVersion } from "@/lib/address-book";
-import { AddressForm } from "@/components/account/AddressForm";
-import { archiveAddressAction, confirmEmailAction, deactivateAction, rectifyAction, revokeOthersAction, revokeSessionAction, saveAddressAction, startEmailAction } from "./actions";
+import { obligationsOf, requestsOf } from "@/server/account";
+import { confirmEmailAction, deactivateAction, rectifyAction, revokeOthersAction, revokeSessionAction, startEmailAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Setări și securitate", robots: { index: false, follow: false } };
@@ -23,8 +21,6 @@ const messages: Record<string, string> = {
   "eroare=sesiune": "Sesiunea nu mai era activă.",
   "dezactivare=in-asteptare": "Cererea a fost înregistrată. Ai obligații în curs: contul se poate dezactiva după ce se încheie.",
   "dezactivare=de-procesat": "Cererea a fost înregistrată. O procesăm și te anunțăm.",
-  "adresa=salvata": "Adresa a fost salvată.",
-  "adresa=arhivata": "Adresa a fost arhivată (nu ștearsă).",
   "email=cod": "Ți-am trimis un cod pe adresa de acum. Scrie-l mai jos ca să continui.",
   "email=link": "Ți-am trimis un link de activare pe adresa nouă. Deschide-l ca să termini schimbarea.",
   "email=schimbat": "E-mailul contului a fost schimbat. Celelalte sesiuni au fost închise.",
@@ -39,8 +35,7 @@ export default async function ClientSettingsPage({ searchParams }: PageProps<"/c
   const sp = await searchParams;
   const key = Object.entries(sp).map(([k, v]) => `${k}=${v}`).find((k) => messages[k] || k.startsWith("eroare=") || k.startsWith("sesiuni="));
   const note = key ? messages[key] ?? (key.startsWith("sesiuni=") ? `Am închis ${key.split("=")[1]} sesiuni.` : decodeURIComponent(key.split("=")[1])) : null;
-  const [sessions, obligations, requests, reviews] = await Promise.all([activeSessions(user.id), obligationsOf(user), requestsOf(user.id), addressReviews(user)]);
-  const addresses = activeAddresses(user.addresses ?? []);
+  const [sessions, obligations, requests] = await Promise.all([activeSessions(user.id), obligationsOf(user), requestsOf(user.id)]);
   const openRequest = requests.find((r) => r.status === "in-asteptare" || r.status === "de-procesat");
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-4">
@@ -122,44 +117,11 @@ export default async function ClientSettingsPage({ searchParams }: PageProps<"/c
       </section>
 
       <section className={box} data-addresses>
-        <h2 className="font-semibold">Adrese de livrare</h2>
+        <h2 className="font-semibold">Adresa de livrare</h2>
         <p className="mt-1 text-sm text-slate-500">
-          O modificare păstrează versiunea veche. Comenzile în curs își păstrează adresa din contract; verificăm doar dacă adresa nouă ar fi în cei 80 km de
-          gospodăria fiecărei comenzi.
+          Fiecare comandă are o singură adresă de livrare: cea de la precomandă. O schimbi din pagina comenzii („Adresa de livrare”), înainte de
+          sacrificare, cu condiția să rămână în aceeași limită de km față de gospodărie.
         </p>
-        <ul className="mt-3 space-y-4">
-          {addresses.map((a) => {
-            const cur = currentVersion(a);
-            const review = reviews.get(a.id) ?? [];
-            return (
-              <li key={a.id} className="rounded-xl bg-slate-50 p-3 text-sm" data-address={a.label}>
-                <p className="font-semibold">{a.label}{a.isDefault ? " · implicită" : ""} <span className="font-normal text-slate-500">· versiunea {cur.v}</span></p>
-                <p>{cur.text}{cur.note ? ` · ${cur.note}` : ""}</p>
-                {review.length > 0 && (
-                  <ul className="mt-1 text-xs" data-geo-review>
-                    {review.map((r) => (
-                      <li key={r.number} data-geo-status={r.decision.status}>
-                        Comanda {r.number} ({r.farmName}): {r.decision.status === "eligibil" ? `în limită (${r.decision.reason})` : r.decision.status === "peste-limita" ? `peste limită (${r.decision.reason})` : `nu se poate verifica (${r.decision.reason})`}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <details className="mt-2">
-                  <summary className="cursor-pointer underline">Modifică</summary>
-                  <div className="mt-2"><AddressForm action={saveAddressAction} initial={{ id: a.id, label: a.label, text: cur.text, note: cur.note, location: cur.location, isDefault: a.isDefault }} /></div>
-                </details>
-                <form action={archiveAddressAction} className="mt-1">
-                  <input type="hidden" name="id" value={a.id} />
-                  <button className="text-xs underline">Arhivează</button>
-                </form>
-              </li>
-            );
-          })}
-        </ul>
-        <details className="mt-3" open={addresses.length === 0}>
-          <summary className="cursor-pointer text-sm font-semibold">Adaugă o adresă</summary>
-          <div className="mt-2"><AddressForm action={saveAddressAction} /></div>
-        </details>
       </section>
 
       <section className={box}>

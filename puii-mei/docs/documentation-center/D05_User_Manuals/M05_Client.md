@@ -143,12 +143,13 @@ La fiecare intrare în cont scrii parola și apoi codul de 6 cifre primit pe e-m
 Pentru acțiunile acestea îți cerem parola. Dacă ai o comandă în curs sau o sesizare deschisă, cererea de dezactivare
 așteaptă până se încheie. Contul nu se șterge: comenzile și actele se păstrează cât cere legea.
 
-### Adrese de livrare și schimbarea e-mailului (10.12.2026)
-- **Adrese de livrare:** în „Setări și securitate” păstrezi până la 10 adrese, fiecare cu pin pe hartă.
-  - Când modifici o adresă, versiunea veche rămâne în istoric.
-  - Comenzile deja făcute își păstrează adresa din contract.
-  - Îți arătăm dacă adresa nouă ar fi la cel mult 80 km de gospodăria fiecărei comenzi în curs.
-  - O adresă de care nu mai ai nevoie o arhivezi; nu se șterge.
+### Adresa de livrare și schimbarea e-mailului (actualizat 14.12.2026)
+- **Adresa de livrare** (decizia fondatorului, 13.12.2026): fiecare comandă are o singură adresă, cea de la precomandă.
+  - O schimbi din pagina comenzii › „Adresa de livrare”: scrii adresa nouă și pui pinul pe hartă.
+  - Se poate schimba doar înainte de sacrificare și doar dacă adresa nouă rămâne la cel mult 80 km în linie dreaptă de
+    gospodărie. Zona de livrare și tariful rămân aceleași.
+  - Istoricul schimbărilor se păstrează, contractul se actualizează, iar gospodăria e anunțată.
+  - Agenda de adrese din cont nu mai există (adresele salvate înainte rămân doar în exportul datelor).
 - **Schimbarea e-mailului** (din Setări, 13.12.2026):
   1. scrii adresa nouă și parola; primești un cod pe adresa **de acum**;
   2. scrii codul; pe adresa **nouă** primești un link de activare (valabil 24 de ore, o singură folosire);
