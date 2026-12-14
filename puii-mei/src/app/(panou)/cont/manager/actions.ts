@@ -21,6 +21,7 @@ import { routeProgress } from "@/lib/rotation";
 import { todayRo } from "@/lib/today-ro";
 import { reportIncident } from "@/server/incidents";
 import { notifyFarm } from "@/server/notifications";
+import { verifyStorage } from "@/server/feed-supply";
 
 /**
  * Validările managerului local, în teren, doar pentru gospodăriile din teritoriul lui (scope verificat pe server).
@@ -187,6 +188,29 @@ async function verifyRouteAction__impl(formData: FormData) {
 }
 
 export const verifyRouteAction = auditedAction({ action: "manager.teren.traseu-verificat", workspace: "manager", resourceType: "teren", fields: ["lotCode", "pen", "note"] }, verifyRouteAction__impl);
+/**
+ * CP-PROD-APR · GL-APR-001: managerul local verifică în teren spațiul de depozitare a furajelor declarat de gospodar
+ * (până acum doar Adminul). Capacitatea verificată poate fi mai mică decât cea declarată; doar ea contează la pornire.
+ */
+async function verifyFeedStorageManagerAction__impl(formData: FormData) {
+  const slug = t(formData, "farmSlug");
+  const user = await inScope(slug);
+  const kg = Math.round(Number(t(formData, "kg").replace(",", ".")));
+  try {
+    if (!(kg > 0 && kg <= 1_000_000)) throw new Error("Scrie capacitatea verificată, în kg.");
+    await verifyStorage(slug, kg, user);
+  } catch (e) {
+    redirect(page(slug, `eroare=${encodeURIComponent(e instanceof Error ? e.message : "Nu s-a putut salva.")}#furaje`));
+  }
+  auditNote({ resourceId: slug, householdId: slug, changes: { canal: "panoul managerului local (vizită în teren)", spatiuVerificatKg: kg } });
+  await notifyFarm(slug, "Spațiul pentru furaje a fost verificat", `${user.name} a verificat în teren spațiul de depozitare: ${kg.toLocaleString("ro-RO")} kg.\n${site.url}/cont/gospodar/furaje`).catch(() => undefined);
+  revalidatePath("/cont/manager", "layout");
+  revalidatePath("/cont/gospodar", "layout");
+  revalidatePath("/admin/furaje");
+  redirect(page(slug, `ok=${encodeURIComponent("Spațiul a fost verificat.")}#furaje`));
+}
+
+export const verifyFeedStorageManagerAction = auditedAction({ action: "manager.furaje.verifyStorage", workspace: "manager", resourceType: "furaje", fields: ["farmSlug", "kg"] }, verifyFeedStorageManagerAction__impl);
 export const advanceIncidentManagerAction = auditedAction({ action: "manager.echipamente.incident-pas", workspace: "manager", resourceType: "incident", fields: ["incidentId", "to"] }, advanceIncidentManagerAction__impl);
 export const uploadMeasurementAction = auditedAction({ action: "manager.teren.plan-dxf", workspace: "manager", resourceType: "teren", fields: ["crs"] }, uploadMeasurementAction__impl);
 export const reviewApplicationAction = auditedAction({ action: "manager.cereri.review", workspace: "manager", resourceType: "cerere-gospodarie", fields: ["decision"] }, reviewApplicationAction__impl);

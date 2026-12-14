@@ -485,3 +485,9 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
     furajul pe pui folosit (`feedKgPerBird`).
 - Efect pentru client, la prețurile orientative (3,5 lei / kg furaj, 7 lei / pui, rezerva de 11%): avansul scade de la
   46,40 la 41,89 lei / pui. Sumele exacte depind de prețurile gospodăriei.
+
+## Managerul local verifică spațiul pentru furaje (14.12.2026, Claude)
+- Modelul CP-PROD-APR prevedea verificarea spațiului „de manager / Admin”. Până acum o putea face doar Adminul.
+- Acțiunea nouă `manager.furaje.verifyStorage` e în fișa gospodăriei din panoul managerului, doar pentru teritoriul lui
+  (`farmsInScope`, verificat pe server). Folosește aceeași funcție ca Adminul (`verifyStorage`). Gospodăria e anunțată.
+- Fără date noi; `verifiedBy` arată numele și rolul celui care a verificat.

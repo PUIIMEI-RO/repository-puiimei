@@ -109,3 +109,11 @@ marchează în teren, pentru ghidaj.
 ## Traseul țarcului și zilele la interior (13.12.2026)
 - În fișa gospodăriei, la traseul fiecărui țarc, vezi și câte zile a rămas la interior din cauza vremii. Ele nu se
   socotesc mutări lipsă.
+
+## Spațiul pentru furaje (14.12.2026)
+În fișa gospodăriei (Gospodăriile mele › gospodăria), secțiunea „Spațiul pentru furaje, verificat în teren”, vezi:
+- capacitatea declarată de gospodar;
+- capacitatea verificată (cine și când);
+- necesarul integral de furaje al lotului curent (cu fereastra de sacrificare).
+
+La vizită scrii capacitatea pe care ai constatat-o și apeși „Confirmă verificarea”. Poate fi mai mică decât cea declarată. La pornirea țarcurilor contează doar capacitatea verificată. Gospodarul primește o notificare, iar acțiunea intră în audit (`manager.furaje.verifyStorage`). Doar gospodăriile din teritoriul tău.
