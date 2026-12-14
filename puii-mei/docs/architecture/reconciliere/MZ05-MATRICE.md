@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ05.md` (78 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 35 (45%) |
-| MISSING-AUTO | 42 |
+| PARTIAL-AUTO (atinsă în cod) | 37 (47%) |
+| MISSING-AUTO | 40 |
 | MISSING (confirmat) | 1 |
 | **Total** | **78** |
 
@@ -13,7 +13,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ05.md` (78 f
 
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
-| A. Centralizarea producției zonale | 10 | 2 (20%) |
+| A. Centralizarea producției zonale | 10 | 4 (40%) |
 | B. Monitorizarea creșterii și cântăririlor | 12 | 2 (17%) |
 | C. Furaje, consum și randamente biologice | 16 | 8 (50%) |
 | D. Etapele ciclului și condițiile de creștere | 10 | 5 (50%) |
@@ -26,11 +26,11 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ05.md` (78 f
 | ID | Funcționalitate | Status | Componente / motiv |
 |---|---|---|---|
 | MZ05.01 | Centralizarea tuturor loturilor active din zona atribuită | MISSING-AUTO | doar context: TERR, LOT |
-| MZ05.02 | Distribuția loturilor pe manageri locali și gospodării | MISSING-AUTO | doar context: GOSP, MGR, LOT; există în alt panou: DELIV |
+| MZ05.02 | Distribuția loturilor pe manageri locali și gospodării | PARTIAL-AUTO | GOSP, MGR, LOT, DELIV |
 | MZ05.03 | Monitorizarea efectivelor inițiale și efectivelor reale prezente | MISSING-AUTO | doar context: LOT |
 | MZ05.04 | Centralizarea mișcărilor de efective între loturi și țarcuri | PARTIAL-AUTO | LOT, TARC |
 | MZ05.05 | Monitorizarea zilelor de creștere și a etapelor biologice | MISSING-AUTO | – |
-| MZ05.06 | Monitorizarea countdownului până la sacrificare | MISSING-AUTO | doar context: LOT; există în alt panou: SLAUGHTER |
+| MZ05.06 | Monitorizarea countdownului până la sacrificare | PARTIAL-AUTO | LOT, SLAUGHTER |
 | MZ05.07 | Centralizarea capacităților ocupate de producția activă | PARTIAL-AUTO | CAP |
 | MZ05.08 | Acces la istoricul loturilor finalizate | MISSING-AUTO | doar context: LOT |
 | MZ05.09 | Compararea ciclurilor de producție succesive | MISSING-AUTO | doar context: LOT |

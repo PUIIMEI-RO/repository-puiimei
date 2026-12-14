@@ -54,7 +54,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML07.md` (40 f
 | ML07.29 | Identificarea loturilor și comenzilor afectate de restricții | MISSING-AUTO | doar context: LOT |
 | ML07.30 | Blocarea operațiunilor incompatibile cu restricțiile active | MISSING-AUTO | – |
 | ML07.31 | Programarea reevaluării după măsurile corective | MISSING-AUTO | – |
-| ML07.32 | Verificarea documentelor necesare înaintea sacrificării | PARTIAL-AUTO | DOC |
+| ML07.32 | Verificarea documentelor necesare înaintea sacrificării | PARTIAL-AUTO | SLAUGHTER, DOC |
 | ML07.33 | Dosarul sanitar-veterinar permanent al gospodăriei | PARTIAL-AUTO | GOSP, VET, DOC |
 | ML07.34 | Istoricul sanitar-veterinar individual al fiecărui lot | PARTIAL-AUTO | LOT, VET |
 | ML07.35 | Evidența costurilor veterinare asociate fără dublarea cheltuielilor | PARTIAL-AUTO | VET |

@@ -32,7 +32,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ12.md` (92 f
 | MZ12.05 | Comunicare contextuală cu gospodăriile când este necesară intervenția zonală | PARTIAL-AUTO | GOSP, INC, NOTIF |
 | MZ12.06 | Comunicare cu medicii veterinari autorizați | PARTIAL-AUTO | VET, DOC, NOTIF |
 | MZ12.07 | Comunicare cu depozitarii și prestatorii logistici contractați | PARTIAL-AUTO | DEPOT, NOTIF |
-| MZ12.08 | Comunicare cu transportatorii și personalul auxiliar autorizat | PARTIAL-AUTO | DOC, NOTIF |
+| MZ12.08 | Comunicare cu transportatorii și personalul auxiliar autorizat | PARTIAL-AUTO | DELIV, DOC, NOTIF |
 | MZ12.09 | Asocierea conversațiilor cu managerii locali și teritoriile atribuite | MISSING-AUTO | doar context: MGR, TERR |
 | MZ12.10 | Asocierea conversațiilor cu gospodării, loturi, sarcini și incidente | PARTIAL-AUTO | GOSP, LOT, INC, TASK |
 | MZ12.11 | Transmiterea mesajelor, documentelor, fotografiilor și înregistrărilor vocale | PARTIAL-AUTO | LOG, DOC, NOTIF |
@@ -76,7 +76,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ12.md` (92 f
 | MZ12.49 | Notificări privind stocurile și aprovizionările prioritare | PARTIAL-AUTO | SUPPLY, STOCK, NOTIF |
 | MZ12.50 | Notificări privind depozitele temporare și operațiunile logistice | PARTIAL-AUTO | DEPOT, NOTIF |
 | MZ12.51 | Notificări privind controalele independente programate | PARTIAL-AUTO | NOTIF |
-| MZ12.52 | Notificări privind sacrificările și livrările | PARTIAL-AUTO | NOTIF |
+| MZ12.52 | Notificări privind sacrificările și livrările | PARTIAL-AUTO | SLAUGHTER, DELIV, NOTIF |
 | MZ12.53 | Notificări privind solicitările și deciziile Admin | PARTIAL-AUTO | NOTIF |
 | MZ12.54 | Notificări privind documentația și contractele proprii | PARTIAL-AUTO | DOC, NOTIF |
 | MZ12.55 | Confirmarea luării la cunoștință a instrucțiunilor | MISSING-AUTO | – |

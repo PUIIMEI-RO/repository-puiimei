@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ01.md` (46 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 21 (46%) |
-| MISSING-AUTO | 24 |
+| PARTIAL-AUTO (atinsă în cod) | 24 (52%) |
+| MISSING-AUTO | 21 |
 | MISSING (confirmat) | 1 |
 | **Total** | **46** |
 
@@ -13,9 +13,9 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ01.md` (46 f
 
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
-| A. Imaginea generală a zonei | 10 | 2 (20%) |
+| A. Imaginea generală a zonei | 10 | 4 (40%) |
 | B. Supravegherea managerilor locali | 10 | 3 (30%) |
-| C. Controlul operațional zonal | 10 | 9 (90%) |
+| C. Controlul operațional zonal | 10 | 10 (100%) |
 | D. Activitatea proprie a managerului zonal | 8 | 3 (38%) |
 | E. Navigare, analiză și asistență | 8 | 4 (50%) |
 
@@ -29,8 +29,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ01.md` (46 f
 | MZ01.04 | Numărul gospodăriilor active și în curs de înrolare | PARTIAL-AUTO | GOSP, ENROL |
 | MZ01.05 | Situația loturilor active și efectivelor | MISSING-AUTO | doar context: LOT |
 | MZ01.06 | Capacitatea disponibilă, ocupată și angajată | PARTIAL-AUTO | CAP |
-| MZ01.07 | Distribuția loturilor după zilele de creștere | MISSING-AUTO | doar context: LOT; există în alt panou: DELIV |
-| MZ01.08 | Countdown până la sacrificare pe loturi | MISSING-AUTO | doar context: LOT; există în alt panou: SLAUGHTER |
+| MZ01.07 | Distribuția loturilor după zilele de creștere | PARTIAL-AUTO | LOT, DELIV |
+| MZ01.08 | Countdown până la sacrificare pe loturi | PARTIAL-AUTO | LOT, SLAUGHTER |
 | MZ01.09 | Centralizarea comenzilor aferente zonei | MISSING-AUTO | doar context: TERR |
 | MZ01.10 | Calendarul operațional integrat al zonei | MISSING-AUTO | doar context: TERR |
 | MZ01.11 | Situația activității fiecărui manager local | MISSING-AUTO | doar context: MGR |
@@ -51,7 +51,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ01.md` (46 f
 | MZ01.26 | Monitorizarea disponibilității echipamentelor | PARTIAL-AUTO | EQUIP |
 | MZ01.27 | Situația controalelor veterinare și restricțiilor active | PARTIAL-AUTO | VET |
 | MZ01.28 | Situația documentelor expirate sau incomplete | PARTIAL-AUTO | DOC |
-| MZ01.29 | Calendarul sacrificărilor și livrărilor din zonă | MISSING-AUTO | doar context: TERR; există în alt panou: SLAUGHTER, DELIV |
+| MZ01.29 | Calendarul sacrificărilor și livrărilor din zonă | PARTIAL-AUTO | TERR, SLAUGHTER, DELIV |
 | MZ01.30 | Identificarea riscurilor operaționale asupra comenzilor și capacității | PARTIAL-AUTO | CAP |
 | MZ01.31 | Centralizarea sarcinilor proprii | PARTIAL-AUTO | TASK |
 | MZ01.32 | Calendarul controalelor independente în teren | MISSING-AUTO | – |

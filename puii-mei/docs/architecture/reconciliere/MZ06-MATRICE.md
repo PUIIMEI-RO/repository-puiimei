@@ -29,7 +29,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ06.md` (66 f
 | MZ06.03 | Centralizarea sarcinilor managerilor locali | PARTIAL-AUTO | MGR, TASK |
 | MZ06.04 | Monitorizarea sarcinilor gospodarilor prin proiecțiile autorizate | PARTIAL-AUTO | GOSP, TASK, DOC |
 | MZ06.05 | Calendarul integrat zilnic, săptămânal și lunar | MISSING-AUTO | – |
-| MZ06.06 | Distribuția sarcinilor pe teritorii și gospodării | PARTIAL-AUTO | GOSP, TERR, TASK |
+| MZ06.06 | Distribuția sarcinilor pe teritorii și gospodării | PARTIAL-AUTO | GOSP, TERR, DELIV, TASK |
 | MZ06.07 | Reprezentarea stării sarcinilor pe hartă | PARTIAL-AUTO | TASK |
 | MZ06.08 | Centralizarea sarcinilor recurente generate automat | PARTIAL-AUTO | TASK |
 | MZ06.09 | Centralizarea sarcinilor dependente de etapele ciclului de creștere | PARTIAL-AUTO | LOT, TASK |

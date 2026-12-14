@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML08.md` (50 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 31 (62%) |
-| MISSING-AUTO | 18 |
+| PARTIAL-AUTO (atinsă în cod) | 33 (66%) |
+| MISSING-AUTO | 16 |
 | MISSING (confirmat) | 1 |
 | **Total** | **50** |
 
@@ -16,7 +16,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML08.md` (50 f
 | Vizibilitate și gestiune stocuri | 8 | 8 (100%) |
 | Consum și jurnal zilnic | 8 | 4 (50%) |
 | Planificare predictivă | 10 | 5 (50%) |
-| Comenzi și aprovizionare | 10 | 5 (50%) |
+| Comenzi și aprovizionare | 10 | 7 (70%) |
 | Inventariere și control fizic | 6 | 4 (67%) |
 | Financiar și trasabilitate | 8 | 5 (63%) |
 
@@ -46,7 +46,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML08.md` (50 f
 | ML08.20 | Calculul autonomiei stocurilor | PARTIAL-AUTO | STOCK |
 | ML08.21 | Estimarea datei de epuizare pentru fiecare resursă | MISSING-AUTO | – |
 | ML08.22 | Calculul pragului de reaprovizionare | PARTIAL-AUTO | SUPPLY |
-| ML08.23 | Integrarea termenelor de livrare ale furnizorilor | PARTIAL-AUTO | SUPPLY |
+| ML08.23 | Integrarea termenelor de livrare ale furnizorilor | PARTIAL-AUTO | SUPPLY, DELIV |
 | ML08.24 | Calculul necesarului pentru loturile viitoare | MISSING-AUTO | doar context: LOT |
 | ML08.25 | Centralizarea necesarului săptămânal și lunar pe teritoriu | MISSING-AUTO | doar context: TERR |
 | ML08.26 | Generarea automată a propunerilor de aprovizionare | PARTIAL-AUTO | SUPPLY |
@@ -54,8 +54,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML08.md` (50 f
 | ML08.28 | Verificarea și consolidarea necesarului mai multor gospodării | MISSING-AUTO | doar context: GOSP |
 | ML08.29 | Acces la furnizorii și ofertele autorizate | PARTIAL-AUTO | SUPPLY, DOC |
 | ML08.30 | Urmărirea aprobărilor și comenzilor către furnizori | PARTIAL-AUTO | SUPPLY, TASK |
-| ML08.31 | Calendarul livrărilor programate | MISSING-AUTO | există în alt panou: DELIV |
-| ML08.32 | Urmărirea livrărilor în tranzit | MISSING-AUTO | există în alt panou: DELIV |
+| ML08.31 | Calendarul livrărilor programate | PARTIAL-AUTO | DELIV |
+| ML08.32 | Urmărirea livrărilor în tranzit | PARTIAL-AUTO | DELIV |
 | ML08.33 | Confirmarea cantităților recepționate efectiv | MISSING-AUTO | doar context: LOT |
 | ML08.34 | Recepția parțială și evidența cantităților restante | MISSING-AUTO | – |
 | ML08.35 | Încărcarea documentelor și fotografiilor de recepție | PARTIAL-AUTO | LOG, SUPPLY, DOC |

@@ -29,7 +29,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML12.md` (54 f
 | ML12.04 | Comunicare cu Admin în limitele circuitelor autorizate | PARTIAL-AUTO | TARC, DOC, NOTIF |
 | ML12.05 | Comunicare cu medicii veterinari autorizați | PARTIAL-AUTO | VET, DOC, NOTIF |
 | ML12.06 | Comunicare cu personalul de aprovizionare și mentenanță | PARTIAL-AUTO | SUPPLY, EQUIP, NOTIF |
-| ML12.07 | Comunicare cu personalul auxiliar și curierii autorizați | PARTIAL-AUTO | DOC, NOTIF |
+| ML12.07 | Comunicare cu personalul auxiliar și curierii autorizați | PARTIAL-AUTO | DELIV, DOC, NOTIF |
 | ML12.08 | Conversații operaționale de grup cu participanți autorizați | PARTIAL-AUTO | DOC |
 | ML12.09 | Asocierea conversațiilor cu gospodăria, lotul și țarcul | PARTIAL-AUTO | GOSP, LOT, TARC |
 | ML12.10 | Asocierea conversațiilor cu sarcini, comenzi și incidente | PARTIAL-AUTO | INC, TASK |
@@ -54,7 +54,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML12.md` (54 f
 | ML12.29 | Notificări privind stocurile și aprovizionarea | PARTIAL-AUTO | SUPPLY, STOCK, NOTIF |
 | ML12.30 | Notificări privind incidentele și situațiile urgente | PARTIAL-AUTO | INC, NOTIF |
 | ML12.31 | Notificări privind inspecțiile și controalele programate | PARTIAL-AUTO | NOTIF |
-| ML12.32 | Notificări privind sacrificările, transportul și livrările | PARTIAL-AUTO | NOTIF |
+| ML12.32 | Notificări privind sacrificările, transportul și livrările | PARTIAL-AUTO | SLAUGHTER, DELIV, NOTIF |
 | ML12.33 | Notificări privind documentele care necesită actualizare | PARTIAL-AUTO | DOC, NOTIF |
 | ML12.34 | Notificări privind dispozițiile managerului zonal și Admin | PARTIAL-AUTO | MGR, TARC, NOTIF |
 | ML12.35 | Confirmarea primirii și luării la cunoștință a instrucțiunilor | MISSING-AUTO | – |

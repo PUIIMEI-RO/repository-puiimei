@@ -117,3 +117,21 @@ marchează în teren, pentru ghidaj.
 - necesarul integral de furaje al lotului curent (cu fereastra de sacrificare).
 
 La vizită scrii capacitatea pe care ai constatat-o și apeși „Confirmă verificarea”. Poate fi mai mică decât cea declarată. La pornirea țarcurilor contează doar capacitatea verificată. Gospodarul primește o notificare, iar acțiunea intră în audit (`manager.furaje.verifyStorage`). Doar gospodăriile din teritoriul tău.
+
+## Sacrificare și livrare (14.12.2026)
+Meniul „Sacrificare și livrare” (`/cont/manager/sacrificare`; ML09 / MZ09) arată loturile din teritoriu care intră în fereastra de sacrificare în următoarele 21 de zile, sunt în ea sau au depășit-o. Fereastra vine din setarea MASTER (zilele după ziua 60).
+- **Calendar**: loturile grupate pe prima zi a ferestrei. Ziua cu 3+ gospodării sau 600+ pui e marcată „aglomerată”: verifici programarea la abator și transportul.
+- **Pe fiecare lot**:
+  - puii porniți, pierderile notate în jurnal și puii vii estimați;
+  - puii comandați, deficitul sau disponibilul și kilogramele estimate (carcasă medie).
+- **Verificări premergătoare**:
+  - fără restricție sanitară pe livrare (pe gospodărie sau pe lot);
+  - documentele gospodăriei în termen;
+  - fără incident critic deschis;
+  - efectivul acoperă comenzile;
+  - avansul primit pe toate comenzile;
+  - etichetele generate (cerute doar din fereastră).
+- **Coletele**: etichetate, predate din gospodărie, încărcate, livrate și incidentele de livrare deschise.
+- Managerul zonal vede loturile grupate pe comune.
+
+Pagina doar arată și semnalează. Sacrificarea se face la abatorul autorizat, iar decizia rămâne la gospodar. Loturile livrate complet dispar din listă.

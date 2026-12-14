@@ -60,7 +60,7 @@ const CATALOG = [
   { id: "WEATHER", on: ["A", "ML", "MZ", "G"], re: /vreme|meteo|conditii (climatice|meteo)|intemperii/, ev: "Notarea „rămâne la interior (vremea)” pe țarc și zi (`interior-vreme`)" },
   { id: "MORT", on: ["A", "ML", "MZ", "G", "C"], re: /mortalit|pierderi|decese|completar/, ev: "Mortalitatea în jurnal, rezerva 11% în avans, completarea după mortalitate (`lib/mortality-reserve.ts`, `server/compensation.ts`); e2e `compensare`" },
   { id: "WEIGH", on: ["A", "G", "C"], re: /cantar|greutat|biomas|kg real/, ev: "Cântărirea după sacrificare, kg reale în decont (`/admin/loturi/[cod]/decont`)" },
-  { id: "SLAUGHTER", on: ["A", "G", "C", "M"], re: /sacrific|abator|carcas|ambalar|produs finit|fereastr/, ev: "Sacrificarea în gospodărie; fereastra de sacrificare din MASTER (`server/formulas.ts`); kg carcasă în decont" },
+  { id: "SLAUGHTER", on: ["A", "ML", "MZ", "G", "C", "M"], re: /sacrific|abator|carcas|ambalar|produs finit|fereastr/, ev: "Sacrificarea în gospodărie; fereastra de sacrificare din MASTER (`server/formulas.ts`); kg carcasă în decont; calendarul, efectivul estimat și verificările premergătoare pentru manageri (`lib/slaughter-plan.ts`, `/cont/manager/sacrificare`); e2e `manager-sacrificare`" },
   { id: "PUI", on: ["A", "G", "C"], re: /pui de o zi|incubat|eclozi|provenient/, ev: "Puii de o zi: în avans, în stocul gospodăriei, scoși automat la pornirea țarcului (`lib/supplies.ts`)" },
   // — Furaje, aprovizionare, stocuri
   { id: "FEED", on: ["A", "ML", "MZ", "G", "M"], re: /furaj|hrani|nutriti/, ev: "Schema FURAJ-60 versionată în MASTER (cu fereastra), necesarul pe țarc, recepția pe fază, consum / pierderi (`lib/feed-supply.ts`); e2e `furaje`" },
@@ -84,7 +84,7 @@ const CATALOG = [
   { id: "EXPENSE", on: ["A", "G"], re: /cheltuiel|registru(l)? fiscal|bon(uri)?|chitant/, ev: "Registrul de cheltuieli și venituri al gospodăriei (`/cont/gospodar/documente`)" },
   { id: "INV", on: ["A", "G", "ML", "MZ", "M"], re: /investi|rambursar|finantar|investitor|moderniz/, ev: "Investiții și finanțarea modernizării (`server/funding-state.ts`, `/admin/investitii`, panoul investitorului, pasul de teren al managerului)" },
   // — Livrare
-  { id: "DELIV", on: ["A", "G", "C"], re: /livrar|curier|transport|tur(a|e|ei|elor)\b|traseu(l)? de livrare|colet|predar|distributi/, ev: "Ture, colete, etichete, livrări live (`server/delivery.ts`, `/admin/livrari`, `/cont/gospodar/ture`, `/livrare/[token]`); e2e `courier`, `livrare-dovezi`" },
+  { id: "DELIV", on: ["A", "ML", "MZ", "G", "C"], re: /livrar|curier|transport|tur(a|e|ei|elor)\b|traseu(l)? de livrare|colet|predar|distributi/, ev: "Ture, colete, etichete, livrări live (`server/delivery.ts`, `/admin/livrari`, `/cont/gospodar/ture`, `/livrare/[token]`, stadiul coletelor pe lot la manager în `/cont/manager/sacrificare`); e2e `courier`, `livrare-dovezi`" },
   { id: "QR", on: ["A", "G", "C"], re: /\bqr\b|\bpin\b|cod(uri)? de (confirmare|verificare)/, ev: "Cele 3 coduri QR + PIN pe tură (`server/courier-session.ts`); e2e `triple-qr`" },
   { id: "COLD", on: ["A", "G", "C"], re: /frig|temperatur|gps|localiz|pozitia curier/, ev: "GPS și temperatură la fiecare oprire, poziția curierului la cerere (`lib/gps-log.ts`, `lib/stop-evidence.ts`); e2e `gps-curier`" },
   // — Sanitar, incidente, sarcini

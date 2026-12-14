@@ -189,3 +189,5 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - 14.12.2026: #214 unit („Uneste si comtinua”). Managerul local verifică în teren spațiul pentru furaje (până acum doar Adminul). În sugestii am bifat căutarea din Admin › Precomenzi, care exista deja, și întrebarea despre rotație, decisă și implementată.
 
 - 14.12.2026: #215 unit. Reconcilierea actualizată pe toate listele (AD, ML, MZ, G, C, M01–M03) cu codul de pe main, pe suprafața fiecărui rol (`docs/architecture/reconciliere/`); înlocuiește pre-clasificarea AD din 13.12.
+
+- 14.12.2026: #216 unit („Uneste si incepe in ordine”). Am început ordinea aprobată cu zona 1 (managerii), pasul 1: pagina „Sacrificare și livrare” (ML09 / MZ09). Ea arată calendarul ferestrelor de sacrificare din teritoriu, efectivul estimat față de comenzi, verificările dinainte de sacrificare și stadiul coletelor.

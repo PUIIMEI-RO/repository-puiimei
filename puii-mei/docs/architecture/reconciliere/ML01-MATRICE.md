@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML01.md` (24 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 15 (63%) |
-| MISSING-AUTO | 8 |
+| PARTIAL-AUTO (atinsă în cod) | 16 (67%) |
+| MISSING-AUTO | 7 |
 | MISSING (confirmat) | 1 |
 | **Total** | **24** |
 
@@ -14,7 +14,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML01.md` (24 f
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
 | Imagine operațională | 6 | 2 (33%) |
-| Activitate zilnică | 6 | 4 (67%) |
+| Activitate zilnică | 6 | 5 (83%) |
 | Alerte și intervenții | 6 | 6 (100%) |
 | Control și trasabilitate | 6 | 3 (50%) |
 
@@ -32,7 +32,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML01.md` (24 f
 | ML01.08 | Monitorizarea sarcinilor gospodarilor | PARTIAL-AUTO | GOSP, TASK |
 | ML01.09 | Calendarul vizitelor în teren | MISSING-AUTO | – |
 | ML01.10 | Controale veterinare programate | PARTIAL-AUTO | VET |
-| ML01.11 | Calendarul sacrificărilor și livrărilor | MISSING-AUTO | există în alt panou: SLAUGHTER, DELIV |
+| ML01.11 | Calendarul sacrificărilor și livrărilor | PARTIAL-AUTO | SLAUGHTER, DELIV |
 | ML01.12 | Necesar de aprovizionare | PARTIAL-AUTO | SUPPLY |
 | ML01.13 | Jurnale zilnice necompletate | PARTIAL-AUTO | LOG |
 | ML01.14 | Abateri de la planul de creștere | PARTIAL-AUTO | INC |

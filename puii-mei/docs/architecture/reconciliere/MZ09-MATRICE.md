@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ09.md` (94 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 31 (33%) |
-| MISSING-AUTO | 61 |
+| PARTIAL-AUTO (atinsă în cod) | 53 (56%) |
+| MISSING-AUTO | 39 |
 | MISSING (confirmat) | 2 |
 | **Total** | **94** |
 
@@ -13,13 +13,13 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ09.md` (94 f
 
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
-| A. Planificarea producției finale | 12 | 3 (25%) |
+| A. Planificarea producției finale | 12 | 8 (67%) |
 | B. Coordonarea prestatorilor și resurselor | 10 | 4 (40%) |
-| C. Verificarea înaintea sacrificării | 12 | 4 (33%) |
-| D. Monitorizarea sacrificărilor | 12 | 2 (17%) |
-| E. Trasabilitate și alocarea comenzilor | 12 | 2 (17%) |
-| F. Transport și livrare | 16 | 7 (44%) |
-| G. Finalizarea ciclurilor și analiza rezultatelor | 12 | 3 (25%) |
+| C. Verificarea înaintea sacrificării | 12 | 6 (50%) |
+| D. Monitorizarea sacrificărilor | 12 | 5 (42%) |
+| E. Trasabilitate și alocarea comenzilor | 12 | 5 (42%) |
+| F. Transport și livrare | 16 | 12 (75%) |
+| G. Finalizarea ciclurilor și analiza rezultatelor | 12 | 7 (58%) |
 | H. Integrare, audit și asistență | 8 | 6 (75%) |
 
 ## Funcționalități
@@ -27,17 +27,17 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ09.md` (94 f
 | ID | Funcționalitate | Status | Componente / motiv |
 |---|---|---|---|
 | MZ09.01 | Centralizarea loturilor apropiate de maturitate | MISSING-AUTO | doar context: LOT |
-| MZ09.02 | Calendarul zonal al sacrificărilor | MISSING-AUTO | există în alt panou: SLAUGHTER |
-| MZ09.03 | Distribuția sacrificărilor pe manageri locali și gospodării | MISSING-AUTO | doar context: GOSP, MGR; există în alt panou: SLAUGHTER, DELIV |
-| MZ09.04 | Estimarea cantităților de produs finit | MISSING-AUTO | există în alt panou: SLAUGHTER |
+| MZ09.02 | Calendarul zonal al sacrificărilor | PARTIAL-AUTO | SLAUGHTER |
+| MZ09.03 | Distribuția sacrificărilor pe manageri locali și gospodării | PARTIAL-AUTO | GOSP, MGR, SLAUGHTER, DELIV |
+| MZ09.04 | Estimarea cantităților de produs finit | PARTIAL-AUTO | SLAUGHTER |
 | MZ09.05 | Corelarea producției estimate cu precomenzile confirmate | MISSING-AUTO | – |
-| MZ09.06 | Identificarea zilelor cu volum ridicat de sacrificare | MISSING-AUTO | există în alt panou: SLAUGHTER |
+| MZ09.06 | Identificarea zilelor cu volum ridicat de sacrificare | PARTIAL-AUTO | SLAUGHTER |
 | MZ09.07 | Identificarea conflictelor de calendar între gospodării | MISSING-AUTO | doar context: GOSP |
-| MZ09.08 | Monitorizarea capacităților operaționale de sacrificare | PARTIAL-AUTO | CAP |
+| MZ09.08 | Monitorizarea capacităților operaționale de sacrificare | PARTIAL-AUTO | CAP, SLAUGHTER |
 | MZ09.09 | Planificarea necesarului de personal auxiliar | MISSING-AUTO | – |
 | MZ09.10 | Planificarea necesarului de echipamente | PARTIAL-AUTO | EQUIP |
 | MZ09.11 | Calculul necesarului de ambalaje și consumabile | PARTIAL-AUTO | STOCK |
-| MZ09.12 | Corelarea sacrificărilor cu disponibilitatea transportului | MISSING-AUTO | există în alt panou: SLAUGHTER, DELIV |
+| MZ09.12 | Corelarea sacrificărilor cu disponibilitatea transportului | PARTIAL-AUTO | SLAUGHTER, DELIV |
 | MZ09.13 | Centralizarea disponibilității prestatorilor din zonă | MISSING-AUTO | doar context: TERR |
 | MZ09.14 | Identificarea necesarului suplimentar de personal auxiliar | MISSING-AUTO | – |
 | MZ09.15 | Monitorizarea confirmării serviciilor contractate de gospodării | MISSING-AUTO | doar context: GOSP; există în alt panou: CONTR |
@@ -48,7 +48,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ09.md` (94 f
 | MZ09.20 | Monitorizarea aprovizionării cu ambalaje și consumabile | PARTIAL-AUTO | SUPPLY, STOCK |
 | MZ09.21 | Monitorizarea pregătirii echipamentelor și infrastructurii | PARTIAL-AUTO | EQUIP |
 | MZ09.22 | Verificarea acoperirii necesarului operațional fără acces la valorile contractuale | MISSING-AUTO | există în alt panou: CONTR |
-| MZ09.23 | Centralizarea checklisturilor operaționale înaintea sacrificării | MISSING-AUTO | există în alt panou: SLAUGHTER |
+| MZ09.23 | Centralizarea checklisturilor operaționale înaintea sacrificării | PARTIAL-AUTO | SLAUGHTER |
 | MZ09.24 | Monitorizarea documentației medico-veterinare | PARTIAL-AUTO | VET, DOC |
 | MZ09.25 | Monitorizarea restricțiilor și perioadelor de așteptare aplicabile | MISSING-AUTO | – |
 | MZ09.26 | Verificarea disponibilității efectivelor programate | MISSING-AUTO | doar context: LOT |
@@ -58,17 +58,17 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ09.md` (94 f
 | MZ09.30 | Monitorizarea aprobărilor operaționale aplicabile | PARTIAL-AUTO | TASK |
 | MZ09.31 | Identificarea gospodăriilor care nu îndeplinesc condițiile necesare | MISSING-AUTO | doar context: GOSP |
 | MZ09.32 | Solicitarea verificărilor suplimentare de către managerii locali | MISSING-AUTO | doar context: MGR |
-| MZ09.33 | Programarea controalelor zonale independente înaintea sacrificării | MISSING-AUTO | există în alt panou: SLAUGHTER |
+| MZ09.33 | Programarea controalelor zonale independente înaintea sacrificării | PARTIAL-AUTO | SLAUGHTER |
 | MZ09.34 | Propunerea reprogramării operațiunilor neeligibile | MISSING-AUTO | există în alt panou: GEO |
 | MZ09.35 | Monitorizarea live a începerii și finalizării operațiunilor | MISSING-AUTO | – |
 | MZ09.36 | Centralizarea participanților și responsabilităților | MISSING-AUTO | – |
-| MZ09.37 | Monitorizarea efectivelor efectiv sacrificate | MISSING-AUTO | doar context: LOT; există în alt panou: SLAUGHTER |
+| MZ09.37 | Monitorizarea efectivelor efectiv sacrificate | PARTIAL-AUTO | LOT, SLAUGHTER |
 | MZ09.38 | Monitorizarea cântăririlor efectivelor vii conform protocolului | MISSING-AUTO | doar context: LOT; există în alt panou: WEIGH |
 | MZ09.39 | Monitorizarea cântăririlor individuale ale produselor finite | MISSING-AUTO | există în alt panou: WEIGH |
 | MZ09.40 | Monitorizarea greutăților brute, tarelor și greutăților nete | MISSING-AUTO | există în alt panou: WEIGH |
-| MZ09.41 | Centralizarea cantităților de produs finit obținute | MISSING-AUTO | există în alt panou: SLAUGHTER |
+| MZ09.41 | Centralizarea cantităților de produs finit obținute | PARTIAL-AUTO | SLAUGHTER |
 | MZ09.42 | Monitorizarea diferențelor de masă și subproduselor | MISSING-AUTO | – |
-| MZ09.43 | Calculul randamentelor reale de sacrificare | MISSING-AUTO | există în alt panou: SLAUGHTER |
+| MZ09.43 | Calculul randamentelor reale de sacrificare | PARTIAL-AUTO | SLAUGHTER |
 | MZ09.44 | Compararea rezultatelor reale cu estimările Master | MISSING-AUTO | – |
 | MZ09.45 | Monitorizarea consumabilelor utilizate | PARTIAL-AUTO | STOCK |
 | MZ09.46 | Centralizarea neconformităților constatate în timpul operațiunilor | PARTIAL-AUTO | INC |
@@ -80,38 +80,38 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ09.md` (94 f
 | MZ09.52 | Identificarea deficitelor și excedentelor reale de producție | MISSING-AUTO | – |
 | MZ09.53 | Propunerea soluțiilor autorizate pentru comenzile afectate | PARTIAL-AUTO | DOC |
 | MZ09.54 | Verificarea eligibilității oricărei realocări între gospodării distincte | MISSING-AUTO | doar context: GOSP; există în alt panou: ALLOC, GEO |
-| MZ09.55 | Monitorizarea comenzilor cu livrare parțială | MISSING-AUTO | există în alt panou: DELIV |
-| MZ09.56 | Monitorizarea etichetării și identificării coletelor | MISSING-AUTO | există în alt panou: DELIV |
-| MZ09.57 | Verificarea concordanței dintre produse, colete și comenzi | MISSING-AUTO | există în alt panou: DELIV |
-| MZ09.58 | Monitorizarea condițiilor de ambalare documentate | PARTIAL-AUTO | DOC |
-| MZ09.59 | Centralizarea coletelor disponibile pentru ridicare | MISSING-AUTO | există în alt panou: DELIV |
-| MZ09.60 | Calendarul zonal al curselor de transport | MISSING-AUTO | există în alt panou: DELIV |
-| MZ09.61 | Monitorizarea disponibilității transportatorilor contractați | MISSING-AUTO | există în alt panou: CONTR, DELIV |
+| MZ09.55 | Monitorizarea comenzilor cu livrare parțială | PARTIAL-AUTO | DELIV |
+| MZ09.56 | Monitorizarea etichetării și identificării coletelor | PARTIAL-AUTO | DELIV |
+| MZ09.57 | Verificarea concordanței dintre produse, colete și comenzi | PARTIAL-AUTO | DELIV |
+| MZ09.58 | Monitorizarea condițiilor de ambalare documentate | PARTIAL-AUTO | SLAUGHTER, DOC |
+| MZ09.59 | Centralizarea coletelor disponibile pentru ridicare | PARTIAL-AUTO | DELIV |
+| MZ09.60 | Calendarul zonal al curselor de transport | PARTIAL-AUTO | DELIV |
+| MZ09.61 | Monitorizarea disponibilității transportatorilor contractați | PARTIAL-AUTO | DELIV |
 | MZ09.62 | Coordonarea ridicărilor din mai multe gospodării | MISSING-AUTO | doar context: GOSP |
-| MZ09.63 | Verificarea capacității fizice a mijloacelor de transport | PARTIAL-AUTO | CAP |
-| MZ09.64 | Monitorizarea documentației aferente transportului | PARTIAL-AUTO | DOC |
+| MZ09.63 | Verificarea capacității fizice a mijloacelor de transport | PARTIAL-AUTO | CAP, DELIV |
+| MZ09.64 | Monitorizarea documentației aferente transportului | PARTIAL-AUTO | DELIV, DOC |
 | MZ09.65 | Monitorizarea circuitului celor trei coduri QR | PARTIAL-AUTO | TARC |
-| MZ09.66 | Monitorizarea confirmărilor fizice de predare către curier | MISSING-AUTO | există în alt panou: DELIV |
-| MZ09.67 | Acces la fotografiile și dovezile de predare autorizate | PARTIAL-AUTO | LOG, DOC |
+| MZ09.66 | Monitorizarea confirmărilor fizice de predare către curier | PARTIAL-AUTO | DELIV |
+| MZ09.67 | Acces la fotografiile și dovezile de predare autorizate | PARTIAL-AUTO | LOG, DELIV, DOC |
 | MZ09.68 | Monitorizarea condițiilor de păstrare și temperaturilor înregistrate | MISSING-AUTO | există în alt panou: COLD |
-| MZ09.69 | Monitorizarea progresului curselor și livrărilor | MISSING-AUTO | există în alt panou: DELIV |
+| MZ09.69 | Monitorizarea progresului curselor și livrărilor | PARTIAL-AUTO | DELIV |
 | MZ09.70 | Monitorizarea confirmărilor efectuate de clienți | MISSING-AUTO | doar context: ORD |
-| MZ09.71 | Identificarea coletelor nelivrate, refuzate sau neconforme | PARTIAL-AUTO | INC |
+| MZ09.71 | Identificarea coletelor nelivrate, refuzate sau neconforme | PARTIAL-AUTO | DELIV, INC |
 | MZ09.72 | Coordonarea intervențiilor logistice între teritorii | PARTIAL-AUTO | TERR, INC |
 | MZ09.73 | Escaladarea incidentelor logistice către Admin | PARTIAL-AUTO | INC |
 | MZ09.74 | Verificarea respectării limitelor geografice configurate și aplicabile | MISSING-AUTO | există în alt panou: MAP, ANALYT |
-| MZ09.75 | Reconcilierea efectivelor sacrificate cu produsele finite | MISSING-AUTO | doar context: LOT; există în alt panou: SLAUGHTER |
+| MZ09.75 | Reconcilierea efectivelor sacrificate cu produsele finite | PARTIAL-AUTO | LOT, SLAUGHTER |
 | MZ09.76 | Reconcilierea produselor finite cu comenzile alocate | MISSING-AUTO | există în alt panou: ALLOC |
-| MZ09.77 | Reconcilierea coletelor ridicate cu livrările confirmate | MISSING-AUTO | există în alt panou: DELIV |
+| MZ09.77 | Reconcilierea coletelor ridicate cu livrările confirmate | PARTIAL-AUTO | DELIV |
 | MZ09.78 | Monitorizarea finalizării fizice a loturilor | MISSING-AUTO | doar context: LOT |
-| MZ09.79 | Monitorizarea sarcinilor de igienizare după sacrificare | PARTIAL-AUTO | TASK |
+| MZ09.79 | Monitorizarea sarcinilor de igienizare după sacrificare | PARTIAL-AUTO | SLAUGHTER, TASK |
 | MZ09.80 | Monitorizarea pregătirii gospodăriilor pentru următorul ciclu | MISSING-AUTO | doar context: GOSP, LOT |
 | MZ09.81 | Compararea randamentelor biologice între loturi comparabile | MISSING-AUTO | doar context: LOT |
 | MZ09.82 | Compararea abaterilor față de estimările Master | PARTIAL-AUTO | INC |
-| MZ09.83 | Compararea punctualității sacrificărilor și livrărilor între teritorii | MISSING-AUTO | doar context: TERR; există în alt panou: SLAUGHTER, DELIV |
+| MZ09.83 | Compararea punctualității sacrificărilor și livrărilor între teritorii | PARTIAL-AUTO | TERR, SLAUGHTER, DELIV |
 | MZ09.84 | Identificarea cauzelor pierderilor fizice și întârzierilor | PARTIAL-AUTO | MORT |
 | MZ09.85 | Transmiterea rezultatelor validate pentru calibrarea parametrilor Master | MISSING-AUTO | – |
-| MZ09.86 | Generarea rapoartelor zonale de sacrificare și livrare | MISSING-AUTO | există în alt panou: SLAUGHTER, DELIV |
+| MZ09.86 | Generarea rapoartelor zonale de sacrificare și livrare | PARTIAL-AUTO | SLAUGHTER, DELIV |
 | MZ09.87 | Acces contextual la înregistrările individuale originale | MISSING-AUTO | – |
 | MZ09.88 | Acces la istoricul operațiunilor și intervențiilor | PARTIAL-AUTO | INC |
 | MZ09.89 | Filtrare pe manager local, gospodărie, lot, comandă și perioadă | PARTIAL-AUTO | GOSP, MGR, LOT, ORD, FILTER |

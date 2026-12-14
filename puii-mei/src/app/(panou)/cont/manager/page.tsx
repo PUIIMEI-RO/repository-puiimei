@@ -106,6 +106,7 @@ export default async function ManagerTodayPage() {
         <QuickActions
           items={[
             { label: "Comenzi", href: "/cont/manager/comenzi", note: "pe loturile din teritoriu" },
+            { label: "Sacrificare", href: "/cont/manager/sacrificare", note: "calendar, verificări, livrare" },
             { label: "Gospodării", href: "#comune", note: `${rows.length} în teritoriu` },
             { label: "Semnale", href: signals.length ? "#semnale" : "#comune", note: `${signals.length} propuneri` },
           ]}
