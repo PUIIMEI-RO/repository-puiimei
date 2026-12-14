@@ -66,7 +66,7 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
   const routes = (row.lot?.penStarts ?? []).map((st) => {
     const mine = journal.filter((e) => e.pen === st.n);
     const steps = mine.filter((e) => e.type === "mutare").sort((a, b) => a.at.localeCompare(b.at)).map((e) => ({ date: e.date, position: e.position ?? 0 }));
-    return { pen: st.n, steps, progress: routeProgress(steps, expectedMoves(row.lot!, st.date)), verified: mine.find((e) => e.type === "verificare-traseu") ?? null };
+    return { pen: st.n, steps, progress: routeProgress(steps, expectedMoves(row.lot!, st.date, undefined, mine.filter((e) => e.type === "interior-vreme").length)), weatherDays: mine.filter((e) => e.type === "interior-vreme").length, verified: mine.find((e) => e.type === "verificare-traseu") ?? null };
   });
   const current = Object.fromEntries(routes.map((r) => [r.pen, r.progress.current]));
   const approved = [...(land?.measurements ?? [])].reverse().find((m) => m.status === "aprobata") ?? null;
@@ -139,6 +139,7 @@ export default async function ManagerFarmPage({ params, searchParams }: PageProp
                   <strong>Țarcul {r.pen}</strong> · {Math.min(r.progress.moves, 14)}/14 mutări · acum pe poziția {r.progress.current}
                   {r.progress.closed ? " · circuit închis" : ""}
                   {r.progress.behind > 0 ? <span className="text-amber-800"> · {r.progress.behind} mutări neconfirmate față de calendar</span> : null}
+                  {r.weatherDays > 0 ? <span className="text-slate-500" data-route-weather> · {r.weatherDays} {r.weatherDays === 1 ? "zi" : "zile"} la interior din cauza vremii</span> : null}
                 </p>
                 {r.steps.length > 0 && <p className="mt-1 text-xs text-slate-500">Traseu confirmat: {r.steps.map((x) => x.position).join(" → ")}</p>}
                 {r.verified ? (

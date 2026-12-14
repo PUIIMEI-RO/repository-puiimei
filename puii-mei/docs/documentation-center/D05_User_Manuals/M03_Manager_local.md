@@ -105,3 +105,7 @@ marchează în teren, pentru ghidaj.
 - Incidentul intră în registrul companiei, cu număr. Gospodarul e anunțat și îl vede la „Incidente”.
 - La suspiciune de boală, livrările și pornirea țarcurilor se opresc preventiv până la verificarea medicului veterinar.
 - Puteți raporta doar pentru gospodăriile din comunele dumneavoastră. Analiza, măsurile și închiderea rămân la Admin.
+
+## Traseul țarcului și zilele la interior (13.12.2026)
+- În fișa gospodăriei, la traseul fiecărui țarc, vezi și câte zile a rămas la interior din cauza vremii. Ele nu se
+  socotesc mutări lipsă.

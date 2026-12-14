@@ -36,15 +36,20 @@ async function addGrowthEntryAction__impl(_p: GrowthFormState, formData: FormDat
   const date = String(formData.get("date") ?? "").trim() || todayRo();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { status: "error", error: "Data nu e validă." };
   let position: number | undefined;
-  if (type === "mutare" || type === "asternut") {
+  if (type === "mutare" || type === "asternut" || type === "interior-vreme") {
     const when = new Date(`${date}T12:00:00Z`);
     const start = lot.penStarts?.find((p) => p.n === pen);
     if (!start) return { status: "error", error: "Alege un țarc pornit." };
-    if (!Number.isFinite(when.getTime()) || when.toISOString().slice(0, 10) !== date || date > todayRo() || dailyPenWork(lot, start.date, when) !== type) {
+    if (!Number.isFinite(when.getTime()) || when.toISOString().slice(0, 10) !== date || date > todayRo() || dailyPenWork(lot, start.date, when) !== (type === "interior-vreme" ? "mutare" : type)) {
       return { status: "error", error: "Lucrarea nu se aplică acestui țarc la data aleasă." };
     }
     // G05 (fondator, 09.12.2026): amplasamentul se calculează pe server (nu din formular) — URMĂTORUL amplasament
     // simulat după ultima mutare confirmată a țarcului; o singură mutare pe țarc și zi.
+    // Fondator (13.12.2026): când vremea nu permite, țarcul rămâne la interior — ziua ține locul mutării, circuitul nu avansează.
+    if (type === "mutare" || type === "interior-vreme") {
+      const sameDay = (await growthLogRepository.byLot(lot.code)).some((e) => (e.type === "mutare" || e.type === "interior-vreme") && e.pen === pen && e.date === date);
+      if (sameDay) return { status: "error", error: "Pentru acest țarc ziua aleasă e deja notată (mutare sau interior)." };
+    }
     if (type === "mutare") {
       const moves = (await growthLogRepository.byLot(lot.code)).filter((e) => e.type === "mutare" && e.pen === pen).sort((a, b) => a.at.localeCompare(b.at));
       if (moves.some((e) => e.date === date)) return { status: "error", error: "Mutarea acestui țarc e deja notată pentru ziua aleasă." };
@@ -71,8 +76,8 @@ async function addGrowthEntryAction__impl(_p: GrowthFormState, formData: FormDat
     count: type === "mortalitate" ? Math.round(count!) : undefined,
     position,
     // Mutarea și așternutul nu folosesc GPS (G05); poziția GPS rămâne doar la celelalte notări, dacă vine.
-    lat: type === "asternut" || type === "mutare" ? undefined : num(formData.get("lat")),
-    lng: type === "asternut" || type === "mutare" ? undefined : num(formData.get("lng")),
+    lat: type === "asternut" || type === "mutare" || type === "interior-vreme" ? undefined : num(formData.get("lat")),
+    lng: type === "asternut" || type === "mutare" || type === "interior-vreme" ? undefined : num(formData.get("lng")),
     photoId,
     vetName: type === "veterinar" ? vetName : undefined,
     by: `${user.name} (${user.role})`,

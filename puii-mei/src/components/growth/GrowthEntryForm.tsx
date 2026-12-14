@@ -56,7 +56,7 @@ export function GrowthEntryForm({
       ) : (
         <label className="text-sm font-semibold">Ce ai făcut
           <select name="type" value={type} onChange={(e) => setType(e.target.value as GrowthEntryType)} className={input}>
-            {(Object.keys(growthEntryLabels) as GrowthEntryType[]).filter((k) => k !== "mutare" && k !== "asternut" && k !== "poza").map((k) => (
+            {(Object.keys(growthEntryLabels) as GrowthEntryType[]).filter((k) => k !== "mutare" && k !== "interior-vreme" && k !== "asternut" && k !== "poza").map((k) => (
               <option key={k} value={k}>{growthEntryLabels[k]}</option>
             ))}
           </select>
@@ -90,7 +90,7 @@ export function GrowthEntryForm({
       )}
       <div className={compact ? "" : "sm:col-span-2 lg:col-span-3"}>
         <button disabled={pending} className="rounded-lg bg-forest-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
-          {pending ? "Se salvează…" : fixedType === "mutare" ? `Am mutat țarcul${position ? ` pe poziția ${position}` : ""}` : fixedType === "asternut" ? "Am schimbat așternutul" : fixedType === "poza" ? "Trimite poza" : "Notează"}
+          {pending ? "Se salvează…" : fixedType === "mutare" ? `Am mutat țarcul${position ? ` pe poziția ${position}` : ""}` : fixedType === "interior-vreme" ? "Rămâne la interior azi (vremea)" : fixedType === "asternut" ? "Am schimbat așternutul" : fixedType === "poza" ? "Trimite poza" : "Notează"}
         </button>
         {state.status === "ok" && <span className="ml-2 text-sm text-green-700">✓ {state.message}</span>}
         {state.status === "error" && <span role="alert" className="ml-2 text-sm text-red-700">{state.error}</span>}

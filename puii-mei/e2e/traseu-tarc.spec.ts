@@ -6,6 +6,7 @@ import pg from "pg";
  * G05 (fondator, 09.12.2026): traseul simulat al țarcului.
  * - Cele 14 amplasamente se simulează în conturul măsurat (plan aprobat); Managerul le vede pe plan.
  * - Mutarea confirmată în jurnal duce țarcul pe URMĂTOAREA poziție (prima mutare → 2), nu pe poziția din calendar.
+ * - Ziua notată „rămâne la interior (vremea)” ține locul mutării și nu avansează circuitul (fondator, 13.12.2026).
  * - După 14 mutări circuitul e închis; Managerul confirmă „traseu verificat în teren”.
  * Date sintetice.
  */
@@ -73,6 +74,23 @@ test("G05: prima mutare confirmată duce țarcul pe poziția 2 (următoarea), nu
   expect(moved).toHaveLength(1);
   expect(moved[0].data.position).toBe(2);
   await page.context().close();
+});
+
+test("Vremea (fondator, 13.12.2026): „rămâne la interior azi” ține locul mutării, fără să avanseze circuitul", async ({ browser }) => {
+  const page = await login(browser, `gtr${S}`);
+  await page.goto("/cont/gospodar/jurnal");
+  const pen2 = page.locator(`[data-journal-lot="${lot}"] [data-journal-pen="2"]`);
+  await pen2.getByRole("button", { name: "Rămâne la interior azi (vremea)" }).click();
+  await expect(pen2.getByRole("status")).toContainText("Rămâne la interior (vremea nu permite)");
+  await expect(pen2.getByRole("button", { name: "Am mutat țarcul" })).toHaveCount(0);
+  const rows = (await db.query(`select data from documents where collection = 'growth-log' and data->>'lotCode' = $1 and data->>'pen' = '2'`, [lot])).rows;
+  expect(rows.map((r) => r.data.type)).toEqual(["interior-vreme"]);
+  expect(rows[0].data.position ?? null, "circuitul nu avansează").toBeNull();
+  await page.context().close();
+  const manager = await login(browser, `mtr${S}`);
+  await manager.goto(`/cont/manager/gospodarii/${farm}`);
+  await expect(manager.locator('[data-route-pen="2"] [data-route-weather]')).toContainText("1 zi la interior din cauza vremii");
+  await manager.context().close();
 });
 
 test("G05: Managerul vede traseul simulat pe plan; după 14 mutări confirmă „traseu verificat în teren”", async ({ browser }) => {

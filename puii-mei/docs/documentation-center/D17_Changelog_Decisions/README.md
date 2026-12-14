@@ -428,3 +428,10 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 - Implementează decizia 4 a fondatorului. Pașii: parola + adresa nouă → cod pe adresa veche → link de activare pe
   adresa nouă → buton „Activează adresa nouă” (`/cont/email-nou`).
 - `pendingEmail.stage` („cod” / „link”), `linkHash`, `linkExpiresAt`. Fără tabele noi. Detalii de securitate în D12.
+
+## Rotația doar afară, după ziua 21 sau cum permite vremea (13.12.2026, Claude)
+- Implementează decizia 3 a fondatorului. `CYCLE_POLICY.rotationStartDay = 22` (versiunea 2026-12-13): calendarul
+  planificat începe în prima zi afară; pe 60 de zile sunt 39 de zile afară (2 rotații complete + 11 poziții).
+- Tip nou de notare în jurnal: `interior-vreme` („Rămâne la interior (vremea nu permite)”), pe țarc și zi. Ține locul
+  mutării în sarcina zilei, în alerte și în calculul restanțelor (`expectedMoves`); nu avansează circuitul.
+- O singură notare pe țarc și zi: mutare sau interior. Fără tabele noi.

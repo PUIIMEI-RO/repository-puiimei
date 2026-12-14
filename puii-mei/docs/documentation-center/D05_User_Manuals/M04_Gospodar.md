@@ -122,3 +122,9 @@ spațiul de depozitare e verificat.
 - Când folosiți ceva (de exemplu așternutul schimbat) sau se pierde (pui morți la sosire, materiale ude), notați cantitatea. La o pierdere alegeți și motivul.
 - Nu puteți scoate mai mult decât e în stoc.
 - La pornirea țarcului, puii așezați ies **automat** din stoc, dacă stocul îi acoperă în întregime. Dacă puii au venit altfel decât prin comandă, nu se scade nimic.
+
+## Rotația țarcului afară și vremea (13.12.2026)
+- Rotația pe cele 14 amplasamente e doar pentru țarcul de afară, după ziua 21. Prima zi afară = amplasamentul 1.
+- Dacă vremea nu permite, în Jurnal › țarcul apeși „Rămâne la interior azi (vremea)”. Ziua ține locul mutării: nu apare
+  ca restanță, iar circuitul nu avansează (a doua zi continui de pe același amplasament).
+- Pentru o zi se notează fie mutarea, fie rămânerea la interior.
