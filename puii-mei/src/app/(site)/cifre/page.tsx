@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { masterFormulas } from "@/server/formulas";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -28,7 +29,7 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
 }
 
 export default async function MetricsPage() {
-  const [farms, { metrics: m, computedAt }] = await Promise.all([farmRepository.list(), publicMetrics()]);
+  const [farms, { metrics: m, computedAt }, formulas] = await Promise.all([farmRepository.list(), publicMetrics(), masterFormulas()]);
   const farmName = new Map(farms.map((f) => [f.slug, f.name]));
   const maxCat = Math.max(1, ...m.expensesByCategory.map((c) => c.value));
   const maxYear = Math.max(1, ...m.byYear.flatMap((y) => [y.revenue, y.expenses]));
@@ -60,7 +61,7 @@ export default async function MetricsPage() {
             <Stat label="Pui comandați" value={formatNumber(m.birdsOrdered)} note="Precomenzi active și livrate" />
             <Stat label="Pui crescuți (porniți în țarcuri)" value={formatNumber(m.birdsStarted)} note={`Acum în creștere: ${formatNumber(m.birdsGrowing)}`} />
             <Stat label="Pui livrați" value={formatNumber(m.birdsDelivered)} note={`≈ ${formatNumber(m.kgDelivered)} kg pui curățat, gata de gătit`} />
-            <Stat label="Furaj (cereale)" value={`${formatNumber(m.feedKg)} kg`} note={`≈ ${formatNumber(pricing.feedKgPerBird)} kg / pui crescut`} />
+            <Stat label="Furaj (cereale)" value={`${formatNumber(m.feedKg)} kg`} note={`≈ ${formatNumber(formulas.feedKgPerBird)} kg / pui crescut`} />
             <Stat label="Cheltuit pe furaj" value={formatLei(m.feedLei)} note="Din registrul fiscal" />
             <Stat label="Avansuri confirmate" value={formatLei(m.advancesConfirmed)} note="Plătite de clienți direct gospodăriilor" />
           </div>
@@ -119,7 +120,7 @@ export default async function MetricsPage() {
         <p className="text-sm text-muted">
           Cifrele se actualizează automat (cel mult la 10 minute) și includ doar înregistrările confirmate cu documentul fiscal atașat;
           ciornele și înregistrările anulate nu intră. Greutatea și furajul sunt estimate după modelul de creștere ({formatNumber(pricing.avgWeightKg)} kg / pui
-          curățat, ≈ {formatNumber(pricing.feedKgPerBird)} kg furaj / pui). În perioada pilot, o parte din date sunt demonstrative.{" "}
+          curățat, ≈ {formatNumber(formulas.feedKgPerBird)} kg furaj / pui). În perioada pilot, o parte din date sunt demonstrative.{" "}
           <span data-prospetime={computedAt}>Calculat: {formatDate(computedAt)}, {freshnessLabel(computedAt)}.</span>
         </p>
       </Container>

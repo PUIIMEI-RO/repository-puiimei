@@ -1,4 +1,5 @@
 import { MORTALITY_POLICY, reserveFor } from "./mortality-reserve.ts";
+import { PROPOSED_FEED_SCHEMA, feedKgPerBird } from "./feed-supply.ts";
 import type { DeliveryZone, PriceEstimate } from "./domain";
 
 /**
@@ -23,8 +24,12 @@ export const pricing = {
   pricePerKg: DEFAULT_PRICE_PER_KG,
   /** Greutatea estimată a puiului curățat (gata de gătit), pe care se calculează prețul. */
   avgWeightKg: CARCASS_WEIGHT_KG,
-  /** Furajul necesar pe pui = greutatea în viu / randamentul de asimilare (~9,8 kg). */
-  feedKgPerBird: round1(CARCASS_WEIGHT_KG / CARCASS_YIELD / FEED_CONVERSION),
+  /**
+   * Furajul pe pui, implicit (kg): din schema de furaje propusă (FURAJ-60 + fereastra de sacrificare = 8,65 kg).
+   * Valoarea curentă vine din schema din MASTER (`server/formulas.ts`), transmisă la `feedAdvance` și la afișări.
+   * Până la 14.12.2026 era greutatea în viu / asimilare (~9,8 kg), nealiniată cu schema.
+   */
+  feedKgPerBird: feedKgPerBird(PROPOSED_FEED_SCHEMA),
   /** Preț orientativ al furajului (lei / kg); fiecare gospodărie își poate seta prețul ei. */
   feedPricePerKg: 3.5,
   /** Preț orientativ al puiului de o zi (lei / pui); fiecare gospodărie își poate seta prețul ei. */
@@ -66,12 +71,13 @@ export function estimatePrice(
 }
 
 /**
- * Avansul (plătit acum, direct gospodăriei): puii de o zi + furajul (~10 kg / pui).
+ * Avansul (plătit acum, direct gospodăriei): puii de o zi + furajul din schema MASTER (`kgPerBird`, cu fereastra de
+ * sacrificare inclusă).
  * Avansul NU e un cost în plus: se scade din prețul total, la livrare.
  */
-export function feedAdvance(birds: number, pricePerKg: number = pricing.feedPricePerKg, chickPrice: number = pricing.chickPrice) {
+export function feedAdvance(birds: number, pricePerKg: number = pricing.feedPricePerKg, chickPrice: number = pricing.chickPrice, kgPerBird: number = pricing.feedKgPerBird) {
   const n = Math.max(0, Math.floor(birds));
-  const kg = n * pricing.feedKgPerBird;
+  const kg = round(n * kgPerBird, 3);
   const feedAmount = round(kg * pricePerKg, 2);
   const chickAmount = round(n * chickPrice, 2);
   // ECO-MORT (fondator, 09.12.2026; 12.12: 11%, mortalitatea reală): procent în plus la pui + furaj, cât să acopere mortalitatea. La final avansul

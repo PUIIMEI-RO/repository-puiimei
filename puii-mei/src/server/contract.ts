@@ -1,4 +1,5 @@
 import "server-only";
+import { masterFormulas } from "./formulas";
 import { createHash } from "node:crypto";
 import type { Preorder } from "@/lib/domain";
 import { canonicalJson, contractInputs, nextVersion, type ContractReason } from "@/lib/contract-snapshot";
@@ -17,7 +18,7 @@ export async function freezeContract(orderId: string, meta: { by: string; reason
     if (!order) throw new Error("Comandă inexistentă");
     const [{ lot, farm, payment }, zone] = await Promise.all([orderFarm(order), zoneRepository.byId(order.zoneId, { includeInactive: true })]);
     if (!lot || !farm) return null; // fără gospodărie nu există încă o convenție de înghețat
-    const inputs = contractInputs(order, lot, farm, payment, zone);
+    const inputs = contractInputs(order, lot, farm, payment, zone, (await masterFormulas()).feedKgPerBird);
     const hash = createHash("sha256").update(canonicalJson(inputs)).digest("hex");
     const r = nextVersion(order.contractVersions, inputs, hash, { at: new Date().toISOString(), ...meta });
     if (!r.ok) throw new Error(r.error);

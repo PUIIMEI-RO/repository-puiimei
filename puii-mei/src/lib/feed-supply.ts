@@ -27,6 +27,12 @@ export interface FeedSchema {
   /** „propusă” = draft, gărzile doar avertizează; „aprobată” = validată competent și aplicată de MASTER. */
   status: "propusă" | "aprobată";
   plannedDays: number;
+  /**
+   * Fereastra de sacrificare (fondator, 13.12.2026: „e bine să existe”): zilele de după ciclul planificat în care lotul
+   * se mai poate sacrifica (ex. 5 → zilele 61–65). Necesarul de furaje acoperă și fereastra (faza `fereastra`), deci
+   * avansul o include. Lipsă = 0 (schemele salvate înainte de 14.12.2026).
+   */
+  windowDays?: number;
   phases: FeedPhase[];
   source: string;
   approvedAt?: string;
@@ -41,17 +47,22 @@ export interface FeedSchema {
  * zilele 22–42 ≈ 2,8 kg, zilele 43–60 ≈ 3,5 kg (zilele 61–65, ≈ 1,15 kg, ies din ciclul de 60). Total 7,5 kg / pui.
  * Calcul derivat din date reale, nu normă: de confirmat de fondator / specialist înainte de aprobare.
  */
+/** Codul fazei care acoperă fereastra de sacrificare. */
+export const WINDOW_PHASE = "fereastra";
+
 export const PROPOSED_FEED_SCHEMA: FeedSchema = {
   id: "FURAJ-60",
-  version: "2026-12-12-serii-2026-60z",
+  version: "2026-12-14-serii-2026-60z-fereastra-5z",
   status: "propusă",
   plannedDays: 60,
+  windowDays: 5,
   phases: [
     { key: "starter", label: "Starter (interior)", fromDay: 1, toDay: 21, gramsPerBird: 1200, feedType: "starter" },
     { key: "crestere", label: "Creștere (exterior / interior mărit iarna)", fromDay: 22, toDay: 42, gramsPerBird: 2800, feedType: "creștere (broiler faza 2)" },
     { key: "finisare", label: "Finisare", fromDay: 43, toDay: 60, gramsPerBird: 3500, feedType: "finisare" },
+    { key: WINDOW_PHASE, label: "Fereastra de sacrificare", fromDay: 61, toDay: 65, gramsPerBird: 1150, feedType: "finisare" },
   ],
-  source: "Din seriile reale 2026 ale fondatorului: 1,2 kg / broiler în zilele 0–20, 8,75 kg până în ziua 65, carcasă ~3,7 kg → 7,5 kg până în ziua 60 (consum zilnic în creștere liniară). De confirmat înainte de aprobare.",
+  source: "Din seriile reale 2026 ale fondatorului: 1,2 kg / broiler în zilele 0–20, 8,75 kg până în ziua 65, carcasă ~3,7 kg → 7,5 kg până în ziua 60 (consum zilnic în creștere liniară) + 1,15 kg în fereastra de sacrificare (zilele 61–65) = 8,65 kg. De confirmat înainte de aprobare.",
 };
 
 /** Schema e coerentă: faze contigue de la ziua 1 la ultima zi a ciclului, cantități pozitive. */
@@ -67,11 +78,38 @@ export function validateSchema(s: FeedSchema): string[] {
     if (!Number.isInteger(p.gramsPerBird) || p.gramsPerBird <= 0) errors.push(`Faza „${p.label}”: cantitatea pe pui trebuie să fie un număr pozitiv de grame.`);
     next = p.toDay + 1;
   }
-  if (phases.length && next - 1 !== s.plannedDays) errors.push(`Fazele trebuie să acopere exact ${s.plannedDays} de zile (acum ${next - 1}).`);
+  const days = coveredDays(s);
+  if (!Number.isInteger(s.windowDays ?? 0) || (s.windowDays ?? 0) < 0 || (s.windowDays ?? 0) > 30) errors.push("Fereastra de sacrificare are între 0 și 30 de zile.");
+  if (phases.length && next - 1 !== days) errors.push(`Fazele trebuie să acopere exact ${days} de zile (acum ${next - 1}).`);
   return errors;
 }
 
 export const totalGramsPerBird = (s: FeedSchema) => s.phases.reduce((t, p) => t + p.gramsPerBird, 0);
+
+/** Zilele acoperite de necesar: ciclul planificat + fereastra de sacrificare. */
+export const coveredDays = (s: FeedSchema) => s.plannedDays + (s.windowDays ?? 0);
+
+/** Furajul pe pui pentru tot ciclul, cu fereastra inclusă (kg). Formula unică folosită de avans și de toate afișările. */
+export const feedKgPerBird = (s: FeedSchema) => totalGramsPerBird(s) / 1000;
+
+/**
+ * MASTER: schimbă fereastra de sacrificare. Faza `fereastra` se mută / redimensionează după ultima zi a ciclului;
+ * cu 0 zile dispare. `gramsPerBird` = furajul pe pui pentru toată fereastra.
+ */
+export function withWindow(s: FeedSchema, windowDays: number, gramsPerBird: number): FeedSchema {
+  const base = s.phases.filter((p) => p.key !== WINDOW_PHASE);
+  if (windowDays <= 0) return { ...s, windowDays: 0, phases: base };
+  const prev = s.phases.find((p) => p.key === WINDOW_PHASE);
+  const phase: FeedPhase = { key: WINDOW_PHASE, label: prev?.label ?? "Fereastra de sacrificare", feedType: prev?.feedType ?? "finisare", fromDay: s.plannedDays + 1, toDay: s.plannedDays + windowDays, gramsPerBird };
+  return { ...s, windowDays, phases: [...base, phase] };
+}
+
+/** Fereastra de sacrificare a unui lot: de la ziua planificată (pornire + durată) până la ultima zi a ferestrei. */
+export function slaughterWindow(lot: { startDate: string; growthDays: number }, windowDays: number) {
+  const start = new Date(`${lot.startDate}T00:00:00Z`);
+  const day = (n: number) => new Date(start.getTime() + n * 86400_000).toISOString().slice(0, 10);
+  return { from: day(lot.growthDays), to: day(lot.growthDays + Math.max(0, windowDays)) };
+}
 
 export interface PenRequirement {
   pen: number;

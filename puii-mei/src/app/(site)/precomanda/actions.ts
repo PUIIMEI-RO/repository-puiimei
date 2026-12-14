@@ -1,6 +1,7 @@
 "use server";
 
 import { publicFormsOpen } from "@/server/site-guard";
+import { masterFormulas } from "@/server/formulas";
 import { grantOrderAccess } from "@/server/order-access";
 import { revalidatePath } from "next/cache";
 import { estimatePrice, feedAdvance } from "@/lib/pricing";
@@ -77,7 +78,7 @@ async function submitPreorder__impl(
     const [payment, farm] = lot
       ? await Promise.all([farmPaymentRepository.bySlug(lot.farmSlug), farmRepository.bySlug(lot.farmSlug, { includeInactive: true })])
       : [null, null];
-    const feed = feedAdvance(preorder.birds, payment?.feedPricePerKg, payment?.chickPricePerBird);
+    const feed = feedAdvance(preorder.birds, payment?.feedPricePerKg, payment?.chickPricePerBird, (await masterFormulas()).feedKgPerBird);
 
     return {
       status: "success",

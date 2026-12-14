@@ -1,4 +1,5 @@
 import "server-only";
+import { masterFormulas } from "./formulas";
 import { after } from "next/server";
 import { companyMetrics, type CompanyMetrics } from "@/lib/metrics";
 import { store } from "./db/store";
@@ -20,14 +21,15 @@ const LEASE_MS = 2 * 60_000;
 type Snapshot = { id: string; metrics: CompanyMetrics | null; computedAt: string | null; refreshingUntil?: string | null };
 
 export async function computeMetrics(now = new Date()) {
-  const [farms, lots, preorders, expenses, investments] = await Promise.all([
+  const [farms, lots, preorders, expenses, investments, formulas] = await Promise.all([
     farmRepository.list(),
     lotRepository.list({ all: true }),
     preorderRepository.list(),
     expenseRepository.list(),
     investmentRepository.list(),
+    masterFormulas(),
   ]);
-  return { metrics: companyMetrics({ farms, lots: lots.filter((l) => l.approval?.status !== "respins"), preorders, expenses, investments }, now), farms };
+  return { metrics: companyMetrics({ farms, lots: lots.filter((l) => l.approval?.status !== "respins"), preorders, expenses, investments }, now, formulas.feedKgPerBird), farms };
 }
 
 async function save(metrics: CompanyMetrics, now: Date) {

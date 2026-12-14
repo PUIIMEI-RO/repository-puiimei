@@ -1,4 +1,5 @@
 import { requireAdminPage } from "@/server/session";
+import { masterFormulas } from "@/server/formulas";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { estimatePrice, feedAdvance, paymentSplit, pricing } from "@/lib/pricing";
@@ -17,7 +18,8 @@ export default async function PricesPage({ searchParams }: PageProps<"/admin/pre
   const sp = await searchParams;
   const s = await priceSettingsRepository.get();
   const ex = estimatePrice(10, null, s.pricePerKg);
-  const adv = feedAdvance(10);
+  const formulas = await masterFormulas();
+  const adv = feedAdvance(10, undefined, undefined, formulas.feedKgPerBird);
   const split = paymentSplit(ex.total, adv.amount);
 
   return (

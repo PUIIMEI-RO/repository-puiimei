@@ -21,7 +21,12 @@ export interface ContractInputs {
   farm: (Pick<FarmRecord, "name" | "owner" | "village" | "county" | "veterinaryRegistration"> & { slug: string }) | null;
   payment: Pick<FarmPaymentDetails, "holder" | "iban" | "feedPricePerKg" | "chickPricePerBird"> | null;
   zone: Pick<DeliveryZone, "name"> | null;
+  /** Furajul pe pui din schema MASTER la data versiunii (kg, cu fereastra de sacrificare). Lipsă = versiune dinainte de 14.12.2026. */
+  feedKgPerBird?: number;
 }
+
+/** Furajul pe pui folosit de versiunile de contract înghețate înainte de 14.12.2026 (greutate în viu / asimilare). */
+export const LEGACY_FEED_KG_PER_BIRD = 9.8;
 
 export type ContractReason = "alocare" | "realocare" | "modificare";
 export interface ContractVersion {
@@ -38,7 +43,7 @@ export interface ContractVersion {
 
 const pickDefined = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
 
-export function contractInputs(order: Preorder, lot: Lot | null, farm: FarmRecord | null, payment: FarmPaymentDetails | null, zone: DeliveryZone | null): ContractInputs {
+export function contractInputs(order: Preorder, lot: Lot | null, farm: FarmRecord | null, payment: FarmPaymentDetails | null, zone: DeliveryZone | null, feedKgPerBird?: number): ContractInputs {
   return {
     order: pickDefined({
       number: order.number,
@@ -55,6 +60,7 @@ export function contractInputs(order: Preorder, lot: Lot | null, farm: FarmRecor
     farm: farm ? pickDefined({ slug: farm.slug, name: farm.name, owner: farm.owner, village: farm.village, county: farm.county, veterinaryRegistration: farm.veterinaryRegistration }) : null,
     payment: payment ? pickDefined({ holder: payment.holder, iban: payment.iban, feedPricePerKg: payment.feedPricePerKg, chickPricePerBird: payment.chickPricePerBird }) : null,
     zone: zone ? { name: zone.name } : null,
+    ...(feedKgPerBird !== undefined ? { feedKgPerBird } : {}),
   };
 }
 
@@ -74,7 +80,7 @@ export function contractChanges(prev: ContractInputs | null, next: ContractInput
   if (prev.lot?.code !== next.lot?.code) out.push("lotul");
   if (prev.order.birds !== next.order.birds) out.push("numărul de pui");
   if (prev.order.estimate.pricePerKg !== next.order.estimate.pricePerKg) out.push("prețul / kg");
-  if (canonicalJson(prev.order.feedPayment) !== canonicalJson(next.order.feedPayment) || canonicalJson(prev.payment) !== canonicalJson(next.payment)) out.push("avansul / datele de plată");
+  if (canonicalJson(prev.order.feedPayment) !== canonicalJson(next.order.feedPayment) || canonicalJson(prev.payment) !== canonicalJson(next.payment) || prev.feedKgPerBird !== next.feedKgPerBird) out.push("avansul / datele de plată");
   if (prev.order.address !== next.order.address || prev.zone?.name !== next.zone?.name) out.push("adresa de livrare");
   if (!out.length && canonicalJson(prev) !== canonicalJson(next)) out.push("alte date ale contractului");
   return out;

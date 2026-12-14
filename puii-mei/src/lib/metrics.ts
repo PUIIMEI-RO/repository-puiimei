@@ -34,6 +34,7 @@ const valid = (e: Expense) => Boolean(e.confirmedAt) && !e.voided;
 export function companyMetrics(
   { farms, lots, preorders, expenses, investments }: { farms: { slug: string }[]; lots: Lot[]; preorders: Preorder[]; expenses: Expense[]; investments: Investment[] },
   now = new Date(),
+  feedKgPerBird: number = pricing.feedKgPerBird,
 ): CompanyMetrics {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bucharest" }).format(now); // ziua din România, nu UTC
   const live = preorders.filter((p) => p.status !== "anulata" && p.allocation?.status !== "impartita");
@@ -87,7 +88,7 @@ export function companyMetrics(
     birdsGrowing: lots.filter(growing).reduce((s, l) => s + startedBirds(l), 0),
     birdsDelivered,
     kgDelivered: Math.round(birdsDelivered * pricing.avgWeightKg),
-    feedKg: Math.round(birdsStarted * pricing.feedKgPerBird),
+    feedKg: Math.round(birdsStarted * feedKgPerBird),
     feedLei: cat.get("furaj") ?? 0,
     advancesConfirmed,
     revenue,

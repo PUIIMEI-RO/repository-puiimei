@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { masterFormulas } from "@/server/formulas";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { ContractDocument } from "@/components/orders/ContractDocument";
@@ -22,7 +23,7 @@ export default async function AdminOrderContractPage({ params }: PageProps<"/adm
   return (
     <Container className="max-w-3xl py-8 print:py-0">
       <div className="mb-4 flex justify-end print:hidden"><PrintButton label="Tipărește contractul" /></div>
-      <ContractDocument {...contractProps(order, contractInputs(order, lot, farm, payment, zone))} />
+      <ContractDocument {...contractProps(order, contractInputs(order, lot, farm, payment, zone, (await masterFormulas()).feedKgPerBird))} />
     </Container>
   );
 }

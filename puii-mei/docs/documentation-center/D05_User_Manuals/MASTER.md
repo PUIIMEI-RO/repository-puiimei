@@ -79,3 +79,11 @@ recepție integrală și fără spațiu verificat. Propunerea (7,5 kg / pui pe 6
 - seria facturilor și termenul de plată.
 
 Câtă vreme lipsesc sau firma e „în curs de înființare”, facturile rămân ciorne. Modificările se auditează.
+
+### Fereastra de sacrificare și formulele propagate (14.12.2026)
+- În „Schema de furaje” setezi **fereastra de sacrificare**: câte zile după ziua planificată se mai poate sacrifica (implicit 5, deci zilele 61–65) și câte kg de furaj pe pui sunt pentru toată fereastra (implicit 1,15 kg).
+- Furajul pe pui al schemei (acum 8,65 kg) e formula unică pentru:
+  - necesarul fiecărui țarc și recepția pe faze;
+  - avansul clientului (puii de o zi + furaj + rezerva de mortalitate);
+  - cantitățile afișate la precomandă, în comandă, în contract, în Admin, la gospodar și pe `/cifre`.
+- Orice versiune nouă a schemei se vede imediat peste tot. Contractele deja înghețate își păstrează cifrele.

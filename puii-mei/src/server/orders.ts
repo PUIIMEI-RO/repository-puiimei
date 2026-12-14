@@ -1,6 +1,7 @@
 import "server-only";
 import type { FarmPaymentDetails, Preorder, User } from "@/lib/domain";
 import { feedAdvance } from "@/lib/pricing";
+import { masterFormulas } from "./formulas";
 import { canManageFarm } from "./delivery";
 import { farmRepository, lotRepository } from "./repositories/catalog";
 import { farmPaymentRepository } from "./repositories/farm-payments";
@@ -33,8 +34,8 @@ export async function orderFarm(p: Preorder) {
 }
 
 /** Suma avansului: cea declarată de client sau calculată cu prețul furajului din gospodărie. */
-export function feedFor(p: Preorder, payment: FarmPaymentDetails | null) {
-  const advance = feedAdvance(p.birds, payment?.feedPricePerKg, payment?.chickPricePerBird);
+export async function feedFor(p: Preorder, payment: FarmPaymentDetails | null) {
+  const advance = feedAdvance(p.birds, payment?.feedPricePerKg, payment?.chickPricePerBird, (await masterFormulas()).feedKgPerBird);
   return { ...advance, amount: p.feedPayment?.amount ?? advance.amount };
 }
 
@@ -46,7 +47,7 @@ export async function declareFeedPayment(token: string) {
   if (feedStatusOf(p) !== "de-platit") return p;
   const { payment, lot } = await orderFarm(p);
   if (!payment || !lot) throw new Error("Datele de plată nu sunt încă disponibile.");
-  const amount = feedFor(p, payment).amount;
+  const amount = (await feedFor(p, payment)).amount;
   const updated = await preorderRepository.update(p.id, {
     feedPayment: { status: "declarata", amount, declaredAt: new Date().toISOString() },
   });
@@ -71,7 +72,7 @@ export async function setFeedReceived(preorderId: string, user: User, received: 
       ? {
           ...current,
           status: "primita",
-          amount: current.amount ?? feedFor(p, payment).amount,
+          amount: current.amount ?? (await feedFor(p, payment)).amount,
           confirmedAt: new Date().toISOString(),
           confirmedBy: `${user.name} (${user.role})`,
         }
