@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML04.md` (36 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 14 (39%) |
-| MISSING-AUTO | 21 |
+| PARTIAL-AUTO (atinsă în cod) | 15 (42%) |
+| MISSING-AUTO | 20 |
 | MISSING (confirmat) | 1 |
 | **Total** | **36** |
 
@@ -17,7 +17,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML04.md` (36 f
 | Planificare și capacitate | 7 | 2 (29%) |
 | Deschiderea unui ciclu | 6 | 3 (50%) |
 | Monitorizarea creșterii | 7 | 5 (71%) |
-| Finalizarea ciclului | 6 | 1 (17%) |
+| Finalizarea ciclului | 6 | 2 (33%) |
 | Control și trasabilitate | 4 | 1 (25%) |
 
 ## Funcționalități
@@ -51,7 +51,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML04.md` (36 f
 | ML04.25 | Monitorizarea mortalității și a efectului asupra alocărilor | PARTIAL-AUTO | MORT |
 | ML04.26 | Compararea rezultatelor reale cu estimările | MISSING-AUTO | – |
 | ML04.27 | Identificarea loturilor apropiate de maturitate | MISSING-AUTO | doar context: LOT |
-| ML04.28 | Verificarea pregătirii pentru sacrificare | MISSING-AUTO | există în alt panou: SLAUGHTER |
+| ML04.28 | Verificarea pregătirii pentru sacrificare | PARTIAL-AUTO | SLAUGHTER |
 | ML04.29 | Monitorizarea deficitului sau excedentului de producție | MISSING-AUTO | – |
 | ML04.30 | Propunerea compensării între loturi eligibile | MISSING-AUTO | doar context: LOT; există în alt panou: PAY, GEO |
 | ML04.31 | Confirmarea finalizării fizice a lotului | MISSING-AUTO | doar context: LOT |

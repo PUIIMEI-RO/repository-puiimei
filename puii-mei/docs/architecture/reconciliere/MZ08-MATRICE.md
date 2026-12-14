@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ08.md` (88 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 50 (57%) |
-| MISSING-AUTO | 37 |
+| PARTIAL-AUTO (atinsă în cod) | 51 (58%) |
+| MISSING-AUTO | 36 |
 | MISSING (confirmat) | 1 |
 | **Total** | **88** |
 
@@ -19,7 +19,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ08.md` (88 f
 | D. Planificarea și coordonarea aprovizionărilor | 14 | 8 (57%) |
 | E. Redistribuirea resurselor | 10 | 1 (10%) |
 | F. Echipamente și mentenanță | 12 | 11 (92%) |
-| G. Analiză, coordonare și prevenție | 10 | 5 (50%) |
+| G. Analiză, coordonare și prevenție | 10 | 6 (60%) |
 | H. Integrare, audit și asistență | 8 | 6 (75%) |
 
 ## Funcționalități
@@ -67,7 +67,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ08.md` (88 f
 | MZ08.39 | Gruparea solicitărilor individuale în planuri comune zonale | MISSING-AUTO | doar context: TERR |
 | MZ08.40 | Planificarea calendarului aprovizionărilor | PARTIAL-AUTO | SUPPLY |
 | MZ08.41 | Coordonarea punctelor de încărcare și descărcare | MISSING-AUTO | – |
-| MZ08.42 | Corelarea aprovizionărilor cu disponibilitatea transportului | PARTIAL-AUTO | SUPPLY |
+| MZ08.42 | Corelarea aprovizionărilor cu disponibilitatea transportului | PARTIAL-AUTO | SUPPLY, DELIV |
 | MZ08.43 | Monitorizarea cantităților solicitate, aprobate și expediate | MISSING-AUTO | – |
 | MZ08.44 | Monitorizarea stării aprovizionărilor aflate în tranzit | PARTIAL-AUTO | SUPPLY |
 | MZ08.45 | Monitorizarea întârzierilor de aprovizionare | PARTIAL-AUTO | SUPPLY |
@@ -105,7 +105,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ08.md` (88 f
 | MZ08.77 | Evaluarea riscurilor operaționale asupra loturilor și comenzilor | MISSING-AUTO | doar context: LOT |
 | MZ08.78 | Generarea sarcinilor corective asociate resurselor | PARTIAL-AUTO | TASK |
 | MZ08.79 | Escaladarea blocajelor de aprovizionare către Admin | PARTIAL-AUTO | SUPPLY, INC |
-| MZ08.80 | Transmiterea propunerilor de optimizare a distribuției resurselor | MISSING-AUTO | există în alt panou: DELIV |
+| MZ08.80 | Transmiterea propunerilor de optimizare a distribuției resurselor | PARTIAL-AUTO | DELIV |
 | MZ08.81 | Acces contextual la înregistrările originale ale fiecărei mișcări de resurse | MISSING-AUTO | – |
 | MZ08.82 | Acces direct la gospodăriile, loturile și incidentele asociate | PARTIAL-AUTO | GOSP, LOT, INC |
 | MZ08.83 | Filtrare pe manager local, gospodărie, resursă, lot și perioadă | PARTIAL-AUTO | GOSP, MGR, LOT, FILTER |

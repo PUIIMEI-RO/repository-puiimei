@@ -312,4 +312,8 @@ Decizii neînchise, vezi §11 [baseline](architecture/CHECKPOINT-G01-G09-C01-202
   2. configurările mutate din cod în MASTER (M02 / M03): rezerva de mortalitate, GEO-80, politica de sacrificare, regulile de alocare;
   3. Admin: registrul bunurilor și mentenanța (AD17), registrul riscurilor și continuitatea (AD18).
 
-  Fără răspuns încă; de stabilit cu fondatorul.
+  Aprobat de fondator (14.12.2026, „Uneste si incepe in ordine”). În lucru:
+  - [x] calendarul sacrificărilor și livrărilor (ML09 / MZ09), `/cont/manager/sacrificare`;
+  - [ ] analize zonale (MZ10), echipa ML sub MZ (MZ02), activitate și remunerație (ML11 / MZ11), controale programate (MZ04);
+  - [ ] zona 2 (MASTER), zona 3 (Admin AD17 / AD18 / AD10), zona 4 (sesizări C06).
+  - [ ] Pragurile „zi aglomerată” (3 gospodării / 600 pui) și orizontul de 21 de zile sunt în cod; de mutat în MASTER odată cu zona 2.

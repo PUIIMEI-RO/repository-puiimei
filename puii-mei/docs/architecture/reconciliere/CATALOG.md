@@ -17,7 +17,7 @@ Fiecare cod e o componentă existentă pe `main`, verificată manual. „Panouri
 | WEATHER | funcțională | Admin, Manager local, Manager zonal, Gospodar | Notarea „rămâne la interior (vremea)” pe țarc și zi (`interior-vreme`) |
 | MORT | funcțională | Admin, Manager local, Manager zonal, Gospodar, Client | Mortalitatea în jurnal, rezerva 11% în avans, completarea după mortalitate (`lib/mortality-reserve.ts`, `server/compensation.ts`); e2e `compensare` |
 | WEIGH | funcțională | Admin, Gospodar, Client | Cântărirea după sacrificare, kg reale în decont (`/admin/loturi/[cod]/decont`) |
-| SLAUGHTER | funcțională | Admin, Gospodar, Client, MASTER | Sacrificarea în gospodărie; fereastra de sacrificare din MASTER (`server/formulas.ts`); kg carcasă în decont |
+| SLAUGHTER | funcțională | Admin, Manager local, Manager zonal, Gospodar, Client, MASTER | Sacrificarea în gospodărie; fereastra de sacrificare din MASTER (`server/formulas.ts`); kg carcasă în decont; calendarul, efectivul estimat și verificările premergătoare pentru manageri (`lib/slaughter-plan.ts`, `/cont/manager/sacrificare`); e2e `manager-sacrificare` |
 | PUI | funcțională | Admin, Gospodar, Client | Puii de o zi: în avans, în stocul gospodăriei, scoși automat la pornirea țarcului (`lib/supplies.ts`) |
 | FEED | funcțională | Admin, Manager local, Manager zonal, Gospodar, MASTER | Schema FURAJ-60 versionată în MASTER (cu fereastra), necesarul pe țarc, recepția pe fază, consum / pierderi (`lib/feed-supply.ts`); e2e `furaje` |
 | DEPOT | funcțională | Admin, Manager local, Manager zonal, Gospodar | Spațiul de depozitare declarat de gospodar, verificat de manager / Admin |
@@ -37,7 +37,7 @@ Fiecare cod e o componentă existentă pe `main`, verificată manual. „Panouri
 | ECON | context | Admin, MASTER | Decont lot în lei/kg, registrul fiscal al gospodarului; MASTER economie E01–E10 (simulare) |
 | EXPENSE | funcțională | Admin, Gospodar | Registrul de cheltuieli și venituri al gospodăriei (`/cont/gospodar/documente`) |
 | INV | funcțională | Admin, Gospodar, Manager local, Manager zonal, MASTER | Investiții și finanțarea modernizării (`server/funding-state.ts`, `/admin/investitii`, panoul investitorului, pasul de teren al managerului) |
-| DELIV | funcțională | Admin, Gospodar, Client | Ture, colete, etichete, livrări live (`server/delivery.ts`, `/admin/livrari`, `/cont/gospodar/ture`, `/livrare/[token]`); e2e `courier`, `livrare-dovezi` |
+| DELIV | funcțională | Admin, Manager local, Manager zonal, Gospodar, Client | Ture, colete, etichete, livrări live (`server/delivery.ts`, `/admin/livrari`, `/cont/gospodar/ture`, `/livrare/[token]`, stadiul coletelor pe lot la manager în `/cont/manager/sacrificare`); e2e `courier`, `livrare-dovezi` |
 | QR | funcțională | Admin, Gospodar, Client | Cele 3 coduri QR + PIN pe tură (`server/courier-session.ts`); e2e `triple-qr` |
 | COLD | funcțională | Admin, Gospodar, Client | GPS și temperatură la fiecare oprire, poziția curierului la cerere (`lib/gps-log.ts`, `lib/stop-evidence.ts`); e2e `gps-curier` |
 | VET | funcțională | Admin, Manager local, Manager zonal, Gospodar | Vizitele veterinare în jurnal; restricții sanitar-veterinare care blochează rezervări / pornire / livrare (`lib/incidents.ts`, `/admin/incidente/restrictii`); e2e `incidente` |

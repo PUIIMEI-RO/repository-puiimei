@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ03.md` (59 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 35 (59%) |
-| MISSING-AUTO | 23 |
+| PARTIAL-AUTO (atinsă în cod) | 36 (61%) |
+| MISSING-AUTO | 22 |
 | MISSING (confirmat) | 1 |
 | **Total** | **59** |
 
@@ -13,7 +13,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ03.md` (59 f
 
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
-| A. Registrul gospodăriilor zonale | 8 | 1 (13%) |
+| A. Registrul gospodăriilor zonale | 8 | 2 (25%) |
 | B. Înrolare și dezvoltare teritorială | 12 | 6 (50%) |
 | C. Infrastructură și capacitate de producție | 15 | 13 (87%) |
 | D. Conformitate și verificare independentă | 10 | 7 (70%) |
@@ -25,7 +25,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ03.md` (59 f
 | ID | Funcționalitate | Status | Componente / motiv |
 |---|---|---|---|
 | MZ03.01 | Registrul tuturor gospodăriilor din zona atribuită | MISSING-AUTO | doar context: GOSP, TERR |
-| MZ03.02 | Distribuția gospodăriilor pe manageri locali | MISSING-AUTO | doar context: GOSP, MGR; există în alt panou: DELIV |
+| MZ03.02 | Distribuția gospodăriilor pe manageri locali | PARTIAL-AUTO | GOSP, MGR, DELIV |
 | MZ03.03 | Identificarea gospodăriilor pe hartă | MISSING-AUTO | doar context: GOSP; există în alt panou: MAP |
 | MZ03.04 | Centralizarea stărilor operaționale ale gospodăriilor | MISSING-AUTO | doar context: GOSP |
 | MZ03.05 | Acces la fișa individuală autorizată a fiecărei gospodării | PARTIAL-AUTO | GOSP, DOC |

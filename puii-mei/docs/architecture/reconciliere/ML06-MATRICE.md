@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML06.md` (40 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 26 (65%) |
-| MISSING-AUTO | 13 |
+| PARTIAL-AUTO (atinsă în cod) | 27 (68%) |
+| MISSING-AUTO | 12 |
 | MISSING (confirmat) | 1 |
 | **Total** | **40** |
 
@@ -14,7 +14,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML06.md` (40 f
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
 | Identificare și raportare | 8 | 7 (88%) |
-| Evaluarea impactului | 8 | 5 (63%) |
+| Evaluarea impactului | 8 | 6 (75%) |
 | Intervenție și remediere | 9 | 5 (56%) |
 | Comunicare și escaladare | 5 | 4 (80%) |
 | Verificare și închidere | 6 | 2 (33%) |
@@ -35,7 +35,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/ML06.md` (40 f
 | ML06.09 | Asocierea incidentului cu gospodăria, lotul și țarcul | PARTIAL-AUTO | GOSP, LOT, TARC, INC |
 | ML06.10 | Identificarea echipamentelor și resurselor afectate | PARTIAL-AUTO | EQUIP |
 | ML06.11 | Evaluarea impactului asupra capacității disponibile | PARTIAL-AUTO | CAP |
-| ML06.12 | Identificarea comenzilor și livrărilor potențial afectate | MISSING-AUTO | există în alt panou: DELIV |
+| ML06.12 | Identificarea comenzilor și livrărilor potențial afectate | PARTIAL-AUTO | DELIV |
 | ML06.13 | Identificarea sarcinilor și operațiunilor afectate | PARTIAL-AUTO | TASK |
 | ML06.14 | Estimarea impactului economic în limitele VAMA | MISSING-AUTO | există în alt panou: VAMA |
 | ML06.15 | Înregistrarea constatărilor, fotografiilor și documentelor | PARTIAL-AUTO | LOG, DOC |

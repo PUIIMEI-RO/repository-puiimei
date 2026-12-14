@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ10.md` (106 
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 31 (29%) |
-| MISSING-AUTO | 70 |
+| PARTIAL-AUTO (atinsă în cod) | 36 (34%) |
+| MISSING-AUTO | 65 |
 | MISSING (confirmat) | 5 |
 | **Total** | **106** |
 
@@ -14,12 +14,12 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ10.md` (106 
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
 | A. Analize generale ale zonei | 10 | 2 (20%) |
-| B. Analize biologice și de producție | 12 | 4 (33%) |
+| B. Analize biologice și de producție | 12 | 5 (42%) |
 | C. Analiza gospodăriilor și capacităților | 10 | 7 (70%) |
 | D. Evaluarea performanței managerilor locali | 12 | 3 (25%) |
 | E. Conformitate și incidente | 10 | 4 (40%) |
 | F. Resurse, aprovizionare și servicii contractate | 10 | 5 (50%) |
-| G. Sacrificare, comenzi și livrări | 10 | 2 (20%) |
+| G. Sacrificare, comenzi și livrări | 10 | 6 (60%) |
 | H. Calitatea datelor și metodologia analizelor | 10 | 1 (10%) |
 | I. Instrumente de analiză și reprezentare grafică | 10 | 3 (30%) |
 | J. Raportare, ICA, VAMA și asistență AI | 12 | 0 (0%) |
@@ -46,7 +46,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ10.md` (106 
 | MZ10.16 | Analiza randamentelor biologice conform formulelor Master | MISSING-AUTO | există în alt panou: ANALYT |
 | MZ10.17 | Analiza mortalității pe etape de creștere | PARTIAL-AUTO | MORT |
 | MZ10.18 | Analiza pierderilor fizice de furaje | PARTIAL-AUTO | MORT, FEED |
-| MZ10.19 | Analiza randamentelor reale de sacrificare | MISSING-AUTO | există în alt panou: SLAUGHTER, ANALYT |
+| MZ10.19 | Analiza randamentelor reale de sacrificare | PARTIAL-AUTO | SLAUGHTER |
 | MZ10.20 | Compararea rezultatelor finale cu estimările inițiale | MISSING-AUTO | – |
 | MZ10.21 | Compararea ciclurilor de vară și iarnă | MISSING-AUTO | doar context: LOT |
 | MZ10.22 | Identificarea abaterilor biologice repetitive | PARTIAL-AUTO | INC |
@@ -86,7 +86,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ10.md` (106 
 | MZ10.56 | Analiza punctualității aprovizionărilor | PARTIAL-AUTO | SUPPLY |
 | MZ10.57 | Analiza frecvenței deficitelor individuale de resurse | MISSING-AUTO | există în alt panou: ANALYT |
 | MZ10.58 | Analiza gradului de utilizare fizică a depozitelor temporare contractate | PARTIAL-AUTO | DEPOT |
-| MZ10.59 | Analiza cantitativă a distribuției prin depozitele temporare | PARTIAL-AUTO | DEPOT |
+| MZ10.59 | Analiza cantitativă a distribuției prin depozitele temporare | PARTIAL-AUTO | DEPOT, DELIV |
 | MZ10.60 | Monitorizarea frecvenței contractărilor bilaterale excepționale între gospodării | MISSING-AUTO | doar context: GOSP; există în alt panou: CONTR |
 | MZ10.61 | Analiza disponibilității echipamentelor și duratei indisponibilității | PARTIAL-AUTO | EQUIP |
 | MZ10.62 | Analiza disponibilității prestatorilor contractați | MISSING-AUTO | există în alt panou: CONTR, ANALYT |
@@ -95,13 +95,13 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ10.md` (106 
 | MZ10.65 | Analiza volumelor fizice de producție finală | MISSING-AUTO | există în alt panou: ANALYT |
 | MZ10.66 | Analiza diferențelor dintre producția programată și cea realizată | MISSING-AUTO | există în alt panou: ANALYT |
 | MZ10.67 | Analiza procentului de comenzi onorate integral | MISSING-AUTO | există în alt panou: ANALYT |
-| MZ10.68 | Analiza comenzilor cu livrare parțială sau neconfirmată | MISSING-AUTO | există în alt panou: DELIV, ANALYT |
-| MZ10.69 | Analiza punctualității sacrificărilor | MISSING-AUTO | există în alt panou: SLAUGHTER, ANALYT |
-| MZ10.70 | Analiza punctualității transportului și livrărilor | MISSING-AUTO | există în alt panou: DELIV, ANALYT |
+| MZ10.68 | Analiza comenzilor cu livrare parțială sau neconfirmată | PARTIAL-AUTO | DELIV |
+| MZ10.69 | Analiza punctualității sacrificărilor | PARTIAL-AUTO | SLAUGHTER |
+| MZ10.70 | Analiza punctualității transportului și livrărilor | PARTIAL-AUTO | DELIV |
 | MZ10.71 | Analiza incidentelor logistice și a cauzelor acestora | PARTIAL-AUTO | INC |
 | MZ10.72 | Analiza completitudinii trasabilității individuale a produselor | MISSING-AUTO | există în alt panou: TRACE, ANALYT |
 | MZ10.73 | Analiza conformității circuitului celor trei coduri QR | PARTIAL-AUTO | TARC |
-| MZ10.74 | Analiza eficienței operaționale a curselor de transport | MISSING-AUTO | există în alt panou: DELIV, ANALYT |
+| MZ10.74 | Analiza eficienței operaționale a curselor de transport | PARTIAL-AUTO | DELIV |
 | MZ10.75 | Monitorizarea completitudinii înregistrărilor sursă | MISSING-AUTO | – |
 | MZ10.76 | Separarea datelor măsurate, calculate și estimate | MISSING-AUTO | – |
 | MZ10.77 | Identificarea datelor incomplete sau nereconciliate | MISSING-AUTO | – |

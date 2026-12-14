@@ -506,3 +506,11 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   - managerii: sacrificare și livrare (ML09, MZ09), profil și remunerație (ML11, MZ11), echipa (MZ02), analize zonale (MZ10);
   - configurările din MASTER (M02, M03);
   - Admin: AD17, AD18 și AD10.
+
+- 14.12.2026 (zona 1, pasul 1 din ordinea aprobată): pagina managerului „Sacrificare și livrare” (ML09 / MZ09), `/cont/manager/sacrificare`. Calculul e în `lib/slaughter-plan.ts`, cu teste unitare și E2E `manager-sacrificare.spec.ts`.
+  - Fereastra de sacrificare vine din MASTER.
+  - Efectivul estimat = țarcuri pornite minus pierderi din jurnal.
+  - Verificări: restricție „livrare” pe gospodărie sau lot, documente expirate, incidente critice, acoperirea comenzilor, avans, etichete.
+  - Stadiul coletelor și calendarul pe zile, cu zilele aglomerate marcate.
+  - Doar vizualizare, în teritoriul managerului.
+  - Reconcilierea rerulată: ML09 de la 28% la 56%, MZ09 de la 33% la 56%. Total Manager local 266/481, Manager zonal 444/915.

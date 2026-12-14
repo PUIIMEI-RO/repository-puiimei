@@ -4,8 +4,8 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ07.md` (76 f
 
 | Status | Număr |
 |---|---:|
-| PARTIAL-AUTO (atinsă în cod) | 51 (67%) |
-| MISSING-AUTO | 24 |
+| PARTIAL-AUTO (atinsă în cod) | 52 (68%) |
+| MISSING-AUTO | 23 |
 | MISSING (confirmat) | 1 |
 | **Total** | **76** |
 
@@ -14,7 +14,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ07.md` (76 f
 | Secțiune | Funcționalități | Atinse în cod |
 |---|---:|---:|
 | A. Centralizarea incidentelor zonale | 10 | 9 (90%) |
-| B. Evaluarea impactului operațional | 10 | 4 (40%) |
+| B. Evaluarea impactului operațional | 10 | 5 (50%) |
 | C. Corelarea incidentelor și identificarea cauzelor comune | 10 | 8 (80%) |
 | D. Coordonarea intervențiilor | 12 | 9 (75%) |
 | E. Escaladări și decizii | 8 | 6 (75%) |
@@ -40,7 +40,7 @@ Generat de `scripts/docs/reconciliere.mjs` din `../role-inventory/MZ07.md` (76 f
 | MZ07.12 | Identificarea managerilor locali responsabili | MISSING-AUTO | doar context: MGR |
 | MZ07.13 | Determinarea efectivelor afectate și potențial afectate | MISSING-AUTO | doar context: LOT |
 | MZ07.14 | Evaluarea impactului asupra capacității operaționale | PARTIAL-AUTO | CAP |
-| MZ07.15 | Identificarea comenzilor și livrărilor potențial afectate | MISSING-AUTO | există în alt panou: DELIV |
+| MZ07.15 | Identificarea comenzilor și livrărilor potențial afectate | PARTIAL-AUTO | DELIV |
 | MZ07.16 | Identificarea sarcinilor și operațiunilor afectate | PARTIAL-AUTO | TASK |
 | MZ07.17 | Identificarea resurselor și echipamentelor indisponibile | PARTIAL-AUTO | EQUIP |
 | MZ07.18 | Evaluarea riscului de extindere către alte gospodării | MISSING-AUTO | doar context: GOSP |

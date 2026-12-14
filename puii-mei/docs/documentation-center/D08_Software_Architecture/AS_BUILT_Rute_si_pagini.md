@@ -53,8 +53,8 @@ Starea fiecărei pagini: **as-built** = ecran real în aplicație; **parțial** 
 | ML03 | Loturi | parțial | `/cont/manager/gospodarii/[slug]` | V04.001, V04.014, V04.007 |
 | ML04 | Comenzi | as-built | `/cont/manager/comenzi` | V05.001 |
 | ML05 | Aprovizionare | lipsă | — | V08.001, V08.005 |
-| ML06 | Sacrificare și cântărire | lipsă | — | V09.001, V04.006 |
-| ML07 | Livrări | lipsă | — | V10.001, V10.002 |
+| ML06 | Sacrificare și cântărire | parțial | `/cont/manager/sacrificare` | V09.001, V04.006 |
+| ML07 | Livrări | parțial | `/cont/manager/sacrificare` | V10.001, V10.002 |
 | ML08 | Sarcini și asistenți | lipsă | — | V11.002, V11.003 |
 | ML09 | Financiar și remunerații | lipsă | — | V06.004 |
 | ML10 | Documente și calitate | lipsă | — | V13.002, V12.002 |
@@ -188,7 +188,7 @@ Starea fiecărei pagini: **as-built** = ecran real în aplicație; **parțial** 
 | R01 | Home | parțial | `/cont/manager` | V04.008, V04.011 |
 | R02 | Manageri locali | lipsă | — | V11.001 |
 | R03 | Gospodării și extindere | parțial | `/cont/manager/gospodarii/[slug]` | V03.001, V03.003 |
-| R04 | Producție și comercial | parțial | `/cont/manager/comenzi` | V04.001, V05.001 |
+| R04 | Producție și comercial | parțial | `/cont/manager/comenzi`, `/cont/manager/sacrificare` | V04.001, V05.001 |
 | R05 | Aprovizionare și logistică | lipsă | — | V08.001, V10.001 |
 | R06 | Calitate și incidente | lipsă | — | V12.002 |
 | R07 | Sarcini și echipă | lipsă | — | V11.002 |

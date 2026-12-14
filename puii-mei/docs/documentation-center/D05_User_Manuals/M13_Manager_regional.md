@@ -20,6 +20,8 @@ Desktop hartă regională și analiză, mobil execuție; VAMA numai regiunea atr
 
 
 
+As-built 14.12.2026 (R04, parțial): calendarul sacrificărilor și livrărilor din comunele atribuite, grupat pe comune, cu efectivul estimat, deficitul și verificările premergătoare. Se deschide din meniul „Sacrificare și livrare”; detalii în M03.
+
 ### Încheiere și suport
 Verifică starea salvării, raportează diferențele cu ID și dată (fără secrete), deconectează la terminare pe dispozitive comune. Capturi as-built, rute și procedură de recuperare: restante.
 
