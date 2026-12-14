@@ -257,3 +257,8 @@ Ai nevoie de profilul financiar: citirea cere `admin.financiar.citire`, iar acț
 ## Stocul de pui, așternut și materiale (13.12.2026)
 - Admin › Aprovizionare › „Pui, așternut și materiale, pe gospodărie”: stocul și pierderile fiecărei gospodării. Treceți cu mouse-ul peste o celulă ca să vedeți motivele pierderilor.
 - Intrările vin doar din recepția comenzilor. Folosirile și pierderile le notează gospodarul; adminul nu le poate nota în locul lui.
+
+## Prețul pe kg (13.12.2026)
+- Admin › Prețuri: scrii direct **prețul pe kg** (5–500 lei) și, opțional, sezonul, apoi salvezi.
+- Prețul nu se mai calculează din „prețul pieței + adaos”. Istoricul păstrează și schimbările vechi, afișate cu prețul pe kg rezultat.
+- Prețul nou se aplică precomenzilor noi. Comenzile existente își păstrează prețul.

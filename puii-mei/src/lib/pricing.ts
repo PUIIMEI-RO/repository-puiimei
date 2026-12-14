@@ -9,8 +9,8 @@ import type { DeliveryZone, PriceEstimate } from "./domain";
 const CARCASS_WEIGHT_KG = 4.8; // greutatea medie a puiului curățat (gata de gătit) (pe care se calculează prețul)
 const CARCASS_YIELD = 0.7; // puiul curățat ≈ 70% din greutatea în viu
 const FEED_CONVERSION = 0.7; // ~70% din hrană se transformă în greutate (asimilare)
-const MARKET_PRICE_PER_KG = 30; // prețul de referință al pieței (lei / kg carcasă) – se actualizează
-const MARKUP_PCT = 20; // prețul la client: piața + 20–30%
+/** Prețul implicit pe kg de pui curățat (lei); prețul real al sezonului se setează direct în Admin › Prețuri. */
+const DEFAULT_PRICE_PER_KG = 36;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
@@ -19,10 +19,8 @@ export const pricing = {
   liveWeightKg: round1(CARCASS_WEIGHT_KG / CARCASS_YIELD),
   carcassYield: CARCASS_YIELD,
   feedConversion: FEED_CONVERSION,
-  marketPricePerKg: MARKET_PRICE_PER_KG,
-  markupPct: MARKUP_PCT,
-  /** Prețul pe kg de carcasă pentru client = piața × (1 + adaos). */
-  pricePerKg: Math.round(MARKET_PRICE_PER_KG * (1 + MARKUP_PCT / 100) * 100) / 100,
+  /** Prețul pe kg de carcasă pentru client (implicit; cel curent vine din Admin › Prețuri). */
+  pricePerKg: DEFAULT_PRICE_PER_KG,
   /** Greutatea estimată a puiului curățat (gata de gătit), pe care se calculează prețul. */
   avgWeightKg: CARCASS_WEIGHT_KG,
   /** Furajul necesar pe pui = greutatea în viu / randamentul de asimilare (~9,8 kg). */
@@ -40,7 +38,7 @@ export const pricing = {
   freeDeliveryFrom: 0,
 } as const;
 
-/** Prețul pe kg pentru client = prețul pieței × (1 + adaos%). */
+/** Doar pentru istoricul vechi al prețurilor (până la 13.12.2026): piață × (1 + adaos%). */
 export const clientPricePerKg = (marketPricePerKg: number, markupPct: number) =>
   Math.round(marketPricePerKg * (1 + markupPct / 100) * 100) / 100;
 

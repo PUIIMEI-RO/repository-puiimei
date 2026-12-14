@@ -402,3 +402,24 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   - ML08.04 (termene de valabilitate) nu se implementează.
   - Varianta livrării în două tranșe prin depozitul temporar e abandonată.
 - Pornirea țarcului scade automat din stocul gospodăriei puii așezați (`penStartUsage`), doar dacă stocul îi acoperă integral. Altfel nu scade nimic, iar țarcul pornește oricum.
+
+## Deciziile fondatorului din 13.12.2026 (răspuns la lista de decizii)
+1. **Cifre și formule.** Cantitățile și celelalte valori sunt estimări inițiale, configurate în MASTER. Pe măsură ce
+   pornește producția, se actualizează cu date reale. Important sunt formulele: o schimbare în MASTER trebuie să se
+   vadă peste tot. Fereastra de sacrificare „e bine să existe”. → De implementat: fereastra configurabilă, inclusă în
+   necesarul de furaje; avansul aliniat la schema de furaje din MASTER.
+3. **Rotația celor 14 amplasamente** se aplică doar țarcului afară, după ziua 21 sau cum permite vremea. → De implementat.
+4. **Contul clientului.**
+   - Schimbarea e-mailului se face din cont: cod pe adresa veche, apoi link de activare pe adresa nouă. → De implementat.
+   - O singură adresă de livrare, cea din precomandă. Se poate schimba înainte de sacrificare, în aceleași condiții de km. → De implementat.
+   - Durata sesiunii: 12 h, cu închidere după 2 h de inactivitate — **aprobată** (`SESSION_POLICY.status = "aprobată"`).
+5. **Termenele sesizărilor** P1 4 h / P2 24 h / P3 72 h / P4 7 zile — **aprobate** (`SUPPORT_POLICY` versiunea
+   2026-12-13). Pragul de escaladare a mesajelor critice necitite nu avea un număr propus; rămâne deschis.
+6. **Anularea comenzii.** Se poate anula simplu până la umplerea țarcului și cumpărarea puilor de o zi și a furajelor.
+   După intrarea țarcului în producție, clientul anunță dorința de anulare. Comanda se anulează doar dacă altcineva preia
+   precomanda; atunci avansul se poate rambursa. Altfel avansul se pierde. Clientul e informat la precomandă și în
+   contractul cu gospodăria. → De implementat.
+7. **Prețul pe kg** se configurează direct, în același cont ca celelalte prețuri (Admin › Prețuri). Prețul pieței nu
+   ține de proiect. → **Implementat:** `PriceSettings.pricePerKg` (implicit `DEFAULT_PRICE_PER_KG = 36`). Câmpurile
+   vechi `marketPricePerKg` / `markupPct` se citesc doar pentru istoric (`priceOf`).
+8–9 (veterinar): încă nedecise. Restul: aproape de lansare.

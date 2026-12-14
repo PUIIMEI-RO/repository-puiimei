@@ -22,8 +22,8 @@ export interface SessionPolicy {
   status: "propusă" | "aprobată" | "existentă";
 }
 
-/** C08 (client): autentificare la fiecare sesiune de browser, cu durată și inactivitate limitate. Valori propuse. */
-export const SESSION_POLICY: SessionPolicy = { absoluteHours: 12, idleMinutes: 120, persistent: false, status: "propusă" };
+/** C08 (client): autentificare la fiecare sesiune de browser, cu durată și inactivitate limitate. Aprobat de fondator (13.12.2026). */
+export const SESSION_POLICY: SessionPolicy = { absoluteHours: 12, idleMinutes: 120, persistent: false, status: "aprobată" };
 /**
  * Celelalte roluri (gospodar, manager, investitor, admin): comportamentul de până acum (14 zile), dar acum cu sesiune pe
  * server, revocabilă individual. Regula C08 se aplică doar clienților; pentru restul, decizia rămâne a fondatorului.

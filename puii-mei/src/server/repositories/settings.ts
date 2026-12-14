@@ -8,8 +8,11 @@ const PRICE_ID = "preturi";
 export interface PriceChange {
   at: string;
   by: string;
-  marketPricePerKg: number;
-  markupPct: number;
+  /** Prețul pe kg setat direct (fondator, 13.12.2026). */
+  pricePerKg?: number;
+  /** Doar în istoricul vechi (până la 13.12.2026): prețul pieței + adaosul. */
+  marketPricePerKg?: number;
+  markupPct?: number;
   /** Sezonul pentru care se fixează prețul (ex. „Iarna 2026–2027”). */
   season?: string;
   note?: string;
@@ -17,34 +20,35 @@ export interface PriceChange {
 
 export interface PriceSettings {
   id: string;
-  marketPricePerKg: number;
-  markupPct: number;
   /**
-   * Prețul e FIX pe sezon (fondator, 29.11.2026): la începutul sezonului se ia prețul pieței de atunci și se adaugă
-   * adaosul. Piața la 25 lei ⇒ 25 + adaos; la 30 lei ⇒ 30 + adaos. Comenzile își păstrează prețul de la plasare.
+   * Prețul pe kg pentru client, FIX pe sezon, setat direct, ca celelalte prețuri (fondator, 13.12.2026: prețul pieței
+   * nu are legătură cu proiectul). Comenzile își păstrează prețul de la plasare.
    */
+  pricePerKg?: number;
+  /** Setările vechi (până la 13.12.2026): prețul se calcula din piață + adaos; folosite doar dacă lipsește `pricePerKg`. */
+  marketPricePerKg?: number;
+  markupPct?: number;
   season?: string;
   updatedAt?: string;
   updatedBy?: string;
   history: PriceChange[];
 }
 
-const defaults: PriceSettings = {
-  id: PRICE_ID,
-  marketPricePerKg: pricing.marketPricePerKg,
-  markupPct: pricing.markupPct,
-  history: [],
-};
+const defaults: PriceSettings = { id: PRICE_ID, pricePerKg: pricing.pricePerKg, history: [] };
 
-/** Prețul fix al sezonului (prețul pieței la începutul sezonului + adaos), din admin. Comenzile își păstrează prețul. */
+/** Prețul pe kg dintr-o setare sau dintr-o intrare de istoric (nouă: direct; veche: piață + adaos). */
+export const priceOf = (s: Pick<PriceSettings, "pricePerKg" | "marketPricePerKg" | "markupPct">) =>
+  s.pricePerKg ?? (s.marketPricePerKg != null && s.markupPct != null ? clientPricePerKg(s.marketPricePerKg, s.markupPct) : pricing.pricePerKg);
+
+/** Prețul fix al sezonului, setat direct din Admin › Prețuri. Comenzile își păstrează prețul. */
 export const priceSettingsRepository = {
   async get(): Promise<PriceSettings & { pricePerKg: number }> {
     const s = (await store.get<PriceSettings>(COLLECTION, PRICE_ID)) ?? defaults;
-    return { ...s, pricePerKg: clientPricePerKg(s.marketPricePerKg, s.markupPct) };
+    return { ...s, pricePerKg: priceOf(s) };
   },
-  async save(change: PriceChange) {
+  async save(change: PriceChange & { pricePerKg: number }) {
     const current = await store.get<PriceSettings>(COLLECTION, PRICE_ID);
-    const patch = { marketPricePerKg: change.marketPricePerKg, markupPct: change.markupPct, season: change.season, updatedAt: change.at, updatedBy: change.by };
+    const patch = { pricePerKg: change.pricePerKg, season: change.season, updatedAt: change.at, updatedBy: change.by };
     if (!current) return store.append<PriceSettings>(COLLECTION, { ...defaults, ...patch, history: [change] });
     return store.update<PriceSettings>(COLLECTION, PRICE_ID, { ...patch, history: [change, ...current.history].slice(0, 50) });
   },

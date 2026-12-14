@@ -8,9 +8,9 @@
  */
 export const SUPPORT_POLICY = {
   id: "C06-SESIZARI",
-  version: "2026-12-09",
-  status: "propusa" as "propusa" | "aprobata",
-  /** Termenul de rezolvare, în ore, pe prioritate (propunere). */
+  version: "2026-12-13",
+  status: "aprobata" as "propusa" | "aprobata",
+  /** Termenul de rezolvare, în ore, pe prioritate (aprobat de fondator, 13.12.2026). */
   slaHours: { P1: 4, P2: 24, P3: 72, P4: 168 } as Record<Priority, number>,
 } as const;
 

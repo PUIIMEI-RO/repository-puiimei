@@ -49,27 +49,28 @@ _Ultima actualizare: 12 decembrie 2026_
 
 - [x] (13.12.2026) Ordinea de implementare Admin după reconcilierea AD01–AD18 (`architecture/admin-inventory/reconciliere/README.md`): 1. ✅ capabilități VAMA per funcție (13.12.2026); 2. ✅ facturarea onorariului ECORATE către gospodărie (SC-041); 3. ✅ sarcini și aprobări unificate; 4. ✅ registrul de incidente + restricții veterinare; 5. ✅ aprovizionare reală; 6. ✅ hartă reală în Admin; 7. ✅ analize și continuitate — aprobat de fondator (13.12.2026); toți cei 7 pași implementați (#196–#202).
 
-- [ ] (09.12.2026) C06: termenele sesizărilor (P1 4 h, P2 24 h, P3 72 h, P4 7 zile) — de validat de fondator; asistent AI cu transfer către om; atașamente; coada managerului local; roluri medic veterinar / financiar (ADR-025).
+- [x] (09.12.2026) C06: termenele sesizărilor (P1 4 h, P2 24 h, P3 72 h, P4 7 zile) — aprobate de fondator (13.12.2026). Rămân deschise: asistent AI cu transfer către om; atașamente; coada managerului local; roluri medic veterinar / financiar (ADR-025).
 - [x] (10.12.2026) C07: momentul rezumatului săptămânal — decis: automat după ultima îngrijire a săptămânii, parțial la cerere.
-- [ ] (10.12.2026) C07: pragul de escaladare a mesajelor critice necitite; momentul preanunțului; validarea juridică a acordului comercial și a canalelor esențiale; notificările push (VAPID) (ADR-026).
+- [ ] (10.12.2026) C07: pragul de escaladare a mesajelor critice necitite (13.12.2026: fondatorul a aprobat „cum ai propus”, dar nu fusese propus un număr — de cerut); momentul preanunțului; validarea juridică a acordului comercial și a canalelor esențiale; notificările push (VAPID) (ADR-026).
 - [ ] (10.12.2026) C07: dacă îngrijirea de duminică nu e confirmată complet, rezumatul să plece automat luni dimineață? (acum: Admin › Comunicări › „Rezumate restante”).
-- [ ] (10.12.2026) C08: valorile sesiunii clientului (12 h / 2 h, propuse); se aplică regula „autentificare la fiecare sesiune” și gospodarilor / managerilor / investitorilor / Adminului? (acum: 14 zile, revocabile); e-mailul platformei trebuie configurat înainte ca clienții să intre (OTP); favorite, temă (ADR-027). Adresele multiple și schimbarea e-mailului: făcute (10.12).
+- [ ] (10.12.2026) C08: valorile sesiunii clientului (12 h / 2 h) — aprobate de fondator (13.12.2026). Rămân deschise: se aplică regula „autentificare la fiecare sesiune” și gospodarilor / managerilor / investitorilor / Adminului? (acum: 14 zile, revocabile); e-mailul platformei trebuie configurat înainte ca clienții să intre (OTP); favorite, temă (ADR-027). Adresele multiple și schimbarea e-mailului: făcute (10.12).
 - [x] (10.12.2026) P8: GC08-07 „refund aprobat” — decis: nu există rambursare; diferențele se scad din restul de plată.
 - [ ] (10.12.2026) P8: GC08-08 integrarea plăților (furnizor, fiscal); GC08-12 asistentul AI pentru sesizări (cost AI, de aprobat).
-- [ ] (11.12.2026) C08: schimbarea e-mailului — cod pe ambele adrese (recomandat), doar pe cea veche sau doar pe cea nouă (acum: nouă + alertă pe cea veche)? Fondatorul: „rămâne să o clarificăm”.
-- [ ] (11.12.2026) C08: agenda de adrese de livrare — e necesară (mai multe adrese) sau o singură adresă cu istoric? (de clarificat odată cu e-mailul).
+- [ ] (11.12.2026) C08: schimbarea e-mailului — decis (13.12.2026): din cont, cod pe adresa veche, apoi link de activare pe adresa nouă. De implementat (acum: cod pe cea nouă + alertă pe cea veche).
+- [ ] (11.12.2026) C08: adresa de livrare — decis (13.12.2026): una singură, cea din precomandă; se poate schimba înainte de sacrificare, în aceleași condiții de km. De implementat (acum: agendă de adrese).
 - [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
 - [ ] (11.12.2026) CP-PROD-APR: verificarea spațiului de furaje și de managerul local (acum doar Adminul); furnizori și prețuri de furaj (A09).
 - [x] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026) — decis: rezerva din avans acoperă 11% (ECO-MORT 2026-12-12).
 - [ ] (12.12.2026) Seria de primăvară mănâncă mai mult: versiune separată a schemei de furaje? Scheme pentru Monaco (semigrei, ~8 kg / pui la 80 de zile) și alte rase?
-- [ ] (12.12.2026) Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
+- [ ] (12.12.2026) [decis 13.12.2026: formulele din MASTER se propagă peste tot; cifrele sunt estimări, actualizate cu date reale] Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
 - [x] (12.12.2026) CP-ADMIN-DESKTOP: inventarele AD02–AD18, REC, ICA, VAMA, CON, AD-D copiate integral și verificate (hash) în `docs/architecture/admin-inventory/` + transcrierea chatului (PR #186).
 - [x] (12.12.2026) AD01 recuperat (80/80) din chatul „Continuarea pregătirii businessului”; ML01–ML12 și MZ01–MZ12 copiate în `docs/architecture/role-inventory/`.
 - [x] (12.12.2026) Client C01–C08 și Gospodar G01–G09 recuperate din chatul „Panou client Puii Mei” (`docs/architecture/role-inventory/`).
 - [ ] (12.12.2026) Chatul ChatGPT cu linkurile `6b1da0d4…` și `6b1db035…` dă eroare 503 — necopiat (probabil chatul 04).
 - [ ] (12.12.2026) Dashboard Master: M04 (574 funcționalități) prezentat de ChatGPT, așteaptă validarea fondatorului.
-- [ ] (12.12.2026) Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
+- [ ] (12.12.2026) [decis 13.12.2026: fereastra de sacrificare e bine să existe — de implementat] Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
 - [x] (12.12.2026) ~~Furaj livrat în 2 tranșe prin depozitul temporar~~ — decis de fondator (13.12.2026): aprovizionarea se face pe fiecare țarc, la începutul ciclului, cu tot necesarul.
+- [ ] (13.12.2026) Rotația celor 14 amplasamente — decis de fondator: doar pentru țarcul afară, după ziua 21 sau cum permite vremea. De implementat (acum: rotație din prima zi).
 - [ ] (12.12.2026) Curățarea branch-urilor (140, regula „sub 10”) — doar cu aprobarea fondatorului.
 
 - [x] (09.12.2026) C02: coș cu hold temporar la checkout și expirare (GC08-03).
@@ -104,7 +105,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [x] **Investiții cu rambursare** de către gospodar, la fiecare lot vândut (PR #35): rata pe pui livrat se setează pe
       fiecare investiție; ratele se înregistrează pe lot; progresul îl văd adminul, investitorul și gospodarul.
 - [ ] **Suma reținută pe pui** la rambursare: **de stabilit** (22 nov. 2026).
-- [ ] **Anularea comenzii după plata avansului** – de gândit (22 nov. 2026): dacă alt client preia comanda anulată
+- [ ] **Anularea comenzii după plata avansului** – decis de fondator (13.12.2026): anulare liberă până la umplerea țarcului și cumpărarea puilor de o zi și a furajelor; după intrarea țarcului în producție clientul anunță dorința de anulare, care se face doar dacă altcineva preia precomanda (avansul se poate rambursa), altfel avansul se pierde; clientul e informat la precomandă și în contractul cu gospodăria. De implementat. Istoric (22 nov. 2026): dacă alt client preia comanda anulată
       (integral sau parțial, aceiași pui din același țarc), avansul se poate rambursa integral sau proporțional cu puii
       preluați; dacă nu o preia nimeni, de stabilit ce se întâmplă cu avansul (puii și furajul sunt deja cumpărați).
       De gândit: lista de așteptare care preia automat locurile, termenul până la care se poate anula, cine returnează
@@ -192,7 +193,7 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] **Telecomanda Client — rest**: desktop rafinat după primul feedback; legarea contractului semnat (încărcat de
       gospodar cu numărul comenzii) e gata, dar gospodarii trebuie anunțați să atașeze factura de avans la comandă.
 
-- [ ] **Admin › Prețuri (prețul pieței + adaosul)**: rămâne la Admin (tarif de sezon) sau trece la MASTER ca „formulă”?
+- [x] **Admin › Prețuri (prețul pieței + adaosul)** — decis (13.12.2026): prețul pe kg se configurează direct, în Admin › Prețuri, ca celelalte prețuri; prețul pieței nu ține de proiect. Era: rămâne la Admin sau trece la MASTER?
       (propus 08.12.2026, ADR-012)
 - [ ] **Ordinea de merge** propusă: #160 (docs CP-GC01) → #158 (palete) → #159 (jurnal pe sezon, după rebase) → P0 (08.12.2026)
 
@@ -242,7 +243,7 @@ _Ultima actualizare: 12 decembrie 2026_
 
 - [ ] **Datele de plată ale fiecărei gospodării** (titular, IBAN, bancă, preț furaj): Contul meu → Vedere gospodar →
       „Contul pentru avansul de hrană”. Fără ele, clienții nu pot plăti avansul.
-- [x] **Prețul pieței editabil din admin** (PR #33): Admin → Prețuri (piață + adaos, cu istoric). Implicit 30 lei/kg + 20%
+- [x] **Prețul pieței editabil din admin** (PR #33, înlocuit 13.12.2026 de prețul pe kg setat direct): Admin → Prețuri (piață + adaos, cu istoric). Implicit 30 lei/kg + 20%
       = 36 lei/kg; de actualizat periodic (surse: industrial ~35 lei/kg, pui de țară ~55–60 lei/kg în București, 2026).
 - [x] **Fără livrare gratuită** (decizie 22 nov. 2026); pragul se poate pune oricând din Admin → Zone de livrare.
 - [ ] **Prețurile implicite din avans:** furaj 3,50 lei/kg și pui de o zi 7 lei/pui sunt orientative
