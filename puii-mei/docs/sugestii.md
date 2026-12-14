@@ -58,17 +58,17 @@ _Ultima actualizare: 12 decembrie 2026_
 - [ ] (10.12.2026) P8: GC08-08 integrarea plăților (furnizor, fiscal); GC08-12 asistentul AI pentru sesizări (cost AI, de aprobat).
 - [x] (11.12.2026) C08: schimbarea e-mailului — decis și implementat (13.12.2026): din cont, cod pe adresa veche, apoi link de activare pe adresa nouă.
 - [x] (11.12.2026) C08: adresa de livrare — decis și implementat (14.12.2026): una singură, cea din precomandă; se schimbă din pagina comenzii înainte de sacrificare, în aceeași limită de km.
-- [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
+- [ ] (11.12.2026) CP-PROD-APR: schema de furaje FURAJ-60 propusă din seriile reale 2026 (1,2 + 2,8 + 3,5 = 7,5 kg / pui pe 60 de zile + 1,15 kg în fereastra de sacrificare 61–65 = 8,65 kg, ADR-029) — de confirmat de fondator / specialist și aprobat în MASTER (`/master/furaje`); până atunci, pornirea țarcurilor doar avertizează.
 - [ ] (11.12.2026) CP-PROD-APR: verificarea spațiului de furaje și de managerul local (acum doar Adminul); furnizori și prețuri de furaj (A09).
 - [x] (12.12.2026) Mortalitatea reală e 10–11% (seriile 2026) — decis: rezerva din avans acoperă 11% (ECO-MORT 2026-12-12).
 - [ ] (12.12.2026) Seria de primăvară mănâncă mai mult: versiune separată a schemei de furaje? Scheme pentru Monaco (semigrei, ~8 kg / pui la 80 de zile) și alte rase?
-- [ ] (12.12.2026) [decis 13.12.2026: formulele din MASTER se propagă peste tot; cifrele sunt estimări, actualizate cu date reale] Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
+- [x] (12.12.2026) [implementat 14.12.2026: avansul și toate cantitățile de furaj se calculează din schema MASTER, `server/formulas.ts`] Avansul calculează furajul cu ~9,8 kg / pui (formula greutate / randament din `pricing`), iar schema FURAJ-60 din date reale dă 7,5 kg / pui pe 60 de zile — se aliniază avansul la schemă?
 - [x] (12.12.2026) CP-ADMIN-DESKTOP: inventarele AD02–AD18, REC, ICA, VAMA, CON, AD-D copiate integral și verificate (hash) în `docs/architecture/admin-inventory/` + transcrierea chatului (PR #186).
 - [x] (12.12.2026) AD01 recuperat (80/80) din chatul „Continuarea pregătirii businessului”; ML01–ML12 și MZ01–MZ12 copiate în `docs/architecture/role-inventory/`.
 - [x] (12.12.2026) Client C01–C08 și Gospodar G01–G09 recuperate din chatul „Panou client Puii Mei” (`docs/architecture/role-inventory/`).
 - [ ] (12.12.2026) Chatul ChatGPT cu linkurile `6b1da0d4…` și `6b1db035…` dă eroare 503 — necopiat (probabil chatul 04).
 - [ ] (12.12.2026) Dashboard Master: M04 (574 funcționalități) prezentat de ChatGPT, așteaptă validarea fondatorului.
-- [ ] (12.12.2026) [decis 13.12.2026: fereastra de sacrificare e bine să existe — de implementat] Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
+- [x] (12.12.2026) [implementat 14.12.2026: zilele 61–65, 1,15 kg / pui, configurabile în `/master/furaje`] Fereastră de sacrificare 60–65 zile configurabilă în MASTER, inclusă în necesarul de furaje (acum furaj doar până în ziua 60).
 - [x] (12.12.2026) ~~Furaj livrat în 2 tranșe prin depozitul temporar~~ — decis de fondator (13.12.2026): aprovizionarea se face pe fiecare țarc, la începutul ciclului, cu tot necesarul.
 - [x] (13.12.2026) Rotația celor 14 amplasamente — decis și implementat: doar pentru țarcul afară, după ziua 21; când vremea nu permite, gospodarul notează „rămâne la interior”.
 - [ ] (14.12.2026) Escaladarea criticelor la ora exactă (4 h) cere un cron orar (Vercel Pro, cu plată); acum rulează zilnic și la deschiderea Admin › Comunicări.

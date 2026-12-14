@@ -183,3 +183,5 @@ Recepția CP-ADMIN-DESKTOP-20261212 (ChatGPT): `main` verificat (typecheck, lint
 - 14.12.2026: #209–#211 unite. Fondatorul: pragul de escaladare a criticelor necitite = 4 ore (implementat). Adresa de livrare unică, a comenzii, schimbabilă înainte de sacrificare în limita de km (agenda din cont scoasă).
 
 - 14.12.2026: anularea comenzii (decizia 6): gratuită până pornește țarcul; apoi cerere + preluare de altă precomandă (avans de rambursat de gospodărie) sau, fără preluare, anulare la sacrificare cu avansul pierdut. Regula apare la precomandă și în contract (șablon 2026-12-14).
+
+- 14.12.2026: #212 și #213 unite („Uneste in ordine si continua”). Formulele din MASTER (decizia 1): fereastra de sacrificare (zilele 61–65, 1,15 kg / pui) intră în schema de furaje (8,65 kg / pui); avansul și toate cantitățile de furaj se calculează din schema MASTER (`server/formulas.ts`), nu din vechiul ~9,8 kg.

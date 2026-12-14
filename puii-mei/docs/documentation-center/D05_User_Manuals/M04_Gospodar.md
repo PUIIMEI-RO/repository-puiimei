@@ -128,3 +128,7 @@ spațiul de depozitare e verificat.
 - Dacă vremea nu permite, în Jurnal › țarcul apeși „Rămâne la interior azi (vremea)”. Ziua ține locul mutării: nu apare
   ca restanță, iar circuitul nu avansează (a doua zi continui de pe același amplasament).
 - Pentru o zi se notează fie mutarea, fie rămânerea la interior.
+
+## Fereastra de sacrificare în necesarul de furaje (14.12.2026)
+- Necesarul fiecărui țarc include și furajul pentru fereastra de sacrificare (zilele 61–65, 1,15 kg / pui), ca fază separată la recepție. Cu 40 de pui, necesarul e 346 kg.
+- Avansul pe care îl primești de la client acoperă exact acest necesar, la prețurile tale.

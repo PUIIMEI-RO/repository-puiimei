@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireMaster } from "@/server/auth";
 import { auditNote, auditedAction } from "@/server/audit";
 import { approveSchema, currentSchema, saveSchema } from "@/server/feed-supply";
+import { WINDOW_PHASE, withWindow } from "@/lib/feed-supply";
 
 const PAGE = "/master/furaje";
 
@@ -15,9 +16,14 @@ async function saveSchemaAction__impl(fd: FormData) {
   const version = String(fd.get("version") ?? "").trim();
   try {
     if (!version || version === cur.version) throw new Error("Dă o versiune nouă schemei (ex. 2026-12-12-v2).");
-    const phases = cur.phases.map((p) => ({ ...p, gramsPerBird: Math.round(Number(String(fd.get(`kg-${p.key}`) ?? "").replace(",", ".")) * 1000) }));
-    await saveSchema({ id: cur.id, version, plannedDays: cur.plannedDays, phases, source: String(fd.get("source") ?? "").trim() || "Calibrare MASTER" }, master);
-    auditNote({ resourceId: cur.id, changes: { versiune: version } });
+    const grams = (key: string) => Math.round(Number(String(fd.get(`kg-${key}`) ?? "").replace(",", ".")) * 1000);
+    const phases = cur.phases.filter((p) => p.key !== WINDOW_PHASE).map((p) => ({ ...p, gramsPerBird: grams(p.key) }));
+    // Fereastra de sacrificare: câte zile după ciclul planificat și furajul pe pui pentru ele (intră în necesar și în avans).
+    const windowDays = Number.parseInt(String(fd.get("windowDays") ?? "0"), 10);
+    if (!Number.isInteger(windowDays) || windowDays < 0 || windowDays > 30) throw new Error("Fereastra de sacrificare are între 0 și 30 de zile.");
+    const next = withWindow({ ...cur, phases }, windowDays, windowDays > 0 ? grams(WINDOW_PHASE) : 0);
+    await saveSchema({ id: cur.id, version, plannedDays: cur.plannedDays, windowDays: next.windowDays, phases: next.phases, source: String(fd.get("source") ?? "").trim() || "Calibrare MASTER" }, master);
+    auditNote({ resourceId: cur.id, changes: { versiune: version, fereastra: windowDays } });
   } catch (e) {
     redirect(`${PAGE}?eroare=${encodeURIComponent(e instanceof Error ? e.message : "Nu s-a putut salva.")}`);
   }
@@ -40,5 +46,5 @@ async function approveSchemaAction__impl(fd: FormData) {
   redirect(`${PAGE}?ok=${encodeURIComponent("Schema a fost aprobată; gărzile pornirii țarcurilor se aplică.")}`);
 }
 
-export const saveSchemaAction = auditedAction({ action: "master.furaje.saveSchema", workspace: "master", resourceType: "schema-furaje", fields: ["version"] }, saveSchemaAction__impl);
+export const saveSchemaAction = auditedAction({ action: "master.furaje.saveSchema", workspace: "master", resourceType: "schema-furaje", fields: ["version", "windowDays"] }, saveSchemaAction__impl);
 export const approveSchemaAction = auditedAction({ action: "master.furaje.approveSchema", workspace: "master", resourceType: "schema-furaje", fields: [] }, approveSchemaAction__impl);

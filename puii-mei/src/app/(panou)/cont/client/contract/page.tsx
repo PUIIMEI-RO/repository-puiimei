@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { masterFormulas } from "@/server/formulas";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/server/session";
@@ -24,7 +25,7 @@ export default async function ClientContractPage() {
         <Link href="/cont/client" className="inline-flex min-h-11 items-center text-sm font-semibold">‹ Comanda {r.order.number}</Link>
         <PrintButton className="min-h-11 rounded-full border border-slate-300 px-4 text-sm font-semibold" />
       </div>
-      <ContractDocument {...contractProps(r.order, contractInputs(r.order, r.lot, r.farm, r.payment, zone))} />
+      <ContractDocument {...contractProps(r.order, contractInputs(r.order, r.lot, r.farm, r.payment, zone, (await masterFormulas()).feedKgPerBird))} />
     </div>
   );
 }

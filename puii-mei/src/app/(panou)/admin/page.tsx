@@ -1,4 +1,5 @@
 import { isMaster, adminCapsFor, requireAdminPage } from "@/server/session";
+import { masterFormulas } from "@/server/formulas";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
@@ -39,6 +40,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   const adminUser = await requireAdminPage("admin.comenzi.citire", "/admin");
   const canIban = adminCapsFor(adminUser).has("admin.financiar.iban");
   const sp = await searchParams;
+  const formulas = await masterFormulas();
   const after = typeof sp.dupa === "string" ? sp.dupa : null;
   const query = typeof sp.cauta === "string" ? sp.cauta.trim().slice(0, 80) : "";
   const [{ items: preorders, next }, totals, { items: messages }, messageCount, lots, farms, zones] = await Promise.all([
@@ -258,7 +260,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                   {p.lotCode ? (
                     <FeedCell
                       preorder={p}
-                      amount={feedAdvance(p.birds, payments.get(lotFarm.get(p.lotCode) ?? "")?.feedPricePerKg, payments.get(lotFarm.get(p.lotCode) ?? "")?.chickPricePerBird).amount}
+                      amount={feedAdvance(p.birds, payments.get(lotFarm.get(p.lotCode) ?? "")?.feedPricePerKg, payments.get(lotFarm.get(p.lotCode) ?? "")?.chickPricePerBird, formulas.feedKgPerBird).amount}
                       canConfirm
                     />
                   ) : (

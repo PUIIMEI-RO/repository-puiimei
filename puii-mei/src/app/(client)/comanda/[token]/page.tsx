@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { slaughterWindow } from "@/lib/feed-supply";
+import { masterFormulas } from "@/server/formulas";
 import { mortalityPolicyAt } from "@/lib/mortality-reserve";
 import { clientJournal, feedView, mortalityView, orderSeatRange } from "@/lib/production-view";
 import { normalizeCells, simulateCircuit } from "@/lib/gis/pen-circuit";
@@ -27,7 +29,6 @@ import { getCurrentUser } from "@/server/session";
 import { lotRepository as lotsRepo } from "@/server/repositories/catalog";
 import { GROWTH, sellableBirds } from "@/lib/growth";
 import { penAgeDays } from "@/lib/growth-log";
-import { pricing } from "@/lib/pricing";
 import { growthLogRepository } from "@/server/repositories/growth-log";
 import { GrowthTimeline } from "@/components/growth/GrowthTimeline";
 import { OrderDashboard } from "@/components/orders/OrderDashboard";
@@ -68,7 +69,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
     parcelRepository.byId(order.id),
   ]);
   const tour = parcel?.tourId ? await tourRepository.byId(parcel.tourId) : null;
-  const feed = feedFor(order, payment);
+  const [feed, formulas] = await Promise.all([feedFor(order, payment), masterFormulas()]);
   // Alocare: locurile disponibile acum și părțile comenzii (dacă a fost împărțită).
   const roomLots = (await lotsRepo.openForPreorder()).filter((l) => sellableBirds(l) > 0);
   const maxSingle = Math.max(0, ...roomLots.map((l) => sellableBirds(l)));
@@ -425,6 +426,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 ["Înregistrare sanitar-veterinară", farm?.veterinaryRegistration ?? "—"],
                 ["Începutul creșterii", formatDate(lot.startDate)],
                 ["Durata creșterii", `${lot.growthDays} de zile`],
+                ["Fereastra de sacrificare", (() => { const w = slaughterWindow(lot, formulas.windowDays); return formulas.windowDays > 0 ? `${formatDate(w.from)} – ${formatDate(w.to)}` : formatDate(w.from); })()],
                 ["Tip pasăre", lot.breed],
                 ["Hrana", lot.feed],
                 ["Sacrificare", lot.processor],
@@ -449,7 +451,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/co
                 ["Greutate estimată", `~${formatNumber(order.estimate.estimatedKg)} kg pui curățat`],
                 ["Preț", `${formatLei(order.estimate.pricePerKg)} / kg`],
                 ["Total estimat", formatLei(order.estimate.total)],
-                ["Furaj pentru puii tăi", `~${formatNumber(Math.round(order.birds * pricing.feedKgPerBird))} kg`],
+                ["Furaj pentru puii tăi", `~${formatNumber(Math.round(order.birds * formulas.feedKgPerBird))} kg`],
                 ["Ziua creșterii", myStart ? `${Math.max(0, penAgeDays(myStart.date))} din ${lot?.growthDays ?? GROWTH.growthDays}` : "țarcul nu a pornit"],
                 ["Mutări ale țarcului notate", `${journal.filter((e) => e.type === "mutare" && myPens.includes(e.pen ?? 0)).length}`],
                 ["Poze în jurnal", `${journal.filter((e) => e.photoId).length}`],

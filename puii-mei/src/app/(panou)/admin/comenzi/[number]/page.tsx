@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { masterFormulas } from "@/server/formulas";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
@@ -56,7 +57,7 @@ export default async function AdminOrderPage({ params, searchParams }: PageProps
   // Candidații pentru preluare: precomenzi active fără lot, cu cel mult atâția pui (distanța se verifică la preluare).
   // Doar cele în limita de km față de gospodăria lotului; cele mai mari întâi (ocupă cele mai multe locuri), apoi cele mai vechi.
   const takers = order.cancelRequest?.status === "in-asteptare" && lot ? await takeoverCandidates(order, lot) : [];
-  const advance = order.feedPayment?.amount ?? feedAdvance(order.birds, payment?.feedPricePerKg, payment?.chickPricePerBird).amount;
+  const advance = order.feedPayment?.amount ?? feedAdvance(order.birds, payment?.feedPricePerKg, payment?.chickPricePerBird, (await masterFormulas()).feedKgPerBird).amount;
   const parts = family.filter((p) => p.id !== order.id);
   const settlement = orderSettlementView({
     orderedBirds: order.birds,

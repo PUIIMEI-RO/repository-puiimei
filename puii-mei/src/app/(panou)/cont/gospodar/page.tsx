@@ -1,10 +1,11 @@
 import { todayRo } from "@/lib/today-ro";
+import { masterFormulas } from "@/server/formulas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { LotStatusBadge } from "@/components/lots/LotStatusBadge";
 import { availabilityDate, availableBirds, growthProgress, lotStatus } from "@/lib/lots";
-import { formatDate, formatLei } from "@/lib/format";
+import { formatDate, formatLei, formatNumber } from "@/lib/format";
 import type { Parcel, PreorderStatus } from "@/lib/domain";
 import { DELIVERY, parcelStage, parcelStageLabels, tourStatusLabels } from "@/lib/delivery";
 import { CreateTourForm } from "@/components/delivery/FarmerTourTools";
@@ -15,7 +16,7 @@ import { preorderRepository } from "@/server/repositories/preorders";
 import { requireUser } from "@/server/session";
 import { inputClasses } from "@/components/forms/Field";
 import { FeedCell } from "@/components/orders/FeedCell";
-import { feedAdvance, pricing } from "@/lib/pricing";
+import { feedAdvance } from "@/lib/pricing";
 import { farmPaymentRepository } from "@/server/repositories/farm-payments";
 import { LotAdminRow, NewLotForm } from "@/components/lots/LotForms";
 import { Bars, Gauge, Glass, GlassTitle, Metric, Pill, Ring } from "@/components/panel/Dash";
@@ -71,6 +72,7 @@ export default async function FarmerDashboard({ searchParams }: PageProps<"/cont
     );
   }
 
+  const formulas = await masterFormulas();
   const [lots, zones, investments] = await Promise.all([
     lotRepository.byFarm(farm.slug, { all: true }),
     zoneRepository.listActive(),
@@ -116,7 +118,7 @@ export default async function FarmerDashboard({ searchParams }: PageProps<"/cont
   const progress = currentLot ? growthProgress(currentLot) : 0;
   const totals = expenseTotals(expenses);
   const feedPaid = farmPreorders.filter((p) => p.feedPayment?.status === "primita").length;
-  const advanceOf = (p: (typeof farmPreorders)[number]) => p.feedPayment?.amount ?? feedAdvance(p.birds, payment?.feedPricePerKg, payment?.chickPricePerBird).amount;
+  const advanceOf = (p: (typeof farmPreorders)[number]) => p.feedPayment?.amount ?? feedAdvance(p.birds, payment?.feedPricePerKg, payment?.chickPricePerBird, formulas.feedKgPerBird).amount;
   const feedPaidSum = farmPreorders.filter((p) => p.feedPayment?.status === "primita").reduce((s, p) => s + advanceOf(p), 0);
   const feedTotalSum = farmPreorders.reduce((s, p) => s + advanceOf(p), 0);
   const nextTour = farmTours
@@ -470,7 +472,7 @@ export default async function FarmerDashboard({ searchParams }: PageProps<"/cont
                   )}
                 </td>
                 <td className="px-4 py-3">
-                  <FeedCell preorder={p} amount={feedAdvance(p.birds, payment?.feedPricePerKg, payment?.chickPricePerBird).amount} canConfirm={false} />
+                  <FeedCell preorder={p} amount={feedAdvance(p.birds, payment?.feedPricePerKg, payment?.chickPricePerBird, formulas.feedKgPerBird).amount} canConfirm={false} />
                 </td>
                 <td className="px-4 py-3">
                   <LabelCell preorderId={p.id} parcel={parcelById.get(p.id)} delivered={p.status === "livrata"} />
@@ -505,7 +507,7 @@ export default async function FarmerDashboard({ searchParams }: PageProps<"/cont
             <dd>{payment.chickPricePerBird != null ? `${formatLei(payment.chickPricePerBird)} / pui` : "—"}</dd>
           </div>
           <p className="text-xs text-slate-500 sm:col-span-2">
-            Avansul plătit de client = puii de o zi + furajul (~{pricing.feedKgPerBird} kg / pui), la prețurile furnizorului. La plata
+            Avansul plătit de client = puii de o zi + furajul (~{formatNumber(formulas.feedKgPerBird)} kg / pui, cu fereastra de sacrificare), la prețurile furnizorului. La plata
             finală se recalculează după facturile reale și kg livrate, iar avansul se scade.
           </p>
         </dl>

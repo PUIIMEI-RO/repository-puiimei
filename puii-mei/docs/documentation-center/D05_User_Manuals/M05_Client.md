@@ -165,3 +165,7 @@ Regula e afișată la precomandă și scrisă în contract (Art. 6). În pagina 
   - Până atunci poți retrage cererea.
   - Dacă nimeni nu preia comanda până la sacrificare, ea se anulează și avansul se pierde.
 - **După livrare sau în timpul livrării** comanda nu se mai poate anula.
+
+### Avansul și fereastra de sacrificare (14.12.2026)
+- Avansul acoperă puii de o zi și furajul pentru tot ciclul: ~8,65 kg / pui, inclusiv fereastra de sacrificare. La acestea se adaugă rezerva pentru mortalitate.
+- În pagina comenzii vezi intervalul în care se sacrifică lotul: de la ziua 60 până la ultima zi a ferestrei.

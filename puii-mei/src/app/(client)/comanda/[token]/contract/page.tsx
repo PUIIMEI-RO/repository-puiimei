@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { masterFormulas } from "@/server/formulas";
 import { notFound, redirect } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { ClientShell } from "@/components/orders/ClientShell";
@@ -36,7 +37,7 @@ export default async function ContractPage({ params }: PageProps<"/comanda/[toke
         </p>
       </div>
 
-      <ContractDocument {...contractProps(order, contractInputs(order, lot, farm, payment, zone))} />
+      <ContractDocument {...contractProps(order, contractInputs(order, lot, farm, payment, zone, (await masterFormulas()).feedKgPerBird))} />
 
       <div className="mt-8 flex flex-wrap gap-2 print:hidden">
         <PrintButton className={buttonClasses("primary", "md")} />

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { masterFormulas } from "@/server/formulas";
+import { formatNumber } from "@/lib/format";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PreorderForm } from "@/components/forms/PreorderForm";
@@ -19,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function PreorderPage({ searchParams }: PageProps<"/precomanda">) {
   const sp = await searchParams;
-  const [zones, openLots, params] = await Promise.all([zoneRepository.listActive(), lotRepository.openForPreorder(), currentPriceParams()]);
+  const [zones, openLots, params, formulas] = await Promise.all([zoneRepository.listActive(), lotRepository.openForPreorder(), currentPriceParams(), masterFormulas()]);
   const withRoom = openLots.filter((l) => sellableBirds(l) > 0);
   const capacity = {
     maxSingle: Math.max(0, ...withRoom.map((l) => sellableBirds(l))),
@@ -33,7 +35,7 @@ export default async function PreorderPage({ searchParams }: PageProps<"/precoma
         crumbs={[{ label: "Precomandă" }]}
         eyebrow="Precomandă"
         title="Rezervă-ți puii din următorul lot"
-        intro="Completezi în 2 minute. Plătești acum un avans – puii de o zi și furajul lor (~10 kg / pui) – direct în contul gospodăriei. Avansul se scade din prețul total; la livrare plătești doar diferența, după greutatea reală."
+        intro={`Completezi în 2 minute. Plătești acum un avans – puii de o zi și furajul lor pentru tot ciclul (~${formatNumber(formulas.feedKgPerBird)} kg / pui) – direct în contul gospodăriei. Avansul se scade din prețul total; la livrare plătești doar diferența, după greutatea reală.`}
       />
       <Container className="py-12 sm:py-16">
         {constructionFrameEnabled() && (
@@ -45,7 +47,7 @@ export default async function PreorderPage({ searchParams }: PageProps<"/precoma
             </p>
           </div>
         )}
-        <PreorderForm zones={zones} capacity={capacity} pricePerKg={params.pricePerKg} freeDeliveryFrom={params.freeDeliveryFrom} initialBirds={birdsParam >= 2 && birdsParam <= pricing.maxBirds ? birdsParam : undefined} />
+        <PreorderForm zones={zones} capacity={capacity} pricePerKg={params.pricePerKg} freeDeliveryFrom={params.freeDeliveryFrom} feedKgPerBird={formulas.feedKgPerBird} initialBirds={birdsParam >= 2 && birdsParam <= pricing.maxBirds ? birdsParam : undefined} />
       </Container>
     </>
   );

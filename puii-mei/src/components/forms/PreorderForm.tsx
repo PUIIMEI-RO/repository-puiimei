@@ -31,7 +31,10 @@ export function PreorderForm({
   initialBirds,
   pricePerKg = pricing.pricePerKg,
   freeDeliveryFrom = pricing.freeDeliveryFrom,
+  feedKgPerBird = pricing.feedKgPerBird,
 }: {
+  /** Furajul pe pui din schema MASTER (kg, cu fereastra de sacrificare); din el se calculează avansul. */
+  feedKgPerBird?: number;
   zones: DeliveryZone[];
   capacity: Capacity;
   initialBirds?: number;
@@ -53,7 +56,7 @@ export function PreorderForm({
   const values = state.status === "error" ? state.values : {};
   const zone = zones.find((z) => z.id === zoneId) ?? null;
   const estimate = estimatePrice(birds, zone, pricePerKg, freeDeliveryFrom);
-  const feed = feedAdvance(Number.isNaN(birds) ? 0 : birds);
+  const feed = feedAdvance(Number.isNaN(birds) ? 0 : birds, undefined, undefined, feedKgPerBird);
   const split = paymentSplit(estimate.total, feed.amount);
   const needsAddress = zoneId !== "" && !NO_ADDRESS_ZONES.includes(zoneId);
   const maxBirds = pricing.maxBirds;

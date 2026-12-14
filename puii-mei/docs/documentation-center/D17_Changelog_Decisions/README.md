@@ -406,8 +406,8 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
 ## Deciziile fondatorului din 13.12.2026 (răspuns la lista de decizii)
 1. **Cifre și formule.** Cantitățile și celelalte valori sunt estimări inițiale, configurate în MASTER. Pe măsură ce
    pornește producția, se actualizează cu date reale. Important sunt formulele: o schimbare în MASTER trebuie să se
-   vadă peste tot. Fereastra de sacrificare „e bine să existe”. → De implementat: fereastra configurabilă, inclusă în
-   necesarul de furaje; avansul aliniat la schema de furaje din MASTER.
+   vadă peste tot. Fereastra de sacrificare „e bine să existe”. → **Implementat** (14.12.2026, vezi mai jos): fereastra
+   configurabilă, inclusă în necesarul de furaje; avansul aliniat la schema de furaje din MASTER.
 3. **Rotația celor 14 amplasamente** se aplică doar țarcului afară, după ziua 21 sau cum permite vremea. → De implementat.
 4. **Contul clientului.**
    - Schimbarea e-mailului se face din cont: cod pe adresa veche, apoi link de activare pe adresa nouă. → De implementat.
@@ -464,3 +464,24 @@ Inventarele validate în ChatGPT sunt publicate cu text și ID-uri originale: Ad
   înghețate pe șabloanele vechi își păstrează textul.
 - ECORATE nu mișcă bani: rambursarea o face gospodăria, din contul ei. Platforma doar înregistrează decizia.
 - Fără tabele noi. Câmpuri noi pe precomandă: `cancelRequest`, `cancellation`, `takenOverBy`, `takeoverOf`, `seatAt`.
+
+## Formulele din MASTER: fereastra de sacrificare și avansul din schema de furaje (14.12.2026, Claude)
+- Implementează decizia 1 a fondatorului (13.12.2026).
+- **Fereastra de sacrificare.** Câmp nou pe schema de furaje, `windowDays`. Faza `fereastra` acoperă zilele de după ciclul
+  planificat.
+  - Propunerea: 5 zile (61–65), 1,15 kg / pui. Asta e partea din seriile reale 2026 care ieșea din ciclul de 60.
+  - Schema propusă devine 7,5 + 1,15 = **8,65 kg / pui**, pe 65 de zile (versiunea `2026-12-14-serii-2026-60z-fereastra-5z`).
+  - MASTER schimbă numărul de zile (0–30) și cantitatea în `/master/furaje`. Fiecare schimbare e o versiune nouă, „propusă”.
+  - Necesarul fiecărui țarc, recepția pe faze și gărzile pornirii includ fereastra.
+  - Pagina comenzii arată intervalul de sacrificare.
+  - Termenele „înainte de sacrificare” (schimbarea adresei, expirarea cererii de anulare) rămân la ziua planificată:
+    sacrificarea poate începe din prima zi a ferestrei.
+- **O singură formulă pentru furaj.** `server/formulas.ts` (`masterFormulas`) citește schema curentă din MASTER.
+  - Valoarea ajunge la avans (`feedAdvance`), la precomandă, la comanda clientului, la contract, în Admin, la gospodar și
+    pe `/cifre`.
+  - Vechea constantă de ~9,8 kg / pui (greutate în viu / asimilare) nu mai e folosită. Valoarea implicită din cod e schema
+    propusă.
+  - Contractele înghețate înainte de 14.12.2026 păstrează 9,8 kg (`LEGACY_FEED_KG_PER_BIRD`). Versiunile noi înregistrează
+    furajul pe pui folosit (`feedKgPerBird`).
+- Efect pentru client, la prețurile orientative (3,5 lei / kg furaj, 7 lei / pui, rezerva de 11%): avansul scade de la
+  46,40 la 41,89 lei / pui. Sumele exacte depind de prețurile gospodăriei.

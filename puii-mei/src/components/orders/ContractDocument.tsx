@@ -1,4 +1,4 @@
-import type { ContractInputs, ContractVersion } from "@/lib/contract-snapshot";
+import { LEGACY_FEED_KG_PER_BIRD, type ContractInputs, type ContractVersion } from "@/lib/contract-snapshot";
 import { CANCEL_DISCLOSURE } from "@/lib/cancellation";
 import { mortalityPolicyAt } from "@/lib/mortality-reserve";
 import { formatDate, formatLei, formatNumber } from "@/lib/format";
@@ -31,9 +31,9 @@ const reasonLabels: Record<ContractVersion["reason"], string> = { alocare: "aloc
  * C02: contractul se afișează din versiunea înghețată (dacă există), nu din datele curente; dedesubt, istoricul
  * versiunilor (fără suprascriere). Comenzile nealocate încă arată textul cu datele actuale („se alocă”).
  */
-export function ContractDocument({ order, lot, farm, payment, zone, versions }: ContractInputs & { versions?: ContractVersion[] }) {
+export function ContractDocument({ order, lot, farm, payment, zone, feedKgPerBird, versions }: ContractInputs & { versions?: ContractVersion[] }) {
   const current = versions?.at(-1) ?? null;
-  const adv = order.feedPayment?.amount ?? feedAdvance(order.birds, payment?.feedPricePerKg, payment?.chickPricePerBird).amount;
+  const adv = order.feedPayment?.amount ?? feedAdvance(order.birds, payment?.feedPricePerKg, payment?.chickPricePerBird, feedKgPerBird ?? LEGACY_FEED_KG_PER_BIRD).amount;
   const split = paymentSplit(order.estimate.total, adv);
   const c = site.company;
   return (
